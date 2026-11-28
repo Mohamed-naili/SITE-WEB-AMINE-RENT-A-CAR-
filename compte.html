@@ -104,7 +104,7 @@ button,.btn{
 }
 button:active:not(:disabled),.btn:active{transform:scale(.98)}
 button:disabled{opacity:.55;cursor:not-allowed}
-.dark{background:var(--ink)}.green{background:var(--green)}.ghost{background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line)}
+.dark{background:var(--ink)}.green{background:var(--green)}.gold{background:var(--gold);color:var(--ink)}.ghost{background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line)}
 .sm{min-height:40px;padding:8px 13px;font-size:13px;border-radius:9px}
 .full{width:100%;margin-top:14px;font-size:15px}
 
@@ -124,7 +124,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 
 .sent-alert{
   background:linear-gradient(120deg,#12261C,#1B3B2B);color:#fff;
-  border-radius:14px;padding:15px;margin-top:14px;border-inline-start:4px solid var(--green);
+  border-radius:14px;padding:16px;margin-top:14px;border-inline-start:4px solid var(--green);
 }
 .timer-banner{
   background:linear-gradient(120deg,#151A21,#252E3A);color:#fff;border-radius:14px;
@@ -181,7 +181,6 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
 
 .legal-box{margin-top:14px;padding:13px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
-.legal-box h3{font-size:18px;margin-bottom:6px}
 .legal-list{padding-inline-start:18px;font-size:13px;color:var(--text);display:grid;gap:6px}
 
 .bottom-nav{
@@ -320,7 +319,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
   <section id="app" hidden>
     <div class="page-stack">
 
-      <!-- 1. بطاقة حجز سيارة جديدة — كل حقل مستقل وواضح -->
+      <!-- 1. بطاقة طلب حجز سيارة — كل حقل مستقل وواضح -->
       <div class="card" id="bookingBuilderCard">
         <div class="card-head">
           <div>
@@ -390,10 +389,13 @@ button:disabled{opacity:.55;cursor:not-allowed}
         <div id="sentConfirmationBox" class="sent-alert" hidden>
           <div class="row">
             <div>
-              <b style="font-size:15px;color:#96f3be" data-i="sentTitle">تم إرسال طلبك بنجاح — الطلب قيد الدراسة والمراجعة</b>
-              <p class="sub" style="color:#e3ece7;margin-top:3px" data-i="sentDesc">تم تسجيل الطلب في سجل الإدارة بكامل التفاصيل. عدّاد 60 دقيقة يعمل الآن ولا تظهر بيانات الدفع إلا بعد قبول الإدارة.</p>
+              <b style="font-size:15.5px;color:#96f3be" data-i="sentTitle">تم إرسال طلبك بنجاح — الطلب قيد الدراسة والمراجعة</b>
+              <p class="sub" style="color:#e3ece7;margin-top:4px" data-i="sentDesc">تم إرسال التفاصيل كاملة إلى سجل الإدارة. عدّاد 60 دقيقة يعمل الآن والطلب في انتظار الموافقة قبل ظهور بيانات الدفع.</p>
             </div>
             <div class="timer-clock" id="sentTimerClock">60:00</div>
+          </div>
+          <div class="acts" style="margin-top:12px">
+            <a class="btn gold sm" href="#secBookings" id="goToTimerBtn" data-i="btnViewTimerStatus">متابعة عدّاد 60 دقيقة وحالة الطلب</a>
           </div>
         </div>
       </div>
@@ -408,7 +410,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
           <div class="pills">
             <button type="button" class="on" data-f="active" data-i="fActive">الحالية</button>
             <button type="button" data-f="history" data-i="fHistory">السابقة</button>
-            <button type="button" data-f="all" data-i="fAll">الكل</button>
+            <button type="button" class="on" data-f="all" data-i="fAll">الكل</button>
           </div>
         </div>
         <div id="bkList"></div>
@@ -501,14 +503,18 @@ const SESSION_KEY = "amine_sql_session_token";
 const ADMIN_LOG_KEY = "amine_admin_reservation_notifications";
 const RAW_REF = new URLSearchParams(location.search).get("b") || "";
 
-const DEFAULT_CARS = [
-  { id:"c-elysee", name:"Citroën C-Élysée", daily_price:85 },
-  { id:"peugeot-208", name:"Peugeot 208", daily_price:95 },
-  { id:"dacia-logan", name:"Dacia Logan", daily_price:80 },
+// قائمة السيارات الحقيقية من index.html (بدون القائمة القديمة)
+const INDEX_CARS = [
+  { id:"dacia-logan-stepway", name:"Dacia Logan Stepway", daily_price:85 },
+  { id:"hyundai-i20", name:"Hyundai i20", daily_price:95 },
+  { id:"kia-stonic", name:"Kia Stonic", daily_price:105 },
+  { id:"volkswagen-virtus", name:"Volkswagen Virtus", daily_price:110 },
+  { id:"kia-picanto", name:"Kia Picanto", daily_price:75 },
+  { id:"renault-clio-5", name:"Renault Clio 5", daily_price:95 },
+  { id:"seat-ibiza", name:"Seat Ibiza", daily_price:95 },
+  { id:"citroen-c3", name:"Citroën C3", daily_price:85 },
   { id:"fiat-panda", name:"Fiat Panda", daily_price:75 },
-  { id:"suzuki-dzire", name:"Suzuki Dzire", daily_price:80 },
-  { id:"mitsubishi-attrage", name:"Mitsubishi Attrage", daily_price:80 },
-  { id:"dacia-dokker", name:"Dacia Dokker", daily_price:90 }
+  { id:"suzuki-swift", name:"Suzuki Swift", daily_price:85 }
 ];
 
 const $ = id => document.getElementById(id);
@@ -543,7 +549,8 @@ const I18N = {
     qDays:"عدد الأيام",qDaily:"السعر اليومي",qDeposit:"العربون التقديري (20%)",qTotal:"المجموع التقديري",
     btnSubmitBooking:"إرسال طلب الحجز",
     sentTitle:"تم إرسال طلبك بنجاح — الطلب قيد الدراسة والمراجعة",
-    sentDesc:"تم تسجيل الطلب في سجل الإدارة بكامل التفاصيل. عدّاد 60 دقيقة يعمل الآن ولا تظهر بيانات الدفع إلا بعد قبول الإدارة.",
+    sentDesc:"تم إرسال التفاصيل كاملة إلى سجل الإدارة. عدّاد 60 دقيقة يعمل الآن والطلب في انتظار الموافقة قبل ظهور بيانات الدفع.",
+    btnViewTimerStatus:"متابعة عدّاد 60 دقيقة وحالة الطلب",
     bkTitle:"حجوزاتي ووصل الحجز",bkSub:"عدّاد 60 دقيقة أثناء الانتظار · بيانات الدفع ووصل QR بعد القبول.",
     fActive:"الحالية",fHistory:"السابقة",fAll:"الكل",
     hello:"مرحباً",btnJumpBooking:"+ طلب حجز",
@@ -584,6 +591,7 @@ const I18N = {
     btnSubmitBooking:"Envoyer la demande de réservation",
     sentTitle:"Demande envoyée — En cours d'étude par l'administration",
     sentDesc:"Toutes les informations ont été transmises au journal admin. Le minuteur de 60 min est actif ; les moyens de paiement s'ouvrent après validation.",
+    btnViewTimerStatus:"Voir le minuteur 60 min et l'état de la demande",
     bkTitle:"Mes réservations & Bon QR",bkSub:"Minuteur 60 min en attente · Paiement et Bon QR après acceptation.",
     fActive:"En cours",fHistory:"Passées",fAll:"Tout",
     hello:"Bonjour",btnJumpBooking:"+ Nouvelle location",
@@ -624,6 +632,7 @@ const I18N = {
     btnSubmitBooking:"Submit booking request",
     sentTitle:"Request sent — Under review by administration",
     sentDesc:"Full details logged for admin review. The 60-min timer is running; payment details appear only after approval.",
+    btnViewTimerStatus:"View 60-min timer & request status",
     bkTitle:"My bookings & QR Voucher",bkSub:"60-min timer while pending · Payment & QR voucher after approval.",
     fActive:"Active",fHistory:"Past",fAll:"All",
     hello:"Hello",btnJumpBooking:"+ New booking",
@@ -664,6 +673,7 @@ const I18N = {
     btnSubmitBooking:"Invia richiesta prenotazione",
     sentTitle:"Richiesta inviata — In revisione dall'amministrazione",
     sentDesc:"Dettagli completi inviati al log admin. Timer 60 min attivo; dati pagamento visibili dopo approvazione.",
+    btnViewTimerStatus:"Vedi timer 60 min e stato richiesta",
     bkTitle:"Le mie prenotazioni e Voucher QR",bkSub:"Timer 60 min in attesa · Pagamento e Voucher QR dopo accettazione.",
     fActive:"In corso",fHistory:"Passate",fAll:"Tutte",
     hello:"Ciao",btnJumpBooking:"+ Nuova prenotazione",
@@ -696,7 +706,7 @@ let MODE = RAW_REF ? "pay" : "login";
 let FILTER = "active";
 let TOKEN = "";
 let PROFILE = null;
-let CARS = [...DEFAULT_CARS];
+let CARS = [...INDEX_CARS];
 let BOOKINGS = [];
 let BANKS = [];
 let SET = {};
@@ -768,7 +778,7 @@ function parseStartEndTimestamps(){
 
 function computeBookingQuote(){
   const car = CARS.find(c => String(c.id) === String($("bkCar").value)) || CARS[0];
-  const daily = Number(car?.daily_price || 80);
+  const daily = Number(car?.daily_price || 85);
   const { sMs, eMs } = parseStartEndTimestamps();
   const diffHours = (Number.isFinite(sMs) && Number.isFinite(eMs) && eMs > sMs) ? (eMs - sMs) / 3600000 : 24;
   const days = Math.max(1, Math.ceil(diffHours / 24));
@@ -972,11 +982,13 @@ async function sendFullAdminNotification(bookingRecord){
   try {
     const existing = JSON.parse(localStorage.getItem(ADMIN_LOG_KEY) || "[]");
     localStorage.setItem(ADMIN_LOG_KEY, JSON.stringify([notifEntry, ...existing].slice(0, 100)));
+    window.dispatchEvent(new CustomEvent("amine:admin_notification", { detail: notifEntry }));
   } catch (_) {}
 
   if (sb) {
+    let rpcSent = false;
     try {
-      await sb.rpc("push_admin_notification", {
+      const { error } = await sb.rpc("push_admin_notification", {
         p_event_type: "new_reservation_request",
         p_account_id: PROFILE?.id || null,
         p_client_name: notifEntry.client_name,
@@ -984,7 +996,21 @@ async function sendFullAdminNotification(bookingRecord){
         p_title: `طلب حجز جديد #${notifEntry.ref} — ${notifEntry.vehicle_name}`,
         p_payload: notifEntry
       });
+      rpcSent = !error;
     } catch (_) {}
+
+    if (!rpcSent) {
+      try {
+        await sb.from("admin_notifications").insert({
+          event_type: "new_reservation_request",
+          client_name: notifEntry.client_name,
+          client_phone: notifEntry.client_phone,
+          title: `طلب حجز جديد #${notifEntry.ref} — ${notifEntry.vehicle_name}`,
+          payload: notifEntry,
+          status: "unread"
+        });
+      } catch (_) {}
+    }
   }
 }
 
@@ -1046,7 +1072,7 @@ $("submitBookingBtn").onclick = async () => {
     $("sentConfirmationBox").hidden = false;
     $("sentTimerClock").textContent = formatMMSS(computeRemaining60Min(newBookingObj.created_at));
     renderBookings();
-    toast("تم إرسال الطلب إلى الإدارة وبدأ عدّاد 60 دقيقة");
+    toast("تم إرسال الطلب إلى سجل الإدارة وبدأ عدّاد 60 دقيقة");
   } finally {
     $("submitBookingBtn").disabled = false;
   }
@@ -1084,14 +1110,14 @@ function renderQp(){
 }
 
 async function loadAvailableCars(){
-  if (!sb) return;
+  if (!sb) { populateCarsSelect(); return; }
   try {
     const { data, error } = await sb.from("vehicles").select("id,name,daily_price").order("name", { ascending: true });
     if (!error && Array.isArray(data) && data.length) {
       CARS = data.map(v => ({
         id: v.id,
         name: v.name || "Véhicule",
-        daily_price: Number(v.daily_price || 80)
+        daily_price: Number(v.daily_price || 85)
       }));
     }
   } catch (_) {}
