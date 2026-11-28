@@ -52,7 +52,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .ph button{position:absolute;top:-6px;inset-inline-end:-6px;padding:0 6px;height:20px;border-radius:50%;background:var(--red);font-size:12px}
 .vrow{display:grid;grid-template-columns:1.4fr 115px 130px auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
 .evg{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:8px;align-items:end;margin-top:10px}
-.bar2{display:grid;grid-template-columns:1fr 220px;gap:10px;margin-bottom:12px}
+.bar2{display:grid;grid-template-columns:1fr 240px;gap:10px;margin-bottom:12px}
 .qr-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:start}
 .qr-viewport{position:relative;background:#0e1217;border-radius:14px;overflow:hidden;min-height:280px;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink)}
 .qr-viewport video{width:100%;max-height:360px;object-fit:cover;display:block}
@@ -745,7 +745,7 @@ async function loadB(){
   if(error){$("tb").innerHTML=`<div class="msg">${esc(error.message)}</div>`;return}
   BK=data||[];$("stBookings").textContent=BK.length;
   if(!$("bq")){
-    $("tb").innerHTML=`<div class="bar2"><input id="bq" placeholder="Rechercher : nom, téléphone ou référence (#A8F92C1B)"><select id="bs"><option value="">Tous les statuts</option>${STS.map(s=>`<option value="${s}">${LAB[s]}</option>`).join("")}</select></div><div id="bl"></div>`;
+    $("tb").innerHTML=`<div class="bar2"><input id="bq" placeholder="Rechercher : nom, téléphone ou référence (#A8F92C1B)"><select id="bs"><option value="">Tous les statuts</option><option value="confirmed">✓ Acceptée / Confirmée</option>${STS.filter(s=>s!=="confirmed").map(s=>`<option value="${s}">${LAB[s]}</option>`).join("")}</select></div><div id="bl"></div>`;
     $("bq").oninput=renderB;$("bs").onchange=renderB;
   }
   renderB();
