@@ -4,11 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; media-src 'self' blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';">
 <title>Admin & Comptabilité | Amine Rent A Car</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" crossorigin="anonymous"></script>
 <style>
 :root{--ink:#11161d;--ink2:#1c2430;--paper:#eef0ec;--surface:#fff;--s2:#f8f9f7;--s3:#f1f4ef;--red:#d62828;--red2:#a61c1c;--green:#1b9952;--green2:#13743d;--gold:#c9a227;--blue:#1d5fd6;--line:#d7d9d3;--line2:#c3c8be;--muted:#5a6068;--text:#1b2026;--r:14px;--mono:"JetBrains Mono",ui-monospace,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -20,7 +21,8 @@ h1,h2,h3{font-family:"Barlow Condensed",sans-serif;font-weight:800;line-height:1
 header{position:sticky;top:0;z-index:40;background:linear-gradient(95deg,var(--ink),var(--ink2) 62%,#2a171a);color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:3px solid var(--red);box-shadow:0 6px 20px rgba(0,0,0,.16)}
 .brand{font:800 22px "Barlow Condensed",sans-serif;letter-spacing:.03em;display:inline-flex;align-items:center;gap:8px}
 .brand-dot{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
-main{max-width:1140px;margin:0 auto;padding:18px 14px 90px}
+.rt-badge{font:700 11px var(--mono);background:rgba(27,153,82,.22);color:#8df7bc;border:1px solid rgba(27,153,82,.5);padding:2px 8px;border-radius:99px}
+main{max-width:1180px;margin:0 auto;padding:18px 14px 90px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:0 8px 22px rgba(17,22,29,.06);transition:border-color .2s,box-shadow .2s}
 .card:hover{border-color:var(--line2);box-shadow:0 12px 26px rgba(17,22,29,.09)}
 input,select{padding:9px 12px;border:1.5px solid var(--line);border-radius:9px;font:inherit;font-size:14px;background:#fff;color:var(--text);width:100%;transition:border-color .2s,box-shadow .2s}
@@ -40,16 +42,22 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .alert{border:1px solid var(--line);border-inline-start:4px solid var(--red);border-radius:11px;padding:11px 14px;background:var(--s2);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .pill{background:var(--red);color:#fff;font:800 12px var(--mono);padding:2px 10px;border-radius:99px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs button{background:#fff;color:var(--ink);border:1.5px solid var(--line)}.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabs button.qr-tab{border-color:var(--blue);color:var(--blue)}.tabs button.qr-tab.on{background:var(--blue);color:#fff}
 .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
 .st{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;color:#fff;background:#7c8288}
-.st.pending{background:var(--gold);color:#14171a}.st.confirmed{background:var(--green)}.st.cancellation_requested{background:#e67e22}.st.blocked{background:#4b5056}
+.st.pending{background:var(--gold);color:#14171a}.st.confirmed{background:var(--green)}.st.cancellation_requested{background:#e67e22}.st.blocked,.st.disabled{background:#4b5056}
 .msg{color:var(--red);font-weight:700;margin:8px 0}.small{color:var(--muted);font-size:13px}.mono{font-family:var(--mono)}
 .tag{font:700 12px var(--mono);background:var(--paper);border:1px solid var(--line);padding:2px 8px;border-radius:6px}
 .ph-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.ph{position:relative;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--paper)}.ph img{height:62px;width:92px;object-fit:cover;border-radius:6px;display:block}
 .ph button{position:absolute;top:-6px;inset-inline-end:-6px;padding:0 6px;height:20px;border-radius:50%;background:var(--red);font-size:12px}
 .vrow{display:grid;grid-template-columns:1.4fr 115px 130px auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
 .evg{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:8px;align-items:end;margin-top:10px}
-.bar2{display:grid;grid-template-columns:1fr 200px;gap:10px;margin-bottom:12px}
+.bar2{display:grid;grid-template-columns:1fr 220px;gap:10px;margin-bottom:12px}
+.qr-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:start}
+.qr-viewport{position:relative;background:#0e1217;border-radius:14px;overflow:hidden;min-height:280px;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink)}
+.qr-viewport video{width:100%;max-height:360px;object-fit:cover;display:block}
+.qr-frame{position:absolute;width:200px;height:200px;border:3px solid var(--gold);border-radius:16px;box-shadow:0 0 0 9999px rgba(0,0,0,.38);pointer-events:none}
+.qr-result-box{background:var(--s2);border:1.5px solid var(--line2);border-radius:12px;padding:14px}
 .toast{position:fixed;bottom:16px;inset-inline-end:16px;z-index:90;background:var(--ink);color:#fff;border-inline-start:4px solid var(--green);border-radius:10px;padding:10px 16px;font-weight:600;box-shadow:0 12px 28px rgba(0,0,0,.22)}
 .toast.bad{border-inline-start-color:var(--red)}
 .modal{position:fixed;inset:0;background:rgba(15,18,22,.68);backdrop-filter:blur(2px);z-index:80;display:flex;align-items:center;justify-content:center;padding:16px}
@@ -59,15 +67,15 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .it{width:100%;border-collapse:collapse;margin-top:8px}.it th{background:var(--paper);text-align:left;font-size:12px;padding:8px;border-bottom:1px solid var(--line)}.it td{padding:8px;border-bottom:1px solid var(--line)}.it .am,.itot .am{text-align:right;white-space:nowrap}
 .itot{width:65%;margin-left:auto;margin-top:8px}.itot td{padding:4px 8px}.itot .gt td{font-size:16px;font-weight:800;border-top:2px solid var(--ink);padding-top:8px}
 .kv{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;font-size:14px;margin-top:10px}.kv b{color:var(--muted);font-weight:600}
-@media(max-width:960px){.kpi{grid-template-columns:1fr 1fr}.cg{grid-template-columns:1fr 1fr}.evg{grid-template-columns:1fr 1fr}}
+@media(max-width:960px){.kpi{grid-template-columns:1fr 1fr}.cg{grid-template-columns:1fr 1fr}.evg{grid-template-columns:1fr 1fr}.qr-wrap{grid-template-columns:1fr}}
 @media(max-width:700px){.vrow,.ih,.i2,.kpi,.cg,.evg,.bar2{grid-template-columns:1fr}.itot{width:100%}.kv{grid-template-columns:1fr}}
 @media print{header,main,.toast,.np{display:none!important}.modal{position:static;background:none;padding:0}.sheet{max-width:none;max-height:none;padding:0}}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand"><span class="brand-dot"></span>AMINE RENT A CAR · ADMIN</div>
-  <div style="display:flex;gap:8px"><button class="g" id="refreshAll" hidden>Actualiser</button><button id="out" hidden>Déconnexion</button></div>
+  <div class="brand"><span class="brand-dot"></span>AMINE RENT A CAR · ADMIN <span class="rt-badge" id="rtStatus">SYNC LIVE</span></div>
+  <div style="display:flex;gap:8px"><button class="bl" id="quickQrBtn" hidden>📷 Scanner QR</button><button class="g" id="refreshAll" hidden>Actualiser</button><button id="out" hidden>Déconnexion</button></div>
 </header>
 <main>
 <div class="card" id="login" style="max-width:410px;margin:40px auto">
@@ -82,12 +90,12 @@ button:disabled{opacity:.55;cursor:not-allowed}
     <div class="k green"><small>Encaissé (vérifié)</small><b id="stCash">0</b><span id="stCashSub"></span></div>
     <div class="k gold"><small>Reste à encaisser</small><b id="stRest">0</b><span id="stPending"></span></div>
     <div class="k blue"><small>Réservations</small><b id="stBookings">0</b><span>Alertes : <b id="stAlerts" class="mono" style="display:inline;font-size:inherit">0</b></span></div>
-    <div class="k red"><small>Factures</small><b id="stInvoices">0</b><span>Véhicules : <b id="stVehicles" class="mono" style="display:inline;font-size:inherit">0</b></span></div>
+    <div class="k red"><small>Clients & Factures</small><b id="stClients">0</b><span>Factures : <b id="stInvoices" class="mono" style="display:inline;font-size:inherit">0</b> · Véh : <b id="stVehicles" class="mono" style="display:inline;font-size:inherit">0</b></span></div>
   </div>
 
   <div class="card">
     <div class="row" style="margin-bottom:10px">
-      <div style="display:flex;align-items:center;gap:8px"><h3 style="font-size:22px">Notifications clients</h3><span class="pill" id="alertsBadge">0</span><span class="small">· Alerte seule (validation manuelle)</span></div>
+      <div style="display:flex;align-items:center;gap:8px"><h3 style="font-size:22px">Notifications & Demandes clients</h3><span class="pill" id="alertsBadge">0</span><span class="small">· Réception instantanée</span></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="gh sm" id="toggleHiddenAlerts">Masquées (0)</button>
         <button class="sm" id="readAll">Tout marquer lu</button>
@@ -97,9 +105,25 @@ button:disabled{opacity:.55;cursor:not-allowed}
   </div>
 
   <div class="tabs">
-    <button class="on" data-t="b">Réservations</button><button data-t="c">Comptabilité</button><button data-t="v">Véhicules & prix</button><button data-t="e">Fêtes</button><button data-t="p">Paiements & banque</button><button data-t="f">Factures</button><button data-t="s">Paramètres</button>
+    <button class="on" data-t="b">Réservations</button>
+    <button class="qr-tab" data-t="q">📷 Scanner QR Bon</button>
+    <button data-t="u">Comptes Clients</button>
+    <button data-t="c">Comptabilité</button>
+    <button data-t="v">Véhicules & prix</button>
+    <button data-t="e">Fêtes</button>
+    <button data-t="p">Paiements & banque</button>
+    <button data-t="f">Factures</button>
+    <button data-t="s">Paramètres</button>
   </div>
-  <div id="tb"></div><div id="tc" hidden></div><div id="tv" hidden></div><div id="te" hidden></div><div id="tp" hidden></div><div id="tf" hidden></div><div id="ts" hidden></div>
+  <div id="tb"></div>
+  <div id="tq" hidden></div>
+  <div id="tu" hidden></div>
+  <div id="tc" hidden></div>
+  <div id="tv" hidden></div>
+  <div id="te" hidden></div>
+  <div id="tp" hidden></div>
+  <div id="tf" hidden></div>
+  <div id="ts" hidden></div>
 </div>
 </main>
 <div class="toast" id="toast" hidden></div>
@@ -116,18 +140,22 @@ const sb=supabase.createClient(URL_,KEY);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=d=>d?new Date(d).toLocaleDateString("fr-FR",{timeZone:"Africa/Tunis"}):"";
+const fmtDT=d=>d?new Date(d).toLocaleString("fr-FR",{timeZone:"Africa/Tunis",dateStyle:"short",timeStyle:"short"}):"";
 const money=n=>Number(n??0).toLocaleString("fr-FR",{minimumFractionDigits:3,maximumFractionDigits:3});
 const ref=id=>String(id||"").replace(/[^a-zA-Z0-9]/g,"").slice(0,8).toUpperCase();
 const LAB={pending:"En attente",confirmed:"Confirmée",cancelled:"Annulée",expired:"Expirée",cancellation_requested:"Annulation demandée",blocked:"Bloquée"};
 const STS=Object.keys(LAB);
 const MUTE_KEY="amine_admin_muted_alerts_v1";
-let BK=[],PAY=[],INV=[],SET={},PERIOD="all",chan=null,toastT,idleT;
+const CLIENT_LOCAL_LOG="amine_admin_reservation_notifications";
+
+let BK=[],PAY=[],INV=[],CLIENTS=[],SET={},PERIOD="all",chan=null,syncTimer=null,toastT,idleT;
+let qrStream=null,qrScanRaf=null,qrScanning=false;
 let showHiddenAlerts=false;
 let hiddenAlerts=new Set();
 try{const raw=JSON.parse(localStorage.getItem(MUTE_KEY)||"[]");if(Array.isArray(raw))hiddenAlerts=new Set(raw.map(String));}catch(_){}
 function saveHiddenAlerts(){try{localStorage.setItem(MUTE_KEY,JSON.stringify([...hiddenAlerts]));}catch(_){}}
 
-function notify(m,bad){const t=$("toast");t.textContent=m;t.className="toast"+(bad?" bad":"");t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,bad?4000:2400)}
+function notify(m,bad){const t=$("toast");t.textContent=m;t.className="toast"+(bad?" bad":"");t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,bad?4200:2600)}
 const fail=e=>notify(e&&e.message?e.message:String(e||"Erreur"),true);
 const openModal=h=>{$("mBody").innerHTML=h;$("modal").hidden=false};
 $("mClose").onclick=()=>$("modal").hidden=true;
@@ -139,6 +167,15 @@ function download(name,rows){
   const a=document.createElement("a");a.href=objUrl;a.download=name;a.click();setTimeout(()=>window.URL.revokeObjectURL(objUrl),4000);
 }
 function waLink(phone,text){let d=String(phone||"").replace(/\D/g,"");if(!d)return"";if(String(phone).trim().startsWith("+")||d.startsWith("00"))d=d.replace(/^00/,"");else if(d.length===8)d="216"+d;return`https://wa.me/${d}${text?"?text="+encodeURIComponent(text):""}`}
+
+function switchTab(tabKey){
+  if(tabKey!=="q")stopQrCamera();
+  document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x.dataset.t===tabKey));
+  ["b","q","u","c","v","e","p","f","s"].forEach(k=>$("t"+k).hidden=tabKey!==k);
+  if(tabKey==="c")computeAccounting();
+  if(tabKey==="q")renderQrScannerUI();
+}
+$("quickQrBtn").onclick=()=>switchTab("q");
 
 function calc(b){
   const q=b.quote||{},vr=+(SET.vat_rate??19),lpd=+(SET.levy_per_day??0),days=+q.days||1;
@@ -186,37 +223,453 @@ function computeAccounting(){
 
 function subscribe(){
   if(chan||typeof sb.channel!=="function")return;
-  chan=sb.channel("admin_notifications_rt").on("postgres_changes",{event:"INSERT",schema:"public",table:"admin_notifications"},async p=>{
-    await Promise.all([loadAlerts(),loadP()]);await loadB();computeAccounting();notify("🔔 "+(p?.new?.title||"Nouvelle notification"));
-  }).subscribe();
+  chan=sb.channel("admin_live_rt")
+    .on("postgres_changes",{event:"INSERT",schema:"public",table:"admin_notifications"},async p=>{
+      await Promise.all([loadAlerts(),loadB(),loadU()]);
+      computeAccounting();
+      notify("🔔 "+(p?.new?.title||"Nouvelle demande client"));
+    })
+    .on("postgres_changes",{event:"*",schema:"public",table:"bookings"},async p=>{
+      await Promise.all([loadB(),loadAlerts(),loadP()]);
+      computeAccounting();
+      if(p?.eventType==="INSERT")notify("🚗 Nouvelle réservation reçue !");
+    })
+    .on("postgres_changes",{event:"*",schema:"public",table:"profiles"},async()=>{
+      await loadU();
+    })
+    .subscribe(status=>{
+      if($("rtStatus"))$("rtStatus").textContent=status==="SUBSCRIBED"?"SYNC LIVE ✓":"SYNC AUTO";
+    });
 }
+
+window.addEventListener("storage",async e=>{
+  if(e.key===CLIENT_LOCAL_LOG){
+    await Promise.all([loadAlerts(),loadB()]);
+    notify("🔔 Nouvelle demande reçue depuis Espace Client");
+  }
+});
+
+function getLocalClientNotifications(){
+  try{
+    const arr=JSON.parse(localStorage.getItem(CLIENT_LOCAL_LOG)||"[]");
+    if(!Array.isArray(arr))return[];
+    return arr.map(item=>({
+      id:"local_"+String(item.id||item.ref||Date.now()),
+      title:`Demande #${item.ref||ref(item.id)} — ${item.vehicle_name||"Véhicule"}`,
+      client_name:item.client_name||"Client",
+      client_phone:item.client_phone||"",
+      created_at:item.created_at||new Date().toISOString(),
+      is_local:true,
+      booking_ref:item.ref||ref(item.id),
+      payload:{
+        pickup_text:`${item.pickup_location||""}${item.dropoff_location?" → "+item.dropoff_location:""}`,
+        start_at:item.start_at,
+        end_at:item.end_at,
+        days:item.days,
+        total_ttc:item.total_ttc
+      }
+    }));
+  }catch(_){return[]}
+}
+
 async function loadAlerts(){
-  const {data,error}=await sb.from("admin_notifications").select("*").eq("is_read",false).order("created_at",{ascending:false}).limit(50);
-  if(error){$("alertsList").innerHTML=`<p class="small">${esc(error.message)}</p>`;return}
-  const allUnread=data||[];
+  const {data,error}=await sb.from("admin_notifications").select("*").eq("is_read",false).order("created_at",{ascending:false}).limit(60);
+  const dbUnread=error?[]:(data||[]);
+  const localUnread=getLocalClientNotifications().filter(loc=>!dbUnread.some(db=>String(db.title||"").includes(loc.booking_ref)));
+  const allUnread=[...dbUnread,...localUnread];
+
   const visible=allUnread.filter(n=>showHiddenAlerts||!hiddenAlerts.has(String(n.id)));
   const hiddenCount=allUnread.filter(n=>hiddenAlerts.has(String(n.id))).length;
   $("stAlerts").textContent=visible.length;$("alertsBadge").textContent=visible.length;
   $("toggleHiddenAlerts").textContent=(showHiddenAlerts?"Masquer masquées":"Masquées")+" ("+hiddenCount+")";
+
   if(!visible.length){$("alertsList").innerHTML=`<p class="small">Aucune alerte non lue.</p>`;return}
   $("alertsList").innerHTML=visible.map(n=>{
     const idStr=String(n.id);
     const isMuted=hiddenAlerts.has(idStr);
-    const p=n.payload||{},when=n.created_at?new Date(n.created_at).toLocaleString("fr-FR",{timeZone:"Africa/Tunis"}):"";
-    const meta=[n.client_phone&&`Tél : ${esc(n.client_phone)}`,p.pickup_text&&`Agence : ${esc(p.pickup_text)}`,p.license_number&&`Permis : ${esc(p.license_number)}`,when].filter(Boolean).join(" · ");
-    return `<div class="alert"><div><b>${esc(n.title)}</b> — ${esc(n.client_name||"Client")}<div class="small">${meta}</div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="gh sm" data-mute="${esc(idStr)}">${isMuted?"Réafficher":"Masquer"}</button><button class="g sm" data-read="${esc(idStr)}">Marquer lu</button></div></div>`}).join("");
+    const p=n.payload||{},when=n.created_at?fmtDT(n.created_at):"";
+    const bRef=n.booking_ref||p.ref||(String(n.title||"").match(/#([A-Z0-9]{4,12})/i)||[])[1]||"";
+    const matchedBk=bRef?BK.find(b=>ref(b.id)===bRef.toUpperCase()):null;
+    const meta=[
+      n.client_phone&&`Tél : ${esc(n.client_phone)}`,
+      p.pickup_text&&`Trajet : ${esc(p.pickup_text)}`,
+      p.start_at&&`Du ${fmtDT(p.start_at)}`,
+      p.end_at&&`au ${fmtDT(p.end_at)}`,
+      p.license_number&&`Permis : ${esc(p.license_number)}`,
+      when
+    ].filter(Boolean).join(" · ");
+
+    return `<div class="alert">
+      <div>
+        <b>${esc(n.title)}</b> — ${esc(n.client_name||"Client")}
+        <div class="small">${meta}</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        ${matchedBk&&matchedBk.status==="pending"?`<button class="g sm" data-fast-confirm="${esc(matchedBk.id)}">✓ Confirmer</button>`:""}
+        ${matchedBk?`<button class="bl sm" data-fast-dos="${esc(matchedBk.id)}">Dossier</button>`:""}
+        <button class="gh sm" data-mute="${esc(idStr)}">${isMuted?"Réafficher":"Masquer"}</button>
+        <button class="sm" data-read="${esc(idStr)}" data-local="${n.is_local?"1":"0"}">Marquer lu</button>
+      </div>
+    </div>`;
+  }).join("");
+
+  $("alertsList").querySelectorAll("[data-fast-confirm]").forEach(b=>b.onclick=async()=>{
+    const bk=BK.find(x=>x.id===b.dataset.fastConfirm);
+    if(bk)await act(bk,"confirmed");
+  });
+  $("alertsList").querySelectorAll("[data-fast-dos]").forEach(b=>b.onclick=()=>{
+    const bk=BK.find(x=>x.id===b.dataset.fastDos);
+    if(bk)openDossier(bk);
+  });
   $("alertsList").querySelectorAll("[data-mute]").forEach(b=>b.onclick=async()=>{
     const k=b.dataset.mute;
     if(hiddenAlerts.has(k))hiddenAlerts.delete(k);else hiddenAlerts.add(k);
     saveHiddenAlerts();await loadAlerts();
   });
   $("alertsList").querySelectorAll("[data-read]").forEach(b=>b.onclick=async()=>{
-    b.disabled=true;const {error:e}=await sb.from("admin_notifications").update({is_read:true}).eq("id",b.dataset.read);
-    if(e){b.disabled=false;return fail(e)}hiddenAlerts.delete(String(b.dataset.read));saveHiddenAlerts();await loadAlerts();
+    b.disabled=true;
+    if(b.dataset.local==="1"){
+      try{
+        const rawId=b.dataset.read.replace(/^local_/,"");
+        const arr=JSON.parse(localStorage.getItem(CLIENT_LOCAL_LOG)||"[]").filter(x=>String(x.id||x.ref)!==rawId);
+        localStorage.setItem(CLIENT_LOCAL_LOG,JSON.stringify(arr));
+      }catch(_){}
+    }else{
+      const {error:e}=await sb.from("admin_notifications").update({is_read:true}).eq("id",b.dataset.read);
+      if(e){b.disabled=false;return fail(e)}
+    }
+    hiddenAlerts.delete(String(b.dataset.read));saveHiddenAlerts();await loadAlerts();
   });
 }
 $("toggleHiddenAlerts").onclick=async()=>{showHiddenAlerts=!showHiddenAlerts;await loadAlerts()};
-$("readAll").onclick=async()=>{const {error}=await sb.from("admin_notifications").update({is_read:true}).eq("is_read",false);if(error)return fail(error);hiddenAlerts.clear();saveHiddenAlerts();await loadAlerts();notify("Tout est lu ✓")};
+$("readAll").onclick=async()=>{
+  const {error}=await sb.from("admin_notifications").update({is_read:true}).eq("is_read",false);
+  if(error)return fail(error);
+  try{localStorage.removeItem(CLIENT_LOCAL_LOG);}catch(_){}
+  hiddenAlerts.clear();saveHiddenAlerts();await loadAlerts();notify("Tout est lu ✓");
+};
+
+/* =========================================================
+   LECTEUR QR BON DE RÉSERVATION (CAMÉRA + IMAGE + CODE MANUEL)
+   ========================================================= */
+function stopQrCamera(){
+  qrScanning=false;
+  if(qrScanRaf){cancelAnimationFrame(qrScanRaf);qrScanRaf=null;}
+  if(qrStream){try{qrStream.getTracks().forEach(t=>t.stop());}catch(_){}qrStream=null;}
+}
+
+function parseBonQrPayload(rawText){
+  const clean=String(rawText||"").trim();
+  if(!clean)return null;
+  try{
+    const obj=JSON.parse(clean);
+    if(obj && (obj.ref || obj.booking_id || obj.id)){
+      return {
+        ref:ref(obj.ref||obj.booking_id||obj.id),
+        brand:obj.brand||"AMINE_RENT_A_CAR",
+        status:obj.status||""
+      };
+    }
+  }catch(_){}
+  const urlMatch=clean.match(/[?&]b=([a-zA-Z0-9-]+)/i);
+  if(urlMatch)return{ref:ref(urlMatch[1]),brand:"AMINE_RENT_A_CAR",status:""};
+  const hashMatch=clean.match(/#?([A-Za-z0-9]{6,12})/);
+  if(hashMatch)return{ref:ref(hashMatch[1]),brand:"AMINE_RENT_A_CAR",status:""};
+  return null;
+}
+
+async function handleDecodedBonQr(rawText){
+  const parsed=parseBonQrPayload(rawText);
+  const resBox=$("qrResultBox");
+  if(!parsed||!parsed.ref){
+    resBox.innerHTML=`<div class="msg">QR non reconnu comme Bon de Réservation : <code>${esc(rawText)}</code></div>`;
+    return;
+  }
+  stopQrCamera();
+  notify("QR lu : #"+parsed.ref+" ✓");
+
+  let bk=BK.find(b=>ref(b.id)===parsed.ref);
+  if(!bk){
+    const {data}=await sb.from("bookings").select("*,vehicles(name)").order("created_at",{ascending:false}).limit(500);
+    if(Array.isArray(data)){BK=data;bk=BK.find(b=>ref(b.id)===parsed.ref);}
+  }
+
+  if(!bk){
+    resBox.innerHTML=`<div class="msg">Aucune réservation trouvée pour la référence <b>#${esc(parsed.ref)}</b>.</div>`;
+    return;
+  }
+
+  const c=calc(bk),paid=verifiedOf(bk.id),rest=Math.max(0,c.ttc-paid);
+  const wl=waLink(bk.guest_phone,`Bonjour ${bk.guest_name||""}, votre Bon de Réservation #${ref(bk.id)} a été scanné à l'agence Amine Rent A Car.`);
+  resBox.innerHTML=`
+    <div class="row" style="margin-bottom:8px">
+      <div><span class="tag">#${ref(bk.id)}</span> <b style="font-size:18px;margin-inline-start:6px">${esc(bk.vehicles?.name||"Véhicule")}</b></div>
+      <span class="st ${esc(bk.status)}">${esc(LAB[bk.status]||bk.status)}</span>
+    </div>
+    <div class="kv">
+      <b>Client</b><span>${esc(bk.guest_name||"—")}</span>
+      <b>Téléphone</b><span dir="ltr">${esc(bk.guest_phone||"—")}</span>
+      <b>Période</b><span>Du ${fmtDT(bk.start_at)} au ${fmtDT(bk.end_at)} (${esc(bk.quote?.days||1)} j)</span>
+      <b>Agence / Lieu</b><span>${esc(bk.pickup_text||"—")}</span>
+      <b>Total TTC</b><span class="mono"><b>${money(c.ttc)} TND</b></span>
+      <b>Payé vérifié</b><span class="mono" style="color:${paid>0?"var(--green2)":"var(--red2)"}"><b>${money(paid)} TND</b> (Reste : ${money(rest)} TND)</span>
+    </div>
+    <div class="row" style="justify-content:flex-start;margin-top:14px">
+      ${bk.status!=="confirmed"?`<button class="g" id="qrConfirmBtn">✓ Confirmer la réservation</button>`:""}
+      <button class="bl" id="qrDossierBtn">📎 Dossier & Permis client</button>
+      ${wl?`<a class="btn wa" href="${esc(wl)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`:""}
+    </div>
+  `;
+  if($("qrConfirmBtn"))$("qrConfirmBtn").onclick=async()=>{
+    await act(bk,"confirmed");
+    await handleDecodedBonQr(JSON.stringify({ref:ref(bk.id)}));
+  };
+  $("qrDossierBtn").onclick=()=>openDossier(bk);
+}
+
+function renderQrScannerUI(){
+  $("tq").innerHTML=`<div class="card">
+    <div class="row" style="margin-bottom:12px">
+      <div>
+        <h3 style="font-size:26px">Lecteur QR Code · Bon de Réservation</h3>
+        <p class="small">Scannez le QR code présenté par le client sur son téléphone ou papier pour vérifier et valider immédiatement le dossier.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="g" id="startCamBtn">📷 Démarrer la caméra</button>
+        <button class="gh" id="stopCamBtn">Arrêter caméra</button>
+      </div>
+    </div>
+
+    <div class="qr-wrap">
+      <div>
+        <div class="qr-viewport">
+          <video id="qrVideo" playsinline muted></video>
+          <div class="qr-frame"></div>
+        </div>
+        <canvas id="qrCanvas" hidden></canvas>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px">
+          <input id="qrManualInput" placeholder="Ou saisir / coller la référence (#A8F92C1B) ou JSON QR...">
+          <button class="bl" id="qrManualBtn">Vérifier</button>
+        </div>
+        <div style="margin-top:8px">
+          <label class="small" style="display:block;margin-bottom:4px">Ou importer une capture d'écran / photo du QR Code :</label>
+          <input type="file" id="qrFileInput" accept="image/*">
+        </div>
+      </div>
+
+      <div class="qr-result-box" id="qrResultBox">
+        <h3 style="font-size:20px;margin-bottom:6px">Résultat du scan</h3>
+        <p class="small">En attente d'un scan QR du Bon de Réservation...</p>
+      </div>
+    </div>
+  </div>`;
+
+  $("startCamBtn").onclick=startQrCamera;
+  $("stopCamBtn").onclick=()=>{stopQrCamera();notify("Caméra arrêtée")};
+  $("qrManualBtn").onclick=()=>{
+    const v=$("qrManualInput").value.trim();
+    if(v)handleDecodedBonQr(v);
+  };
+  $("qrManualInput").onkeydown=e=>{if(e.key==="Enter")$("qrManualBtn").click()};
+  $("qrFileInput").onchange=e=>{
+    const f=e.target.files[0];
+    if(!f)return;
+    const img=new Image();
+    img.onload=()=>{
+      const canvas=$("qrCanvas"),ctx=canvas.getContext("2d");
+      canvas.width=img.width;canvas.height=img.height;
+      ctx.drawImage(img,0,0);
+      const imageData=ctx.getImageData(0,0,canvas.width,canvas.height);
+      if(window.jsQR){
+        const code=window.jsQR(imageData.data,imageData.width,imageData.height);
+        if(code&&code.data){handleDecodedBonQr(code.data);return;}
+      }
+      fail("Impossible de lire un QR code sur cette image.");
+    };
+    img.src=URL.createObjectURL(f);
+  };
+}
+
+async function startQrCamera(){
+  stopQrCamera();
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    return fail("Caméra non disponible sur ce navigateur. Utilisez l'import d'image ou la saisie manuelle.");
+  }
+  try{
+    qrStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}}});
+    const video=$("qrVideo");
+    video.srcObject=qrStream;
+    await video.play();
+    qrScanning=true;
+    const detector=("BarcodeDetector" in window)?new window.BarcodeDetector({formats:["qr_code"]}):null;
+    const canvas=$("qrCanvas"),ctx=canvas.getContext("2d",{willReadFrequently:true});
+
+    const tick=async()=>{
+      if(!qrScanning)return;
+      if(video.readyState===video.HAVE_ENOUGH_DATA){
+        if(detector){
+          try{
+            const codes=await detector.detect(video);
+            if(codes&&codes.length&&codes[0].rawValue){
+              handleDecodedBonQr(codes[0].rawValue);
+              return;
+            }
+          }catch(_){}
+        }
+        if(window.jsQR&&video.videoWidth>0){
+          canvas.width=video.videoWidth;canvas.height=video.videoHeight;
+          ctx.drawImage(video,0,0,canvas.width,canvas.height);
+          const imgData=ctx.getImageData(0,0,canvas.width,canvas.height);
+          const code=window.jsQR(imgData.data,imgData.width,imgData.height,{inversionAttempts:"dontInvert"});
+          if(code&&code.data){
+            handleDecodedBonQr(code.data);
+            return;
+          }
+        }
+      }
+      qrScanRaf=requestAnimationFrame(tick);
+    };
+    qrScanRaf=requestAnimationFrame(tick);
+  }catch(err){
+    fail("Accès caméra refusé : "+(err.message||err));
+  }
+}
+
+/* =========================================================
+   CONTRÔLE COMPLET DES COMPTES CLIENTS (PROFILES)
+   ========================================================= */
+async function loadU(){
+  const {data,error}=await sb.from("profiles").select("*").order("created_at",{ascending:false}).limit(500);
+  if(error){$("tu").innerHTML=`<div class="card"><div class="msg">${esc(error.message)}</div></div>`;return}
+  CLIENTS=(data||[]).filter(p=>!["admin","staff"].includes(p.role));
+  $("stClients").textContent=CLIENTS.length;
+  renderU();
+}
+
+function renderU(){
+  const prevQ=$("uq")?$("uq").value:"";
+  const prevSt=$("us")?$("us").value:"";
+  $("tu").innerHTML=`<div class="card">
+    <div class="row" style="margin-bottom:10px">
+      <div>
+        <h3 style="font-size:26px">Gestion des Comptes Clients (${CLIENTS.length})</h3>
+        <p class="small">Contrôle complet : consultation des documents (CIN / Permis), modification, blocage ou suppression de compte.</p>
+      </div>
+    </div>
+    <div class="bar2">
+      <input id="uq" value="${esc(prevQ)}" placeholder="Rechercher client : nom, username, téléphone, CIN ou permis...">
+      <select id="us">
+        <option value=""${prevSt===""?" selected":""}>Tous les comptes</option>
+        <option value="complete"${prevSt==="complete"?" selected":""}>Dossier complet ✓</option>
+        <option value="incomplete"${prevSt==="incomplete"?" selected":""}>Dossier incomplet ⚠</option>
+        <option value="blocked"${prevSt==="blocked"?" selected":""}>Comptes bloqués</option>
+      </select>
+    </div>
+    <div id="ul"></div>
+  </div>`;
+
+  const drawList=()=>{
+    const q=($("uq").value||"").trim().toLowerCase();
+    const flt=$("us").value;
+    const filtered=CLIENTS.filter(p=>{
+      const isComplete=!!(p.id_doc_number&&p.id_doc_path&&p.license_number&&p.license_date&&p.birth_date&&p.license_path);
+      const isBlocked=p.role==="blocked"||p.is_blocked===true;
+      if(flt==="complete"&&!isComplete)return false;
+      if(flt==="incomplete"&&isComplete)return false;
+      if(flt==="blocked"&&!isBlocked)return false;
+      if(!q)return true;
+      return [p.full_name,p.username,p.phone,p.id_doc_number,p.license_number].some(x=>String(x||"").toLowerCase().includes(q));
+    });
+
+    $("ul").innerHTML=filtered.length?filtered.map(p=>{
+      const isComplete=!!(p.id_doc_number&&p.id_doc_path&&p.license_number&&p.license_date&&p.birth_date&&p.license_path);
+      const isBlocked=p.role==="blocked"||p.is_blocked===true;
+      const clientBookings=BK.filter(b=>b.user_id===p.id||(p.phone&&b.guest_phone===p.phone));
+      const wl=waLink(p.phone,`Bonjour ${p.full_name||p.username||""}, Amine Rent A Car :`);
+      return `<div class="card" style="background:var(--s2);margin-bottom:10px" data-uid="${esc(p.id)}">
+        <div class="row">
+          <div>
+            <b style="font-size:17px">${esc(p.full_name||"Sans nom")}</b>
+            ${p.username?`<span class="tag">@${esc(p.username)}</span>`:""}
+            <span class="st ${isBlocked?"blocked":isComplete?"confirmed":"pending"}" style="margin-inline-start:6px">${isBlocked?"Bloqué":isComplete?"Dossier complet ✓":"Incomplet"}</span>
+          </div>
+          <span class="small">${clientBookings.length} réservation(s) · Inscrit le ${fmt(p.created_at)}</span>
+        </div>
+        <div class="small" style="margin-top:4px">
+          Tél : <b dir="ltr">${esc(p.phone||"—")}</b> ·
+          ${p.id_doc_type==="passport"?"Passeport":"CIN"} : <span class="mono">${esc(p.id_doc_number||"—")}</span> ·
+          Permis : <span class="mono">${esc(p.license_number||"—")}</span> (${fmt(p.license_date)||"—"})
+        </div>
+        <div class="row" style="justify-content:flex-start;margin-top:10px">
+          <button class="bl sm" data-u-dos="${esc(p.id)}">📎 Voir pièces & permis</button>
+          <button class="gh sm" data-u-edit="${esc(p.id)}">✏️ Modifier</button>
+          <button class="${isBlocked?"g":"r"} sm" data-u-block="${esc(p.id)}">${isBlocked?"Débloquer":"Bloquer"}</button>
+          <button class="r sm" data-u-del="${esc(p.id)}">Supprimer</button>
+          ${wl?`<a class="btn wa sm" href="${esc(wl)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`:""}
+        </div>
+      </div>`;
+    }).join(""):`<p class="small">Aucun compte client correspondant.</p>`;
+
+    $("ul").querySelectorAll("[data-u-dos]").forEach(btn=>btn.onclick=()=>{
+      const p=CLIENTS.find(x=>x.id===btn.dataset.uDos);
+      if(p)openDossier({id:p.id,user_id:p.id,guest_name:p.full_name,guest_phone:p.phone});
+    });
+
+    $("ul").querySelectorAll("[data-u-edit]").forEach(btn=>btn.onclick=()=>{
+      const p=CLIENTS.find(x=>x.id===btn.dataset.uEdit);
+      if(!p)return;
+      openModal(`<h3 style="font-size:24px;margin-bottom:10px">Modifier le compte client</h3>
+        <div style="display:grid;gap:10px">
+          <div><label class="small">Nom complet</label><input id="edName" value="${esc(p.full_name||"")}"></div>
+          <div><label class="small">Téléphone</label><input id="edPhone" dir="ltr" value="${esc(p.phone||"")}"></div>
+          <div><label class="small">N° CIN / Passeport</label><input id="edCin" dir="ltr" value="${esc(p.id_doc_number||"")}"></div>
+          <div><label class="small">N° Permis</label><input id="edLic" dir="ltr" value="${esc(p.license_number||"")}"></div>
+          <div><label class="small">Adresse</label><input id="edAddr" value="${esc(p.billing_address||"")}"></div>
+          <button class="g" id="edSave">Enregistrer les modifications</button>
+        </div>`);
+      $("edSave").onclick=async()=>{
+        $("edSave").disabled=true;
+        const {error}=await sb.from("profiles").update({
+          full_name:$("edName").value.trim(),
+          phone:$("edPhone").value.trim(),
+          id_doc_number:$("edCin").value.trim(),
+          license_number:$("edLic").value.trim(),
+          billing_address:$("edAddr").value.trim()
+        }).eq("id",p.id);
+        $("edSave").disabled=false;
+        if(error)return fail(error);
+        $("modal").hidden=true;
+        await loadU();
+        notify("Compte client mis à jour ✓");
+      };
+    });
+
+    $("ul").querySelectorAll("[data-u-block]").forEach(btn=>btn.onclick=async()=>{
+      const p=CLIENTS.find(x=>x.id===btn.dataset.uBlock);
+      if(!p)return;
+      const isBlocked=p.role==="blocked"||p.is_blocked===true;
+      const nextRole=isBlocked?"client":"blocked";
+      if(!confirm(isBlocked?"Débloquer ce client ?":"Bloquer l'accès de ce client ?"))return;
+      const {error}=await sb.from("profiles").update({role:nextRole}).eq("id",p.id);
+      if(error)return fail(error);
+      await loadU();
+      notify(isBlocked?"Compte débloqué ✓":"Compte bloqué");
+    });
+
+    $("ul").querySelectorAll("[data-u-del]").forEach(btn=>btn.onclick=async()=>{
+      const p=CLIENTS.find(x=>x.id===btn.dataset.uDel);
+      if(!p||!confirm(`Supprimer définitivement le profil de ${p.full_name||p.username||"ce client"} ?`))return;
+      const {error}=await sb.from("profiles").delete().eq("id",p.id);
+      if(error)return fail(error);
+      await loadU();
+      notify("Profil client supprimé");
+    });
+  };
+
+  $("uq").oninput=drawList;
+  $("us").onchange=drawList;
+  drawList();
+}
 
 async function openInvoice(id){
   openModal(`<p class="small">Chargement...</p>`);
@@ -253,7 +706,7 @@ function resetIdle(){clearTimeout(idleT);if(!$("app").hidden)idleT=setTimeout(as
 ["click","keydown"].forEach(e=>document.addEventListener(e,resetIdle,{passive:true}));
 async function boot(){
   const {data:{session}}=await sb.auth.getSession();
-  const show=ok=>{$("login").hidden=ok;$("app").hidden=!ok;$("out").hidden=$("refreshAll").hidden=!ok};
+  const show=ok=>{$("login").hidden=ok;$("app").hidden=!ok;$("out").hidden=$("refreshAll").hidden=$("quickQrBtn").hidden=!ok};
   if(!session){show(false);return}
   const {data:p,error:pe}=await sb.from("profiles").select("role").eq("id",session.user.id).maybeSingle();
   if(!p||!["admin","staff"].includes(p.role)){
@@ -262,10 +715,17 @@ async function boot(){
   }
   show(true);try{await sb.rpc("expire_holds")}catch(_){}
   subscribe();await loadAll();resetIdle();
+  clearInterval(syncTimer);
+  syncTimer=setInterval(async()=>{
+    if(document.hidden||$("app").hidden)return;
+    const prevCount=BK.length;
+    await Promise.all([loadAlerts(),loadB()]);
+    if(BK.length>prevCount)notify("🔔 Nouvelle demande reçue !");
+  },10000);
 }
 async function loadAll(){
   await loadS();await loadP();
-  await Promise.all([loadAlerts(),loadB(),loadV(),loadE(),loadF()]);
+  await Promise.all([loadAlerts(),loadB(),loadU(),loadV(),loadE(),loadF()]);
   computeAccounting();
 }
 async function doLogin(){
@@ -276,13 +736,9 @@ async function doLogin(){
   $("pw").value="";boot();
 }
 $("go").onclick=doLogin;$("pw").onkeydown=e=>{if(e.key==="Enter")doLogin()};
-$("out").onclick=async()=>{if(chan){try{await sb.removeChannel(chan)}catch(_){}chan=null}await sb.auth.signOut();BK=[];PAY=[];INV=[];boot()};
+$("out").onclick=async()=>{stopQrCamera();clearInterval(syncTimer);if(chan){try{await sb.removeChannel(chan)}catch(_){}chan=null}await sb.auth.signOut();BK=[];PAY=[];INV=[];CLIENTS=[];boot()};
 $("refreshAll").onclick=async()=>{notify("Mise à jour...");await loadAll();notify("Données synchronisées ✓")};
-document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));
-  ["b","c","v","e","p","f","s"].forEach(k=>$("t"+k).hidden=b.dataset.t!==k);
-  if(b.dataset.t==="c")computeAccounting();
-});
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>switchTab(b.dataset.t));
 
 async function loadB(){
   const {data,error}=await sb.from("bookings").select("*,vehicles(name)").order("created_at",{ascending:false}).limit(500);
@@ -303,7 +759,7 @@ function renderB(){
     return `<div class="card" data-id="${esc(b.id)}">
       <div class="row"><div><b>${esc(b.vehicles?.name)}</b> <span class="tag">#${ref(b.id)}</span></div><span class="st ${esc(b.status)}">${esc(LAB[b.status]||b.status)}</span></div>
       <div>${esc(b.guest_name)} · <a href="tel:${esc(b.guest_phone)}">${esc(b.guest_phone)}</a></div>
-      <div class="small">Du ${fmt(b.start_at)} au ${fmt(b.end_at)} · ${esc(b.quote?.days)} jour(s) · ${esc(b.pickup_text)}</div>
+      <div class="small">Du ${fmtDT(b.start_at)} au ${fmtDT(b.end_at)} · ${esc(b.quote?.days)} jour(s) · ${esc(b.pickup_text)}</div>
       <div class="small">TTC <b class="mono">${money(c.ttc)}</b> · acompte <b class="mono">${money(c.dep)}</b> · vérifié <b class="mono" style="color:${paid>0?"var(--green2)":"var(--red2)"}">${money(paid)}</b> TND${hasProof?" · <b style='color:var(--gold)'>preuve à vérifier</b>":""}</div>
       <div class="row" style="margin-top:8px;justify-content:flex-start">
         ${["pending","cancellation_requested"].includes(b.status)?`<button class="g" data-a="confirmed">Confirmer</button>`:""}
@@ -339,7 +795,10 @@ async function act(b,status){
   if(!confirm(m))return;
   const upd={status,updated_at:new Date().toISOString()};if(status==="confirmed")upd.hold_expires_at=null;
   const {error}=await sb.from("bookings").update(upd).eq("id",b.id);
-  if(error)return fail(error);await loadB();computeAccounting();notify(status==="confirmed"?"Réservation confirmée ✓":"Réservation annulée");
+  if(error)return fail(error);
+  await Promise.all([loadB(),loadAlerts()]);
+  computeAccounting();
+  notify(status==="confirmed"?"Réservation confirmée ✓":"Réservation annulée");
 }
 
 async function loadV(){
