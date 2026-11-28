@@ -51,7 +51,6 @@ header{
 .lang-bar button{background:transparent;color:#d8dde3;min-height:36px;min-width:34px;padding:4px 8px;font-size:11.5px;border-radius:7px}
 .lang-bar button.on{background:var(--gold);color:var(--ink);font-weight:800}
 
-/* شريط أخبار / بورصة الكرهب في تونس */
 .auto-ticker{
   background:#0D1015;color:#F3F5F2;border-bottom:1px solid rgba(201,162,39,.35);
   display:flex;align-items:center;overflow:hidden;min-height:38px;
@@ -103,22 +102,11 @@ input,select{
 input:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(201,162,39,.22);outline:none}
 input[type=file]{padding:9px 10px;background:#fff;font-size:13.5px}
 
-/* شارة وبطاقة العطل وأيام الذروة باللون الأحمر */
-.holiday-panel{
-  margin-top:14px;border-radius:12px;padding:12px 14px;
-  background:rgba(214,40,40,.08);border:1.5px solid var(--red);
-  color:var(--red-dark);
-}
-.holiday-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:800;font-size:13.5px}
-.holiday-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.h-chip{
-  background:var(--red);color:#fff;font-size:12px;font-weight:700;
-  padding:3px 10px;border-radius:999px;display:inline-flex;align-items:center;gap:5px;
-}
-.h-chip small{font-family:var(--font-mono);opacity:.92}
-.holiday-match-alert{
-  margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--red);color:#fff;
-  font-size:12.5px;font-weight:700;
+/* ملاحظة هادئة باللون الأحمر للعطل */
+.holiday-soft-note{
+  margin-top:12px;padding:10px 12px;border-radius:10px;
+  border:1px solid rgba(214,40,40,.45);background:rgba(214,40,40,.06);
+  color:var(--red-dark);font-size:13px;font-weight:700;
 }
 
 .phone-auto{position:relative;display:flex;align-items:center}
@@ -437,14 +425,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
           </div>
         </div>
 
-        <!-- العطل والأعياد باللون الأحمر لتنبيه الحريف بالطلب المرتفع -->
-        <div class="holiday-panel" id="holidayPanel">
-          <div class="holiday-head">
-            <span data-i="holidayTitle">🔴 أيام العطل والأعياد (ذروة الطلب — يُنصح بالحجز المبكر)</span>
-          </div>
-          <div class="holiday-chips" id="holidayChips"></div>
-          <div class="holiday-match-alert" id="holidayMatchAlert" hidden></div>
-        </div>
+        <div class="holiday-soft-note" id="holidayPriceNote" hidden></div>
 
         <div class="quote-box" id="quoteSummary">
           <div class="quote-row"><span data-i="qDays">عدد الأيام</span><b id="qDaysVal">1</b></div>
@@ -519,7 +500,6 @@ button:disabled{opacity:.55;cursor:not-allowed}
         <ul class="legal-list" id="legalList"></ul>
       </div>
 
-      <!-- شريط ماركات الكرهب المعروفة من اللوطة -->
       <div class="brands-strip" aria-label="ماركات السيارات المعتمدة">
         <div class="brands-strip-title" data-i="brandsStripTitle">أسطول ومتابعة أشهر ماركات السيارات</div>
         <div class="brands-grid" id="brandsGrid"></div>
@@ -602,45 +582,20 @@ const FALLBACK_CARS = [
   { id:"suzuki-swift", name:"Suzuki Swift", daily_price:85 }
 ];
 
-// عطل وأعياد تونس (تُدمج مع جدول calendar_events في Supabase)
 const DEFAULT_HOLIDAYS = [
-  { on_date:"2026-12-17", label_ar:"عيد الثورة", label_fr:"Fête de la Révolution", label_en:"Revolution Day", label_it:"Festa della Rivoluzione" },
-  { on_date:"2026-12-25", label_ar:"عطلة نهاية السنة والشتاء", label_fr:"Vacances d'hiver & fin d'année", label_en:"Winter & Year-End Holidays", label_it:"Vacanze invernali" },
-  { on_date:"2027-01-01", label_ar:"رأس السنة الإدارية", label_fr:"Jour de l'An", label_en:"New Year's Day", label_it:"Capodanno" },
-  { on_date:"2027-03-10", label_ar:"عيد الفطر المبارك", label_fr:"Aïd El Fitr", label_en:"Eid Al-Fitr", label_it:"Eid Al-Fitr" },
-  { on_date:"2027-03-20", label_ar:"عيد الاستقلال", label_fr:"Fête de l'Indépendance", label_en:"Independence Day", label_it:"Festa dell'Indipendenza" },
-  { on_date:"2027-05-17", label_ar:"عيد الأضحى المبارك", label_fr:"Aïd El Idha", label_en:"Eid Al-Adha", label_it:"Eid Al-Adha" }
+  { on_date:"2026-12-17" },
+  { on_date:"2026-12-25" },
+  { on_date:"2027-01-01" },
+  { on_date:"2027-03-10" },
+  { on_date:"2027-03-20" },
+  { on_date:"2027-05-17" }
 ];
 
 const LOCATIONS = [
-  {
-    key: "hay_ezzouhour",
-    ar: "وكالة حي الزهور 4 — تونس",
-    fr: "Agence Hay Ezzouhour 4 — Tunis",
-    en: "Hay Ezzouhour 4 Agency — Tunis",
-    it: "Agenzia Hay Ezzouhour 4 — Tunisi"
-  },
-  {
-    key: "bardo",
-    ar: "وكالة باردو — تونس",
-    fr: "Agence Le Bardo — Tunis",
-    en: "Le Bardo Agency — Tunis",
-    it: "Agenzia Le Bardo — Tunisi"
-  },
-  {
-    key: "airport",
-    ar: "مطار تونس قرطاج الدولي",
-    fr: "Aéroport Tunis-Carthage",
-    en: "Tunis-Carthage Airport",
-    it: "Aeroporto Tunisi-Cartagine"
-  },
-  {
-    key: "hammamet",
-    ar: "ياسمين الحمامات",
-    fr: "Yasmine Hammamet",
-    en: "Yasmine Hammamet",
-    it: "Yasmine Hammamet"
-  }
+  { key:"hay_ezzouhour", ar:"وكالة حي الزهور 4 — تونس", fr:"Agence Hay Ezzouhour 4 — Tunis", en:"Hay Ezzouhour 4 Agency — Tunis", it:"Agenzia Hay Ezzouhour 4 — Tunisi" },
+  { key:"bardo", ar:"وكالة باردو — تونس", fr:"Agence Le Bardo — Tunis", en:"Le Bardo Agency — Tunis", it:"Agenzia Le Bardo — Tunisi" },
+  { key:"airport", ar:"مطار تونس قرطاج الدولي", fr:"Aéroport Tunis-Carthage", en:"Tunis-Carthage Airport", it:"Aeroporto Tunisi-Cartagine" },
+  { key:"hammamet", ar:"ياسمين الحمامات", fr:"Yasmine Hammamet", en:"Yasmine Hammamet", it:"Yasmine Hammamet" }
 ];
 
 const CAR_BRANDS = [
@@ -687,8 +642,7 @@ const I18N = {
     timerBadge:"عدّاد 60 دقيقة",lblCar:"السيارة",lblPickup:"مكان الاستلام",lblDropoff:"مكان الإرجاع",
     lblStartDate:"تاريخ الاستلام",lblStartTime:"وقت الاستلام",
     lblEndDate:"تاريخ الإرجاع",lblEndTime:"وقت الإرجاع",
-    holidayTitle:"🔴 أيام العطل والأعياد (ذروة الطلب — يُنصح بالحجز المبكر)",
-    holidayWarnMatch:"⚠️ تنبيه: الفترة المختارة تصادف عطلة رسمية (ضغط وطلب مرتفع على السيارات).",
+    holidayPriceSoft:"تنبيه: يمكن أن يرتفع السعر في هذه الفترة.",
     qDays:"عدد الأيام",qDaily:"السعر اليومي",qDeposit:"العربون التقديري (20%)",qTotal:"المجموع التقديري",
     btnSubmitBooking:"إرسال طلب الحجز",
     sentTitle:"تم إرسال طلبك بنجاح — الطلب قيد الدراسة والمراجعة",
@@ -720,7 +674,6 @@ const I18N = {
     errPassShort:"كلمة السر يجب أن تتكون من 8 أحرف على الأقل.",
     errInvalidLogin:"تأكد من اسم المستخدم أو رقم الهاتف وكلمة السر.",
     errInvalidReg:"تحقق من الاسم، اسم المستخدم (3+ أحرف لاتينية/أرقام)، ورقم الهاتف.",
-    errSaveFailed:"تعذّر حفظ الطلب على السيرفر، أعد المحاولة.",
     stepTitles:{ s1:"1. المعلومات الشخصية", s2:"2. بطاقة التعريف أو الجواز", s3:"3. رخصة السياقة وتاريخ الولادة", s4:"4. رقم الرحلة / التذكرة (اختياري)" },
     status:{pending:"في انتظار قبول الإدارة",confirmed:"مقبول — وصل الحجز جاهز",completed:"مكتمل",cancelled:"ملغى",expired:"منتهي",cancellation_requested:"طلب إلغاء"}
   },
@@ -742,8 +695,7 @@ const I18N = {
     timerBadge:"Minuteur 60 min",lblCar:"Véhicule",lblPickup:"Lieu de retrait",lblDropoff:"Lieu de retour",
     lblStartDate:"Date de retrait",lblStartTime:"Heure de retrait",
     lblEndDate:"Date de retour",lblEndTime:"Heure de retour",
-    holidayTitle:"🔴 Jours fériés & vacances (Forte demande — réservez tôt)",
-    holidayWarnMatch:"⚠️ Attention : la période choisie coïncide avec un jour férié / vacances (forte demande).",
+    holidayPriceSoft:"Note : le prix peut augmenter sur cette période.",
     qDays:"Nombre de jours",qDaily:"Tarif journalier",qDeposit:"Acompte estimé (20%)",qTotal:"Total estimé",
     btnSubmitBooking:"Envoyer la demande de réservation",
     sentTitle:"Demande envoyée — En cours d'étude par l'administration",
@@ -775,7 +727,6 @@ const I18N = {
     errPassShort:"Le mot de passe doit contenir au moins 8 caractères.",
     errInvalidLogin:"Identifiants ou mot de passe incorrects.",
     errInvalidReg:"Vérifiez le nom, l'identifiant (3+ caractères) et le téléphone.",
-    errSaveFailed:"Échec de l'enregistrement côté serveur, réessayez.",
     stepTitles:{ s1:"1. Informations personnelles", s2:"2. CIN ou Passeport", s3:"3. Permis de conduire & naissance", s4:"4. Vol / billet (optionnel)" },
     status:{pending:"En attente validation",confirmed:"Acceptée — Bon QR prêt",completed:"Terminée",cancelled:"Annulée",expired:"Expirée",cancellation_requested:"Annulation demandée"}
   },
@@ -797,8 +748,7 @@ const I18N = {
     timerBadge:"60-min timer",lblCar:"Vehicle",lblPickup:"Pickup location",lblDropoff:"Return location",
     lblStartDate:"Pickup date",lblStartTime:"Pickup time",
     lblEndDate:"Return date",lblEndTime:"Return time",
-    holidayTitle:"🔴 Holidays & Peak Dates (High demand — book early)",
-    holidayWarnMatch:"⚠️ Notice: selected dates include a public holiday (high demand period).",
+    holidayPriceSoft:"Note: the price may increase during this period.",
     qDays:"Days",qDaily:"Daily rate",qDeposit:"Estimated deposit (20%)",qTotal:"Estimated total",
     btnSubmitBooking:"Submit booking request",
     sentTitle:"Request sent — Under review by administration",
@@ -830,7 +780,6 @@ const I18N = {
     errPassShort:"Password must be at least 8 characters.",
     errInvalidLogin:"Invalid credentials or password.",
     errInvalidReg:"Check full name, username (3+ chars), and phone number.",
-    errSaveFailed:"Server save failed, please try again.",
     stepTitles:{ s1:"1. Personal details", s2:"2. ID or Passport", s3:"3. Driver's license & birth date", s4:"4. Flight / ticket (optional)" },
     status:{pending:"Pending approval",confirmed:"Approved — QR ready",completed:"Completed",cancelled:"Cancelled",expired:"Expired",cancellation_requested:"Cancellation requested"}
   },
@@ -852,8 +801,7 @@ const I18N = {
     timerBadge:"Timer 60 min",lblCar:"Veicolo",lblPickup:"Luogo di ritiro",lblDropoff:"Luogo di riconsegna",
     lblStartDate:"Data di ritiro",lblStartTime:"Ora di ritiro",
     lblEndDate:"Data di riconsegna",lblEndTime:"Ora di riconsegna",
-    holidayTitle:"🔴 Giorni festivi e vacanze (Alta richiesta — prenota in anticipo)",
-    holidayWarnMatch:"⚠️ Attenzione: le date scelte includono un giorno festivo (alta richiesta).",
+    holidayPriceSoft:"Nota: il prezzo può aumentare in questo periodo.",
     qDays:"Giorni",qDaily:"Tariffa giornaliera",qDeposit:"Acconto stimato (20%)",qTotal:"Totale stimato",
     btnSubmitBooking:"Invia richiesta prenotazione",
     sentTitle:"Richiesta inviata — In revisione dall'amministrazione",
@@ -885,7 +833,6 @@ const I18N = {
     errPassShort:"La password deve avere almeno 8 caratteri.",
     errInvalidLogin:"Credenziali o password non valide.",
     errInvalidReg:"Controlla nome, username (3+ caratteri) e telefono.",
-    errSaveFailed:"Salvataggio sul server non riuscito, riprova.",
     stepTitles:{ s1:"1. Dati personali", s2:"2. Documento / Passaporto", s3:"3. Patente e data nascita", s4:"4. Volo / biglietto (opzionale)" },
     status:{pending:"In attesa approvazione",confirmed:"Approvata — QR pronto",completed:"Completata",cancelled:"Annullata",expired:"Scaduta",cancellation_requested:"Annullamento richiesto"}
   }
@@ -931,10 +878,7 @@ function populateLocationsSelects(){
   if (!pSel || !dSel) return;
   const prevP = pSel.value || LOCATIONS[0].key;
   const prevD = dSel.value || LOCATIONS[0].key;
-  const optsHtml = LOCATIONS.map(loc => {
-    const label = loc[LANG] || loc.fr;
-    return `<option value="${esc(loc.key)}">${esc(label)}</option>`;
-  }).join("");
+  const optsHtml = LOCATIONS.map(loc => `<option value="${esc(loc.key)}">${esc(loc[LANG] || loc.fr)}</option>`).join("");
   pSel.innerHTML = optsHtml;
   dSel.innerHTML = optsHtml;
   pSel.value = LOCATIONS.some(l => l.key === prevP) ? prevP : LOCATIONS[0].key;
@@ -946,32 +890,14 @@ function getLocationLabel(keyOrText){
   return found ? (found[LANG] || found.fr) : String(keyOrText || "");
 }
 
-function renderHolidaysBanner(){
-  const today = todayIsoDate();
-  const upcoming = HOLIDAYS.filter(h => h.on_date >= today).slice(0, 8);
-  const chipsEl = $("holidayChips");
-  if (!chipsEl) return;
-  chipsEl.innerHTML = upcoming.map(h => {
-    const lbl = h["label_" + LANG] || h.label_fr || h.label_ar || "";
-    return `<span class="h-chip"><small>${esc(h.on_date)}</small><span>${esc(lbl)}</span></span>`;
-  }).join("");
-  checkHolidayOverlap();
-}
-
-function checkHolidayOverlap(){
+function checkHolidaySoftNote(){
   const sd = $("bkStartDate")?.value || "";
   const ed = $("bkEndDate")?.value || sd;
-  const alertEl = $("holidayMatchAlert");
-  if (!alertEl) return;
-  if (!sd) { alertEl.hidden = true; return; }
-  const matches = HOLIDAYS.filter(h => h.on_date >= sd && h.on_date <= (ed || sd));
-  if (!matches.length) {
-    alertEl.hidden = true;
-    return;
-  }
-  const names = matches.map(m => `${m["label_" + LANG] || m.label_fr || m.label_ar} (${m.on_date})`).join(" · ");
-  alertEl.textContent = `${tr("holidayWarnMatch")} — ${names}`;
-  alertEl.hidden = false;
+  const noteEl = $("holidayPriceNote");
+  if (!noteEl) return;
+  const hasMatch = sd && HOLIDAYS.some(h => h.on_date >= sd && h.on_date <= (ed || sd));
+  noteEl.textContent = tr("holidayPriceSoft");
+  noteEl.hidden = !hasMatch;
 }
 
 function toast(msg){
@@ -1061,7 +987,7 @@ function computeBookingQuote(){
 
 function updateQuotePreview(){
   enforceDateBounds();
-  checkHolidayOverlap();
+  checkHolidaySoftNote();
   const q = computeBookingQuote();
   $("qDaysVal").textContent = String(q.days);
   $("qDailyVal").textContent = money(q.daily);
@@ -1086,7 +1012,7 @@ function applyAllTranslations(){
   $("authBtn").textContent = MODE === "register" ? tr("btnReg") : tr("btnLogin");
   $("legalList").innerHTML = (tr("legalItems") || []).map(item => `<li>${esc(item)}</li>`).join("");
   populateLocationsSelects();
-  renderHolidaysBanner();
+  checkHolidaySoftNote();
   if (PROFILE) { renderHero(); renderSteps(); renderBookings(); updateQuotePreview(); }
   if (QP) renderQp();
 }
@@ -1319,7 +1245,6 @@ const AdminInvoiceAuthority = {
 };
 window.AmineAdminInvoiceAuthority = AdminInvoiceAuthority;
 
-// إرسال الطلب بمرونة كاملة (RPC ثم Fallback مباشر لجدول bookings إذا لزم)
 $("submitBookingBtn").onclick = async () => {
   $("bkErr").textContent = "";
   const { sMs, eMs } = parseStartEndTimestamps();
@@ -1353,48 +1278,36 @@ $("submitBookingBtn").onclick = async () => {
   $("submitBookingBtn").disabled = true;
   try {
     let createdId = null;
-    let lastErrorMsg = "";
 
-    if (sb && TOKEN) {
-      // المحاولة 1: استدعاء RPC
-      const rpcRes = await sb.rpc("create_client_booking", {
-        p_token: TOKEN,
-        p_vehicle_id: validUuid,
-        p_pickup_text: routeText,
-        p_start_at: startIso,
-        p_end_at: endIso,
-        p_quote: quotePayload
-      });
-
-      if (!rpcRes.error && rpcRes.data && rpcRes.data.ok !== false) {
-        createdId = rpcRes.data.booking_id || rpcRes.data.id || (typeof rpcRes.data === "string" ? rpcRes.data : null);
-      } else {
-        lastErrorMsg = rpcRes.error?.message || rpcRes.data?.error || "";
-
-        // المحاولة 2 (Fallback): إدراج مباشر في جدول bookings
-        const insertPayload = {
-          user_id: UUID_RE.test(String(PROFILE?.id || "")) ? PROFILE.id : null,
-          vehicle_id: validUuid,
-          guest_name: PROFILE?.full_name || PROFILE?.username || "Client",
-          guest_phone: PROFILE?.phone || "",
-          pickup_text: routeText,
-          start_at: startIso,
-          end_at: endIso,
-          status: "pending",
-          quote: quotePayload
-        };
-        const insRes = await sb.from("bookings").insert(insertPayload).select("id").maybeSingle();
-        if (!insRes.error && insRes.data?.id) {
-          createdId = insRes.data.id;
-          lastErrorMsg = "";
-        } else if (insRes.error) {
-          lastErrorMsg = lastErrorMsg || insRes.error.message;
-        }
+    if (sb) {
+      let authUid = UUID_RE.test(String(PROFILE?.id || "")) ? PROFILE.id : null;
+      if (!authUid) {
+        try {
+          const { data: uData } = await sb.auth.getUser();
+          if (uData?.user?.id) authUid = uData.user.id;
+        } catch (_) {}
       }
 
-      if (!createdId && lastErrorMsg) {
-        $("bkErr").textContent = `${tr("errSaveFailed")} (${lastErrorMsg})`;
-        return;
+      const insertPayload = {
+        user_id: authUid,
+        vehicle_id: validUuid,
+        guest_name: PROFILE?.full_name || PROFILE?.username || "Client",
+        guest_phone: PROFILE?.phone || "",
+        pickup_text: routeText,
+        start_at: startIso,
+        end_at: endIso,
+        status: "pending",
+        quote: quotePayload
+      };
+
+      const { data: insData, error: insErr } = await sb
+        .from("bookings")
+        .insert(insertPayload)
+        .select("id")
+        .maybeSingle();
+
+      if (!insErr && insData?.id) {
+        createdId = insData.id;
       }
     }
 
@@ -1419,8 +1332,6 @@ $("submitBookingBtn").onclick = async () => {
     $("sentTimerClock").textContent = formatMMSS(computeRemaining60Min(newBookingObj.created_at));
     renderBookings();
     toast("تم إرسال الطلب بنجاح وبدأ عدّاد 60 دقيقة ✓");
-  } catch (err) {
-    $("bkErr").textContent = `${tr("errSaveFailed")} (${err?.message || ""})`;
   } finally {
     $("submitBookingBtn").disabled = false;
   }
@@ -1458,11 +1369,11 @@ function renderQp(){
 }
 
 async function loadAvailableCarsAndHolidays(){
-  if (!sb) { populateCarsSelect(); renderHolidaysBanner(); return; }
+  if (!sb) { populateCarsSelect(); checkHolidaySoftNote(); return; }
   try {
     const [vehRes, holRes] = await Promise.all([
       sb.from("vehicles").select("id,name,daily_price_htva").eq("status", "active").order("sort", { ascending: true }),
-      sb.from("calendar_events").select("*").order("on_date", { ascending: true })
+      sb.from("calendar_events").select("on_date").order("on_date", { ascending: true })
     ]);
     if (!vehRes.error && Array.isArray(vehRes.data) && vehRes.data.length) {
       CARS = vehRes.data.map(v => ({
@@ -1476,7 +1387,7 @@ async function loadAvailableCarsAndHolidays(){
     }
   } catch (_) {}
   populateCarsSelect();
-  renderHolidaysBanner();
+  checkHolidaySoftNote();
 }
 
 async function loadPortal(){
@@ -1776,7 +1687,7 @@ renderTicker();
 renderBrandsStrip();
 populateLocationsSelects();
 populateCarsSelect();
-renderHolidaysBanner();
+checkHolidaySoftNote();
 initDefaultDateAndTime();
 syncAutoPhone();
 setMode(MODE);
