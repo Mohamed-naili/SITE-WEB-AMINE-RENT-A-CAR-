@@ -33,7 +33,7 @@ body{
   font-family:var(--font-body);font-size:15px;line-height:1.58;
   background:var(--paper);color:var(--text);min-height:100dvh;
   overflow-x:hidden;-webkit-font-smoothing:antialiased;
-  padding-bottom:calc(84px + var(--safe-b));
+  padding-bottom:calc(92px + var(--safe-b));
 }
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -51,11 +51,36 @@ header{
 .lang-bar button{background:transparent;color:#d8dde3;min-height:36px;min-width:34px;padding:4px 8px;font-size:11.5px;border-radius:7px}
 .lang-bar button.on{background:var(--gold);color:var(--ink);font-weight:800}
 
+/* شريط أخبار / بورصة الكرهب في تونس */
+.auto-ticker{
+  background:#0D1015;color:#F3F5F2;border-bottom:1px solid rgba(201,162,39,.35);
+  display:flex;align-items:center;overflow:hidden;min-height:38px;
+}
+.ticker-badge{
+  background:var(--red);color:#fff;font-size:11.5px;font-weight:800;
+  padding:6px 12px;white-space:nowrap;flex-shrink:0;letter-spacing:.02em;
+}
+.ticker-viewport{
+  overflow:hidden;flex:1;position:relative;direction:ltr;
+}
+.ticker-track{
+  display:inline-flex;align-items:center;gap:26px;white-space:nowrap;
+  padding-inline-start:16px;
+  animation:tickerScroll 36s linear infinite;
+  font-size:12.5px;font-weight:600;
+}
+.ticker-track:hover{animation-play-state:paused}
+.t-item{display:inline-flex;align-items:center;gap:6px}
+.t-tag{font-family:var(--font-mono);font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:rgba(201,162,39,.2);color:#FCE49C}
+.t-up{color:#6CE59E;font-family:var(--font-mono);font-weight:700}
+@keyframes tickerScroll{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+
 main{max-width:1180px;margin:0 auto;padding:18px 14px 32px}
 .page-stack{display:flex;flex-direction:column;gap:20px}
-@media(min-width:900px){
-  main{padding:24px 20px 52px}
-}
+@media(min-width:900px){main{padding:24px 20px 52px}}
 
 .card{
   background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
@@ -69,16 +94,12 @@ main{max-width:1180px;margin:0 auto;padding:18px 14px 32px}
 .sub{color:var(--muted);font-size:13px}
 
 .field-stack{display:grid;grid-template-columns:1fr;gap:14px}
-@media(min-width:680px){
-  .field-stack.two-col{grid-template-columns:repeat(2,1fr)}
-}
+@media(min-width:680px){.field-stack.two-col{grid-template-columns:repeat(2,1fr)}}
 .field-box{
   background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);
   padding:12px 14px;
 }
-.field-box label{
-  display:block;font-size:13px;font-weight:800;color:var(--ink-2);margin:0 0 6px;
-}
+.field-box label{display:block;font-size:13px;font-weight:800;color:var(--ink-2);margin:0 0 6px}
 input,select{
   width:100%;min-height:46px;padding:10px 13px;
   border:1.5px solid var(--line-strong);border-radius:var(--r-sm);
@@ -170,18 +191,46 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .badge.pending{background:var(--gold);color:var(--ink)}.badge.confirmed{background:var(--green)}.badge.cancellation_requested{background:#E67E22}
 
 .box{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:12px;margin-top:10px}
-.rib-panel{background:#fff;border:1.5px solid var(--line-strong);border-radius:var(--r-md);padding:12px;margin-top:10px}
-.method-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:8px}
-@media(min-width:560px){.method-grid{grid-template-columns:repeat(3,1fr)}}
-.m-badge{border:1px solid var(--line);background:var(--surface-2);border-radius:8px;padding:8px;font-size:12px;font-weight:800;display:flex;align-items:center;gap:6px;color:var(--ink)}
-.m-tag{font-family:var(--font-mono);font-size:10.5px;padding:2px 6px;border-radius:5px;background:var(--ink);color:#fff}
-.m-tag.wu{background:#FFCC00;color:#12161B}.m-tag.ria{background:#E35205;color:#fff}.m-tag.mg{background:#D62828;color:#fff}.m-tag.d17{background:#0E5A8A;color:#fff}.m-tag.flc{background:#1B9952;color:#fff}
+.rib-panel{background:#fff;border:1.5px solid var(--line-strong);border-radius:var(--r-md);padding:14px;margin-top:10px}
+
+/* شبكة شعارات البنوك ووسائل الدفع بعد القبول */
+.method-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+@media(min-width:600px){.method-grid{grid-template-columns:repeat(4,1fr)}}
+.m-card{
+  border:1px solid var(--line);background:var(--surface-2);border-radius:10px;
+  padding:8px 10px;display:flex;align-items:center;gap:8px;min-height:48px;
+}
+.m-logo{
+  width:38px;height:28px;border-radius:6px;object-fit:contain;background:#fff;
+  border:1px solid var(--line);padding:2px;flex-shrink:0;
+}
+.m-name{font-size:12px;font-weight:800;color:var(--ink);line-height:1.2}
+.m-tag{font-family:var(--font-mono);font-size:10.5px;padding:3px 7px;border-radius:6px;background:var(--ink);color:#fff;font-weight:700;flex-shrink:0}
+.m-tag.wu{background:#FFCC00;color:#12161B}.m-tag.ria{background:#E35205;color:#fff}.m-tag.flc{background:#1B9952;color:#fff}
 
 .rib{font-family:var(--font-mono);font-size:12.5px;font-weight:700;color:var(--red-dark);background:var(--surface-3);padding:5px 8px;border-radius:6px;border:1px solid var(--line);margin-top:4px;display:inline-block;direction:ltr;word-break:break-all}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
 
 .legal-box{margin-top:14px;padding:13px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
 .legal-list{padding-inline-start:18px;font-size:13px;color:var(--text);display:grid;gap:6px}
+
+/* شريط شعارات ماركات الكرهب من اللوطة */
+.brands-strip{
+  margin-top:22px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:14px 16px;box-shadow:var(--shadow-sm);
+}
+.brands-strip-title{font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:10px;text-align:center}
+.brands-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+}
+@media(min-width:640px){.brands-grid{grid-template-columns:repeat(6,1fr)}}
+.brand-chip{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:10px;
+  padding:8px 10px;display:flex;align-items:center;justify-content:center;gap:7px;
+  font-family:var(--font-display);font-weight:800;font-size:14px;color:var(--ink);
+  letter-spacing:.02em;
+}
+.brand-dot{width:8px;height:8px;border-radius:50%;background:var(--red);flex-shrink:0}
 
 .bottom-nav{
   position:fixed;bottom:0;inset-inline:0;z-index:50;
@@ -208,7 +257,15 @@ button:disabled{opacity:.55;cursor:not-allowed}
 @media(min-width:560px){.bon-grid{grid-template-columns:1fr 1fr}}
 .qr-box{text-align:center;border:1.5px solid var(--line);border-radius:10px;padding:8px;background:var(--surface-2)}
 
-@media print{header,.bottom-nav,.toast,.np{display:none!important}.modal{position:static;background:none;padding:0}.sheet{box-shadow:none;max-width:none;max-height:none;padding:0}}
+/* فاتورة صغيرة جاهزة للربط مع admin.html */
+.mini-invoice{
+  border:1.5px dashed var(--ink-2);background:#FAFAF7;border-radius:12px;
+  padding:12px 14px;margin-top:12px;font-size:13px;
+}
+.mini-inv-row{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dotted var(--line)}
+.mini-inv-row:last-child{border-bottom:0;font-weight:800}
+
+@media print{header,.auto-ticker,.brands-strip,.bottom-nav,.toast,.np{display:none!important}.modal{position:static;background:none;padding:0}.sheet{box-shadow:none;max-width:none;max-height:none;padding:0}}
 </style>
 </head>
 <body>
@@ -225,6 +282,14 @@ button:disabled{opacity:.55;cursor:not-allowed}
     <button type="button" class="dark sm" id="outBtn" hidden data-i="logout">خروج</button>
   </div>
 </header>
+
+<!-- شريط أخبار الكرهب وسلسلة الترقيم في تونس -->
+<div class="auto-ticker" role="region" aria-label="أخبار الكرهب في تونس">
+  <span class="ticker-badge" data-i="tickerBadge">أخبار الكرهب · تونس</span>
+  <div class="ticker-viewport">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+</div>
 
 <main>
   <section id="authSec">
@@ -319,7 +384,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
   <section id="app" hidden>
     <div class="page-stack">
 
-      <!-- 1. بطاقة طلب حجز سيارة — كل حقل مستقل وواضح -->
+      <!-- 1. بطاقة طلب حجز سيارة — من غير سوم في الاختيار -->
       <div class="card" id="bookingBuilderCard">
         <div class="card-head">
           <div>
@@ -410,7 +475,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
           <div class="pills">
             <button type="button" class="on" data-f="active" data-i="fActive">الحالية</button>
             <button type="button" data-f="history" data-i="fHistory">السابقة</button>
-            <button type="button" class="on" data-f="all" data-i="fAll">الكل</button>
+            <button type="button" data-f="all" data-i="fAll">الكل</button>
           </div>
         </div>
         <div id="bkList"></div>
@@ -449,6 +514,12 @@ button:disabled{opacity:.55;cursor:not-allowed}
         <ul class="legal-list" id="legalList"></ul>
       </div>
 
+      <!-- شريط ماركات الكرهب المعروفة من اللوطة -->
+      <div class="brands-strip" aria-label="ماركات السيارات المعتمدة">
+        <div class="brands-strip-title" data-i="brandsStripTitle">أسطول ومتابعة أشهر ماركات السيارات</div>
+        <div class="brands-grid" id="brandsGrid"></div>
+      </div>
+
     </div>
   </section>
 </main>
@@ -462,7 +533,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 
 <div class="toast" id="toast" role="status" hidden></div>
 
-<!-- Modal وصل الحجز + QR -->
+<!-- Modal وصل الحجز + QR + فاتورة صغيرة جاهزة للربط مع admin.html -->
 <div class="modal" id="bon" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="bonTitle">
     <div class="bon-head">
@@ -480,10 +551,12 @@ button:disabled{opacity:.55;cursor:not-allowed}
 
     <div id="bonStatusNote" class="warn" style="margin-top:12px"></div>
     <div class="bon-grid" id="bonDetails"></div>
+    <div class="mini-invoice" id="bonMiniInvoice"></div>
     <div class="box" style="font-size:13px" id="bonPickupNote"></div>
 
     <div class="acts np" style="justify-content:flex-end">
-      <button type="button" class="green" id="bonPrint" data-i="btnPrint">طباعة / حفظ PDF</button>
+      <a class="btn ghost sm" id="bonWaShare" href="#" target="_blank" rel="noopener noreferrer" data-i="btnWaShare">إرسال عبر واتساب</a>
+      <button type="button" class="green sm" id="bonPrint" data-i="btnPrint">طباعة / حفظ PDF</button>
     </div>
   </div>
 </div>
@@ -500,10 +573,17 @@ const sb = (window.supabase && typeof window.supabase.createClient === "function
 const DOCS = "client-documents";
 const ADMIN_WA = "21622192727";
 const SESSION_KEY = "amine_sql_session_token";
-const ADMIN_LOG_KEY = "amine_admin_reservation_notifications";
+const ADMIN_INVOICE_QUEUE_KEY = "amine_admin_mini_invoices";
 const RAW_REF = new URLSearchParams(location.search).get("b") || "";
 
-// قائمة السيارات الحقيقية من index.html (بدون القائمة القديمة)
+// صور الشعارات المجلبة من أداة البحث
+const LOGO_URLS = {
+  d17: "https://play-lh.googleusercontent.com/eKwfMMr86vhBxUG6cGGVwXYR_fZqzLIJCTFXTI_JDD6VsBfYvvUHSuz-M9BC8Oy1cU5AXq4PkLre0bre3rmY",
+  mg: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/MoneyGram_Logo.svg/3840px-MoneyGram_Logo.svg.png",
+  uib: "https://b2b.tn/files/2022/06/UIB.jpg",
+  stb: "https://upload.wikimedia.org/wikipedia/commons/0/06/Logo_STB.png"
+};
+
 const INDEX_CARS = [
   { id:"dacia-logan-stepway", name:"Dacia Logan Stepway", daily_price:85 },
   { id:"hyundai-i20", name:"Hyundai i20", daily_price:95 },
@@ -515,6 +595,18 @@ const INDEX_CARS = [
   { id:"citroen-c3", name:"Citroën C3", daily_price:85 },
   { id:"fiat-panda", name:"Fiat Panda", daily_price:75 },
   { id:"suzuki-swift", name:"Suzuki Swift", daily_price:85 }
+];
+
+const CAR_BRANDS = [
+  "Dacia", "Hyundai", "Kia", "Volkswagen", "Renault", "Seat",
+  "Citroën", "Fiat", "Suzuki", "Peugeot", "Toyota", "Skoda"
+];
+
+const NEWS_TICKER_ITEMS = [
+  { tag:"TUNIS SERIE", text:"آخر سلسلة ترقيم في تونس (تنشيطي): Tunisie 248", stat:"+1.4%" },
+  { tag:"MARCHÉ AUTO", text:"إحصائيات تقريبية لبيع السيارات الجديدة في تونس هذا الشهر: ~4,320 سيارة", stat:"Tunis / Grand Tunis" },
+  { tag:"ACTU AUTO", text:"إقبال مرتفع على السيارات الاقتصادية والصغيرة (Citadines & SUV urbains) في الكراء اليومي", stat:"ACTIVE" },
+  { tag:"LOCATION", text:"تسليم واستلام مرن في سيتي الزهور 4، باردو، مطار تونس قرطاج، وياسمين الحمامات", stat:"60 MIN" }
 ];
 
 const $ = id => document.getElementById(id);
@@ -541,6 +633,9 @@ const I18N = {
     qpTitle:"متابعة وصل الحجز",qpSub:"أدخل رقم الحجز ورقم الهاتف المستعمل للاطلاع على حالة الطلب.",
     lblQpId:"رقم الحجز",lblQpPh:"رقم الهاتف",btnQpCheck:"عرض حالة الحجز",
     payMethodsTitle:"بيانات الدفع ووسائل التحويل (بعد القبول)",
+    uploadReceiptTitle:"رفع وصل الدفع (بعد قبول الطلب)",
+    uploadReceiptBtn:"إرسال وصل الدفع",
+    receiptSentOk:"تم إرسال وصل الدفع بنجاح وسيتم التحقق منه من طرف الإدارة.",
     builderTitle:"طلب حجز سيارة",
     builderSub:"كل حقل مستقل: اختر السيارة، مكان الاستلام والإرجاع، والتاريخ والوقت بدقة.",
     timerBadge:"عدّاد 60 دقيقة",lblCar:"السيارة",lblPickup:"مكان الاستلام",lblDropoff:"مكان الإرجاع",
@@ -562,14 +657,21 @@ const I18N = {
       "وصل الحجز (QR): يُبرز وصل الحجز مع رمز QR عند استلام المركبة من الوكالة ومطابقة الوثائق الأصلية.",
       "الصيانة والمخالفات: يُعاد المركب بنفس حالة الاستلام والوقود، وتتحمل مسؤولية المخالفات المرورية أثناء فترة الكراء."
     ],
+    brandsStripTitle:"أسطول ومتابعة أشهر ماركات السيارات",
+    tickerBadge:"أخبار الكرهب · تونس",
     navBook:"حجز",navBk:"حجوزاتي",navPr:"ملفي",navWa:"واتساب",
-    bonHeading:"BON DE RÉSERVATION · وصل حجز",bonQrCaption:"رمز تحقق QR",btnPrint:"طباعة / حفظ PDF",
+    bonHeading:"BON DE RÉSERVATION · وصل حجز",bonQrCaption:"رمز تحقق QR",btnPrint:"طباعة / حفظ PDF",btnWaShare:"إرسال عبر واتساب",
     bonPickupNote:"ملاحظة الاستلام: هذا الوصل يوثّق طلب الحجز ويُستعمل عند مراجعة الوكالة في تونس مرفقاً بالوثائق القانونية.",
     bonPending:"الحجز في انتظار قبول الإدارة — بيانات الدفع تظهر بعد القبول.",
     bonConfirmed:"الحجز مقبول من الإدارة — وصل الحجز وبيانات الدفع جاهزة.",
     timerTitle:"عدّاد الانتظار (60 دقيقة من إرسال الطلب)",
     timerDesc:"الطلب قيد المراجعة في سجل الإدارة. بيانات الدفع تظهر بعد القبول فقط.",
     copyRib:"نسخ RIB",copied:"تم النسخ ✓",voucherBtn:"وصل الحجز + QR",cancelBtn:"طلب إلغاء",
+    errPassShort:"كلمة السر يجب أن تتكون من 8 أحرف على الأقل.",
+    errInvalidLogin:"تأكد من اسم المستخدم أو رقم الهاتف وكلمة السر.",
+    errInvalidReg:"تحقق من الاسم، اسم المستخدم (3+ أحرف لاتينية/أرقام)، ورقم الهاتف.",
+    errSaveFailed:"تعذّر حفظ الطلب على السيرفر، أعد المحاولة.",
+    stepTitles:{ s1:"1. المعلومات الشخصية", s2:"2. بطاقة التعريف أو الجواز", s3:"3. رخصة السياقة وتاريخ الولادة", s4:"4. رقم الرحلة / التذكرة (اختياري)" },
     status:{pending:"في انتظار قبول الإدارة",confirmed:"مقبول — وصل الحجز جاهز",completed:"مكتمل",cancelled:"ملغى",expired:"منتهي",cancellation_requested:"طلب إلغاء"}
   },
   fr:{
@@ -582,6 +684,9 @@ const I18N = {
     qpTitle:"Suivi du Bon de Réservation",qpSub:"Saisissez le numéro de réservation et le téléphone utilisé.",
     lblQpId:"Numéro de réservation",lblQpPh:"Téléphone",btnQpCheck:"Vérifier la réservation",
     payMethodsTitle:"Coordonnées et moyens de paiement (après validation)",
+    uploadReceiptTitle:"Téléverser le reçu de paiement (après validation)",
+    uploadReceiptBtn:"Envoyer le reçu",
+    receiptSentOk:"Reçu envoyé avec succès, en cours de vérification.",
     builderTitle:"Demande de réservation",
     builderSub:"Chaque champ est séparé : véhicule, lieu de retrait, lieu de retour, date et heure exactes.",
     timerBadge:"Minuteur 60 min",lblCar:"Véhicule",lblPickup:"Lieu de retrait",lblDropoff:"Lieu de retour",
@@ -603,14 +708,21 @@ const I18N = {
       "Bon de réservation (QR) : présentez le Bon avec QR code en agence en Tunisie avec vos documents originaux.",
       "Restitution et infractions : restitution dans l'état et carburant initiaux ; infractions à la charge du locataire."
     ],
+    brandsStripTitle:"Marques automobiles suivies & flotte",
+    tickerBadge:"ACTU AUTO · TUNIS",
     navBook:"Réserver",navBk:"Réservations",navPr:"Profil",navWa:"WhatsApp",
-    bonHeading:"BON DE RÉSERVATION",bonQrCaption:"QR de vérification",btnPrint:"Imprimer / PDF",
+    bonHeading:"BON DE RÉSERVATION",bonQrCaption:"QR de vérification",btnPrint:"Imprimer / PDF",btnWaShare:"Envoyer sur WhatsApp",
     bonPickupNote:"Note de retrait : ce bon atteste votre demande pour retrait en agence en Tunisie avec pièces justificatives.",
     bonPending:"En attente de validation admin — coordonnées de paiement affichées après acceptation.",
     bonConfirmed:"Acceptée par l'administration — Bon de réservation et paiement disponibles.",
     timerTitle:"Minuteur d'attente (60 min après envoi)",
     timerDesc:"Demande transmise au log admin. Le RIB s'affiche uniquement après acceptation.",
     copyRib:"Copier RIB",copied:"Copié ✓",voucherBtn:"Bon de réservation + QR",cancelBtn:"Demander annulation",
+    errPassShort:"Le mot de passe doit contenir au moins 8 caractères.",
+    errInvalidLogin:"Identifiants ou mot de passe incorrects.",
+    errInvalidReg:"Vérifiez le nom, l'identifiant (3+ caractères) et le téléphone.",
+    errSaveFailed:"Échec de l'enregistrement côté serveur, réessayez.",
+    stepTitles:{ s1:"1. Informations personnelles", s2:"2. CIN ou Passeport", s3:"3. Permis de conduire & naissance", s4:"4. Vol / billet (optionnel)" },
     status:{pending:"En attente validation",confirmed:"Acceptée — Bon QR prêt",completed:"Terminée",cancelled:"Annulée",expired:"Expirée",cancellation_requested:"Annulation demandée"}
   },
   en:{
@@ -623,6 +735,9 @@ const I18N = {
     qpTitle:"Booking Voucher Lookup",qpSub:"Enter booking reference and phone number.",
     lblQpId:"Booking reference",lblQpPh:"Phone number",btnQpCheck:"Check status",
     payMethodsTitle:"Payment details & methods (after approval)",
+    uploadReceiptTitle:"Upload payment receipt (after approval)",
+    uploadReceiptBtn:"Send receipt",
+    receiptSentOk:"Receipt uploaded for admin verification.",
     builderTitle:"Booking request",
     builderSub:"Separate fields for vehicle, pickup place, return place, date, and time.",
     timerBadge:"60-min timer",lblCar:"Vehicle",lblPickup:"Pickup location",lblDropoff:"Return location",
@@ -644,14 +759,21 @@ const I18N = {
       "Booking Voucher (QR): present QR voucher at agency pickup in Tunisia with original documents.",
       "Return & fines: return in initial condition/fuel; traffic fines remain renter responsibility."
     ],
+    brandsStripTitle:"Tracked & featured car brands",
+    tickerBadge:"AUTO WIRE · TUNIS",
     navBook:"Book",navBk:"Bookings",navPr:"Profile",navWa:"WhatsApp",
-    bonHeading:"BOOKING VOUCHER",bonQrCaption:"Verification QR",btnPrint:"Print / PDF",
+    bonHeading:"BOOKING VOUCHER",bonQrCaption:"Verification QR",btnPrint:"Print / PDF",btnWaShare:"Share on WhatsApp",
     bonPickupNote:"Pickup note: confirms your booking request for agency pickup in Tunisia with required documents.",
     bonPending:"Awaiting administration approval — payment details appear after acceptance.",
     bonConfirmed:"Approved by administration — QR voucher and payment details ready.",
     timerTitle:"Waiting timer (60 min from request)",
     timerDesc:"Sent to admin log. Payment details show only after approval.",
     copyRib:"Copy RIB",copied:"Copied ✓",voucherBtn:"Booking Voucher + QR",cancelBtn:"Request cancellation",
+    errPassShort:"Password must be at least 8 characters.",
+    errInvalidLogin:"Invalid credentials or password.",
+    errInvalidReg:"Check full name, username (3+ chars), and phone number.",
+    errSaveFailed:"Server save failed, please try again.",
+    stepTitles:{ s1:"1. Personal details", s2:"2. ID or Passport", s3:"3. Driver's license & birth date", s4:"4. Flight / ticket (optional)" },
     status:{pending:"Pending approval",confirmed:"Approved — QR ready",completed:"Completed",cancelled:"Cancelled",expired:"Expired",cancellation_requested:"Cancellation requested"}
   },
   it:{
@@ -664,6 +786,9 @@ const I18N = {
     qpTitle:"Stato Voucher Prenotazione",qpSub:"Inserisci codice prenotazione e telefono.",
     lblQpId:"Codice prenotazione",lblQpPh:"Telefono",btnQpCheck:"Verifica stato",
     payMethodsTitle:"Coordinate e metodi di pagamento (dopo approvazione)",
+    uploadReceiptTitle:"Carica ricevuta pagamento (dopo approvazione)",
+    uploadReceiptBtn:"Invia ricevuta",
+    receiptSentOk:"Ricevuta inviata per verifica amministrativa.",
     builderTitle:"Richiesta prenotazione",
     builderSub:"Campi separati per veicolo, luogo ritiro, luogo riconsegna, data e ora.",
     timerBadge:"Timer 60 min",lblCar:"Veicolo",lblPickup:"Luogo di ritiro",lblDropoff:"Luogo di riconsegna",
@@ -685,14 +810,21 @@ const I18N = {
       "Voucher (QR): presenta il Voucher con QR code in agenzia in Tunisia con documenti originali.",
       "Riconsegna e multe: restituzione come da ritiro; multe a carico del cliente."
     ],
+    brandsStripTitle:"Brand auto e flotta",
+    tickerBadge:"NOTIZIE AUTO · TUNISI",
     navBook:"Prenota",navBk:"Prenotazioni",navPr:"Profilo",navWa:"WhatsApp",
-    bonHeading:"VOUCHER DI PRENOTAZIONE",bonQrCaption:"QR verifica",btnPrint:"Stampa / PDF",
+    bonHeading:"VOUCHER DI PRENOTAZIONE",bonQrCaption:"QR verifica",btnPrint:"Stampa / PDF",btnWaShare:"Invia su WhatsApp",
     bonPickupNote:"Nota ritiro: attesta la richiesta di prenotazione per ritiro in agenzia in Tunisia.",
     bonPending:"In attesa di approvazione admin — dati pagamento visibili dopo accettazione.",
     bonConfirmed:"Approvata dall'amministrazione — Voucher QR e pagamento disponibili.",
     timerTitle:"Timer attesa (60 min dall'invio)",
     timerDesc:"Inviata al log admin. Dati pagamento visibili solo dopo accettazione.",
     copyRib:"Copia RIB",copied:"Copiato ✓",voucherBtn:"Voucher + QR",cancelBtn:"Richiedi annullamento",
+    errPassShort:"La password deve avere almeno 8 caratteri.",
+    errInvalidLogin:"Credenziali o password non valide.",
+    errInvalidReg:"Controlla nome, username (3+ caratteri) e telefono.",
+    errSaveFailed:"Salvataggio sul server non riuscito, riprova.",
+    stepTitles:{ s1:"1. Dati personali", s2:"2. Documento / Passaporto", s3:"3. Patente e data nascita", s4:"4. Volo / biglietto (opzionale)" },
     status:{pending:"In attesa approvazione",confirmed:"Approvata — QR pronto",completed:"Completata",cancelled:"Annullata",expired:"Scaduta",cancellation_requested:"Annullamento richiesto"}
   }
 };
@@ -712,6 +844,19 @@ let BANKS = [];
 let SET = {};
 let QP = null, QPPH = "", QP_ID = "";
 let toastT = null, timerInterval = null, pollInterval = null;
+
+function renderTicker(){
+  const html = NEWS_TICKER_ITEMS.map(it =>
+    `<span class="t-item"><span class="t-tag">${esc(it.tag)}</span><span>${esc(it.text)}</span><span class="t-up">${esc(it.stat)}</span></span>`
+  ).join("");
+  $("tickerTrack").innerHTML = html + html;
+}
+
+function renderBrandsStrip(){
+  $("brandsGrid").innerHTML = CAR_BRANDS.map(b =>
+    `<div class="brand-chip"><span class="brand-dot"></span><span>${esc(b)}</span></div>`
+  ).join("");
+}
 
 function toast(msg){
   const el = $("toast");
@@ -748,11 +893,12 @@ function syncAutoPhone(){
 $("fPhone").oninput = syncAutoPhone;
 $("fUser").oninput = syncAutoPhone;
 
+// إزالة السعر من قائمة اختيار السيارة (#bkCar)
 function populateCarsSelect(){
   const sel = $("bkCar");
   if (!sel) return;
   const prev = sel.value;
-  sel.innerHTML = CARS.map(c => `<option value="${esc(c.id)}">${esc(c.name)} — ${money(c.daily_price)} / j</option>`).join("");
+  sel.innerHTML = CARS.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
   if (prev && CARS.some(c => String(c.id) === String(prev))) sel.value = prev;
   updateQuotePreview();
 }
@@ -853,6 +999,35 @@ $("tReg").onclick = () => setMode("register");
 $("tPay").onclick = () => setMode("pay");
 if (RAW_REF) $("qpId").value = shortRef(RAW_REF);
 
+// ضغط الصور أوتوماتيكياً قبل الرفع إذا كان حجمها أكبر من 1.2 MB
+async function compressImageIfNeeded(file){
+  if (!file || !file.type.startsWith("image/") || file.size <= 1.2 * 1048576) return file;
+  return new Promise(resolve => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const maxDim = 1600;
+      let w = img.width, h = img.height;
+      if (w > maxDim || h > maxDim) {
+        if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+        else { w = Math.round(w * maxDim / h); h = maxDim; }
+      }
+      const canvas = document.createElement("canvas");
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, w, h);
+      canvas.toBlob(blob => {
+        if (blob && blob.size < file.size) {
+          resolve(new File([blob], file.name.replace(/\.\w+$/, ".jpg"), { type: "image/jpeg" }));
+        } else resolve(file);
+      }, "image/jpeg", 0.82);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); resolve(file); };
+    img.src = url;
+  });
+}
+
 async function validateFileSecure(file, maxMB = 5, allowPdf = true){
   if (!file || !EXT[file.type] || file.size === 0 || file.size > maxMB * 1048576) return false;
   if (!allowPdf && file.type === "application/pdf") return false;
@@ -879,20 +1054,23 @@ $("authBtn").onclick = async () => {
   $("authErr").textContent = $("authOk").textContent = "";
   const id = String($("fUser").value || "").trim().toLowerCase();
   const pw = $("fPass").value;
-  if (pw.length < 8) { $("authErr").textContent = "8+"; return; }
+  if (pw.length < 8) { $("authErr").textContent = tr("errPassShort"); return; }
   $("authBtn").disabled = true;
   try {
     if (MODE === "register") {
       const name = $("fName").value.trim(), d = digits($("fPhone").value);
-      if (name.length < 2 || !/^[a-z0-9_]{3,40}$/.test(id) || d.length < 6) { $("authErr").textContent = "!"; return; }
+      if (name.length < 2 || !/^[a-z0-9_]{3,40}$/.test(id) || d.length < 6) {
+        $("authErr").textContent = tr("errInvalidReg");
+        return;
+      }
       const det = detectCountryFromPhone($("fPhone").value);
       const { data, error } = await sb.rpc("register_client", { p_full_name: name, p_username: id, p_phone: det.code + d, p_password: pw });
-      if (error || !data || !data.ok) { $("authErr").textContent = "!"; return; }
+      if (error || !data || !data.ok) { $("authErr").textContent = tr("errInvalidReg"); return; }
       setToken(data.token);
     } else {
-      if (!id) { $("authErr").textContent = "!"; return; }
+      if (!id) { $("authErr").textContent = tr("errInvalidLogin"); return; }
       const { data, error } = await sb.rpc("login_client", { p_identifier: id, p_password: pw });
-      if (error || !data || !data.ok) { $("authErr").textContent = "!"; return; }
+      if (error || !data || !data.ok) { $("authErr").textContent = tr("errInvalidLogin"); return; }
       setToken(data.token);
     }
     $("fPass").value = "";
@@ -905,18 +1083,46 @@ $("authBtn").onclick = async () => {
 $("outBtn").onclick = () => {
   clearInterval(timerInterval); clearInterval(pollInterval);
   setToken(""); PROFILE = null; BOOKINGS = [];
+  $("sentConfirmationBox").hidden = true;
   $("app").hidden = true; $("outBtn").hidden = true; $("authSec").hidden = false;
 };
 
+// عرض شعارات D17, MoneyGram, UIB, STB وباقي وسائل الدفع عند قبول الطلب
 function renderPaymentMethods(banksList){
   const methodsHtml = `
     <div class="method-grid">
-      <div class="m-badge"><span class="m-tag d17">D17</span><span>D17</span></div>
-      <div class="m-badge"><span class="m-tag flc">FLOUCI</span><span>Flouci</span></div>
-      <div class="m-badge"><span class="m-tag wu">WU</span><span>Western Union</span></div>
-      <div class="m-badge"><span class="m-tag ria">RIA</span><span>Ria Money</span></div>
-      <div class="m-badge"><span class="m-tag mg">MG</span><span>MoneyGram</span></div>
-      <div class="m-badge"><span class="m-tag">POSTE</span><span>Mandat / Poste</span></div>
+      <div class="m-card">
+        <img class="m-logo" src="${esc(LOGO_URLS.d17)}" alt="D17" loading="lazy">
+        <span class="m-name">D17 Poste</span>
+      </div>
+      <div class="m-card">
+        <img class="m-logo" src="${esc(LOGO_URLS.mg)}" alt="MoneyGram" loading="lazy">
+        <span class="m-name">MoneyGram</span>
+      </div>
+      <div class="m-card">
+        <img class="m-logo" src="${esc(LOGO_URLS.uib)}" alt="UIB" loading="lazy">
+        <span class="m-name">UIB Tunisie</span>
+      </div>
+      <div class="m-card">
+        <img class="m-logo" src="${esc(LOGO_URLS.stb)}" alt="STB" loading="lazy">
+        <span class="m-name">STB Bank</span>
+      </div>
+      <div class="m-card">
+        <span class="m-tag flc">FLOUCI</span>
+        <span class="m-name">Flouci</span>
+      </div>
+      <div class="m-card">
+        <span class="m-tag wu">WU</span>
+        <span class="m-name">Western Union</span>
+      </div>
+      <div class="m-card">
+        <span class="m-tag ria">RIA</span>
+        <span class="m-name">Ria Transfer</span>
+      </div>
+      <div class="m-card">
+        <span class="m-tag">POSTE</span>
+        <span class="m-name">Mandat / Poste</span>
+      </div>
     </div>
   `;
   const ribHtml = Array.isArray(banksList) && banksList.length
@@ -962,57 +1168,51 @@ function updateLiveTimers(){
   }
 }
 
-async function sendFullAdminNotification(bookingRecord){
-  const notifEntry = {
-    id: bookingRecord.id,
-    ref: shortRef(bookingRecord.id),
-    created_at: bookingRecord.created_at,
-    status: "pending",
-    client_name: bookingRecord.guest_name,
-    client_phone: bookingRecord.guest_phone,
-    vehicle_name: bookingRecord.vehicles?.name || "",
-    pickup_location: bookingRecord.pickup_text,
-    dropoff_location: bookingRecord.dropoff_text,
-    start_at: bookingRecord.start_at,
-    end_at: bookingRecord.end_at,
-    days: bookingRecord.quote?.days || 1,
-    total_ttc: bookingRecord.quote?.total_ttc || 0,
-    deposit_amount: bookingRecord.quote?.deposit || 0
+// تجهيز بيانات الفاتورة الصغيرة لـ admin.html
+function buildMiniInvoiceData(b){
+  return {
+    invoice_ref: "INV-" + shortRef(b.id),
+    booking_id: b.id,
+    booking_ref: shortRef(b.id),
+    status: b.status || "pending",
+    issued_at: new Date().toISOString(),
+    client_name: b.guest_name || PROFILE?.full_name || PROFILE?.username || "Client",
+    client_phone: b.guest_phone || PROFILE?.phone || "",
+    vehicle: b.vehicles?.name || "—",
+    pickup_location: b.pickup_text || "—",
+    dropoff_location: b.dropoff_text || b.pickup_text || "—",
+    start_at: b.start_at || null,
+    end_at: b.end_at || null,
+    days: b.quote?.days || 1,
+    total_ttc: Number(b.quote?.total_ttc || 0),
+    deposit_20: Number(b.quote?.deposit || 0),
+    payment_channels: ["D17", "MoneyGram", "UIB", "STB", "Flouci", "Western Union", "Ria", "Mandat Poste"]
   };
-  try {
-    const existing = JSON.parse(localStorage.getItem(ADMIN_LOG_KEY) || "[]");
-    localStorage.setItem(ADMIN_LOG_KEY, JSON.stringify([notifEntry, ...existing].slice(0, 100)));
-    window.dispatchEvent(new CustomEvent("amine:admin_notification", { detail: notifEntry }));
-  } catch (_) {}
+}
 
-  if (sb) {
-    let rpcSent = false;
+// صلاحية إرسال / تسجيل الفاتورة الصغيرة في قناة الإدارة (جاهزة للربط مع admin.html)
+const AdminInvoiceAuthority = {
+  async dispatchMiniInvoice(bookingRecord){
+    const inv = buildMiniInvoiceData(bookingRecord);
     try {
-      const { error } = await sb.rpc("push_admin_notification", {
-        p_event_type: "new_reservation_request",
-        p_account_id: PROFILE?.id || null,
-        p_client_name: notifEntry.client_name,
-        p_client_phone: notifEntry.client_phone,
-        p_title: `طلب حجز جديد #${notifEntry.ref} — ${notifEntry.vehicle_name}`,
-        p_payload: notifEntry
-      });
-      rpcSent = !error;
+      const queue = JSON.parse(localStorage.getItem(ADMIN_INVOICE_QUEUE_KEY) || "[]");
+      localStorage.setItem(ADMIN_INVOICE_QUEUE_KEY, JSON.stringify([inv, ...queue.filter(x => x.booking_ref !== inv.booking_ref)].slice(0, 120)));
+      window.dispatchEvent(new CustomEvent("amine:admin_mini_invoice", { detail: inv }));
     } catch (_) {}
 
-    if (!rpcSent) {
+    if (sb) {
       try {
-        await sb.from("admin_notifications").insert({
-          event_type: "new_reservation_request",
-          client_name: notifEntry.client_name,
-          client_phone: notifEntry.client_phone,
-          title: `طلب حجز جديد #${notifEntry.ref} — ${notifEntry.vehicle_name}`,
-          payload: notifEntry,
-          status: "unread"
+        await sb.rpc("register_admin_mini_invoice", {
+          p_token: TOKEN || null,
+          p_booking_id: String(bookingRecord.id),
+          p_invoice: inv
         });
       } catch (_) {}
     }
+    return inv;
   }
-}
+};
+window.AmineAdminInvoiceAuthority = AdminInvoiceAuthority;
 
 $("submitBookingBtn").onclick = async () => {
   $("bkErr").textContent = "";
@@ -1026,53 +1226,56 @@ $("submitBookingBtn").onclick = async () => {
   const pickup = $("bkPickup").value;
   const dropoff = $("bkDropoff").value;
   const nowIso = new Date().toISOString();
-  const localId = "BK" + Date.now().toString(36).toUpperCase();
-
-  const newBookingObj = {
-    id: localId,
-    status: "pending",
-    created_at: nowIso,
-    start_at: new Date(sMs).toISOString(),
-    end_at: new Date(eMs).toISOString(),
-    pickup_text: pickup,
-    dropoff_text: dropoff,
-    guest_name: PROFILE?.full_name || PROFILE?.username || "Client",
-    guest_phone: PROFILE?.phone || "",
-    vehicles: { name: q.car?.name || "Véhicule" },
-    quote: {
-      days: q.days,
-      subtotal_htva: q.total,
-      total_ttc: q.total,
-      deposit_pct: q.dp,
-      deposit: q.deposit
-    },
-    payments: []
+  const quotePayload = {
+    days: q.days,
+    subtotal_htva: q.total,
+    total_ttc: q.total,
+    deposit_pct: q.dp,
+    deposit: q.deposit
   };
 
   $("submitBookingBtn").disabled = true;
   try {
+    let createdId = null;
     if (sb && TOKEN) {
-      try {
-        const { data, error } = await sb.rpc("create_client_booking", {
-          p_token: TOKEN,
-          p_vehicle_id: q.car?.id || null,
-          p_pickup_text: `${pickup} → ${dropoff}`,
-          p_start_at: newBookingObj.start_at,
-          p_end_at: newBookingObj.end_at,
-          p_quote: newBookingObj.quote
-        });
-        if (!error && data && data.booking_id) {
-          newBookingObj.id = data.booking_id;
-        }
-      } catch (_) {}
+      const { data, error } = await sb.rpc("create_client_booking", {
+        p_token: TOKEN,
+        p_vehicle_id: q.car?.id || null,
+        p_pickup_text: `${pickup} → ${dropoff}`,
+        p_start_at: new Date(sMs).toISOString(),
+        p_end_at: new Date(eMs).toISOString(),
+        p_quote: quotePayload
+      });
+      if (error || !data || (data.ok === false)) {
+        $("bkErr").textContent = tr("errSaveFailed");
+        return;
+      }
+      createdId = data.booking_id || data.id || null;
     }
 
+    const newBookingObj = {
+      id: createdId || ("BK" + Date.now().toString(36).toUpperCase()),
+      status: "pending",
+      created_at: nowIso,
+      start_at: new Date(sMs).toISOString(),
+      end_at: new Date(eMs).toISOString(),
+      pickup_text: pickup,
+      dropoff_text: dropoff,
+      guest_name: PROFILE?.full_name || PROFILE?.username || "Client",
+      guest_phone: PROFILE?.phone || "",
+      vehicles: { name: q.car?.name || "Véhicule" },
+      quote: quotePayload,
+      payments: []
+    };
+
     BOOKINGS = [newBookingObj, ...BOOKINGS];
-    await sendFullAdminNotification(newBookingObj);
+    await AdminInvoiceAuthority.dispatchMiniInvoice(newBookingObj);
     $("sentConfirmationBox").hidden = false;
     $("sentTimerClock").textContent = formatMMSS(computeRemaining60Min(newBookingObj.created_at));
     renderBookings();
     toast("تم إرسال الطلب إلى سجل الإدارة وبدأ عدّاد 60 دقيقة");
+  } catch (_) {
+    $("bkErr").textContent = tr("errSaveFailed");
   } finally {
     $("submitBookingBtn").disabled = false;
   }
@@ -1082,11 +1285,11 @@ $("qpBtn").onclick = async () => {
   if (!sb) return;
   $("qpErr").textContent = "";
   const refIn = $("qpId").value.trim().replace(/^#/, ""), ph = cleanPh($("qpPh").value);
-  if (refIn.length < 4 || ph.length < 6) { $("qpErr").textContent = "!"; return; }
+  if (refIn.length < 4 || ph.length < 6) { $("qpErr").textContent = tr("errInvalidLogin"); return; }
   $("qpBtn").disabled = true;
   const { data, error } = await sb.rpc("get_payment_info", { p_booking: refIn, p_phone: ph });
   $("qpBtn").disabled = false;
-  if (error || !data || !data.ok) { $("qpErr").textContent = "!"; return; }
+  if (error || !data || !data.ok) { $("qpErr").textContent = tr("errInvalidLogin"); return; }
   QP = data; QPPH = ph; QP_ID = data.booking_id || refIn;
   $("qpGate").hidden = true; $("qpRes").hidden = false; renderQp();
 };
@@ -1192,13 +1395,15 @@ async function renderSteps(){
   const doneCount = req.filter(s => s.done(PROFILE)).length;
   const pct = Math.round(doneCount / req.length * 100);
   const openIdx = STEPS.findIndex(s => s.req && !s.done(PROFILE));
+  const stepLabels = tr("stepTitles") || {};
   $("progTitle").textContent = `${doneCount}/${req.length}`;
   $("progPct").textContent = pct + "%";
   $("progBar").style.width = pct + "%";
   $("dots").innerHTML = req.map((s, i) => `<b class="${s.done(PROFILE) ? "d" : i === openIdx ? "c" : ""}"></b>`).join("");
   $("steps").innerHTML = STEPS.map((s, i) => {
     const d = s.done(PROFILE);
-    return `<details class="step ${d ? "done" : ""}" data-k="${s.k}"${i === openIdx ? " open" : ""}><summary><span class="num">${d ? "✓" : i + 1}</span><span class="stt">${esc(s.k.toUpperCase())}</span><span class="chip">${d ? "✓" : "•"}</span></summary><div class="sbody">${stepFieldsHtml(s.k)}<div class="acts"><button type="button" class="green sm" data-save="${s.k}">OK</button></div><div class="err"></div><div class="ok"></div></div></details>`;
+    const titleText = stepLabels[s.k] || s.k.toUpperCase();
+    return `<details class="step ${d ? "done" : ""}" data-k="${s.k}"${i === openIdx ? " open" : ""}><summary><span class="num">${d ? "✓" : i + 1}</span><span class="stt">${esc(titleText)}</span><span class="chip">${d ? "✓" : "•"}</span></summary><div class="sbody">${stepFieldsHtml(s.k)}<div class="acts"><button type="button" class="green sm" data-save="${s.k}">OK</button></div><div class="err"></div><div class="ok"></div></div></details>`;
   }).join("");
   document.querySelectorAll("[data-lnk]").forEach(async el => {
     const u = await signedUrl(PROFILE[el.dataset.lnk], 300);
@@ -1215,9 +1420,10 @@ async function saveStep(btn){
   btn.disabled = true;
   try {
     for (const fi of box.querySelectorAll("[data-file]")) {
-      const f = fi.files[0];
-      if (!f) continue;
-      if (!(await validateFileSecure(f, 5, true))) throw new Error("5 MB max");
+      const rawFile = fi.files[0];
+      if (!rawFile) continue;
+      const f = await compressImageIfNeeded(rawFile);
+      if (!(await validateFileSecure(f, 5, true))) throw new Error("5 MB max (JPG / PNG / WEBP / PDF)");
       const path = `${fi.dataset.dir}/${PROFILE.id}_${Date.now()}.${EXT[f.type]}`;
       const up = await sb.storage.from(DOCS).upload(path, f, { contentType: f.type });
       if (up.error) throw new Error("Upload error");
@@ -1291,6 +1497,15 @@ function renderBookings(){
           <div class="rib-panel">
             <b>${esc(tr("payMethodsTitle"))}</b>
             ${renderPaymentMethods(BANKS)}
+            <div class="field-box" style="margin-top:12px">
+              <label>${esc(tr("uploadReceiptTitle"))}</label>
+              <input type="file" data-receipt-file="${esc(b.id)}" accept="image/jpeg,image/png,image/webp,application/pdf">
+              <div class="acts" style="margin-top:8px">
+                <button type="button" class="dark sm" data-send-receipt="${esc(b.id)}">${esc(tr("uploadReceiptBtn"))}</button>
+              </div>
+              <div class="ok" data-receipt-ok="${esc(b.id)}"></div>
+              <div class="err" data-receipt-err="${esc(b.id)}"></div>
+            </div>
           </div>
         ` : ""}
 
@@ -1313,12 +1528,41 @@ function renderBookings(){
     };
   });
 
+  root.querySelectorAll("[data-send-receipt]").forEach(btn => {
+    btn.onclick = async () => {
+      const bkId = btn.dataset.sendReceipt;
+      const inp = root.querySelector(`[data-receipt-file="${CSS.escape(bkId)}"]`);
+      const okEl = root.querySelector(`[data-receipt-ok="${CSS.escape(bkId)}"]`);
+      const errEl = root.querySelector(`[data-receipt-err="${CSS.escape(bkId)}"]`);
+      okEl.textContent = errEl.textContent = "";
+      const raw = inp?.files?.[0];
+      if (!raw) { errEl.textContent = "اختر ملف وصل الدفع أولاً."; return; }
+      const f = await compressImageIfNeeded(raw);
+      if (!(await validateFileSecure(f, 5, true))) { errEl.textContent = "5 MB max (JPG / PNG / WEBP / PDF)"; return; }
+      btn.disabled = true;
+      try {
+        if (sb && PROFILE?.id) {
+          const path = `receipts/${PROFILE.id}_${shortRef(bkId)}_${Date.now()}.${EXT[f.type]}`;
+          const up = await sb.storage.from(DOCS).upload(path, f, { contentType: f.type });
+          if (up.error) throw new Error("Upload error");
+          try { await sb.rpc("attach_booking_receipt", { p_token: TOKEN, p_booking: bkId, p_receipt_path: path }); } catch (_) {}
+        }
+        okEl.textContent = tr("receiptSentOk");
+        toast(tr("receiptSentOk"));
+      } catch (e) {
+        errEl.textContent = e.message;
+      } finally {
+        btn.disabled = false;
+      }
+    };
+  });
+
   root.querySelectorAll("[data-cx]").forEach(btn => {
     btn.onclick = async () => {
       const reason = prompt("...");
       if (reason === null) return;
       if (sb && TOKEN) {
-        try { await sb.rpc("request_cancellation", { p_booking: btn.dataset.cx, p_reason: reason.slice(0, 300) }); } catch (_) {}
+        try { await sb.rpc("request_cancellation", { p_token: TOKEN, p_booking: btn.dataset.cx, p_reason: reason.slice(0, 300) }); } catch (_) {}
       }
       BOOKINGS = BOOKINGS.map(x => String(x.id) === String(btn.dataset.cx) ? { ...x, status: "cancellation_requested" } : x);
       renderBookings();
@@ -1329,21 +1573,44 @@ function renderBookings(){
 
 function openBonModal(b){
   const ref = shortRef(b.id), isConfirmed = b.status === "confirmed";
+  const inv = buildMiniInvoiceData(b);
+  AdminInvoiceAuthority.dispatchMiniInvoice(b);
+
   $("bonRef").textContent = "#" + ref;
   $("bonIssued").textContent = new Date().toLocaleDateString("fr-FR", { timeZone: "Africa/Tunis" });
   $("bonStatusNote").textContent = isConfirmed ? tr("bonConfirmed") : tr("bonPending");
   $("bonPickupNote").textContent = tr("bonPickupNote");
+
   const placeText = b.dropoff_text && b.dropoff_text !== b.pickup_text
     ? `${b.pickup_text || ""} → ${b.dropoff_text}`
     : (b.pickup_text || "");
+
   $("bonDetails").innerHTML = `
-    <div class="box"><b>${esc(b.guest_name || PROFILE?.full_name || PROFILE?.username || "—")}</b><br><span class="sub">${esc(b.guest_phone || PROFILE?.phone || "")}</span></div>
-    <div class="box"><b>${esc(b.vehicles?.name || "—")}</b><br><span class="sub">${esc(placeText)} · ${fmtD(b.start_at)} → ${fmtD(b.end_at)}</span></div>
+    <div class="box"><b>${esc(inv.client_name)}</b><br><span class="sub">${esc(inv.client_phone)}</span></div>
+    <div class="box"><b>${esc(inv.vehicle)}</b><br><span class="sub">${esc(placeText)} · ${fmtD(b.start_at)} → ${fmtD(b.end_at)}</span></div>
   `;
+
+  // فاتورة صغيرة مهيّأة للعرض والربط مع admin.html
+  $("bonMiniInvoice").innerHTML = `
+    <div style="font-weight:800;margin-bottom:6px;color:var(--ink)">🧾 فاتورة مصغّرة · ${esc(inv.invoice_ref)}</div>
+    <div class="mini-inv-row"><span>السيارة</span><span>${esc(inv.vehicle)}</span></div>
+    <div class="mini-inv-row"><span>المدة</span><span>${esc(String(inv.days))} j</span></div>
+    <div class="mini-inv-row"><span>العربون (20%)</span><span>${esc(money(inv.deposit_20))}</span></div>
+    <div class="mini-inv-row"><span>المجموع التقديري</span><span>${esc(money(inv.total_ttc))}</span></div>
+  `;
+
+  const waMsg = [
+    `Amine Rent A Car - #${ref} (${inv.invoice_ref})`,
+    `Client: ${inv.client_name} (${inv.client_phone})`,
+    `Car: ${inv.vehicle} (${inv.days}j)`,
+    `Total: ${money(inv.total_ttc)} | Deposit 20%: ${money(inv.deposit_20)}`
+  ].join("\n");
+  $("bonWaShare").href = "https://wa.me/" + ADMIN_WA + "?text=" + encodeURIComponent(waMsg);
+
   const qrBox = $("bonQrCanvas");
   qrBox.innerHTML = "";
   if (window.QRCode) {
-    try { new QRCode(qrBox, { text: JSON.stringify({ doc:"BON_DE_RESERVATION", brand:"AMINE_RENT_A_CAR", ref, status:b.status||"pending" }), width:96, height:96, correctLevel:QRCode.CorrectLevel.M }); }
+    try { new QRCode(qrBox, { text: JSON.stringify({ doc:"BON_DE_RESERVATION", inv:inv.invoice_ref, ref, status:b.status||"pending" }), width:96, height:96, correctLevel:QRCode.CorrectLevel.M }); }
     catch (_) { qrBox.textContent = ref; }
   }
   $("bon").hidden = false;
@@ -1353,6 +1620,8 @@ $("bonX").onclick = () => { $("bon").hidden = true; };
 $("bon").onclick = e => { if (e.target === $("bon")) $("bon").hidden = true; };
 $("bonPrint").onclick = () => window.print();
 
+renderTicker();
+renderBrandsStrip();
 populateCarsSelect();
 initDefaultDateAndTime();
 syncAutoPhone();
