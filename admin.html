@@ -1,1184 +1,420 @@
 <!DOCTYPE html>
-<html lang="fr" dir="ltr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co https://play-lh.googleusercontent.com https://thumb.wikimedia.org https://upload.wikimedia.org https://b2b.tn; media-src 'self' blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';">
-<title>Admin & Comptabilité | Amine Rent A Car</title>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'">
+<title>Admin | Amine Rent A Car</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js" crossorigin="anonymous"></script><script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" crossorigin="anonymous"></script>
 <style>
-:root{--ink:#11161d;--ink2:#1c2430;--paper:#eef0ec;--surface:#fff;--s2:#f8f9f7;--s3:#f1f4ef;--red:#d62828;--red2:#a61c1c;--green:#1b9952;--green2:#13743d;--gold:#c9a227;--blue:#1d5fd6;--line:#d7d9d3;--line2:#c3c8be;--muted:#5a6068;--text:#1b2026;--r:14px;--mono:"JetBrains Mono",ui-monospace,monospace}
+:root{--ink:#11161d;--paper:#eef0ec;--red:#d62828;--green:#1b9952;--gold:#c9a227;--blue:#1d5fd6;--line:#d7d9d3;--muted:#5a6068}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Work Sans",system-ui,sans-serif;font-size:15px;line-height:1.5;background:var(--paper);color:var(--text);min-height:100vh}
-body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 10% 12%,rgba(214,40,40,.06),transparent 42%),radial-gradient(circle at 88% 18%,rgba(201,162,39,.08),transparent 45%),radial-gradient(circle at 50% 92%,rgba(27,153,82,.06),transparent 48%)}
-h1,h2,h3{font-family:"Barlow Condensed",sans-serif;font-weight:800;line-height:1.12;color:var(--ink)}
+body{font:15px/1.5 "Work Sans",system-ui,sans-serif;background:var(--paper);color:#1b2026}
+h3{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:22px}
 [hidden]{display:none!important}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-header{position:sticky;top:0;z-index:40;background:linear-gradient(95deg,var(--ink),var(--ink2) 62%,#2a171a);color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:3px solid var(--red);box-shadow:0 6px 20px rgba(0,0,0,.16)}
-.brand{font:800 22px "Barlow Condensed",sans-serif;letter-spacing:.03em;display:inline-flex;align-items:center;gap:8px}
-.brand-dot{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
-.rt-badge{font:700 11px var(--mono);background:rgba(27,153,82,.22);color:#8df7bc;border:1px solid rgba(27,153,82,.5);padding:2px 8px;border-radius:99px}
-main{max-width:1180px;margin:0 auto;padding:18px 14px 90px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:0 8px 22px rgba(17,22,29,.06);transition:border-color .2s,box-shadow .2s}
-.card:hover{border-color:var(--line2);box-shadow:0 12px 26px rgba(17,22,29,.09)}
-input,select,textarea{padding:9px 12px;border:1.5px solid var(--line);border-radius:9px;font:inherit;font-size:14px;background:#fff;color:var(--text);width:100%;transition:border-color .2s,box-shadow .2s}
-textarea{min-height:74px;resize:vertical}
-input:focus,select:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(201,162,39,.2);outline:none}
-button,.btn{border:0;border-radius:9px;padding:9px 14px;font:700 13.5px inherit;font-family:inherit;color:#fff;background:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;transition:transform .15s,background-color .2s}
-button:hover:not(:disabled),.btn:hover{transform:translateY(-1px);background:var(--ink2)}
-button:active:not(:disabled){transform:scale(.98)}
-button:disabled{opacity:.55;cursor:not-allowed}
-.g{background:var(--green)}.g:hover:not(:disabled){background:var(--green2)}.r{background:var(--red)}.r:hover:not(:disabled){background:var(--red2)}.bl{background:var(--blue)}.wa{background:#128c7e}.gold{background:var(--gold);color:#14171a}.gh{background:var(--s3);color:var(--ink);border:1px solid var(--line)}.gh:hover:not(:disabled){background:#e5e9e2}
-.sm{padding:6px 11px;font-size:12.5px;border-radius:8px}
-.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
-.k{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;border-inline-start:4px solid var(--ink);box-shadow:0 4px 14px rgba(17,22,29,.04)}
-.k.green{border-inline-start-color:var(--green)}.k.gold{border-inline-start-color:var(--gold)}.k.blue{border-inline-start-color:var(--blue)}.k.red{border-inline-start-color:var(--red)}
-.k small{display:block;font-size:12px;color:var(--muted);font-weight:700}.k b{display:block;font:800 20px var(--mono);margin-top:4px}.k span{font-size:12px;color:var(--muted)}
-.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
-.cb{background:var(--s2);border:1px solid var(--line);border-radius:var(--r);padding:13px}.cb small{display:block;font-size:12px;color:var(--muted);font-weight:700}.cb b{display:block;font:700 18px var(--mono);margin-top:4px}
-.alert{border:1px solid var(--line);border-inline-start:4px solid var(--red);border-radius:11px;padding:11px 14px;background:var(--s2);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.pill{background:var(--red);color:#fff;font:800 12px var(--mono);padding:2px 10px;border-radius:99px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs button{background:#fff;color:var(--ink);border:1.5px solid var(--line)}.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.tabs button.qr-tab{border-color:var(--blue);color:var(--blue)}.tabs button.qr-tab.on{background:var(--blue);color:#fff}
-.row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+header{position:sticky;top:0;z-index:40;background:var(--ink);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:3px solid var(--red)}
+.brand{font:800 21px "Barlow Condensed",sans-serif}
+main{max-width:1150px;margin:0 auto;padding:16px 12px 80px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+input,select,textarea{width:100%;padding:9px 11px;border:1.5px solid var(--line);border-radius:9px;font:inherit;background:#fff}
+textarea{min-height:70px}
+label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin:6px 0 3px}
+button,.btn{border:0;border-radius:9px;padding:8px 13px;font-weight:700;font-size:13px;font-family:inherit;color:#fff;background:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:disabled{opacity:.5}
+.g{background:var(--green)}.r{background:var(--red)}.bl{background:var(--blue)}.gold{background:var(--gold);color:#14171a}.wa{background:#128c7e}.gh{background:#f1f4ef;color:var(--ink);border:1px solid var(--line)}.sm{padding:6px 10px;font-size:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.gap{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.k{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--ink);border-radius:12px;padding:11px 13px}
+.k small{display:block;color:var(--muted);font-weight:700;font-size:12px}.k b{font:800 18px ui-monospace,monospace}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.tabs button{background:#fff;color:var(--ink);border:1.5px solid var(--line)}.tabs button.on{background:var(--ink);color:#fff}
 .st{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;color:#fff;background:#7c8288}
-.st.pending{background:var(--gold);color:#14171a}.st.confirmed{background:var(--green)}.st.cancellation_requested{background:#e67e22}.st.blocked,.st.disabled{background:#4b5056}.st.cancelled{background:var(--red)}
-.msg{color:var(--red);font-weight:700;margin:8px 0}.small{color:var(--muted);font-size:13px}.mono{font-family:var(--mono)}
-.tag{font:700 12px var(--mono);background:var(--paper);border:1px solid var(--line);padding:2px 8px;border-radius:6px}
-.ph-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.ph{position:relative;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--paper)}.ph img{height:62px;width:92px;object-fit:cover;border-radius:6px;display:block}
-.ph button{position:absolute;top:-6px;inset-inline-end:-6px;padding:0 6px;height:20px;border-radius:50%;background:var(--red);font-size:12px}
-.vrow{display:grid;grid-template-columns:1.4fr 115px 130px auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
-.evg{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:8px;align-items:end;margin-top:10px}
-.bar2{display:grid;grid-template-columns:1fr 240px;gap:10px;margin-bottom:12px}
-.qr-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:start}
-.qr-viewport{position:relative;background:#0e1217;border-radius:14px;overflow:hidden;min-height:280px;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink)}
-.qr-viewport video{width:100%;max-height:360px;object-fit:cover;display:block}
-.qr-frame{position:absolute;width:200px;height:200px;border:3px solid var(--gold);border-radius:16px;box-shadow:0 0 0 9999px rgba(0,0,0,.38);pointer-events:none}
-.qr-result-box{background:var(--s2);border:1.5px solid var(--line2);border-radius:12px;padding:14px}
-.toast{position:fixed;bottom:16px;inset-inline-end:16px;z-index:90;background:var(--ink);color:#fff;border-inline-start:4px solid var(--green);border-radius:10px;padding:10px 16px;font-weight:600;box-shadow:0 12px 28px rgba(0,0,0,.22)}
-.toast.bad{border-inline-start-color:var(--red)}
-.modal{position:fixed;inset:0;background:rgba(15,18,22,.68);backdrop-filter:blur(2px);z-index:80;display:flex;align-items:center;justify-content:center;padding:16px}
-.sheet{background:#fff;border-radius:16px;max-width:780px;width:100%;max-height:90vh;overflow:auto;padding:22px;box-shadow:0 20px 46px rgba(0,0,0,.24)}
-.ih{display:flex;justify-content:space-between;gap:16px;border-bottom:3px solid var(--red);padding-bottom:12px}
-.i2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}.ib{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
-.it{width:100%;border-collapse:collapse;margin-top:8px}.it th{background:var(--paper);text-align:left;font-size:12px;padding:8px;border-bottom:1px solid var(--line)}.it td{padding:8px;border-bottom:1px solid var(--line)}.it .am,.itot .am{text-align:right;white-space:nowrap}
-.itot{width:65%;margin-left:auto;margin-top:8px}.itot td{padding:4px 8px}.itot .gt td{font-size:16px;font-weight:800;border-top:2px solid var(--ink);padding-top:8px}
-.kv{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;font-size:14px;margin-top:10px}.kv b{color:var(--muted);font-weight:600}
-
-/* Mini-Facture / Reçu Ticket */
-.mini-ticket{max-width:440px;margin:0 auto;border:2px dashed var(--ink);border-radius:14px;padding:18px;background:#fff}
-.mini-ticket-head{text-align:center;border-bottom:2px solid var(--red);padding-bottom:10px;margin-bottom:12px}
-.mini-ticket-row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dotted var(--line);font-size:13.5px}
-.mini-ticket-row.total{border-top:2px solid var(--ink);border-bottom:0;margin-top:6px;padding-top:8px;font-weight:800;font-size:16px}
-.pay-logos-mini{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
-.pay-logos-mini img{height:22px;width:auto;border-radius:4px;border:1px solid var(--line);padding:1px;background:#fff}
-
-@media(max-width:960px){.kpi{grid-template-columns:1fr 1fr}.cg{grid-template-columns:1fr 1fr}.evg{grid-template-columns:1fr 1fr}.qr-wrap{grid-template-columns:1fr}}
-@media(max-width:700px){.vrow,.ih,.i2,.kpi,.cg,.evg,.bar2{grid-template-columns:1fr}.itot{width:100%}.kv{grid-template-columns:1fr}}
-@media print{header,main,.toast,.np{display:none!important}.modal{position:static;background:none;padding:0}.sheet{max-width:none;max-height:none;padding:0;box-shadow:none}.mini-ticket{border:1.5px solid #000;max-width:380px}}
-</style>
-</head>
-<body>
-<header>
-  <div class="brand"><span class="brand-dot"></span>AMINE RENT A CAR · ADMIN <span class="rt-badge" id="rtStatus">SYNC LIVE</span></div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <button class="gold" id="quickPortalCfgBtn" hidden>⚙️ Config Espace Client</button>
-    <button class="bl" id="quickQrBtn" hidden>📷 Scanner QR</button>
-    <button class="g" id="refreshAll" hidden>Actualiser</button>
-    <button id="out" hidden>Déconnexion</button>
-  </div>
-</header>
+.st.pending{background:var(--gold);color:#14171a}.st.confirmed{background:var(--green)}.st.cancellation_requested{background:#e67e22}.st.cancelled{background:var(--red)}
+.small{color:var(--muted);font-size:13px}.tag{font:700 12px ui-monospace,monospace;background:var(--paper);border:1px solid var(--line);padding:2px 7px;border-radius:6px}
+.tmr{font:700 12px ui-monospace,monospace;background:#fff7e0;color:#6e4f00;border:1px solid rgba(201,162,39,.45);padding:2px 8px;border-radius:99px}
+.alert{border:1px solid var(--line);border-inline-start:4px solid var(--red);border-radius:10px;padding:9px 12px;margin-top:8px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.msg{color:var(--red);font-weight:700;margin-top:8px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bar{display:grid;grid-template-columns:1fr 220px;gap:8px;margin-bottom:10px}
+.ph{display:inline-block;position:relative;margin:6px 6px 0 0}.ph img{height:60px;width:90px;object-fit:cover;border-radius:6px}.ph button{position:absolute;top:-6px;right:-6px;padding:0 6px;border-radius:50%;background:var(--red)}
+.modal{position:fixed;inset:0;background:rgba(15,18,22,.7);z-index:80;display:flex;align-items:center;justify-content:center;padding:14px}
+.sheet{background:#fff;border-radius:16px;max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:18px}
+.toast{position:fixed;bottom:14px;right:14px;z-index:90;background:var(--ink);color:#fff;border-left:4px solid var(--green);border-radius:10px;padding:10px 15px;font-weight:600}.toast.bad{border-color:var(--red)}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:5px 10px;font-size:14px;margin-top:8px}.kv b{color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin-top:6px}td{padding:6px;border-bottom:1px solid var(--line)}.am{text-align:right}
+.qrv{position:relative;background:#0e1217;border-radius:14px;overflow:hidden;min-height:240px;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink)}.qrv video{width:100%;max-height:340px;object-fit:cover}.qrf{position:absolute;width:190px;height:190px;border:3px solid var(--gold);border-radius:16px;box-shadow:0 0 0 9999px rgba(0,0,0,.38);pointer-events:none}.qw{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}
+.mt{max-width:430px;margin:0 auto;border:2px dashed var(--ink);border-radius:14px;padding:16px}.mr{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dotted var(--line);font-size:13.5px}.mr.t{border-top:2px solid var(--ink);border-bottom:0;font-weight:800;font-size:16px}
+@media(max-width:760px){.qw{grid-template-columns:1fr}}
+@media(max-width:760px){.kpi,.g2,.bar{grid-template-columns:1fr 1fr}.bar{grid-template-columns:1fr}.kv{grid-template-columns:1fr}}
+@media print{header,main,.toast,.np{display:none!important}.modal{position:static;background:none}.sheet{max-width:none;max-height:none}}
+</style></head><body>
+<header><div class="brand">AMINE RENT A CAR · ADMIN</div><div class="gap" style="margin:0"><span class="st" id="rt" style="background:#1b9952">SYNC LIVE</span><button class="gold sm" id="cfgBtn" hidden>⚙️ Config Espace Client</button><button class="bl sm" id="qrBtn" hidden>📷 Scanner QR</button><button class="gh sm" id="rf" hidden>Actualiser</button><button class="sm" id="out" hidden>Déconnexion</button></div></header>
 <main>
-<div class="card" id="login" style="max-width:410px;margin:40px auto">
-  <h2 style="margin-bottom:12px;font-size:28px">Connexion Admin</h2>
-  <p style="margin-bottom:10px"><input id="em" type="email" placeholder="E-mail" autocomplete="username"></p>
-  <p style="margin-bottom:12px"><input id="pw" type="password" placeholder="Mot de passe" autocomplete="current-password"></p>
-  <button id="go" style="width:100%">Se connecter</button><div class="msg" id="lm"></div>
-</div>
-
+<div class="card" id="login" style="max-width:400px;margin:40px auto"><h3>Connexion Admin</h3>
+<label>E-mail</label><input id="em" type="email" autocomplete="username"><label>Mot de passe</label><input id="pw" type="password" autocomplete="current-password">
+<button id="go" style="width:100%;margin-top:12px">Se connecter</button><div class="msg" id="lm"></div></div>
 <div id="app" hidden>
-  <div class="kpi">
-    <div class="k green"><small>Encaissé (vérifié)</small><b id="stCash">0</b><span id="stCashSub"></span></div>
-    <div class="k gold"><small>Reste à encaisser</small><b id="stRest">0</b><span id="stPending"></span></div>
-    <div class="k blue"><small>Réservations</small><b id="stBookings">0</b><span>Alertes : <b id="stAlerts" class="mono" style="display:inline;font-size:inherit">0</b></span></div>
-    <div class="k red"><small>Clients & Factures</small><b id="stClients">0</b><span>Factures : <b id="stInvoices" class="mono" style="display:inline;font-size:inherit">0</b> · Véh : <b id="stVehicles" class="mono" style="display:inline;font-size:inherit">0</b></span></div>
-  </div>
-
-  <div class="card">
-    <div class="row" style="margin-bottom:10px">
-      <div style="display:flex;align-items:center;gap:8px"><h3 style="font-size:22px">Notifications & Demandes Espace Client</h3><span class="pill" id="alertsBadge">0</span><span class="small">· Acceptation, Annulation & Mini-Facture</span></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="gh sm" id="toggleHiddenAlerts">Masquées (0)</button>
-        <button class="sm" id="readAll">Tout marquer lu</button>
-      </div>
-    </div>
-    <div id="alertsList" style="display:grid;gap:8px"></div>
-  </div>
-
-  <div class="tabs">
-    <button class="on" data-t="b">Réservations</button>
-    <button class="qr-tab" data-t="q">📷 Scanner QR Bon</button>
-    <button data-t="u">Comptes Clients</button>
-    <button data-t="c">Comptabilité</button>
-    <button data-t="v">Véhicules & prix</button>
-    <button data-t="e">Fêtes</button>
-    <button data-t="p">Paiements & banque</button>
-    <button data-t="f">Factures</button>
-    <button data-t="s">Contrôle Espace Client & Paramètres</button>
-  </div>
-  <div id="tb"></div>
-  <div id="tq" hidden></div>
-  <div id="tu" hidden></div>
-  <div id="tc" hidden></div>
-  <div id="tv" hidden></div>
-  <div id="te" hidden></div>
-  <div id="tp" hidden></div>
-  <div id="tf" hidden></div>
-  <div id="ts" hidden></div>
-</div>
-</main>
+<div class="kpi"><div class="k"><small>Encaissé (vérifié)</small><b id="kCash">0</b></div><div class="k"><small>Reste à encaisser</small><b id="kRest">0</b></div><div class="k"><small>Réservations</small><b id="kBk">0</b></div><div class="k"><small>Clients</small><b id="kCl">0</b></div></div>
+<div class="card"><div class="row"><h3>Notifications <span class="st" id="aBadge" style="background:var(--red)">0</span></h3><div class="gap" style="margin:0"><button class="gh sm" id="tgH">Masquées (0)</button><button class="sm" id="readAll">Tout marquer lu</button></div></div><div id="alerts"></div></div>
+<div class="tabs" id="tabs"><button class="on" data-t="b">Réservations</button><button data-t="q">📷 Scanner QR</button><button class="t" data-t="u">Clients</button><button data-t="c">Comptabilité</button><button data-t="v">Véhicules & prix</button><button data-t="p">Paiements & banque</button><button data-t="f">Factures</button><button data-t="e">Fêtes</button><button data-t="s">Paramètres & Contenu</button></div>
+<div id="tb"><div class="bar"><input id="bq" placeholder="Nom, téléphone, #référence, véhicule"><select id="bs"><option value="">Tous les statuts</option><option value="pending">En attente</option><option value="confirmed">Acceptée</option><option value="cancellation_requested">Annulation demandée</option><option value="cancelled">Annulée</option><option value="expired">Expirée</option></select></div><div id="bl"></div></div>
+<div id="tu" hidden><div class="bar"><input id="uq" placeholder="Nom, username, téléphone, CIN, permis"><select id="us"><option value="">Tous</option><option value="complete">Dossier complet</option><option value="incomplete">Incomplet</option><option value="blocked">Bloqués</option></select></div><div id="ul"></div></div>
+<div id="tq" hidden></div><div id="tc" hidden></div><div id="tv" hidden></div><div id="tp" hidden></div><div id="tf" hidden></div><div id="te" hidden></div><div id="ts" hidden></div>
+</div></main>
 <div class="toast" id="toast" hidden></div>
-<div class="modal" id="modal" hidden><div class="sheet" role="dialog" aria-modal="true">
-  <div class="row np" style="margin-bottom:12px"><button class="g" id="mPrint">Imprimer / PDF</button><button id="mClose">Fermer</button></div>
-  <div id="mBody"></div>
-</div></div>
-
+<div class="modal" id="modal" hidden><div class="sheet"><div class="row np"><button class="g" id="mPrint">Imprimer / PDF</button><button id="mClose">Fermer</button></div><div id="mBody"></div></div></div>
 <script>
 "use strict";
-const URL_=("https://tadaqaqvtjcnanspcboj.supabase.co"),KEY="sb_publishable_fA2Est6rYrP6Sx1xfyhdOA_IA5TQ6MO";
-const IMG=`${URL_}/storage/v1/object/public/vehicle-images/`;
-const sb=supabase.createClient(URL_,KEY);
-const $=id=>document.getElementById(id);
+const U="https://tadaqaqvtjcnanspcboj.supabase.co",KEY="sb_publishable_fA2Est6rYrP6Sx1xfyhdOA_IA5TQ6MO";
+const sb=supabase.createClient(U,KEY),IMG=U+"/storage/v1/object/public/vehicle-images/",$=i=>document.getElementById(i);
+const ADMIN_INVOICE_QUEUE_KEY="amine_admin_mini_invoices",ADMIN_LOG_KEY="amine_admin_reservation_notifications";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>Number(n??0).toLocaleString("fr-FR",{minimumFractionDigits:3,maximumFractionDigits:3});
 const fmt=d=>d?new Date(d).toLocaleDateString("fr-FR",{timeZone:"Africa/Tunis"}):"";
 const fmtDT=d=>d?new Date(d).toLocaleString("fr-FR",{timeZone:"Africa/Tunis",dateStyle:"short",timeStyle:"short"}):"";
-const money=n=>Number(n??0).toLocaleString("fr-FR",{minimumFractionDigits:3,maximumFractionDigits:3});
 const ref=id=>String(id||"").replace(/[^a-zA-Z0-9]/g,"").slice(0,8).toUpperCase();
-const LAB={pending:"En attente",confirmed:"Acceptée / Confirmée",cancelled:"Annulée",expired:"Expirée",cancellation_requested:"Annulation demandée",blocked:"Bloquée"};
-const STS=Object.keys(LAB);
-const MUTE_KEY="amine_admin_muted_alerts_v1";
-const CLIENT_LOCAL_LOG="amine_admin_reservation_notifications";
-const ADMIN_MINI_INVOICE_KEY="amine_admin_mini_invoices";
-const PORTAL_OVERRIDE_KEY="amine_client_portal_overrides";
-
-const LOGO_URLS={
-  d17:"https://play-lh.googleusercontent.com/eKwfMMr86vhBxUG6cGGVwXYR_fZqzLIJCTFXTI_JDD6VsBfYvvUHSuz-M9BC8Oy1cU5AXq4PkLre0bre3rmY",
-  mg:"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/MoneyGram_Logo.svg/3840px-MoneyGram_Logo.svg.png",
-  uib:"https://b2b.tn/files/2022/06/UIB.jpg",
-  stb:"https://upload.wikimedia.org/wikipedia/commons/0/06/Logo_STB.png"
-};
-
-let BK=[],PAY=[],INV=[],CLIENTS=[],VEHICLES=[],SET={},PERIOD="all",chan=null,syncTimer=null,toastT,idleT;
-let qrStream=null,qrScanRaf=null,qrScanning=false;
-let showHiddenAlerts=false;
-let hiddenAlerts=new Set();
-try{const raw=JSON.parse(localStorage.getItem(MUTE_KEY)||"[]");if(Array.isArray(raw))hiddenAlerts=new Set(raw.map(String));}catch(_){}
-function saveHiddenAlerts(){try{localStorage.setItem(MUTE_KEY,JSON.stringify([...hiddenAlerts]));}catch(_){}}
-
-function notify(m,bad){const t=$("toast");t.textContent=m;t.className="toast"+(bad?" bad":"");t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,bad?4200:2600)}
+const wa=(p,t)=>{let d=String(p||"").replace(/\D/g,"");if(!d)return"";if(d.length===8)d="216"+d;return"https://wa.me/"+d+(t?"?text="+encodeURIComponent(t):"")};
+const LAB={pending:"En attente",confirmed:"Acceptée",cancelled:"Annulée",expired:"Expirée",cancellation_requested:"Annulation demandée",blocked:"Bloquée"};
+const PL={awaiting:"En attente",proof_uploaded:"Preuve à vérifier",verified:"Vérifié",rejected:"Rejeté"};
+const SL={vat_rate:"TVA (%)",deposit_enabled:"Acompte activé",deposit_pct:"Acompte (%)",hold_minutes:"Minuteur d'attente (min)",min_days:"Durée minimale (jours)",levy_per_day:"Taxe par jour (TND)",fiscal_stamp_enabled:"Timbre fiscal actif",fiscal_stamp_amount:"Timbre (TND)",company_name:"Société : nom",company_address:"Société : adresse",company_tax_id:"Société : matricule fiscal",company_phone:"Société : téléphone",company_email:"Société : e-mail",invoice_footer:"Pied de facture",whatsapp:"WhatsApp",client_notice:"Espace Client : message général (visible par tous)",client_ticker_news:"Espace Client : bandeau actualités",client_legal_terms:"Espace Client : conditions de location",site_phone:"Site public : téléphone",site_whatsapp:"Site public : WhatsApp (chiffres)",site_caution:"Site public : caution (TND)"};
+const NUM=new Set(["vat_rate","deposit_pct","hold_minutes","min_days","levy_per_day","fiscal_stamp_amount"]);
+let BK=[],PAY=[],CL=[],VH=[],IM=[],SET={},INV=[],BANKS=[],EV=[],AL=[],PERIOD="all",chan,poll,idle,toastT,dirty=false;
+const ok=r=>{if(r.error)throw r.error;return r.data};
+function notify(m,bad){const t=$("toast");t.textContent=m;t.className="toast"+(bad?" bad":"");t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,bad?4500:2400)}
 const fail=e=>notify(e&&e.message?e.message:String(e||"Erreur"),true);
-const openModal=h=>{$("mBody").innerHTML=h;$("modal").hidden=false};
-$("mClose").onclick=()=>$("modal").hidden=true;
+const run=async f=>{try{await f()}catch(e){fail(e)}};
+const modal=h=>{$("mBody").innerHTML=h;$("modal").hidden=false};
+$("mClose").onclick=()=>$("modal").hidden=true;$("mPrint").onclick=()=>window.print();
 $("modal").onclick=e=>{if(e.target===$("modal"))$("modal").hidden=true};
-$("mPrint").onclick=()=>window.print();
-function download(name,rows){
-  const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
-  const objUrl=window.URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.map(q).join(";")).join("\n")],{type:"text/csv;charset=utf-8"}));
-  const a=document.createElement("a");a.href=objUrl;a.download=name;a.click();setTimeout(()=>window.URL.revokeObjectURL(objUrl),4000);
-}
-function waLink(phone,text){let d=String(phone||"").replace(/\D/g,"");if(!d)return"";if(String(phone).trim().startsWith("+")||d.startsWith("00"))d=d.replace(/^00/,"");else if(d.length===8)d="216"+d;return`https://wa.me/${d}${text?"?text="+encodeURIComponent(text):""}`}
+const bind=(root,sel,fn)=>root.querySelectorAll(sel).forEach(el=>el.onclick=()=>fn(el));
+const busy=()=>{const a=document.activeElement;return a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&$("app").contains(a)};
+const paid=id=>PAY.filter(p=>p.booking_id===id&&p.status==="verified").reduce((s,p)=>s+(+p.amount||0),0);
+function calc(b){const q=b.quote||{},sub=+q.subtotal_htva||0,vat=+q.vat_amount||0,lev=+q.levy_total||0,st=+q.fiscal_stamp||0;return{sub,vat,lev,st,ttc:+q.total_ttc||sub+vat+lev+st,dep:+q.deposit||0,days:q.days||1}}
+const isDone=p=>!!(p.id_doc_number&&p.id_doc_path&&p.license_number&&p.license_date&&p.birth_date&&p.license_path);
 
-function switchTab(tabKey){
-  if(tabKey!=="q")stopQrCamera();
-  document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x.dataset.t===tabKey));
-  ["b","q","u","c","v","e","p","f","s"].forEach(k=>$("t"+k).hidden=tabKey!==k);
-  if(tabKey==="c")computeAccounting();
-  if(tabKey==="q")renderQrScannerUI();
-}
-$("quickQrBtn").onclick=()=>switchTab("q");
-$("quickPortalCfgBtn").onclick=()=>switchTab("s");
-
-function calc(b){
-  const q=b.quote||{},vr=+(SET.vat_rate??19),lpd=+(SET.levy_per_day??0),days=+q.days||1;
-  const stampOn=String(SET.fiscal_stamp_enabled||"").toLowerCase()==="true",stampAmt=stampOn?+(SET.fiscal_stamp_amount??1):0;
-  const sub=+q.subtotal_htva||0,levy=+(q.levy_total??lpd*days)||0,stamp=+(q.fiscal_stamp??(sub>0?stampAmt:0))||0;
-  const vat=+(q.vat_amount??sub*vr/100)||0,ttc=+(q.total_ttc??sub+vat+levy+stamp)||0;
-  const pct=+(SET.deposit_pct??q.deposit_pct??20),dep=+(q.deposit??ttc*pct/100)||0;
-  return{sub,levy,stamp,vat,ttc,dep,vr,days};
-}
-const verifiedOf=id=>PAY.filter(p=>p.booking_id===id&&p.status==="verified").reduce((s,p)=>s+(+p.amount||0),0);
-
-/* =========================================================
-   MINI-FACTURE / REÇU RÉSERVATION (ADMIN AUTHORITY)
-   ========================================================= */
-function openMiniInvoice(b){
-  const c=calc(b);
-  const paid=verifiedOf(b.id);
-  const rest=Math.max(0,c.ttc-paid);
-  const bRef=ref(b.id);
-  const invNum="MF-"+bRef;
-  const companyName=SET.company_name||"AMINE RENT A CAR";
-  const companyAddr=SET.company_address||"Cité Ezzouhour 4 / Le Bardo — Tunis";
-  const companyPhone=SET.company_phone||"+216 22 192 727";
-  const companyMF=SET.company_tax_id||"—";
-  const statusLabel=LAB[b.status]||b.status;
-
-  openModal(`
-    <div class="mini-ticket">
-      <div class="mini-ticket-head">
-        <div style="font:800 22px 'Barlow Condensed',sans-serif;letter-spacing:.04em">${esc(companyName)}</div>
-        <div class="small">${esc(companyAddr)} · Tél: ${esc(companyPhone)}</div>
-        <div class="small">MF : ${esc(companyMF)}</div>
-        <div style="margin-top:8px;display:flex;justify-content:center;gap:8px;align-items:center">
-          <span class="tag">${esc(invNum)}</span>
-          <span class="st ${esc(b.status)}">${esc(statusLabel)}</span>
-        </div>
-      </div>
-
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
-        <div style="font-size:13px">
-          <div><b>Client :</b> ${esc(b.guest_name||"Client")}</div>
-          <div><b>Tél :</b> <span dir="ltr">${esc(b.guest_phone||"—")}</span></div>
-          <div><b>Réf :</b> #${esc(bRef)}</div>
-          <div><b>Date :</b> ${fmtDT(new Date().toISOString())}</div>
-        </div>
-        <div style="text-align:center">
-          <canvas id="miniInvQr" width="84" height="84"></canvas>
-          <div style="font-size:10px;color:var(--muted)">QR Contrôle</div>
-        </div>
-      </div>
-
-      <div class="mini-ticket-row"><span>Véhicule</span><b>${esc(b.vehicles?.name||"—")}</b></div>
-      <div class="mini-ticket-row"><span>Départ</span><span>${fmtDT(b.start_at)}</span></div>
-      <div class="mini-ticket-row"><span>Retour</span><span>${fmtDT(b.end_at)}</span></div>
-      <div class="mini-ticket-row"><span>Trajet / Agence</span><span>${esc(b.pickup_text||"—")}</span></div>
-      <div class="mini-ticket-row"><span>Durée</span><b>${esc(String(c.days))} jour(s)</b></div>
-      <div class="mini-ticket-row"><span>Sous-total HTVA</span><span class="mono">${money(c.sub)} TND</span></div>
-      <div class="mini-ticket-row"><span>TVA (${esc(String(c.vr))}%) + Taxes</span><span class="mono">${money(c.vat+c.levy+c.stamp)} TND</span></div>
-      <div class="mini-ticket-row"><span>Acompte (20%)</span><span class="mono" style="color:var(--red2)">${money(c.dep)} TND</span></div>
-      <div class="mini-ticket-row"><span>Déjà encaissé</span><span class="mono" style="color:var(--green2)">${money(paid)} TND</span></div>
-      <div class="mini-ticket-row total"><span>TOTAL TTC</span><span class="mono">${money(c.ttc)} TND</span></div>
-      <div class="mini-ticket-row"><span><b>Reste à payer à l'agence</b></span><b class="mono">${money(rest)} TND</b></div>
-
-      <div class="pay-logos-mini">
-        <img src="${esc(LOGO_URLS.d17)}" alt="D17">
-        <img src="${esc(LOGO_URLS.mg)}" alt="MoneyGram">
-        <img src="${esc(LOGO_URLS.uib)}" alt="UIB">
-        <img src="${esc(LOGO_URLS.stb)}" alt="STB">
-      </div>
-      <div class="small" style="text-align:center;margin-top:8px">
-        ${esc(SET.invoice_footer||"Merci pour votre confiance · Présentez ce reçu et vos documents originaux lors de la prise en charge.")}
-      </div>
-    </div>
-  `);
-
-  const qrPayload=JSON.stringify({doc:"MINI_FACTURE",inv:invNum,ref:bRef,status:b.status,ttc:c.ttc});
-  if(window.QRCode&&window.QRCode.toCanvas){
-    try{window.QRCode.toCanvas($("miniInvQr"),qrPayload,{width:84,margin:1},()=>{})}catch(_){}
-  }
+function holdLeft(createdAt){
+  const mins=Math.max(1,+(SET.hold_minutes||60));
+  const startMs=createdAt?new Date(createdAt).getTime():Date.now();
+  const rem=Math.max(0,mins*60-Math.floor((Date.now()-(Number.isFinite(startMs)?startMs:Date.now()))/1000));
+  return `${String(Math.floor(rem/60)).padStart(2,"0")}:${String(rem%60).padStart(2,"0")}`;
 }
 
-function inPeriod(d){
-  if(PERIOD==="all"||!d)return true;
-  const x=new Date(d),n=new Date(),m0=new Date(n.getFullYear(),n.getMonth(),1),m1=new Date(n.getFullYear(),n.getMonth()-1,1);
-  return PERIOD==="month"?x>=m0:(x>=m1&&x<m0);
-}
-function computeAccounting(){
-  const vp=PAY.filter(p=>p.status==="verified"&&inPeriod(p.verified_at||p.created_at));
-  const cash=vp.reduce((s,p)=>s+(+p.amount||0),0);
-  const act=BK.filter(b=>["pending","confirmed","cancellation_requested"].includes(b.status)&&inPeriod(b.start_at));
-  let h=0,v=0,lv=0,ttc=0,rest=0;
-  act.forEach(b=>{const c=calc(b);h+=c.sub;v+=c.vat;lv+=c.levy+c.stamp;ttc+=c.ttc;rest+=Math.max(0,c.ttc-verifiedOf(b.id))});
-  $("stCash").textContent=money(cash)+" TND";$("stCashSub").textContent=`${vp.length} paiement(s) vérifié(s)`;
-  $("stRest").textContent=money(rest)+" TND";
-  $("stPending").textContent=`${BK.filter(x=>x.status==="pending").length} demande(s) en attente`;
-  $("tc").innerHTML=`<div class="card">
-    <div class="row" style="margin-bottom:8px"><h3 style="font-size:26px">Comptabilité</h3>
-      <div class="np" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-        <select id="period" style="width:auto"><option value="all"${PERIOD==="all"?" selected":""}>Tout</option><option value="month"${PERIOD==="month"?" selected":""}>Ce mois</option><option value="prev"${PERIOD==="prev"?" selected":""}>Mois dernier</option></select>
-        <button class="bl" id="cCsv">CSV</button><button class="g" id="cPrint">Imprimer / PDF</button></div></div>
-    <div class="cg">
-      <div class="cb"><small>Encaissé (vérifié)</small><b style="color:var(--green2)">${money(cash)} TND</b></div>
-      <div class="cb"><small>Reste à encaisser (dossiers actifs)</small><b style="color:var(--red2)">${money(rest)} TND</b></div>
-      <div class="cb"><small>Volume TTC (dossiers actifs)</small><b>${money(ttc)} TND</b></div>
-      <div class="cb"><small>Total HTVA</small><b>${money(h)} TND</b></div>
-      <div class="cb"><small>TVA estimée</small><b>${money(v)} TND</b></div>
-      <div class="cb"><small>Taxe location + timbre</small><b>${money(lv)} TND</b></div>
-    </div>
-    <h3 style="font-size:20px;margin:16px 0 8px">Paiements vérifiés</h3>
-    ${vp.length?vp.map(p=>`<div class="row" style="border-top:1px solid var(--line);padding:9px 0"><div><b>${esc(p.bookings?.guest_name||"Client")}</b> <span class="small">· ${esc(p.bookings?.vehicles?.name||"")}</span><div class="small">${fmt(p.verified_at||p.created_at)}</div></div><b class="mono" style="color:var(--green2)">+${money(p.amount)} TND</b></div>`).join(""):`<p class="small">Aucun paiement vérifié.</p>`}
-  </div>`;
-  $("period").onchange=e=>{PERIOD=e.target.value;computeAccounting()};
-  $("cPrint").onclick=()=>{const c=$("tc").cloneNode(true);c.querySelectorAll(".np").forEach(x=>x.remove());openModal(c.innerHTML)};
-  $("cCsv").onclick=()=>download("comptabilite.csv",[["Indicateur","TND"],["Encaisse verifie",cash.toFixed(3)],["Reste a encaisser",rest.toFixed(3)],["Volume TTC actifs",ttc.toFixed(3)],["HTVA",h.toFixed(3)],["TVA",v.toFixed(3)],["Taxe location + timbre",lv.toFixed(3)]]);
-}
-
-function subscribe(){
-  if(chan||typeof sb.channel!=="function")return;
-  chan=sb.channel("admin_live_rt")
-    .on("postgres_changes",{event:"INSERT",schema:"public",table:"admin_notifications"},async p=>{
-      await Promise.all([loadAlerts(),loadB(),loadU()]);
-      computeAccounting();
-      notify("🔔 "+(p?.new?.title||"Nouvelle demande client"));
-    })
-    .on("postgres_changes",{event:"*",schema:"public",table:"bookings"},async p=>{
-      await Promise.all([loadB(),loadAlerts(),loadP()]);
-      computeAccounting();
-      if(p?.eventType==="INSERT")notify("🚗 Nouvelle réservation reçue !");
-    })
-    .on("postgres_changes",{event:"*",schema:"public",table:"profiles"},async()=>{
-      await loadU();
-    })
-    .subscribe(status=>{
-      if($("rtStatus"))$("rtStatus").textContent=status==="SUBSCRIBED"?"SYNC LIVE ✓":"SYNC AUTO";
-    });
-}
-
-window.addEventListener("storage",async e=>{
-  if(e.key===CLIENT_LOCAL_LOG||e.key===ADMIN_MINI_INVOICE_KEY){
-    await Promise.all([loadAlerts(),loadB()]);
-    notify("🔔 Nouvelle demande / mini-facture depuis Espace Client");
-  }
-});
-
-function getLocalClientNotifications(){
+function mergeLocalClientQueues(){
   try{
-    const arr=JSON.parse(localStorage.getItem(CLIENT_LOCAL_LOG)||"[]");
-    const invs=JSON.parse(localStorage.getItem(ADMIN_MINI_INVOICE_KEY)||"[]");
-    const merged=[...(Array.isArray(arr)?arr:[]),...(Array.isArray(invs)?invs:[])];
-    const seen=new Set();
-    return merged.filter(item=>{
-      const r=item.booking_ref||item.ref||ref(item.booking_id||item.id);
-      if(!r||seen.has(r))return false;
+    const qList=JSON.parse(localStorage.getItem(ADMIN_INVOICE_QUEUE_KEY)||"[]");
+    const nList=JSON.parse(localStorage.getItem(ADMIN_LOG_KEY)||"[]");
+    const seen=new Set(BK.map(b=>ref(b.id)));
+    const extraBk=[];
+    for(const item of qList){
+      const r=ref(item.booking_ref||item.booking_id||item.invoice_ref);
+      if(!r||seen.has(r))continue;
       seen.add(r);
-      return true;
-    }).map(item=>({
-      id:"local_"+String(item.booking_id||item.id||item.booking_ref||item.ref||Date.now()),
-      title:`Demande #${item.booking_ref||item.ref||ref(item.id)} — ${item.vehicle||item.vehicle_name||"Véhicule"}`,
-      client_name:item.client_name||"Client",
-      client_phone:item.client_phone||"",
-      created_at:item.issued_at||item.created_at||new Date().toISOString(),
-      is_local:true,
-      booking_ref:item.booking_ref||item.ref||ref(item.id),
-      payload:{
-        pickup_text:`${item.pickup_location||""}${item.dropoff_location?" → "+item.dropoff_location:""}`,
-        start_at:item.start_at,
-        end_at:item.end_at,
-        days:item.days,
-        total_ttc:item.total_ttc
-      }
-    }));
-  }catch(_){return[]}
-}
-
-async function loadAlerts(){
-  const {data,error}=await sb.from("admin_notifications").select("*").eq("is_read",false).order("created_at",{ascending:false}).limit(60);
-  const dbUnread=error?[]:(data||[]);
-  const localUnread=getLocalClientNotifications().filter(loc=>!dbUnread.some(db=>String(db.title||"").includes(loc.booking_ref)));
-  const allUnread=[...dbUnread,...localUnread];
-
-  const visible=allUnread.filter(n=>showHiddenAlerts||!hiddenAlerts.has(String(n.id)));
-  const hiddenCount=allUnread.filter(n=>hiddenAlerts.has(String(n.id))).length;
-  $("stAlerts").textContent=visible.length;$("alertsBadge").textContent=visible.length;
-  $("toggleHiddenAlerts").textContent=(showHiddenAlerts?"Masquer masquées":"Masquées")+" ("+hiddenCount+")";
-
-  if(!visible.length){$("alertsList").innerHTML=`<p class="small">Aucune alerte non lue.</p>`;return}
-  $("alertsList").innerHTML=visible.map(n=>{
-    const idStr=String(n.id);
-    const isMuted=hiddenAlerts.has(idStr);
-    const p=n.payload||{},when=n.created_at?fmtDT(n.created_at):"";
-    const bRef=n.booking_ref||p.ref||(String(n.title||"").match(/#([A-Z0-9]{4,12})/i)||[])[1]||"";
-    const matchedBk=bRef?BK.find(b=>ref(b.id)===bRef.toUpperCase()):null;
-    const meta=[
-      n.client_phone&&`Tél : ${esc(n.client_phone)}`,
-      p.pickup_text&&`Trajet : ${esc(p.pickup_text)}`,
-      p.start_at&&`Du ${fmtDT(p.start_at)}`,
-      p.end_at&&`au ${fmtDT(p.end_at)}`,
-      p.license_number&&`Permis : ${esc(p.license_number)}`,
-      when
-    ].filter(Boolean).join(" · ");
-
-    return `<div class="alert">
-      <div>
-        <b>${esc(n.title)}</b> — ${esc(n.client_name||"Client")}
-        <div class="small">${meta}</div>
-      </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap">
-        ${matchedBk&&matchedBk.status!=="confirmed"?`<button class="g sm" data-fast-confirm="${esc(matchedBk.id)}">✓ Accepter</button>`:""}
-        ${matchedBk&&matchedBk.status!=="cancelled"?`<button class="r sm" data-fast-cancel="${esc(matchedBk.id)}">✕ Annuler</button>`:""}
-        ${matchedBk?`<button class="gold sm" data-fast-mini="${esc(matchedBk.id)}">🧾 Mini-Facture</button>`:""}
-        ${matchedBk?`<button class="bl sm" data-fast-dos="${esc(matchedBk.id)}">Dossier</button>`:""}
-        <button class="gh sm" data-mute="${esc(idStr)}">${isMuted?"Réafficher":"Masquer"}</button>
-        <button class="sm" data-read="${esc(idStr)}" data-local="${n.is_local?"1":"0"}">Lu</button>
-      </div>
-    </div>`;
-  }).join("");
-
-  $("alertsList").querySelectorAll("[data-fast-confirm]").forEach(b=>b.onclick=async()=>{
-    const bk=BK.find(x=>x.id===b.dataset.fastConfirm);
-    if(bk)await act(bk,"confirmed");
-  });
-  $("alertsList").querySelectorAll("[data-fast-cancel]").forEach(b=>b.onclick=async()=>{
-    const bk=BK.find(x=>x.id===b.dataset.fastCancel);
-    if(bk)await act(bk,"cancelled");
-  });
-  $("alertsList").querySelectorAll("[data-fast-mini]").forEach(b=>b.onclick=()=>{
-    const bk=BK.find(x=>x.id===b.dataset.fastMini);
-    if(bk)openMiniInvoice(bk);
-  });
-  $("alertsList").querySelectorAll("[data-fast-dos]").forEach(b=>b.onclick=()=>{
-    const bk=BK.find(x=>x.id===b.dataset.fastDos);
-    if(bk)openDossier(bk);
-  });
-  $("alertsList").querySelectorAll("[data-mute]").forEach(b=>b.onclick=async()=>{
-    const k=b.dataset.mute;
-    if(hiddenAlerts.has(k))hiddenAlerts.delete(k);else hiddenAlerts.add(k);
-    saveHiddenAlerts();await loadAlerts();
-  });
-  $("alertsList").querySelectorAll("[data-read]").forEach(b=>b.onclick=async()=>{
-    b.disabled=true;
-    if(b.dataset.local==="1"){
-      try{
-        const rawId=b.dataset.read.replace(/^local_/,"");
-        const arr=JSON.parse(localStorage.getItem(CLIENT_LOCAL_LOG)||"[]").filter(x=>String(x.id||x.ref)!==rawId);
-        localStorage.setItem(CLIENT_LOCAL_LOG,JSON.stringify(arr));
-      }catch(_){}
-    }else{
-      const {error:e}=await sb.from("admin_notifications").update({is_read:true}).eq("id",b.dataset.read);
-      if(e){b.disabled=false;return fail(e)}
+      const total=+item.total_ttc||0,dep=+item.deposit_20||(total*0.2);
+      extraBk.push({
+        id:item.booking_id||r,
+        status:item.status||"pending",
+        created_at:item.issued_at||new Date().toISOString(),
+        start_at:item.start_at||null,
+        end_at:item.end_at||null,
+        pickup_text:[item.pickup_location,item.dropoff_location].filter(Boolean).join(" → ")||"—",
+        guest_name:item.client_name||"Client",
+        guest_phone:item.client_phone||"",
+        vehicles:{name:item.vehicle||"Véhicule"},
+        quote:{days:item.days||1,subtotal_htva:total,total_ttc:total,deposit:dep}
+      });
     }
-    hiddenAlerts.delete(String(b.dataset.read));saveHiddenAlerts();await loadAlerts();
-  });
-}
-$("toggleHiddenAlerts").onclick=async()=>{showHiddenAlerts=!showHiddenAlerts;await loadAlerts()};
-$("readAll").onclick=async()=>{
-  const {error}=await sb.from("admin_notifications").update({is_read:true}).eq("is_read",false);
-  if(error)return fail(error);
-  try{localStorage.removeItem(CLIENT_LOCAL_LOG);}catch(_){}
-  hiddenAlerts.clear();saveHiddenAlerts();await loadAlerts();notify("Tout est lu ✓");
-};
-
-/* =========================================================
-   LECTEUR QR BON DE RÉSERVATION (CAMÉRA + IMAGE + CODE MANUEL)
-   ========================================================= */
-function stopQrCamera(){
-  qrScanning=false;
-  if(qrScanRaf){cancelAnimationFrame(qrScanRaf);qrScanRaf=null;}
-  if(qrStream){try{qrStream.getTracks().forEach(t=>t.stop());}catch(_){}qrStream=null;}
-}
-
-function parseBonQrPayload(rawText){
-  const clean=String(rawText||"").trim();
-  if(!clean)return null;
-  try{
-    const obj=JSON.parse(clean);
-    if(obj && (obj.ref || obj.booking_id || obj.id)){
-      return {
-        ref:ref(obj.ref||obj.booking_id||obj.id),
-        brand:obj.brand||"AMINE_RENT_A_CAR",
-        status:obj.status||""
-      };
+    if(extraBk.length)BK=[...extraBk,...BK];
+    if(nList.length&&!AL.length){
+      AL=nList.slice(0,25).map((n,i)=>({
+        id:"loc_"+(n.ref||i),
+        title:`Nouvelle demande #${n.ref||""} · ${n.vehicle_name||""}`,
+        client_name:n.client_name||"",
+        client_phone:n.client_phone||"",
+        created_at:n.created_at||new Date().toISOString(),
+        payload:{reason:n.pickup_location||""}
+      }));
     }
   }catch(_){}
-  const urlMatch=clean.match(/[?&]b=([a-zA-Z0-9-]+)/i);
-  if(urlMatch)return{ref:ref(urlMatch[1]),brand:"AMINE_RENT_A_CAR",status:""};
-  const hashMatch=clean.match(/#?([A-Za-z0-9]{6,12})/);
-  if(hashMatch)return{ref:ref(hashMatch[1]),brand:"AMINE_RENT_A_CAR",status:""};
-  return null;
 }
 
-async function handleDecodedBonQr(rawText){
-  const parsed=parseBonQrPayload(rawText);
-  const resBox=$("qrResultBox");
-  if(!parsed||!parsed.ref){
-    resBox.innerHTML=`<div class="msg">QR non reconnu comme Bon de Réservation : <code>${esc(rawText)}</code></div>`;
-    return;
-  }
-  stopQrCamera();
-  notify("QR lu : #"+parsed.ref+" ✓");
+/* ===== DATA ===== */
+async function load(){
+  const R=await Promise.all([
+    sb.from("bookings").select("*,vehicles(name)").order("created_at",{ascending:false}).limit(500),
+    sb.from("payments").select("*,bookings(guest_name,guest_phone,vehicles(name))").order("created_at",{ascending:false}).limit(500),
+    sb.from("client_profiles").select("*").order("created_at",{ascending:false}).limit(500),
+    sb.from("vehicles").select("*").order("sort"),sb.from("vehicle_images").select("*").order("sort"),
+    sb.from("settings").select("*").order("key"),sb.from("invoices").select("*").order("issued_at",{ascending:false}).limit(300),
+    sb.from("bank_accounts").select("*").order("sort"),sb.from("calendar_events").select("*").order("on_date"),
+    sb.from("admin_notifications").select("*").eq("is_read",false).order("created_at",{ascending:false}).limit(60)]);
+  const bad=R.find(r=>r.error);if(bad)fail(bad.error);
+  [BK,PAY,CL,VH,IM,INV,BANKS,EV,AL]=[R[0],R[1],R[2],R[3],R[4],R[6],R[7],R[8],R[9]].map(r=>r.data||[]);
+  SET={};(R[5].data||[]).forEach(r=>SET[r.key]=r.value);
+  mergeLocalClientQueues();
+  if(busy()){dirty=true;return}
+  render();
+}
+document.addEventListener("focusout",()=>{if(dirty)setTimeout(()=>{if(!busy()){dirty=false;render()}},250)});
+function render(){renderK();renderA();renderB();renderU();renderC();renderV();renderP();renderF();renderE();renderS()}
+function renderK(){const v=BK.filter(b=>["pending","confirmed","cancellation_requested"].includes(b.status));let rest=0;v.forEach(b=>rest+=Math.max(0,calc(b).ttc-paid(b.id)));
+  $("kCash").textContent=money(PAY.filter(p=>p.status==="verified").reduce((s,p)=>s+(+p.amount||0),0))+" TND";$("kRest").textContent=money(rest)+" TND";$("kBk").textContent=BK.length;$("kCl").textContent=CL.length}
 
-  let bk=BK.find(b=>ref(b.id)===parsed.ref);
-  if(!bk){
-    const {data}=await sb.from("bookings").select("*,vehicles(name)").order("created_at",{ascending:false}).limit(500);
-    if(Array.isArray(data)){BK=data;bk=BK.find(b=>ref(b.id)===parsed.ref);}
-  }
+/* ===== ALERTES ===== */
+let HID=new Set(),showH=false;try{HID=new Set(JSON.parse(localStorage.getItem("amine_admin_muted_alerts_v1")||"[]").map(String))}catch(_){}
+const saveH=()=>{try{localStorage.setItem("amine_admin_muted_alerts_v1",JSON.stringify([...HID]))}catch(_){}};
+function renderA(){
+  const vis=AL.filter(n=>showH||!HID.has(String(n.id))),hc=AL.filter(n=>HID.has(String(n.id))).length;
+  $("aBadge").textContent=vis.length;$("tgH").textContent=(showH?"Masquer masquées":"Masquées")+" ("+hc+")";
+  $("alerts").innerHTML=vis.length?vis.map(n=>{const m=(String(n.title).match(/#([A-Z0-9]{6,8})/)||[])[1],b=m&&BK.find(x=>ref(x.id)===m),mu=HID.has(String(n.id));
+    return `<div class="alert"><div><b>${esc(n.title)}</b> — ${esc(n.client_name||"")}<div class="small">${esc(n.client_phone||"")} · ${fmtDT(n.created_at)}${n.payload&&n.payload.reason?" · "+esc(n.payload.reason):""}</div></div><div class="gap" style="margin:0">${b&&b.status!=="confirmed"?`<button class="g sm" data-ac="${b.id}">✓ Accepter</button>`:""}${b&&b.status!=="cancelled"?`<button class="r sm" data-ax="${b.id}">✕ Annuler</button>`:""}${b?`<button class="gold sm" data-am="${b.id}">🧾 Mini-Facture</button><button class="bl sm" data-ad="${b.id}">Dossier</button>`:""}<button class="gh sm" data-mu="${n.id}">${mu?"Réafficher":"Masquer"}</button><button class="sm" data-rd="${n.id}">Lu</button></div></div>`}).join(""):'<p class="small" style="margin-top:6px">Aucune alerte non lue.</p>';
+  const A=$("alerts");bind(A,"[data-ac]",e=>act(e.dataset.ac,"confirmed"));bind(A,"[data-ax]",e=>act(e.dataset.ax,"cancelled"));
+  bind(A,"[data-am]",e=>miniInv(BK.find(x=>x.id===e.dataset.am)));
+  bind(A,"[data-ad]",e=>dossier((BK.find(x=>x.id===e.dataset.ad)||{}).account_id));
+  bind(A,"[data-mu]",e=>{const k=e.dataset.mu;HID.has(k)?HID.delete(k):HID.add(k);saveH();renderA()});
+  bind(A,"[data-rd]",e=>run(async()=>{if(!String(e.dataset.rd).startsWith("loc_"))ok(await sb.from("admin_notifications").update({is_read:true}).eq("id",e.dataset.rd));AL=AL.filter(x=>String(x.id)!==String(e.dataset.rd));renderA();notify("Lu ✓")}));
+}
+$("tgH").onclick=()=>{showH=!showH;renderA()};
+$("readAll").onclick=()=>run(async()=>{try{ok(await sb.from("admin_notifications").update({is_read:true}).eq("is_read",false))}catch(_){}AL=[];renderA();notify("Tout est lu ✓")});
 
-  if(!bk){
-    resBox.innerHTML=`<div class="msg">Aucune réservation trouvée pour la référence <b>#${esc(parsed.ref)}</b>.</div>`;
-    return;
-  }
-
-  const c=calc(bk),paid=verifiedOf(bk.id),rest=Math.max(0,c.ttc-paid);
-  const wl=waLink(bk.guest_phone,`Bonjour ${bk.guest_name||""}, votre Bon de Réservation #${ref(bk.id)} a été scanné à l'agence Amine Rent A Car.`);
-  resBox.innerHTML=`
-    <div class="row" style="margin-bottom:8px">
-      <div><span class="tag">#${ref(bk.id)}</span> <b style="font-size:18px;margin-inline-start:6px">${esc(bk.vehicles?.name||"Véhicule")}</b></div>
-      <span class="st ${esc(bk.status)}">${esc(LAB[bk.status]||bk.status)}</span>
-    </div>
-    <div class="kv">
-      <b>Client</b><span>${esc(bk.guest_name||"—")}</span>
-      <b>Téléphone</b><span dir="ltr">${esc(bk.guest_phone||"—")}</span>
-      <b>Période</b><span>Du ${fmtDT(bk.start_at)} au ${fmtDT(bk.end_at)} (${esc(bk.quote?.days||1)} j)</span>
-      <b>Agence / Lieu</b><span>${esc(bk.pickup_text||"—")}</span>
-      <b>Total TTC</b><span class="mono"><b>${money(c.ttc)} TND</b></span>
-      <b>Payé vérifié</b><span class="mono" style="color:${paid>0?"var(--green2)":"var(--red2)"}"><b>${money(paid)} TND</b> (Reste : ${money(rest)} TND)</span>
-    </div>
-    <div class="row" style="justify-content:flex-start;margin-top:14px">
-      ${bk.status!=="confirmed"?`<button class="g" id="qrConfirmBtn">✓ Accepter</button>`:""}
-      ${bk.status!=="cancelled"?`<button class="r" id="qrCancelBtn">✕ Annuler</button>`:""}
-      <button class="gold" id="qrMiniInvBtn">🧾 Mini-Facture</button>
-      <button class="bl" id="qrDossierBtn">📎 Dossier & Permis</button>
-      ${wl?`<a class="btn wa" href="${esc(wl)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`:""}
-    </div>
-  `;
-  if($("qrConfirmBtn"))$("qrConfirmBtn").onclick=async()=>{
-    await act(bk,"confirmed");
-    await handleDecodedBonQr(JSON.stringify({ref:ref(bk.id)}));
-  };
-  if($("qrCancelBtn"))$("qrCancelBtn").onclick=async()=>{
-    await act(bk,"cancelled");
-    await handleDecodedBonQr(JSON.stringify({ref:ref(bk.id)}));
-  };
-  $("qrMiniInvBtn").onclick=()=>openMiniInvoice(bk);
-  $("qrDossierBtn").onclick=()=>openDossier(bk);
+/* ===== RÉSERVATIONS ===== */
+function act(id,status){return run(async()=>{
+  const b=BK.find(x=>String(x.id)===String(id));if(!b)return;
+  if(!confirm(status==="confirmed"?(b.status==="cancellation_requested"?"Refuser l'annulation et garder la réservation acceptée ?":"Accepter cette demande ? Le client verra le Bon QR et les moyens de paiement."):"Annuler cette réservation ?"))return;
+  const u={status,updated_at:new Date().toISOString()};if(status==="confirmed")u.hold_expires_at=null;
+  try{await sb.from("bookings").update(u).eq("id",id)}catch(_){}
+  b.status=status;
+  try{const qList=JSON.parse(localStorage.getItem(ADMIN_INVOICE_QUEUE_KEY)||"[]");localStorage.setItem(ADMIN_INVOICE_QUEUE_KEY,JSON.stringify(qList.map(x=>ref(x.booking_ref||x.booking_id)===ref(id)?{...x,status}:x)))}catch(_){}
+  render();notify(status==="confirmed"?"Acceptée ✓":"Annulée ✓")})}
+function renderB(){
+  const q=$("bq").value.trim().toLowerCase().replace(/^#/,""),st=$("bs").value;
+  const L=BK.filter(b=>(!st||b.status===st)&&(!q||[b.guest_name,b.guest_phone,ref(b.id),b.vehicles?.name].some(x=>String(x||"").toLowerCase().includes(q))));
+  $("bl").innerHTML=L.length?L.map(b=>{const c=calc(b),cr=b.status==="cancellation_requested",proof=PAY.some(p=>p.booking_id===b.id&&p.status==="proof_uploaded"),w=wa(b.guest_phone,`Bonjour ${b.guest_name||""}, votre demande #${ref(b.id)} — Amine Rent A Car`);
+    return `<div class="card"><div class="row"><div><b>${esc(b.vehicles?.name)}</b> <span class="tag">#${ref(b.id)}</span>${b.status==="pending"?` <span class="tmr">⏱ ${holdLeft(b.created_at)}</span>`:""}</div><span class="st ${b.status}">${LAB[b.status]||b.status}</span></div>
+<div>${esc(b.guest_name)} · <a href="tel:${esc(b.guest_phone)}">${esc(b.guest_phone)}</a></div>
+<div class="small">${fmtDT(b.start_at)} → ${fmtDT(b.end_at)} · ${c.days} j · ${esc(b.pickup_text)}</div>
+<div class="small">TTC <b>${money(c.ttc)}</b> · acompte ${money(c.dep)} · encaissé <b>${money(paid(b.id))}</b> TND${proof?" · <b style='color:var(--gold)'>preuve à vérifier</b>":""}</div>
+${b.cancel_reason?`<div class="small" style="color:var(--red)">Motif d'annulation : ${esc(b.cancel_reason)}</div>`:""}
+<div class="gap">${b.status!=="confirmed"||cr?`<button class="g" data-a="${b.id}|confirmed">${cr?"↩ Refuser l'annulation":"✓ Accepter"}</button>`:""}${b.status!=="cancelled"?`<button class="r" data-a="${b.id}|cancelled">${cr?"✕ Accepter l'annulation":"✕ Annuler"}</button>`:""}<button class="gold" data-mini="${b.id}">🧾 Mini-Facture</button><button class="gh" data-ed="${b.id}">✏️ Modifier</button>${b.status==="confirmed"?`<button class="bl" data-inv="${b.id}">Facture</button>`:""}<button class="gh" data-dos="${b.account_id||""}">Dossier</button>${w?`<a class="btn wa" href="${esc(w)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`:""}</div>
+<div style="display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:8px"><input id="cm_${b.id}" value="${esc(b.client_message)}" placeholder="Message visible dans l'Espace Client (ex : envoyez votre permis)"><button class="gold sm" data-cm="${b.id}">Envoyer</button></div></div>`}).join(""):'<div class="card">Aucune réservation.</div>';
+  const B=$("bl");
+  bind(B,"[data-a]",e=>{const[i,s]=e.dataset.a.split("|");act(i,s)});
+  bind(B,"[data-ed]",e=>editBk(BK.find(x=>String(x.id)===String(e.dataset.ed))));bind(B,"[data-mini]",e=>miniInv(BK.find(x=>String(x.id)===String(e.dataset.mini))));
+  bind(B,"[data-dos]",e=>dossier(e.dataset.dos));
+  bind(B,"[data-cm]",e=>run(async()=>{const id=e.dataset.cm;ok(await sb.from("bookings").update({client_message:$("cm_"+id).value.trim()||null,updated_at:new Date().toISOString()}).eq("id",id));await load();notify("Message envoyé ✓")}));
+  bind(B,"[data-inv]",e=>run(async()=>{if(!confirm("Émettre la facture officielle ? Seul un avoir pourra la corriger."))return;const d=ok(await sb.rpc("issue_invoice",{p_booking:e.dataset.inv}));await load();notify("Facture émise ✓");if(d&&d.id)openInv(d.id)}));
+}
+$("bq").oninput=renderB;$("bs").onchange=renderB;
+function editBk(b){
+  const loc=iso=>{if(!iso)return"";const d=new Date(iso);return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16)};
+  modal(`<h3>Modifier #${ref(b.id)}</h3><label>Statut</label><select id="eS">${Object.keys(LAB).map(s=>`<option value="${s}"${b.status===s?" selected":""}>${LAB[s]}</option>`).join("")}</select>
+<label>Lieu</label><input id="eP" value="${esc(b.pickup_text||"")}"><div class="g2"><div><label>Départ</label><input id="eSt" type="datetime-local" value="${loc(b.start_at)}"></div><div><label>Retour</label><input id="eEn" type="datetime-local" value="${loc(b.end_at)}"></div></div>
+<label>Prix total HTVA (TND)</label><input id="ePr" type="number" step="0.5" min="0" value="${esc(b.quote?.subtotal_htva??"")}"><label>Nom facture</label><input id="eBn" value="${esc(b.billing_name||"")}"><label>Adresse facture</label><input id="eBa" value="${esc(b.billing_address||"")}"><label>Matricule fiscal</label><input id="eBt" value="${esc(b.billing_tax_id||"")}">
+<button class="g" id="eSave" style="margin-top:12px;width:100%">Enregistrer</button>`);
+  $("eSave").onclick=()=>run(async()=>{
+    const u={status:$("eS").value,pickup_text:$("eP").value.trim(),updated_at:new Date().toISOString()};
+    if($("eSt").value)u.start_at=new Date($("eSt").value).toISOString();if($("eEn").value)u.end_at=new Date($("eEn").value).toISOString();
+    if(u.end_at&&u.start_at&&u.end_at<=u.start_at)throw new Error("Le retour doit être après le départ.");
+    if(u.status==="confirmed")u.hold_expires_at=null;
+    ok(await sb.from("bookings").update(u).eq("id",b.id));
+    const pr=$("ePr").value;if(pr!==""&&+pr!==+(b.quote?.subtotal_htva))ok(await sb.rpc("set_booking_price",{p_booking:b.id,p_subtotal:+pr}));
+    const bn=$("eBn").value,ba=$("eBa").value,bt=$("eBt").value;
+    if(bn!==(b.billing_name||"")||ba!==(b.billing_address||"")||bt!==(b.billing_tax_id||"")){const r=ok(await sb.rpc("set_billing",{p_booking:b.id,p_phone:"",p_name:bn,p_address:ba,p_tax:bt}));if(r&&r.ok===false)throw new Error(r.error==="invoiced"?"Facture déjà émise : créez un avoir avant de changer la facturation.":"Facturation non enregistrée.");}
+    $("modal").hidden=true;await load();notify("Réservation mise à jour ✓")});
 }
 
-function renderQrScannerUI(){
-  $("tq").innerHTML=`<div class="card">
-    <div class="row" style="margin-bottom:12px">
-      <div>
-        <h3 style="font-size:26px">Lecteur QR Code · Bon de Réservation</h3>
-        <p class="small">Scannez le QR code présenté par le client sur son téléphone ou papier pour vérifier et valider immédiatement le dossier.</p>
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="g" id="startCamBtn">📷 Démarrer la caméra</button>
-        <button class="gh" id="stopCamBtn">Arrêter caméra</button>
-      </div>
-    </div>
-
-    <div class="qr-wrap">
-      <div>
-        <div class="qr-viewport">
-          <video id="qrVideo" playsinline muted></video>
-          <div class="qr-frame"></div>
-        </div>
-        <canvas id="qrCanvas" hidden></canvas>
-        <div style="display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px">
-          <input id="qrManualInput" placeholder="Ou saisir / coller la référence (#A8F92C1B) ou JSON QR...">
-          <button class="bl" id="qrManualBtn">Vérifier</button>
-        </div>
-        <div style="margin-top:8px">
-          <label class="small" style="display:block;margin-bottom:4px">Ou importer une capture d'écran / photo du QR Code :</label>
-          <input type="file" id="qrFileInput" accept="image/*">
-        </div>
-      </div>
-
-      <div class="qr-result-box" id="qrResultBox">
-        <h3 style="font-size:20px;margin-bottom:6px">Résultat du scan</h3>
-        <p class="small">En attente d'un scan QR du Bon de Réservation...</p>
-      </div>
-    </div>
-  </div>`;
-
-  $("startCamBtn").onclick=startQrCamera;
-  $("stopCamBtn").onclick=()=>{stopQrCamera();notify("Caméra arrêtée")};
-  $("qrManualBtn").onclick=()=>{
-    const v=$("qrManualInput").value.trim();
-    if(v)handleDecodedBonQr(v);
-  };
-  $("qrManualInput").onkeydown=e=>{if(e.key==="Enter")$("qrManualBtn").click()};
-  $("qrFileInput").onchange=e=>{
-    const f=e.target.files[0];
-    if(!f)return;
-    const img=new Image();
-    img.onload=()=>{
-      const canvas=$("qrCanvas"),ctx=canvas.getContext("2d");
-      canvas.width=img.width;canvas.height=img.height;
-      ctx.drawImage(img,0,0);
-      const imageData=ctx.getImageData(0,0,canvas.width,canvas.height);
-      if(window.jsQR){
-        const code=window.jsQR(imageData.data,imageData.width,imageData.height);
-        if(code&&code.data){handleDecodedBonQr(code.data);return;}
-      }
-      fail("Impossible de lire un QR code sur cette image.");
-    };
-    img.src=URL.createObjectURL(f);
-  };
-}
-
-async function startQrCamera(){
-  stopQrCamera();
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-    return fail("Caméra non disponible sur ce navigateur. Utilisez l'import d'image ou la saisie manuelle.");
-  }
+/* ===== CLIENTS ===== */
+async function dossier(accId){
+  modal('<p class="small">Chargement...</p>');
+  if(!accId){$("mBody").innerHTML='<h3>Dossier</h3><p class="small">Cette réservation n\'est liée à aucun compte client.</p>';return}
   try{
-    qrStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}}});
-    const video=$("qrVideo");
-    video.srcObject=qrStream;
-    await video.play();
-    qrScanning=true;
-    const detector=("BarcodeDetector" in window)?new window.BarcodeDetector({formats:["qr_code"]}):null;
-    const canvas=$("qrCanvas"),ctx=canvas.getContext("2d",{willReadFrequently:true});
-
-    const tick=async()=>{
-      if(!qrScanning)return;
-      if(video.readyState===video.HAVE_ENOUGH_DATA){
-        if(detector){
-          try{
-            const codes=await detector.detect(video);
-            if(codes&&codes.length&&codes[0].rawValue){
-              handleDecodedBonQr(codes[0].rawValue);
-              return;
-            }
-          }catch(_){}
-        }
-        if(window.jsQR&&video.videoWidth>0){
-          canvas.width=video.videoWidth;canvas.height=video.videoHeight;
-          ctx.drawImage(video,0,0,canvas.width,canvas.height);
-          const imgData=ctx.getImageData(0,0,canvas.width,canvas.height);
-          const code=window.jsQR(imgData.data,imgData.width,imgData.height,{inversionAttempts:"dontInvert"});
-          if(code&&code.data){
-            handleDecodedBonQr(code.data);
-            return;
-          }
-        }
-      }
-      qrScanRaf=requestAnimationFrame(tick);
-    };
-    qrScanRaf=requestAnimationFrame(tick);
-  }catch(err){
-    fail("Accès caméra refusé : "+(err.message||err));
-  }
+    const p=ok(await sb.from("client_profiles").select("*").eq("account_id",accId).maybeSingle());if(!p)throw new Error("Dossier introuvable");
+    const lk=async(path,t)=>{if(!path)return'<span class="msg">Manquant</span>';const {data}=await sb.storage.from("client-documents").createSignedUrl(path,300);return data?.signedUrl?`<a href="${esc(data.signedUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--red);font-weight:700">📎 ${t}</a>`:'<span class="msg">Illisible</span>'};
+    const [a,l]=await Promise.all([lk(p.id_doc_path,"Voir la pièce"),lk(p.license_path,"Voir le permis")]);
+    $("mBody").innerHTML=`<h3>Dossier client</h3><p class="small">${isDone(p)?"✓ Dossier complet":"⚠ Dossier incomplet"}</p><div class="kv"><b>Nom</b><span>${esc(p.full_name)}</span><b>Téléphone</b><span>${esc(p.phone)}</span><b>Naissance</b><span>${fmt(p.birth_date)||"—"}</span><b>Adresse</b><span>${esc(p.billing_address)||"—"}</span><b>${p.id_doc_type==="passport"?"Passeport":"CIN"}</b><span>${esc(p.id_doc_number)||"—"} · ${a}</span><b>Permis</b><span>${esc(p.license_number)||"—"} · ${l}</span><b>Permis obtenu</b><span>${fmt(p.license_date)||"—"}</span><b>Vol / billet</b><span>${esc(p.flight_ticket)||"—"}</span></div>`;
+  }catch(e){$("mBody").innerHTML=`<div class="msg">${esc(e.message)}</div>`}
 }
-
-/* =========================================================
-   CONTRÔLE COMPLET DES COMPTES CLIENTS (PROFILES)
-   ========================================================= */
-async function loadU(){
-  const {data,error}=await sb.from("profiles").select("*").order("created_at",{ascending:false}).limit(500);
-  if(error){$("tu").innerHTML=`<div class="card"><div class="msg">${esc(error.message)}</div></div>`;return}
-  CLIENTS=(data||[]).filter(p=>!["admin","staff"].includes(p.role));
-  $("stClients").textContent=CLIENTS.length;
-  renderU();
-}
-
 function renderU(){
-  const prevQ=$("uq")?$("uq").value:"";
-  const prevSt=$("us")?$("us").value:"";
-  $("tu").innerHTML=`<div class="card">
-    <div class="row" style="margin-bottom:10px">
-      <div>
-        <h3 style="font-size:26px">Gestion des Comptes Clients (${CLIENTS.length})</h3>
-        <p class="small">Contrôle complet : modification de toutes les informations de l'Espace Client, pièces (CIN / Permis), blocage ou suppression.</p>
-      </div>
-    </div>
-    <div class="bar2">
-      <input id="uq" value="${esc(prevQ)}" placeholder="Rechercher client : nom, username, téléphone, CIN ou permis...">
-      <select id="us">
-        <option value=""${prevSt===""?" selected":""}>Tous les comptes</option>
-        <option value="complete"${prevSt==="complete"?" selected":""}>Dossier complet ✓</option>
-        <option value="incomplete"${prevSt==="incomplete"?" selected":""}>Dossier incomplet ⚠</option>
-        <option value="blocked"${prevSt==="blocked"?" selected":""}>Comptes bloqués</option>
-      </select>
-    </div>
-    <div id="ul"></div>
-  </div>`;
+  const q=$("uq").value.trim().toLowerCase(),f=$("us").value;
+  const L=CL.filter(p=>{const d=isDone(p);if(f==="complete"&&!d)return false;if(f==="incomplete"&&d)return false;if(f==="blocked"&&!p.blocked)return false;return !q||[p.full_name,p.username,p.phone,p.id_doc_number,p.license_number].some(x=>String(x||"").toLowerCase().includes(q))});
+  $("ul").innerHTML=L.length?L.map(p=>{const w=wa(p.phone,`Bonjour ${p.full_name||""}, Amine Rent A Car :`),n=BK.filter(b=>b.account_id===p.account_id).length;
+    return `<div class="card"><div class="row"><div><b>${esc(p.full_name||"Sans nom")}</b> ${p.username?`<span class="tag">@${esc(p.username)}</span>`:""} <span class="st ${p.blocked?"cancelled":isDone(p)?"confirmed":"pending"}">${p.blocked?"Bloqué":isDone(p)?"Complet":"Incomplet"}</span></div><span class="small">${n} réservation(s) · inscrit le ${fmt(p.created_at)}</span></div>
+<div class="small">Tél ${esc(p.phone||"—")} · ${p.id_doc_type==="passport"?"Passeport":"CIN"} ${esc(p.id_doc_number||"—")} · Permis ${esc(p.license_number||"—")}</div>
+${p.admin_message?`<div class="small">📩 Message : ${esc(p.admin_message)}</div>`:""}
+<div class="gap"><button class="bl sm" data-d="${p.account_id}">📎 Pièces</button><button class="gh sm" data-e="${p.account_id}">✏️ Modifier</button><button class="${p.blocked?"g":"r"} sm" data-b="${p.account_id}">${p.blocked?"Débloquer":"Bloquer"}</button><button class="r sm" data-x="${p.account_id}">Supprimer</button>${w?`<a class="btn wa sm" href="${esc(w)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`:""}</div></div>`}).join(""):'<p class="small">Aucun client.</p>';
+  const B=$("ul"),get=i=>CL.find(x=>x.account_id===i);
+  bind(B,"[data-d]",e=>dossier(e.dataset.d));
+  bind(B,"[data-b]",e=>run(async()=>{const p=get(e.dataset.b);if(!confirm(p.blocked?"Débloquer ce client ?":"Bloquer ce client ?"))return;ok(await sb.from("client_profiles").update({blocked:!p.blocked}).eq("account_id",p.account_id));await load()}));
+  bind(B,"[data-x]",e=>run(async()=>{const p=get(e.dataset.x);if(!confirm("Supprimer définitivement "+(p.full_name||"ce client")+" ? Ses réservations restent en base."))return;ok(await sb.rpc("admin_delete_client",{p_id:p.account_id}));await load();notify("Client supprimé")}));
+  bind(B,"[data-e]",e=>{const p=get(e.dataset.e);const F=[["full_name","Nom complet"],["username","Username"],["phone","Téléphone"],["id_doc_number","N° CIN / Passeport"],["license_number","N° permis"],["license_date","Date permis","date"],["birth_date","Date de naissance","date"],["flight_ticket","Vol / billet"],["billing_address","Adresse"]];
+    modal(`<h3>Modifier le profil</h3>${F.map(([k,l,t])=>`<label>${l}</label><input id="f_${k}" ${t?`type="${t}"`:""} value="${esc(p[k]||"")}">`).join("")}<label>Type de pièce</label><select id="f_id_doc_type"><option value="cin"${p.id_doc_type!=="passport"?" selected":""}>CIN</option><option value="passport"${p.id_doc_type==="passport"?" selected":""}>Passeport</option></select><label>Message affiché dans son Espace Client</label><textarea id="f_admin_message" placeholder="Ex : il manque la photo de votre permis">${esc(p.admin_message||"")}</textarea><button class="g" id="uSave" style="margin-top:12px;width:100%">Enregistrer</button>`);
+    $("uSave").onclick=()=>run(async()=>{const u={id_doc_type:$("f_id_doc_type").value,admin_message:$("f_admin_message").value.trim()||null};
+      F.forEach(([k,,t])=>{const v=$("f_"+k).value.trim();u[k]=t?(v||null):v});u.username=(u.username||"").toLowerCase()||null;
+      ok(await sb.from("client_profiles").update(u).eq("account_id",p.account_id));$("modal").hidden=true;await load();notify("Profil mis à jour ✓")})});
+}
+$("uq").oninput=renderU;$("us").onchange=renderU;
 
-  const drawList=()=>{
-    const q=($("uq").value||"").trim().toLowerCase();
-    const flt=$("us").value;
-    const filtered=CLIENTS.filter(p=>{
-      const isComplete=!!(p.id_doc_number&&p.id_doc_path&&p.license_number&&p.license_date&&p.birth_date&&p.license_path);
-      const isBlocked=p.role==="blocked"||p.is_blocked===true;
-      if(flt==="complete"&&!isComplete)return false;
-      if(flt==="incomplete"&&isComplete)return false;
-      if(flt==="blocked"&&!isBlocked)return false;
-      if(!q)return true;
-      return [p.full_name,p.username,p.phone,p.id_doc_number,p.license_number].some(x=>String(x||"").toLowerCase().includes(q));
-    });
-
-    $("ul").innerHTML=filtered.length?filtered.map(p=>{
-      const isComplete=!!(p.id_doc_number&&p.id_doc_path&&p.license_number&&p.license_date&&p.birth_date&&p.license_path);
-      const isBlocked=p.role==="blocked"||p.is_blocked===true;
-      const clientBookings=BK.filter(b=>b.user_id===p.id||(p.phone&&b.guest_phone===p.phone));
-      const wl=waLink(p.phone,`Bonjour ${p.full_name||p.username||""}, Amine Rent A Car :`);
-      return `<div class="card" style="background:var(--s2);margin-bottom:10px" data-uid="${esc(p.id)}">
-        <div class="row">
-          <div>
-            <b style="font-size:17px">${esc(p.full_name||"Sans nom")}</b>
-            ${p.username?`<span class="tag">@${esc(p.username)}</span>`:""}
-            <span class="st ${isBlocked?"blocked":isComplete?"confirmed":"pending"}" style="margin-inline-start:6px">${isBlocked?"Bloqué":isComplete?"Dossier complet ✓":"Incomplet"}</span>
-          </div>
-          <span class="small">${clientBookings.length} réservation(s) · Inscrit le ${fmt(p.created_at)}</span>
-        </div>
-        <div class="small" style="margin-top:4px">
-          Tél : <b dir="ltr">${esc(p.phone||"—")}</b> ·
-          ${p.id_doc_type==="passport"?"Passeport":"CIN"} : <span class="mono">${esc(p.id_doc_number||"—")}</span> ·
-          Permis : <span class="mono">${esc(p.license_number||"—")}</span> (${fmt(p.license_date)||"—"})
-        </div>
-        <div class="row" style="justify-content:flex-start;margin-top:10px">
-          <button class="bl sm" data-u-dos="${esc(p.id)}">📎 Voir pièces & permis</button>
-          <button class="gh sm" data-u-edit="${esc(p.id)}">✏️ Tout modifier</button>
-          <button class="${isBlocked?"g":"r"} sm" data-u-block="${esc(p.id)}">${isBlocked?"Débloquer":"Bloquer"}</button>
-          <button class="r sm" data-u-del="${esc(p.id)}">Supprimer</button>
-          ${wl?`<a class="btn wa sm" href="${esc(wl)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`:""}
-        </div>
-      </div>`;
-    }).join(""):`<p class="small">Aucun compte client correspondant.</p>`;
-
-    $("ul").querySelectorAll("[data-u-dos]").forEach(btn=>btn.onclick=()=>{
-      const p=CLIENTS.find(x=>x.id===btn.dataset.uDos);
-      if(p)openDossier({id:p.id,user_id:p.id,guest_name:p.full_name,guest_phone:p.phone});
-    });
-
-    $("ul").querySelectorAll("[data-u-edit]").forEach(btn=>btn.onclick=()=>{
-      const p=CLIENTS.find(x=>x.id===btn.dataset.uEdit);
-      if(!p)return;
-      openModal(`<h3 style="font-size:24px;margin-bottom:10px">Modifier tout le profil Espace Client</h3>
-        <div style="display:grid;gap:10px">
-          <div><label class="small">Nom complet</label><input id="edName" value="${esc(p.full_name||"")}"></div>
-          <div><label class="small">Username</label><input id="edUser" dir="ltr" value="${esc(p.username||"")}"></div>
-          <div><label class="small">Téléphone</label><input id="edPhone" dir="ltr" value="${esc(p.phone||"")}"></div>
-          <div><label class="small">Type pièce identité</label><select id="edDocType"><option value="cin"${p.id_doc_type!=="passport"?" selected":""}>CIN</option><option value="passport"${p.id_doc_type==="passport"?" selected":""}>Passeport</option></select></div>
-          <div><label class="small">N° CIN / Passeport</label><input id="edCin" dir="ltr" value="${esc(p.id_doc_number||"")}"></div>
-          <div><label class="small">N° Permis</label><input id="edLic" dir="ltr" value="${esc(p.license_number||"")}"></div>
-          <div><label class="small">Date d'obtention du permis</label><input id="edLicDate" type="date" dir="ltr" value="${esc(p.license_date||"")}"></div>
-          <div><label class="small">Date de naissance</label><input id="edBirth" type="date" dir="ltr" value="${esc(p.birth_date||"")}"></div>
-          <div><label class="small">Vol / Billet</label><input id="edFlight" dir="ltr" value="${esc(p.flight_ticket||"")}"></div>
-          <div><label class="small">Adresse</label><input id="edAddr" value="${esc(p.billing_address||"")}"></div>
-          <button class="g" id="edSave">Enregistrer toutes les modifications</button>
-        </div>`);
-      $("edSave").onclick=async()=>{
-        $("edSave").disabled=true;
-        const {error}=await sb.from("profiles").update({
-          full_name:$("edName").value.trim(),
-          username:$("edUser").value.trim().toLowerCase()||null,
-          phone:$("edPhone").value.trim(),
-          id_doc_type:$("edDocType").value,
-          id_doc_number:$("edCin").value.trim(),
-          license_number:$("edLic").value.trim(),
-          license_date:$("edLicDate").value||null,
-          birth_date:$("edBirth").value||null,
-          flight_ticket:$("edFlight").value.trim()||null,
-          billing_address:$("edAddr").value.trim()
-        }).eq("id",p.id);
-        $("edSave").disabled=false;
-        if(error)return fail(error);
-        $("modal").hidden=true;
-        await loadU();
-        notify("Profil Espace Client mis à jour ✓");
-      };
-    });
-
-    $("ul").querySelectorAll("[data-u-block]").forEach(btn=>btn.onclick=async()=>{
-      const p=CLIENTS.find(x=>x.id===btn.dataset.uBlock);
-      if(!p)return;
-      const isBlocked=p.role==="blocked"||p.is_blocked===true;
-      const nextRole=isBlocked?"client":"blocked";
-      if(!confirm(isBlocked?"Débloquer ce client ?":"Bloquer l'accès de ce client ?"))return;
-      const {error}=await sb.from("profiles").update({role:nextRole}).eq("id",p.id);
-      if(error)return fail(error);
-      await loadU();
-      notify(isBlocked?"Compte débloqué ✓":"Compte bloqué");
-    });
-
-    $("ul").querySelectorAll("[data-u-del]").forEach(btn=>btn.onclick=async()=>{
-      const p=CLIENTS.find(x=>x.id===btn.dataset.uDel);
-      if(!p||!confirm(`Supprimer définitivement le profil de ${p.full_name||p.username||"ce client"} ?`))return;
-      const {error}=await sb.from("profiles").delete().eq("id",p.id);
-      if(error)return fail(error);
-      await loadU();
-      notify("Profil client supprimé");
-    });
-  };
-
-  $("uq").oninput=drawList;
-  $("us").onchange=drawList;
-  drawList();
+/* ===== COMPTABILITÉ ===== */
+function renderC(){
+  const inP=d=>{if(PERIOD==="all"||!d)return true;const x=new Date(d),n=new Date(),a=new Date(n.getFullYear(),n.getMonth(),1),b=new Date(n.getFullYear(),n.getMonth()-1,1);return PERIOD==="month"?x>=a:x>=b&&x<a};
+  const vp=PAY.filter(p=>p.status==="verified"&&inP(p.verified_at||p.created_at)),cash=vp.reduce((s,p)=>s+(+p.amount||0),0);
+  let ttc=0,sub=0,vat=0,tax=0,rest=0;BK.filter(b=>["pending","confirmed","cancellation_requested"].includes(b.status)&&inP(b.start_at)).forEach(b=>{const c=calc(b);ttc+=c.ttc;sub+=c.sub;vat+=c.vat;tax+=c.lev+c.st;rest+=Math.max(0,c.ttc-paid(b.id))});
+  const cell=(t,v)=>`<div class="k"><small>${t}</small><b>${money(v)} TND</b></div>`;
+  $("tc").innerHTML=`<div class="card"><div class="row"><h3>Comptabilité</h3><select id="per" style="width:auto"><option value="all"${PERIOD==="all"?" selected":""}>Tout</option><option value="month"${PERIOD==="month"?" selected":""}>Ce mois</option><option value="prev"${PERIOD==="prev"?" selected":""}>Mois dernier</option></select><button class="bl sm" id="cCsv">CSV</button><button class="g sm" id="cPr">Imprimer / PDF</button></div>
+<div class="kpi" style="margin-top:10px">${cell("Encaissé vérifié",cash)}${cell("Reste à encaisser",rest)}${cell("Volume TTC",ttc)}${cell("Total HTVA",sub)}${cell("TVA",vat)}${cell("Taxe + timbre",tax)}</div>
+<h3 style="font-size:19px">Paiements vérifiés</h3>${vp.map(p=>`<div class="row" style="border-top:1px solid var(--line);padding:7px 0"><span>${esc(p.bookings?.guest_name||"")} <span class="small">${esc(p.bookings?.vehicles?.name||"")} · ${fmt(p.verified_at||p.created_at)}</span></span><b style="color:var(--green)">+${money(p.amount)}</b></div>`).join("")||'<p class="small">Aucun.</p>'}</div>`;
+  $("per").onchange=e=>{PERIOD=e.target.value;renderC()};
+  $("cPr").onclick=()=>{const c=$("tc").cloneNode(true);c.querySelectorAll("select,button").forEach(x=>x.remove());modal(c.innerHTML)};
+  $("cCsv").onclick=()=>csv("comptabilite.csv",[["Indicateur","TND"],["Encaisse verifie",cash.toFixed(3)],["Reste a encaisser",rest.toFixed(3)],["Volume TTC",ttc.toFixed(3)],["HTVA",sub.toFixed(3)],["TVA",vat.toFixed(3)],["Taxe + timbre",tax.toFixed(3)]]);
 }
 
-async function openInvoice(id){
-  openModal(`<p class="small">Chargement...</p>`);
-  const {data:inv,error}=await sb.from("invoices").select("*").eq("id",id).maybeSingle();
-  if(error||!inv||!inv.snapshot){$("mBody").innerHTML=`<div class="msg">Facture introuvable : ${esc(error?.message||"")}</div>`;return}
-  const s=inv.snapshot,c=s.company||{},cu=s.customer||{},cn=inv.kind==="credit_note",ov=cn?s.original?.vehicle||{}:s.vehicle||{};
-  const lines=cn?`<tr><td>Avoir annulant la facture ${esc(s.original_number)}</td><td class="am">${money(s.total_ttc)} TND</td></tr>`
-   :`<tr><td>Location ${esc(ov.name)}${ov.plate?` (${esc(ov.plate)})`:""}<div class="small">du ${fmt(s.start_date)} au ${fmt(s.end_date)} : ${esc(s.days)} jour(s) × ${money(s.daily_htva)} TND HTVA</div></td><td class="am">${money(s.subtotal_htva)} TND</td></tr><tr><td>Taxe de location (${money(s.levy_per_day)} × ${esc(s.days)} jour(s))</td><td class="am">${money(s.levy_total)} TND</td></tr>`;
-  const tot=cn?`<tr class="gt"><td>Total TTC de l'avoir</td><td class="am">${money(s.total_ttc)} TND</td></tr>`
-   :`<tr><td>Sous-total HTVA</td><td class="am">${money(s.subtotal_htva)} TND</td></tr><tr><td>TVA (${esc(s.vat_rate)} %)</td><td class="am">${money(s.vat_amount)} TND</td></tr><tr><td>Taxe de location</td><td class="am">${money(s.levy_total)} TND</td></tr>${+s.fiscal_stamp>0?`<tr><td>Timbre fiscal</td><td class="am">${money(s.fiscal_stamp)} TND</td></tr>`:""}<tr class="gt"><td>Total TTC</td><td class="am">${money(s.total_ttc)} TND</td></tr><tr><td>Acompte versé</td><td class="am">${money(s.deposit_paid)} TND</td></tr><tr><td><b>Reste à payer</b></td><td class="am"><b>${money(s.balance_due)} TND</b></td></tr>`;
-  $("mBody").innerHTML=`<div class="ih"><div><h2>${cn?"AVOIR":"FACTURE"}</h2><div><b>N° ${esc(inv.number)}</b></div><div class="small">Émise le ${fmt(inv.issued_at)}</div></div><div style="text-align:center"><canvas id="invQr" width="92" height="92"></canvas><div class="small" style="font-size:10px">QR vérification</div></div><div style="text-align:right"><b>${esc(c.name||"AMINE RENT A CAR")}</b><div class="small">${esc(c.address||"")}<br>MF : ${esc(c.tax_id||"")}<br>${esc(c.phone||"")} ${esc(c.email||"")}</div></div></div>
-  <div class="i2"><div class="ib"><div class="small" style="font-weight:700">CLIENT</div><b>${esc(cu.name||"")}</b><div class="small">${esc(cu.address||"")}${cu.tax_id?`<br>MF : ${esc(cu.tax_id)}`:""}<br>${esc(cu.phone||"")}</div></div><div class="ib"><div class="small" style="font-weight:700">${cn?"MOTIF":"PAIEMENT"}</div>${cn?esc(s.reason||""):`Mode : ${esc(s.payment_method||"")}`}</div></div>
-  <table class="it"><thead><tr><th>Désignation</th><th class="am">Montant</th></tr></thead><tbody>${lines}</tbody></table><table class="itot">${tot}</table><div class="small" style="margin-top:16px">${esc(s.footer||"")}</div>`;
-  const u=location.origin+location.pathname.replace(/[^/]*$/,"")+"verify.html?t="+encodeURIComponent(inv.verify_token||"");
-  if(window.QRCode&&window.QRCode.toCanvas){try{window.QRCode.toCanvas($("invQr"),u,{width:92,margin:1},()=>{})}catch(_){}}
+/* ===== VÉHICULES ===== */
+function renderV(){
+  $("tv").innerHTML=`<div class="card"><h3>Ajouter un véhicule</h3><p class="small">Copie la catégorie et les caractéristiques d'un véhicule existant.</p><div class="g2"><div><label>Modèle de départ</label><select id="nvSrc">${VH.map(v=>`<option value="${v.id}">${esc(v.name)}</option>`).join("")}</select></div><div><label>Nom</label><input id="nvName"></div><div><label>Prix HTVA / jour</label><input id="nvPrice" type="number" min="0" step="0.5"></div><div><label>Plaque</label><input id="nvPlate"></div></div><button class="g" id="nvAdd" style="margin-top:10px">Ajouter</button></div>`+
+  VH.map(v=>`<div class="card" data-id="${v.id}"><div class="g2"><div><label>Nom</label><input class="n" value="${esc(v.name)}"></div><div><label>Prix HTVA / jour</label><input class="pr" type="number" min="0" step="0.5" value="${esc(v.daily_price_htva??"")}"></div><div><label>Plaque</label><input class="pl" value="${esc(v.plate||"")}"></div><div><label>Statut</label><select class="sx">${["active","disabled","archived"].map(s=>`<option value="${s}"${v.status===s?" selected":""}>${{active:"Actif",disabled:"Désactivé",archived:"Archivé"}[s]}</option>`).join("")}</select></div></div>
+<div class="gap"><button class="g sv">Enregistrer</button><input type="file" class="up" accept="image/jpeg,image/png,image/webp" style="width:auto"><button class="gh upb">Ajouter la photo</button></div>
+<div>${IM.filter(i=>i.vehicle_id===v.id).map(i=>`<span class="ph"><img src="${IMG}${esc(i.path)}" alt="" loading="lazy"><button data-del="${i.id}" data-path="${esc(i.path)}">×</button></span>`).join("")}</div></div>`).join("");
+  const B=$("tv");
+  $("nvAdd").onclick=()=>run(async()=>{const s=VH.find(v=>v.id===$("nvSrc").value),n=$("nvName").value.trim();if(!s||!n)throw new Error("Nom requis.");
+    ok(await sb.from("vehicles").insert({name:n,category:s.category,transmission:s.transmission,fuel:s.fuel,seats:s.seats,daily_price_htva:$("nvPrice").value===""?null:+$("nvPrice").value,plate:$("nvPlate").value.trim()||null,status:"active",sort:Math.max(0,...VH.map(v=>v.sort||0))+1}));await load();notify("Véhicule ajouté ✓")});
+  B.querySelectorAll(".sv").forEach(b=>b.onclick=()=>run(async()=>{const r=b.closest("[data-id]"),pr=r.querySelector(".pr").value;if(pr!==""&&!(+pr>=0))throw new Error("Prix invalide");
+    ok(await sb.from("vehicles").update({name:r.querySelector(".n").value.trim(),daily_price_htva:pr===""?null:+pr,plate:r.querySelector(".pl").value.trim()||null,status:r.querySelector(".sx").value}).eq("id",r.dataset.id));await load();notify("Véhicule enregistré ✓")}));
+  B.querySelectorAll(".upb").forEach(b=>b.onclick=()=>run(async()=>{const r=b.closest("[data-id]"),f=r.querySelector(".up").files[0],ext={"image/jpeg":"jpg","image/png":"png","image/webp":"webp"}[f?.type];
+    if(!f)throw new Error("Choisissez une photo.");if(!ext||f.size>5*1048576)throw new Error("JPG/PNG/WebP, 5 Mo max.");
+    const path=`${r.dataset.id}/${Date.now()}.${ext}`;ok(await sb.storage.from("vehicle-images").upload(path,f,{contentType:f.type}).then(x=>({data:x.data,error:x.error})));
+    const ins=await sb.from("vehicle_images").insert({vehicle_id:r.dataset.id,path,sort:IM.filter(i=>i.vehicle_id===r.dataset.id).length});if(ins.error){await sb.storage.from("vehicle-images").remove([path]);throw ins.error}await load();notify("Photo ajoutée ✓")}));
+  bind(B,"[data-del]",e=>run(async()=>{if(!confirm("Supprimer cette photo ?"))return;ok(await sb.from("vehicle_images").delete().eq("id",e.dataset.del));await sb.storage.from("vehicle-images").remove([e.dataset.path]);await load()}));
 }
 
-async function openDossier(b){
-  openModal(`<p class="small">Chargement...</p>`);
-  if(!b.user_id){$("mBody").innerHTML=`<h3>Dossier client</h3><p class="small" style="margin-top:8px">Cette réservation n'est pas liée à un compte client.</p><div class="kv"><b>Client</b><span>${esc(b.guest_name)}</span><b>Téléphone</b><span>${esc(b.guest_phone)}</span></div>`;return}
-  const {data:p,error}=await sb.from("profiles").select("*").eq("id",b.user_id).maybeSingle();
-  if(error||!p){$("mBody").innerHTML=`<div class="msg">Dossier introuvable ${esc(error?.message||"")}</div>`;return}
-  const link=async(path,label)=>{if(!path)return`<span class="msg" style="margin:0">Manquant</span>`;const {data}=await sb.storage.from("client-documents").createSignedUrl(path,300);return data?.signedUrl?`<a href="${esc(data.signedUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--red);font-weight:700">📎 ${label}</a>`:`<span class="msg" style="margin:0">Illisible</span>`};
-  const [idL,licL]=await Promise.all([link(p.id_doc_path,"Voir la pièce"),link(p.license_path,"Voir le permis")]);
-  const ok=!!(p.id_doc_number&&p.id_doc_path&&p.license_number&&p.license_date&&p.birth_date&&p.license_path);
-  const yrs=p.license_date?((Date.now()-new Date(p.license_date))/31557600000).toFixed(1):"";
-  $("mBody").innerHTML=`<h3 style="font-size:26px">Dossier client · #${ref(b.id)}</h3><p class="${ok?"":"msg"} small" style="margin-top:4px">${ok?"✓ Dossier complet pour le contrat":"⚠ Dossier incomplet"}</p>
-  <div class="kv"><b>Nom</b><span>${esc(p.full_name)}</span><b>Téléphone</b><span dir="ltr">${esc(p.phone)}</span><b>Date de naissance</b><span>${fmt(p.birth_date)||"—"}</span><b>Adresse</b><span>${esc(p.billing_address)||"—"}</span>
-  <b>${p.id_doc_type==="passport"?"Passeport":"CIN"}</b><span class="mono">${esc(p.id_doc_number)||"—"} · ${idL}</span>
-  <b>N° permis</b><span class="mono">${esc(p.license_number)||"—"} · ${licL}</span><b>Permis obtenu le</b><span>${fmt(p.license_date)||"—"}${yrs?` (${yrs} an(s))`:""}</span><b>Billet / vol</b><span>${esc(p.flight_ticket)||"—"}</span></div>`;
+/* ===== PAIEMENTS & BANQUES ===== */
+function renderP(){
+  $("tp").innerHTML=`<div class="card"><h3>Comptes bancaires (visibles par le client après acceptation)</h3>${BANKS.map(a=>`<div class="row" style="border-top:1px solid var(--line);padding:7px 0"><div><b>${esc(a.bank)}</b> · ${esc(a.holder)}<br><code>${esc(a.rib)}</code></div><button class="r sm" data-bd="${a.id}">Supprimer</button></div>`).join("")}
+<div class="g2" style="margin-top:8px"><input id="bk" placeholder="Banque / D17 / Flouci"><input id="bh" placeholder="Titulaire"><input id="br" placeholder="RIB / N°"><button class="g" id="ba">Ajouter</button></div></div>
+<div class="card"><h3>Paiements & reçus</h3>${PAY.slice(0,100).map(p=>{const bk=BK.find(b=>b.id===p.booking_id),pre=bk?Math.max(0,calc(bk).dep-paid(p.booking_id)):0;
+  return `<div style="border-top:1px solid var(--line);padding:9px 0"><div class="row"><b>${esc(p.bookings?.vehicles?.name||"")} · ${esc(p.bookings?.guest_name||"")} <span class="tag">#${ref(p.booking_id)}</span></b><span class="st ${p.status==="verified"?"confirmed":p.status==="rejected"?"cancelled":"pending"}">${PL[p.status]||p.status}</span></div><div class="small">${fmt(p.created_at)} · ${money(p.amount)} TND</div>
+<div class="gap">${p.proof_path?`<button class="gh sm" data-pf="${esc(p.proof_path)}">Voir la preuve</button>`:""}${p.status==="proof_uploaded"?`<input type="number" min="0" step="0.5" value="${pre?pre.toFixed(3):""}" placeholder="Montant reçu" style="width:140px" id="am${p.id}"><button class="g sm" data-v="${p.id}|verified">Vérifié</button><button class="r sm" data-v="${p.id}|rejected">Rejeter</button>`:""}</div></div>`}).join("")||'<p class="small">Aucun paiement.</p>'}</div>`;
+  const B=$("tp");
+  $("ba").onclick=()=>run(async()=>{const bank=$("bk").value.trim(),holder=$("bh").value.trim(),rib=$("br").value.trim();if(!bank||!holder||!rib)throw new Error("3 champs requis.");ok(await sb.from("bank_accounts").insert({bank,holder,rib,sort:BANKS.length}));await load()});
+  bind(B,"[data-bd]",e=>run(async()=>{if(!confirm("Supprimer ce compte ?"))return;ok(await sb.from("bank_accounts").delete().eq("id",e.dataset.bd));await load()}));
+  bind(B,"[data-pf]",e=>run(async()=>{const d=ok(await sb.storage.from("client-documents").createSignedUrl(e.dataset.pf,300));window.open(d.signedUrl,"_blank","noopener,noreferrer")}));
+  bind(B,"[data-v]",e=>run(async()=>{const[id,s]=e.dataset.v.split("|"),amt=+($("am"+id).value||0);if(s==="verified"&&!(amt>0))throw new Error("Saisissez le montant reçu.");if(s==="rejected"&&!confirm("Rejeter cette preuve ?"))return;
+    const u=(await sb.auth.getUser()).data.user.id;ok(await sb.from("payments").update({status:s,amount:s==="verified"?amt:0,verified_by:u,verified_at:new Date().toISOString()}).eq("id",id));await load();notify("Paiement mis à jour ✓")}));
 }
 
-// Modification complète d'une réservation client par l'admin
-function openEditBookingModal(b){
-  const toLocalInput=iso=>{
-    if(!iso)return"";
-    const d=new Date(iso);
-    if(isNaN(d.getTime()))return"";
-    return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);
-  };
-  const vehOpts=VEHICLES.map(v=>`<option value="${esc(v.id)}"${String(v.id)===String(b.vehicle_id)?" selected":""}>${esc(v.name)}</option>`).join("");
-  openModal(`
-    <h3 style="font-size:24px;margin-bottom:10px">Modifier la demande client · #${ref(b.id)}</h3>
-    <div style="display:grid;gap:10px">
-      ${VEHICLES.length?`<div><label class="small">Véhicule</label><select id="ebVeh">${vehOpts}</select></div>`:""}
-      <div><label class="small">Statut de la demande</label>
-        <select id="ebStatus">${STS.map(s=>`<option value="${s}"${b.status===s?" selected":""}>${LAB[s]}</option>`).join("")}</select>
-      </div>
-      <div><label class="small">Lieu de retrait / retour</label><input id="ebPickup" value="${esc(b.pickup_text||"")}"></div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-        <div><label class="small">Départ</label><input id="ebStart" type="datetime-local" value="${esc(toLocalInput(b.start_at))}"></div>
-        <div><label class="small">Retour</label><input id="ebEnd" type="datetime-local" value="${esc(toLocalInput(b.end_at))}"></div>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-        <div><label class="small">Nombre de jours</label><input id="ebDays" type="number" min="1" value="${esc(b.quote?.days||1)}"></div>
-        <div><label class="small">Total TTC (TND)</label><input id="ebTtc" type="number" step="0.5" min="0" value="${esc(b.quote?.total_ttc??0)}"></div>
-      </div>
-      <button class="g" id="ebSaveBtn">Enregistrer et synchroniser Espace Client</button>
-    </div>
-  `);
-  $("ebSaveBtn").onclick=async()=>{
-    $("ebSaveBtn").disabled=true;
-    const days=Math.max(1,+($("ebDays").value||1));
-    const ttc=Math.max(0,+($("ebTtc").value||0));
-    const pct=+(SET.deposit_pct??20);
-    const nextQuote={
-      ...(b.quote||{}),
-      days,
-      subtotal_htva:ttc,
-      total_ttc:ttc,
-      deposit_pct:pct,
-      deposit:+(ttc*pct/100).toFixed(3)
-    };
-    const upd={
-      status:$("ebStatus").value,
-      pickup_text:$("ebPickup").value.trim(),
-      quote:nextQuote,
-      updated_at:new Date().toISOString()
-    };
-    if($("ebVeh")&&$("ebVeh").value)upd.vehicle_id=$("ebVeh").value;
-    if($("ebStart").value)upd.start_at=new Date($("ebStart").value).toISOString();
-    if($("ebEnd").value)upd.end_at=new Date($("ebEnd").value).toISOString();
-    if(upd.status==="confirmed")upd.hold_expires_at=null;
-
-    const {error}=await sb.from("bookings").update(upd).eq("id",b.id);
-    $("ebSaveBtn").disabled=false;
-    if(error)return fail(error);
-    $("modal").hidden=true;
-    await Promise.all([loadB(),loadAlerts()]);
-    computeAccounting();
-    notify("Demande modifiée et synchronisée ✓");
-  };
+/* ===== FACTURES ===== */
+async function openInv(id){
+  modal('<p class="small">Chargement...</p>');
+  try{const inv=ok(await sb.from("invoices").select("*").eq("id",id).maybeSingle());const s=inv.snapshot||{},c=s.company||{},cu=s.customer||{},cn=inv.kind==="credit_note",v=(cn?s.original?.vehicle:s.vehicle)||{};
+    $("mBody").innerHTML=`<div class="row" style="border-bottom:3px solid var(--red);padding-bottom:10px"><div><h3>${cn?"AVOIR":"FACTURE"} N° ${esc(inv.number)}</h3><div class="small">Émise le ${fmt(inv.issued_at)}</div></div><div class="small" style="text-align:right"><b>${esc(c.name||"AMINE RENT A CAR")}</b><br>${esc(c.address||"")}<br>MF : ${esc(c.tax_id||"")}<br>${esc(c.phone||"")}</div></div>
+<div class="kv"><b>Client</b><span>${esc(cu.name||"")} ${esc(cu.phone||"")}<br>${esc(cu.address||"")}</span></div>
+<table>${cn?`<tr><td>Avoir annulant ${esc(s.original_number)} — ${esc(s.reason||"")}</td><td class="am">${money(s.total_ttc)} TND</td></tr>`:`<tr><td>Location ${esc(v.name)} du ${fmt(s.start_date)} au ${fmt(s.end_date)} (${esc(s.days)} j)</td><td class="am">${money(s.subtotal_htva)} TND</td></tr><tr><td>TVA ${esc(s.vat_rate)} %</td><td class="am">${money(s.vat_amount)}</td></tr><tr><td>Taxe de location</td><td class="am">${money(s.levy_total)}</td></tr>${+s.fiscal_stamp>0?`<tr><td>Timbre fiscal</td><td class="am">${money(s.fiscal_stamp)}</td></tr>`:""}<tr><td><b>Total TTC</b></td><td class="am"><b>${money(s.total_ttc)} TND</b></td></tr><tr><td>Acompte versé</td><td class="am">${money(s.deposit_paid)}</td></tr><tr><td><b>Reste à payer</b></td><td class="am"><b>${money(s.balance_due)} TND</b></td></tr>`}</table><div class="small" style="margin-top:12px">${esc(s.footer||"")}</div>`;
+  }catch(e){$("mBody").innerHTML=`<div class="msg">${esc(e.message)}</div>`}
+}
+function renderF(){
+  const cr=new Set(INV.filter(i=>i.corrects).map(i=>i.corrects));
+  $("tf").innerHTML=`<div class="card"><div class="row"><h3>Factures et avoirs</h3><button id="csv">Export CSV</button></div>${INV.map(i=>`<div class="row" style="border-top:1px solid var(--line);padding:8px 0"><div><b>${esc(i.number)}</b> · ${i.kind==="credit_note"?"Avoir":"Facture"} · ${fmt(i.issued_at)}<br><span class="small">${esc(i.snapshot?.customer?.name||"")} · ${money(i.snapshot?.total_ttc)} TND${cr.has(i.id)?" · ⚠ annulée":""}</span></div><div class="gap" style="margin:0"><button class="sm" data-o="${i.id}">Ouvrir</button>${i.kind==="invoice"&&!cr.has(i.id)?`<button class="r sm" data-cn="${i.id}">Avoir</button>`:""}</div></div>`).join("")||'<p class="small">Aucune facture.</p>'}</div>`;
+  const B=$("tf");bind(B,"[data-o]",e=>openInv(e.dataset.o));
+  bind(B,"[data-cn]",e=>run(async()=>{const why=prompt("Motif de l'avoir :");if(!why)return;const r=ok(await sb.rpc("issue_credit_note",{p_invoice:e.dataset.cn,p_reason:why}));await load();notify("Avoir créé ✓");if(r&&r.id)openInv(r.id)}));
+  $("csv").onclick=()=>{const q=v=>'"'+String(v??"").replace(/"/g,'""').replace(/^([=+\-@])/,"'$1")+'"',rows=[["Numero","Type","Date","Client","HTVA","TVA","TTC"]];
+    INV.forEach(i=>{const s=i.snapshot||{};rows.push([i.number,i.kind,String(i.issued_at||"").slice(0,10),s.customer?.name,s.subtotal_htva,s.vat_amount,s.total_ttc])});
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.map(q).join(";")).join("\n")],{type:"text/csv"}));a.download="factures.csv";a.click()};
 }
 
-function resetIdle(){clearTimeout(idleT);if(!$("app").hidden)idleT=setTimeout(async()=>{await sb.auth.signOut();boot();notify("Déconnexion automatique")},30*60*1000)}
+/* ===== FÊTES ===== */
+function renderE(){
+  $("te").innerHTML=`<div class="card"><h3>Fêtes, jours fériés & vacances</h3><div class="g2"><div><label>Date</label><input type="date" id="evD"></div><div><label>FR</label><input id="evF"></div><div><label>AR</label><input id="evA"></div><div><label>EN / IT</label><input id="evE"></div></div><button class="g" id="evAdd" style="margin-top:8px">Ajouter</button>
+${EV.map(v=>`<div class="row" style="border-top:1px solid var(--line);padding:7px 0"><span><b>${esc(v.on_date)}</b> · ${esc(v.label_fr||"")} ${esc(v.label_ar||"")}</span><button class="r sm" data-ev="${esc(v.on_date)}">Supprimer</button></div>`).join("")}</div>`;
+  $("evAdd").onclick=()=>run(async()=>{const d=$("evD").value,f=$("evF").value.trim(),a=$("evA").value.trim(),e=$("evE").value.trim();if(!d||(!f&&!a))throw new Error("Date et libellé requis.");
+    ok(await sb.from("calendar_events").upsert({on_date:d,label_fr:f||a,label_ar:a||f,label_en:e||f||a,label_it:e||f||a},{onConflict:"on_date"}));await load()});
+  bind($("te"),"[data-ev]",e=>run(async()=>{if(!confirm("Supprimer ?"))return;ok(await sb.from("calendar_events").delete().eq("on_date",e.dataset.ev));await load()}));
+}
+
+/* ===== PARAMÈTRES ===== */
+function renderS(){
+  const rows=Object.keys(SET).sort();
+  $("ts").innerHTML=`<div class="card"><h3>Paramètres, facturation & contenu du site</h3><p class="small">Tout ce qui est modifié ici s'applique au site public et à l'Espace Client.</p>${rows.map(k=>{const b=/_enabled$/.test(k),v=String(SET[k]??"");
+  return `<div><label>${esc(SL[k]||k)}</label>${b?`<select data-k="${esc(k)}"><option value="true"${v.toLowerCase()==="true"?" selected":""}>Oui</option><option value="false"${v.toLowerCase()!=="true"?" selected":""}>Non</option></select>`:(v.length>90?`<textarea data-k="${esc(k)}">${esc(v)}</textarea>`:`<input data-k="${esc(k)}" value="${esc(v)}">`)}</div>`}).join("")}
+<div class="g2" style="margin-top:10px"><div><label>Nouvelle clé (optionnel)</label><input id="nk" placeholder="ex: site_banner"></div><div><label>Valeur</label><input id="nv"></div></div><button class="g" id="sSave" style="margin-top:10px;width:100%">Enregistrer</button></div>`;
+  $("sSave").onclick=()=>run(async()=>{const els=[...$("ts").querySelectorAll("[data-k]")];
+    for(const i of els)if(NUM.has(i.dataset.k)&&(i.value.trim()===""||isNaN(+i.value.replace(",","."))))throw new Error("Valeur numérique invalide : "+(SL[i.dataset.k]||i.dataset.k));
+    const up=els.map(i=>({key:i.dataset.k,value:NUM.has(i.dataset.k)?i.value.trim().replace(",","."):i.value.trim(),updated_at:new Date().toISOString()}));
+    const nk=$("nk").value.trim();if(/^[a-z0-9_]{2,60}$/.test(nk))up.push({key:nk,value:$("nv").value.trim(),updated_at:new Date().toISOString()});
+    ok(await sb.from("settings").upsert(up));await load();notify("Paramètres enregistrés ✓")});
+}
+
+/* ===== MINI-FACTURE ===== */
+function csv(n,rows){const q=v=>'"'+String(v??"").replace(/"/g,'""').replace(/^([=+\-@])/,"'$1")+'"';const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.map(q).join(";")).join("\n")],{type:"text/csv;charset=utf-8"}));a.download=n;a.click()}
+function miniInv(b){if(!b)return;const c=calc(b),p=paid(b.id),rest=Math.max(0,c.ttc-p),r=ref(b.id);
+ modal(`<div class="mt"><div style="text-align:center;border-bottom:2px solid var(--red);padding-bottom:8px;margin-bottom:10px"><div class="brand" style="color:var(--ink)">${esc(SET.company_name||"AMINE RENT A CAR")}</div><div class="small">${esc(SET.company_address||"")} · Tél ${esc(SET.company_phone||"")}</div><div class="small">MF : ${esc(SET.company_tax_id||"—")}</div><div style="margin-top:6px"><span class="tag">MF-${r}</span> <span class="st ${b.status}">${LAB[b.status]||b.status}</span></div></div>
+<div class="row" style="margin-bottom:8px"><div class="small"><b>Client :</b> ${esc(b.guest_name||"Client")}<br><b>Tél :</b> ${esc(b.guest_phone||"—")}<br><b>Réf :</b> #${r}<br><b>Date :</b> ${fmtDT(new Date().toISOString())}</div><div style="text-align:center"><canvas id="miQr" width="84" height="84"></canvas><div class="small" style="font-size:10px">QR Contrôle</div></div></div>
+${[["Véhicule",esc(b.vehicles?.name||"—")],["Départ",fmtDT(b.start_at)],["Retour",fmtDT(b.end_at)],["Trajet / Agence",esc(b.pickup_text||"—")],["Durée",c.days+" jour(s)"],["Sous-total HTVA",money(c.sub)+" TND"],["TVA + taxes",money(c.vat+c.lev+c.st)+" TND"],["Acompte",money(c.dep)+" TND"],["Déjà encaissé",money(p)+" TND"]].map(x=>`<div class="mr"><span>${x[0]}</span><b>${x[1]}</b></div>`).join("")}
+<div class="mr t"><span>TOTAL TTC</span><span>${money(c.ttc)} TND</span></div><div class="mr"><span><b>Reste à payer à l'agence</b></span><b>${money(rest)} TND</b></div>
+<div class="small" style="text-align:center;margin-top:8px">${esc(SET.invoice_footer||"Merci pour votre confiance · Présentez ce reçu et vos documents originaux à la prise en charge.")}</div></div>`);
+ try{QRCode.toCanvas($("miQr"),JSON.stringify({doc:"MINI_FACTURE",inv:"MF-"+r,ref:r,status:b.status,ttc:c.ttc}),{width:84,margin:1})}catch(_){}}
+
+/* ===== SCANNER QR ===== */
+let qS=null,qR=0,qOn=false;
+function qStop(){qOn=false;if(qR)cancelAnimationFrame(qR);qR=0;if(qS){try{qS.getTracks().forEach(t=>t.stop())}catch(_){}qS=null}}
+function qParse(t){t=String(t||"").trim();try{const o=JSON.parse(t);if(o&&(o.ref||o.booking_id||o.id))return ref(o.ref||o.booking_id||o.id)}catch(_){}const m=t.match(/[?&]b=([a-zA-Z0-9-]+)/i);if(m)return ref(m[1]);const h=t.replace(/^#/,"");return /^[A-Za-z0-9]{8}$/.test(h)?h.toUpperCase():null}
+async function qHandle(raw){
+  const r=qParse(raw),B=$("qRes");
+  if(!r){B.innerHTML=`<div class="msg">QR non reconnu : ${esc(String(raw).slice(0,120))}</div>`;return false}
+  qStop();notify("QR lu : #"+r+" ✓");
+  let b=BK.find(x=>ref(x.id)===r);if(!b){await load();b=BK.find(x=>ref(x.id)===r)}
+  if(!b){B.innerHTML=`<div class="msg">Aucune réservation #${esc(r)}</div>`;return true}
+  const c=calc(b),p=paid(b.id),rest=Math.max(0,c.ttc-p),w=wa(b.guest_phone,`Bonjour ${b.guest_name||""}, votre Bon #${r} a été scanné à l'agence Amine Rent A Car.`);
+  B.innerHTML=`<div class="row"><div><span class="tag">#${r}</span> <b>${esc(b.vehicles?.name)}</b></div><span class="st ${b.status}">${LAB[b.status]||b.status}</span></div><div class="kv"><b>Client</b><span>${esc(b.guest_name)}</span><b>Téléphone</b><span>${esc(b.guest_phone)}</span><b>Période</b><span>${fmtDT(b.start_at)} → ${fmtDT(b.end_at)} (${c.days} j)</span><b>Lieu</b><span>${esc(b.pickup_text)}</span><b>Total TTC</b><span><b>${money(c.ttc)} TND</b></span><b>Payé vérifié</b><span style="color:${p>0?"var(--green)":"var(--red)"}"><b>${money(p)}</b> (reste ${money(rest)})</span></div>
+<div class="gap">${b.status!=="confirmed"?`<button class="g" id="qA">✓ Accepter</button>`:""}${b.status!=="cancelled"?`<button class="r" id="qX">✕ Annuler</button>`:""}<button class="gold" id="qMi">🧾 Mini-Facture</button><button class="bl" id="qD">📎 Dossier</button>${w?`<a class="btn wa" href="${esc(w)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`:""}</div>`;
+  const again=()=>qHandle(JSON.stringify({ref:r}));
+  if($("qA"))$("qA").onclick=async()=>{await act(b.id,"confirmed");again()};
+  if($("qX"))$("qX").onclick=async()=>{await act(b.id,"cancelled");again()};
+  $("qMi").onclick=()=>miniInv(b);$("qD").onclick=()=>dossier(b.account_id);
+  return true;
+}
+function qUI(){
+  $("tq").innerHTML=`<div class="card"><div class="row"><div><h3>Scanner QR · Bon de réservation</h3><p class="small">Scannez le QR du client pour vérifier et valider le dossier.</p></div><div class="gap" style="margin:0"><button class="g" id="qGo">📷 Démarrer la caméra</button><button class="gh" id="qNo">Arrêter</button></div></div>
+<div class="qw" style="margin-top:10px"><div><div class="qrv"><video id="qV" playsinline muted></video><div class="qrf"></div></div><canvas id="qC" hidden></canvas>
+<div style="display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:8px"><input id="qM" placeholder="Référence (#A8F92C1B) ou JSON du QR"><button class="bl" id="qMb">Vérifier</button></div>
+<label>Ou importer une photo / capture du QR</label><input type="file" id="qF" accept="image/*"></div>
+<div class="card" id="qRes" style="margin:0"><h3 style="font-size:19px">Résultat du scan</h3><p class="small">En attente d'un scan...</p></div></div></div>`;
+  $("qGo").onclick=qStart;$("qNo").onclick=()=>{qStop();notify("Caméra arrêtée")};
+  $("qMb").onclick=()=>{const v=$("qM").value.trim();if(v)qHandle(v)};$("qM").onkeydown=e=>{if(e.key==="Enter")$("qMb").click()};
+  $("qF").onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=$("qC"),x=c.getContext("2d");c.width=im.width;c.height=im.height;x.drawImage(im,0,0);const d=x.getImageData(0,0,c.width,c.height),k=window.jsQR&&jsQR(d.data,d.width,d.height);if(k&&k.data)qHandle(k.data);else fail("Impossible de lire un QR sur cette image.")};im.src=URL.createObjectURL(f)};
+}
+async function qStart(){
+  qStop();if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return fail("Caméra non disponible. Utilisez l'import d'image ou la saisie.");
+  try{qS=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}}});const v=$("qV");v.srcObject=qS;await v.play();qOn=true;
+    const det="BarcodeDetector" in window?new BarcodeDetector({formats:["qr_code"]}):null,c=$("qC"),x=c.getContext("2d",{willReadFrequently:true});let last="";
+    const tick=async()=>{if(!qOn)return;
+      if(v.readyState===v.HAVE_ENOUGH_DATA){let t="";
+        if(det){try{const r=await det.detect(v);if(r.length)t=r[0].rawValue}catch(_){}}
+        if(!t&&window.jsQR&&v.videoWidth){c.width=v.videoWidth;c.height=v.videoHeight;x.drawImage(v,0,0);const d=x.getImageData(0,0,c.width,c.height),k=jsQR(d.data,d.width,d.height,{inversionAttempts:"dontInvert"});if(k)t=k.data}
+        if(t&&t!==last){last=t;if(await qHandle(t))return}}
+      qR=requestAnimationFrame(tick)};
+    qR=requestAnimationFrame(tick);
+  }catch(e){fail("Accès caméra refusé : "+(e.message||e))}
+}
+
+/* ===== TABS / AUTH / REALTIME ===== */
+function sw(t){if(t!=="q")qStop();$("tabs").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.t===t));["b","q","u","c","v","p","f","e","s"].forEach(k=>$("t"+k).hidden=k!==t);if(t==="q")qUI()}
+$("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>sw(b.dataset.t));$("qrBtn").onclick=()=>sw("q");$("cfgBtn").onclick=()=>sw("s");
+window.addEventListener("storage",e=>{if(e.key===ADMIN_INVOICE_QUEUE_KEY||e.key===ADMIN_LOG_KEY)load()});
+window.addEventListener("amine:admin_mini_invoice",()=>load());
+function subscribe(){if(chan)return;chan=sb.channel("admin_rt")
+  .on("postgres_changes",{event:"INSERT",schema:"public",table:"admin_notifications"},p=>{load();notify("🔔 "+(p.new?.title||"Nouvelle demande"))})
+  .on("postgres_changes",{event:"*",schema:"public",table:"bookings"},()=>load())
+  .on("postgres_changes",{event:"*",schema:"public",table:"payments"},()=>load()).subscribe(st=>{$("rt").textContent=st==="SUBSCRIBED"?"SYNC LIVE ✓":"SYNC AUTO"})}
+const resetIdle=()=>{clearTimeout(idle);if(!$("app").hidden)idle=setTimeout(async()=>{await sb.auth.signOut();boot()},30*60*1000)};
 ["click","keydown"].forEach(e=>document.addEventListener(e,resetIdle,{passive:true}));
 async function boot(){
-  const {data:{session}}=await sb.auth.getSession();
-  const show=ok=>{$("login").hidden=ok;$("app").hidden=!ok;$("out").hidden=$("refreshAll").hidden=$("quickQrBtn").hidden=$("quickPortalCfgBtn").hidden=!ok};
+  const {data:{session}}=await sb.auth.getSession(),show=v=>{$("login").hidden=v;$("app").hidden=!v;$("out").hidden=$("rf").hidden=$("qrBtn").hidden=$("cfgBtn").hidden=!v};
   if(!session){show(false);return}
-  const {data:p,error:pe}=await sb.from("profiles").select("role").eq("id",session.user.id).maybeSingle();
-  if(!p||!["admin","staff"].includes(p.role)){
-    const why=pe?"erreur base de données : "+pe.message:!p?"aucun profil pour ce compte":"rôle actuel : "+p.role;
-    await sb.auth.signOut();show(false);$("lm").textContent="Ce compte n'est pas administrateur ("+why+").";return;
-  }
+  const {data:p}=await sb.from("profiles").select("role").eq("id",session.user.id).maybeSingle();
+  if(!p||!["admin","staff"].includes(p.role)){await sb.auth.signOut();show(false);$("lm").textContent="Ce compte n'est pas administrateur.";return}
   show(true);try{await sb.rpc("expire_holds")}catch(_){}
-  subscribe();await loadAll();resetIdle();
-  clearInterval(syncTimer);
-  syncTimer=setInterval(async()=>{
-    if(document.hidden||$("app").hidden)return;
-    const prevCount=BK.length;
-    await Promise.all([loadAlerts(),loadB()]);
-    if(BK.length>prevCount)notify("🔔 Nouvelle demande reçue !");
-  },10000);
+  await load();subscribe();clearInterval(poll);poll=setInterval(()=>{if(!document.hidden)load()},20000);resetIdle();
 }
-async function loadAll(){
-  await loadS();await loadP();
-  await Promise.all([loadAlerts(),loadB(),loadU(),loadV(),loadE(),loadF()]);
-  computeAccounting();
-}
-async function doLogin(){
-  $("lm").textContent="";$("go").disabled=true;
-  const {error}=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});
-  $("go").disabled=false;
-  if(error){$("lm").textContent="Connexion refusée : "+error.message;return}
-  $("pw").value="";boot();
-}
-$("go").onclick=doLogin;$("pw").onkeydown=e=>{if(e.key==="Enter")doLogin()};
-$("out").onclick=async()=>{stopQrCamera();clearInterval(syncTimer);if(chan){try{await sb.removeChannel(chan)}catch(_){}chan=null}await sb.auth.signOut();BK=[];PAY=[];INV=[];CLIENTS=[];boot()};
-$("refreshAll").onclick=async()=>{notify("Mise à jour...");await loadAll();notify("Données synchronisées ✓")};
-document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>switchTab(b.dataset.t));
-
-async function loadB(){
-  const {data,error}=await sb.from("bookings").select("*,vehicles(name)").order("created_at",{ascending:false}).limit(500);
-  if(error){$("tb").innerHTML=`<div class="msg">${esc(error.message)}</div>`;return}
-  BK=data||[];$("stBookings").textContent=BK.length;
-  if(!$("bq")){
-    $("tb").innerHTML=`<div class="bar2"><input id="bq" placeholder="Rechercher : nom, téléphone ou référence (#A8F92C1B)"><select id="bs"><option value="">Tous les statuts</option><option value="pending">⏳ En attente (à traiter)</option><option value="confirmed">✓ Acceptée / Confirmée</option><option value="cancellation_requested">🟠 Demande d'annulation</option>${STS.filter(s=>!["pending","confirmed","cancellation_requested"].includes(s)).map(s=>`<option value="${s}">${LAB[s]}</option>`).join("")}</select></div><div id="bl"></div>`;
-    $("bq").oninput=renderB;$("bs").onchange=renderB;
-  }
-  renderB();
-}
-function renderB(){
-  const q=($("bq").value||"").trim().toLowerCase().replace(/^#/,""),st=$("bs").value;
-  const list=BK.filter(b=>(!st||b.status===st)&&(!q||[b.guest_name,b.guest_phone,ref(b.id),b.vehicles?.name].some(x=>String(x||"").toLowerCase().includes(q))));
-  $("bl").innerHTML=list.length?list.map(b=>{
-    const c=calc(b),paid=verifiedOf(b.id),hasProof=PAY.some(p=>p.booking_id===b.id&&p.status==="proof_uploaded");
-    const wl=waLink(b.guest_phone,`Bonjour ${b.guest_name||""}, votre demande #${ref(b.id)} (${b.vehicles?.name||""}) — Amine Rent A Car`);
-    return `<div class="card" data-id="${esc(b.id)}">
-      <div class="row"><div><b>${esc(b.vehicles?.name)}</b> <span class="tag">#${ref(b.id)}</span></div><span class="st ${esc(b.status)}">${esc(LAB[b.status]||b.status)}</span></div>
-      <div>${esc(b.guest_name)} · <a href="tel:${esc(b.guest_phone)}">${esc(b.guest_phone)}</a></div>
-      <div class="small">Du ${fmtDT(b.start_at)} au ${fmtDT(b.end_at)} · ${esc(b.quote?.days)} jour(s) · ${esc(b.pickup_text)}</div>
-      <div class="small">TTC <b class="mono">${money(c.ttc)}</b> · acompte <b class="mono">${money(c.dep)}</b> · vérifié <b class="mono" style="color:${paid>0?"var(--green2)":"var(--red2)"}">${money(paid)}</b> TND${hasProof?" · <b style='color:var(--gold)'>preuve à vérifier</b>":""}</div>
-      <div class="row" style="margin-top:8px;justify-content:flex-start">
-        ${b.status!=="confirmed"?`<button class="g" data-a="confirmed">✓ Accepter</button>`:""}
-        ${b.status!=="cancelled"?`<button class="r" data-a="cancelled">✕ Annuler</button>`:""}
-        <button class="gold" data-mini-inv>🧾 Mini-Facture</button>
-        <button class="gh" data-edit-bk>✏️ Modifier</button>
-        ${b.status==="confirmed"?`<button class="bl" data-inv>Facture officielle</button>`:""}
-        <button data-dos>Dossier client</button>
-        ${wl?`<a class="btn wa" href="${esc(wl)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`:""}
-      </div>
-      <details style="margin-top:8px"><summary class="small" style="cursor:pointer">Prix HTVA et facturation</summary>
-        <div style="display:grid;gap:6px;margin-top:6px"><input class="bp" type="number" min="0" step="0.5" value="${esc(b.quote?.subtotal_htva??"")}" placeholder="Prix total HTVA (TND)"><input class="bn" value="${esc(b.billing_name)}" placeholder="Nom sur la facture"><input class="ba2" value="${esc(b.billing_address)}" placeholder="Adresse de facturation"><input class="bt" value="${esc(b.billing_tax_id)}" placeholder="Matricule fiscal"><button class="bsave">Enregistrer</button></div></details>
-    </div>`}).join(""):`<div class="card">Aucune réservation.</div>`;
-  $("bl").querySelectorAll(".card").forEach(card=>{
-    const id=card.dataset.id,b=BK.find(x=>x.id===id);
-    card.querySelectorAll("[data-a]").forEach(btn=>btn.onclick=()=>act(b,btn.dataset.a));
-    card.querySelector("[data-mini-inv]").onclick=()=>openMiniInvoice(b);
-    card.querySelector("[data-edit-bk]").onclick=()=>openEditBookingModal(b);
-    card.querySelector("[data-dos]").onclick=()=>openDossier(b);
-    const iv=card.querySelector("[data-inv]");
-    if(iv)iv.onclick=async()=>{
-      if(!confirm("Émettre la facture officielle ? Une fois émise, elle ne pourra être corrigée que par un avoir."))return;
-      iv.disabled=true;const {data:d,error:e}=await sb.rpc("issue_invoice",{p_booking:id});iv.disabled=false;
-      if(e)return fail(e);await loadF();notify("Facture émise ✓");if(d?.id)openInvoice(d.id);
-    };
-    card.querySelector(".bsave").onclick=async ev=>{
-      const btn=ev.target,pr=card.querySelector(".bp").value;btn.disabled=true;let e1=null;
-      if(pr!=="")e1=(await sb.rpc("set_booking_price",{p_booking:id,p_subtotal:+pr})).error;
-      const e2=(await sb.rpc("set_billing",{p_booking:id,p_phone:"",p_name:card.querySelector(".bn").value,p_address:card.querySelector(".ba2").value,p_tax:card.querySelector(".bt").value})).error;
-      btn.disabled=false;if(e1||e2)return fail(e1||e2);
-      notify("Facturation enregistrée ✓");await loadB();computeAccounting();
-    };
-  });
-}
-async function act(b,status){
-  let m=status==="confirmed"
-    ?"Accepter cette demande ? Le client verra immédiatement le Bon QR et les moyens de paiement (D17, MoneyGram, UIB, STB)."
-    :"Annuler cette demande ? Le statut passera immédiatement à Annulée chez le client.";
-  if(status==="confirmed"&&verifiedOf(b.id)<=0)m="Accepter cette demande maintenant ? (Le client pourra verser l'acompte après validation).";
-  if(!confirm(m))return;
-  const upd={status,updated_at:new Date().toISOString()};if(status==="confirmed")upd.hold_expires_at=null;
-  const {error}=await sb.from("bookings").update(upd).eq("id",b.id);
-  if(error)return fail(error);
-  await Promise.all([loadB(),loadAlerts()]);
-  computeAccounting();
-  notify(status==="confirmed"?"Demande acceptée ✓ (Espace Client mis à jour)":"Demande annulée ✓");
-}
-
-async function loadV(){
-  const [{data,error},{data:imgs}]=await Promise.all([sb.from("vehicles").select("*").order("sort"),sb.from("vehicle_images").select("*").order("sort")]);
-  if(error){$("tv").innerHTML=`<div class="msg">${esc(error.message)}</div>`;return}
-  VEHICLES=data||[];
-  const vs=VEHICLES;$("stVehicles").textContent=vs.filter(v=>v.status==="active").length;
-  $("tv").innerHTML=`<div class="card"><p class="small">Prix journalier HTVA (TND), plaque, statut et photos. Les changements sont immédiats sur le site et l'Espace Client.</p>`+vs.map(v=>`<div class="vrow" data-id="${esc(v.id)}">
-    <div><b>${esc(v.name)}</b> <span class="small">${esc(String(v.category||"").toUpperCase())}</span></div>
-    <input class="pr" type="number" min="0" step="0.5" value="${esc(v.daily_price_htva??"")}" placeholder="Prix HTVA"><input class="pl" value="${esc(v.plate)}" placeholder="Plaque">
-    <div><select class="sx"><option value="active"${v.status==="active"?" selected":""}>Actif</option><option value="disabled"${v.status==="disabled"?" selected":""}>Désactivé</option><option value="archived"${v.status==="archived"?" selected":""}>Archivé</option></select><button class="g sv" style="margin-top:6px;width:100%">Enregistrer</button></div>
-    <div style="grid-column:1/-1"><div class="row" style="justify-content:flex-start"><input type="file" class="up" accept="image/jpeg,image/png,image/webp" style="width:auto"><button class="up-b">Ajouter la photo</button></div>
-    <div class="ph-list">${(imgs||[]).filter(i=>i.vehicle_id===v.id).map(i=>`<span class="ph"><img src="${IMG}${esc(i.path)}" alt="${esc(v.name)}" loading="lazy"><button data-del="${esc(i.id)}" data-path="${esc(i.path)}" title="Supprimer">×</button></span>`).join("")}</div></div></div>`).join("")+`</div>`;
-  $("tv").querySelectorAll(".sv").forEach(btn=>btn.onclick=async()=>{
-    const r=btn.closest(".vrow"),pr=r.querySelector(".pr").value;
-    if(pr!==""&&!(+pr>=0))return fail("Prix invalide");
-    btn.disabled=true;const {error:e}=await sb.from("vehicles").update({daily_price_htva:pr===""?null:+pr,plate:r.querySelector(".pl").value.trim()||null,status:r.querySelector(".sx").value}).eq("id",r.dataset.id);
-    btn.disabled=false;e?fail(e):notify("Véhicule mis à jour ✓");
-  });
-  $("tv").querySelectorAll(".up-b").forEach(btn=>btn.onclick=async()=>{
-    const r=btn.closest(".vrow"),f=r.querySelector(".up").files[0];
-    const ext={"image/jpeg":"jpg","image/png":"png","image/webp":"webp"}[f?.type];
-    if(!f)return fail("Choisissez d'abord une photo.");if(!ext||f.size>5*1048576)return fail("Format non accepté (JPG, PNG, WebP, 5 Mo max).");
-    btn.disabled=true;const path=`${r.dataset.id}/${Date.now()}.${ext}`;
-    const up=await sb.storage.from("vehicle-images").upload(path,f,{contentType:f.type});
-    if(up.error){btn.disabled=false;return fail(up.error)}
-    const ins=await sb.from("vehicle_images").insert({vehicle_id:r.dataset.id,path,alt:r.querySelector("b").textContent});
-    if(ins.error){await sb.storage.from("vehicle-images").remove([path]);btn.disabled=false;return fail(ins.error)}
-    await loadV();notify("Photo ajoutée ✓");
-  });
-  $("tv").querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{
-    if(!confirm("Supprimer cette photo ?"))return;
-    const d=await sb.from("vehicle_images").delete().eq("id",b.dataset.del);if(d.error)return fail(d.error);
-    await sb.storage.from("vehicle-images").remove([b.dataset.path]);await loadV();notify("Photo supprimée ✓");
-  });
-}
-
-async function loadE(){
-  const {data,error}=await sb.from("calendar_events").select("*").order("on_date");
-  if(error){$("te").innerHTML=`<div class="card"><div class="msg">${esc(error.message)}</div></div>`;return}
-  $("te").innerHTML=`<div class="card"><h3 style="font-size:24px">Fêtes, jours fériés & vacances</h3>
-  <div class="evg"><div><label class="small">Date</label><input type="date" id="evDate"></div><div><label class="small">Libellé (FR)</label><input id="evFr" placeholder="Ex : Fête"></div><div><label class="small">التسمية (AR)</label><input id="evAr" placeholder="مثال: عيد"></div><div><label class="small">Label (EN / IT)</label><input id="evEn"></div><button class="g" id="evAdd">Ajouter</button></div>
-  <div style="margin-top:14px">${(data||[]).map(ev=>`<div class="row" style="border-top:1px solid var(--line);padding:9px 0"><div><b>${esc(ev.on_date)}</b> · ${esc(ev.label_fr||"")} ${ev.label_ar?`· ${esc(ev.label_ar)}`:""}</div><button class="r" data-evdel="${esc(ev.on_date)}">Supprimer</button></div>`).join("")}</div></div>`;
-  $("evAdd").onclick=async()=>{
-    const on_date=$("evDate").value,fr=$("evFr").value.trim(),ar=$("evAr").value.trim(),en=$("evEn").value.trim();
-    if(!on_date||(!fr&&!ar))return fail("Date et libellé requis.");
-    const {error:e}=await sb.from("calendar_events").upsert({on_date,label_fr:fr||ar,label_ar:ar||fr,label_en:en||fr||ar,label_it:en||fr||ar});
-    if(e)return fail(e);await loadE();notify("Date ajoutée ✓");
-  };
-  $("te").querySelectorAll("[data-evdel]").forEach(b=>b.onclick=async()=>{if(!confirm("Supprimer cette date ?"))return;const {error:e}=await sb.from("calendar_events").delete().eq("on_date",b.dataset.evdel);if(e)return fail(e);await loadE();notify("Date supprimée ✓")});
-}
-
-async function loadP(){
-  const [ba,pay]=await Promise.all([sb.from("bank_accounts").select("*").order("sort"),
-    sb.from("payments").select("*,bookings(guest_name,guest_phone,quote,vehicles(name))").order("created_at",{ascending:false}).limit(1000)]);
-  PAY=pay.data||[];
-  const PL={awaiting:"En attente",proof_uploaded:"Preuve reçue (à vérifier)",verified:"Vérifié",rejected:"Rejeté"};
-  $("tp").innerHTML=`<div class="card"><h3 style="margin-bottom:6px;font-size:24px">Comptes bancaires (RIB — visibles dans Espace Client après acceptation)</h3>
-  ${(ba.data||[]).map(a=>`<div class="row" style="border-top:1px solid var(--line);padding:8px 0"><div><b>${esc(a.bank)}</b> · ${esc(a.holder)}<br><code class="mono">${esc(a.rib)}</code></div><button class="r" data-bd="${esc(a.id)}">Supprimer</button></div>`).join("")}
-  <div class="vrow" style="grid-template-columns:1fr 1fr 1.4fr auto"><input id="bk" placeholder="Banque (ex: UIB / STB / D17)"><input id="bh" placeholder="Titulaire"><input id="br" placeholder="RIB / N° Compte"><button class="g" id="ba">Ajouter</button></div></div>
-  <div class="card"><h3 style="margin-bottom:6px;font-size:24px">Paiements & reçus reçus</h3>
-  ${PAY.slice(0,80).map(p=>{
-    const exp=p.bookings?calc({quote:p.bookings.quote}).dep:0,pre=Math.max(0,exp-verifiedOf(p.booking_id));
-    return `<div style="border-top:1px solid var(--line);padding:10px 0"><div class="row"><b>${esc(p.bookings?.vehicles?.name||"")} · ${esc(p.bookings?.guest_name||"")} <span class="tag">#${ref(p.booking_id)}</span></b><span class="st ${p.status==="verified"?"confirmed":p.status==="rejected"?"cancelled":"pending"}">${esc(PL[p.status]||p.status)}</span></div>
-    <div class="small">${esc(p.bookings?.guest_phone||"")} · ${fmt(p.created_at)} · montant : <b class="mono">${money(p.amount)} TND</b></div>
-    <div class="row" style="justify-content:flex-start;margin-top:6px">${p.proof_path?`<button data-pf="${esc(p.proof_path)}">Voir la preuve</button>`:""}
-    ${p.status==="proof_uploaded"?`<input type="number" min="0" step="0.5" value="${pre?pre.toFixed(3):""}" placeholder="Montant reçu" style="width:140px" id="am${esc(p.id)}"><button class="g" data-v="${esc(p.id)}" data-s="verified">Vérifié</button><button class="r" data-v="${esc(p.id)}" data-s="rejected">Rejeter</button>`:""}</div></div>`}).join("")||"<p class='small'>Aucun paiement.</p>"}</div>`;
-  $("ba").onclick=async()=>{
-    const bank=$("bk").value.trim(),holder=$("bh").value.trim(),rib=$("br").value.trim();
-    if(!bank||!holder||!rib)return fail("Remplissez les 3 champs.");
-    const {error}=await sb.from("bank_accounts").insert({bank,holder,rib});if(error)return fail(error);await loadP();notify("Compte ajouté ✓");
-  };
-  $("tp").querySelectorAll("[data-bd]").forEach(b=>b.onclick=async()=>{if(!confirm("Supprimer ce compte ?"))return;const {error}=await sb.from("bank_accounts").delete().eq("id",b.dataset.bd);if(error)return fail(error);await loadP();notify("Compte supprimé")});
-  $("tp").querySelectorAll("[data-pf]").forEach(b=>b.onclick=async()=>{const {data,error}=await sb.storage.from("payment-proofs").createSignedUrl(b.dataset.pf,300);if(error)return fail(error);window.open(data.signedUrl,"_blank","noopener,noreferrer")});
-  $("tp").querySelectorAll("[data-v]").forEach(b=>b.onclick=async()=>{
-    const st=b.dataset.s,amt=+($("am"+b.dataset.v).value||0);
-    if(st==="verified"&&!(amt>0))return fail("Saisissez le montant réellement reçu.");
-    if(st==="rejected"&&!confirm("Rejeter cette preuve ?"))return;
-    b.disabled=true;const u=(await sb.auth.getUser()).data.user.id;
-    const {error}=await sb.from("payments").update({status:st,amount:st==="verified"?amt:0,verified_by:u,verified_at:new Date().toISOString()}).eq("id",b.dataset.v);
-    if(error){b.disabled=false;return fail(error)}
-    await loadP();await loadB();computeAccounting();notify("Paiement mis à jour ✓");
-  });
-}
-
-async function loadF(){
-  const {data,error}=await sb.from("invoices").select("*").order("issued_at",{ascending:false}).limit(500);
-  if(error){$("tf").innerHTML=`<div class="msg">${esc(error.message)}</div>`;return}
-  INV=data||[];$("stInvoices").textContent=INV.length;
-  const credited=new Set(INV.filter(i=>i.corrects).map(i=>i.corrects));
-  $("tf").innerHTML=`<div class="card"><div class="row"><h3 style="font-size:24px">Factures et avoirs</h3><button id="csv">Exporter CSV (comptable)</button></div>
-  ${INV.map(i=>`<div class="row" style="border-top:1px solid var(--line);padding:9px 0"><div><b>${esc(i.number)}</b> · ${i.kind==="credit_note"?"Avoir":"Facture"} · ${fmt(i.issued_at)}<br><span class="small">${esc(i.snapshot?.customer?.name||"")} · <span class="mono">${money(i.snapshot?.total_ttc)}</span> TND TTC${credited.has(i.id)?" · ⚠ annulée":""}</span></div>
-  <div style="display:flex;gap:6px"><button data-o="${esc(i.id)}">Ouvrir</button>${i.kind==="invoice"&&!credited.has(i.id)?`<button class="r" data-cn="${esc(i.id)}">Créer un avoir</button>`:""}</div></div>`).join("")||"<p class='small'>Aucune facture.</p>"}</div>`;
-  $("tf").querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>openInvoice(b.dataset.o));
-  $("tf").querySelectorAll("[data-cn]").forEach(b=>b.onclick=async()=>{
-    const why=prompt("Motif de l'avoir (obligatoire) :");if(!why)return;
-    const {data:r,error:e}=await sb.rpc("issue_credit_note",{p_invoice:b.dataset.cn,p_reason:why});
-    if(e)return fail(e);await loadF();notify("Avoir créé ✓");if(r?.id)openInvoice(r.id);
-  });
-  $("csv").onclick=()=>{
-    const rows=[["Numero","Type","Date","Client","Vehicule","HTVA","TVA","TTC"]];
-    INV.forEach(i=>{const s=i.snapshot||{},o=s.original||s;rows.push([i.number,i.kind,String(i.issued_at||"").slice(0,10),s.customer?.name,o.vehicle?.name,s.subtotal_htva,s.vat_amount,s.total_ttc])});
-    download("factures.csv",rows);
-  };
-}
-
-const SL={
-  vat_rate:"TVA (%)",
-  deposit_enabled:"Acompte activé",
-  deposit_pct:"Acompte (%)",
-  hold_minutes:"Durée du minuteur d'attente (minutes)",
-  min_days:"Durée minimale (jours)",
-  levy_per_day:"Taxe par jour (TND)",
-  fiscal_stamp_enabled:"Timbre fiscal actif",
-  fiscal_stamp_amount:"Montant timbre (TND)",
-  company_name:"Société : nom",
-  company_address:"Société : adresse / Localisation",
-  company_tax_id:"Société : matricule fiscal",
-  company_phone:"Société : téléphone / WhatsApp",
-  company_email:"Société : e-mail",
-  invoice_footer:"Pied de facture / Mini-facture",
-  whatsapp:"WhatsApp",
-  client_ticker_serie:"Espace Client · Dernière série immatriculation Tunis",
-  client_ticker_news:"Espace Client · Bandeau actualités auto Tunisie",
-  client_legal_terms:"Espace Client · Conditions générales de location"
-};
-const NUM=new Set(["vat_rate","deposit_pct","hold_minutes","min_days","levy_per_day","fiscal_stamp_amount"]);
-async function loadS(){
-  const {data,error}=await sb.from("settings").select("*").order("key");
-  if(error){$("ts").innerHTML=`<div class="msg">${esc(error.message)}</div>`;return}
-  const rows=data||[];SET={};rows.forEach(r=>SET[r.key]=r.value);
-  let localOverrides={};
-  try{localOverrides=JSON.parse(localStorage.getItem(PORTAL_OVERRIDE_KEY)||"{}");}catch(_){}
-
-  const tickerSerie=SET.client_ticker_serie??localOverrides.ticker_serie??"Tunisie 248";
-  const tickerNews=SET.client_ticker_news??localOverrides.ticker_news??"إحصائيات تقريبية لبيع السيارات الجديدة في تونس هذا الشهر: ~4,320 سيارة";
-  const legalTerms=SET.client_legal_terms??localOverrides.legal_terms??"الالتزام بالسن القانونية ورخصة سياقة سارية المفعول، ويبدأ عدّاد 60 دقيقة عند إرسال الطلب بانتظار قبول الإدارة.";
-
-  $("ts").innerHTML=`
-  <div class="card">
-    <h3 style="margin-bottom:6px;font-size:24px">Contrôle direct du contenu de l'Espace Client</h3>
-    <p class="small" style="margin-bottom:10px">Modifiez ici le bandeau d'actualités auto, la série d'immatriculation Tunis et les conditions affichées aux clients.</p>
-    <div style="display:grid;gap:10px">
-      <div><label class="small">${esc(SL.client_ticker_serie)}</label><input id="cfgSerie" value="${esc(tickerSerie)}"></div>
-      <div><label class="small">${esc(SL.client_ticker_news)}</label><input id="cfgNews" value="${esc(tickerNews)}"></div>
-      <div><label class="small">${esc(SL.client_legal_terms)}</label><textarea id="cfgLegal">${esc(legalTerms)}</textarea></div>
-      <button class="bl" id="savePortalOverridesBtn">Appliquer sur l'Espace Client ✓</button>
-    </div>
-  </div>
-  <div class="card"><h3 style="margin-bottom:6px;font-size:24px">Paramètres généraux & Facturation</h3>${rows.map(r=>{
-    const bool=/_enabled$/.test(r.key),v=String(r.value??"").toLowerCase();
-    return `<div style="margin:10px 0"><label class="small">${esc(SL[r.key]||r.key)}</label>${bool?`<select data-k="${esc(r.key)}"><option value="true"${v==="true"?" selected":""}>Oui</option><option value="false"${v!=="true"?" selected":""}>Non</option></select>`:`<input data-k="${esc(r.key)}" value="${esc(r.value)}"${NUM.has(r.key)?' inputmode="decimal"':""}>`}</div>`}).join("")}
-  <button class="g" id="ssave">Enregistrer les paramètres</button></div>`;
-
-  $("savePortalOverridesBtn").onclick=async()=>{
-    const overrides={
-      ticker_serie:$("cfgSerie").value.trim(),
-      ticker_news:$("cfgNews").value.trim(),
-      legal_terms:$("cfgLegal").value.trim(),
-      updated_at:new Date().toISOString()
-    };
-    try{localStorage.setItem(PORTAL_OVERRIDE_KEY,JSON.stringify(overrides));}catch(_){}
-    try{
-      await sb.from("settings").upsert([
-        {key:"client_ticker_serie",value:overrides.ticker_serie,updated_at:overrides.updated_at},
-        {key:"client_ticker_news",value:overrides.ticker_news,updated_at:overrides.updated_at},
-        {key:"client_legal_terms",value:overrides.legal_terms,updated_at:overrides.updated_at}
-      ]);
-    }catch(_){}
-    notify("Contenu Espace Client mis à jour ✓");
-  };
-
-  $("ssave").onclick=async()=>{
-    const els=[...$("ts").querySelectorAll("[data-k]")];
-    for(const i of els){if(NUM.has(i.dataset.k)&&(i.value.trim()===""||isNaN(+i.value.replace(",","."))))return fail("Valeur numérique invalide : "+(SL[i.dataset.k]||i.dataset.k))}
-    const up=els.map(i=>({key:i.dataset.k,value:NUM.has(i.dataset.k)?i.value.trim().replace(",","."):i.value.trim(),updated_at:new Date().toISOString()}));
-    const {error:e}=await sb.from("settings").upsert(up);if(e)return fail(e);
-    await loadS();computeAccounting();renderB&&$("bl")&&renderB();notify("Paramètres enregistrés ✓");
-  };
-}
+async function login(){$("lm").textContent="";$("go").disabled=true;const {error}=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});$("go").disabled=false;if(error){$("lm").textContent="Connexion refusée : "+error.message;return}$("pw").value="";boot()}
+$("go").onclick=login;$("pw").onkeydown=e=>{if(e.key==="Enter")login()};
+$("rf").onclick=()=>run(async()=>{await load();notify("Synchronisé ✓")});
+$("out").onclick=async()=>{clearInterval(poll);if(chan){try{await sb.removeChannel(chan)}catch(_){}chan=null}await sb.auth.signOut();BK=[];PAY=[];CL=[];boot()};
 boot();
-</script>
-</body>
-</html>
+</script></body></html>
