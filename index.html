@@ -254,6 +254,19 @@
       box-shadow: 0 3px 10px rgba(15, 19, 24, 0.16);
     }
 
+    .sec-icon {
+      display: inline-grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--obsidian);
+      color: var(--gold-bright);
+      font-size: 14px;
+      vertical-align: middle;
+      margin-inline-end: 8px;
+    }
+
     .topbar {
       position: sticky;
       top: 0;
@@ -380,6 +393,68 @@
       background: var(--emerald);
       box-shadow: 0 0 0 4px rgba(22, 128, 73, 0.18);
       animation: livePulse 2.2s infinite;
+    }
+
+    /* Top News & Fleet Brands Ticker */
+    .top-ticker {
+      background: var(--obsidian);
+      color: #fff;
+      border-bottom: 1px solid rgba(200, 157, 40, 0.35);
+      padding: 8px 0;
+      overflow: hidden;
+    }
+
+    .top-ticker-inner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      overflow: hidden;
+    }
+
+    .ticker-tag {
+      flex-shrink: 0;
+      background: var(--crimson);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: var(--r-pill);
+    }
+
+    .ticker-viewport {
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .ticker-track {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+
+    .top-ticker:hover .ticker-track { animation-play-state: paused; }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #f1f5f9;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 3px 11px;
+      border-radius: var(--r-pill);
+      white-space: nowrap;
+    }
+
+    .ticker-item i {
+      font-style: normal;
+      color: var(--gold-bright);
     }
 
     .hero {
@@ -664,8 +739,8 @@
     }
 
     .sec-head { margin-bottom: 20px; }
-    .sec-head h2 { font-size: clamp(28px, 3.8vw, 40px); color: var(--obsidian); }
-    .sec-head p { margin-top: 5px; color: var(--muted); max-width: 72ch; font-size: 14.5px; }
+    .sec-head h2 { font-size: clamp(28px, 3.8vw, 40px); color: var(--obsidian); display: flex; align-items: center; flex-wrap: wrap; }
+    .sec-head p { margin-top: 6px; color: var(--muted); max-width: 72ch; font-size: 14.5px; }
 
     .cars-grid {
       display: grid;
@@ -752,7 +827,7 @@
       box-shadow: var(--sh-sm);
     }
 
-    .cat-box h3 { font-size: 21px; }
+    .cat-box h3 { font-size: 21px; display: flex; align-items: center; }
     .cat-sub {
       display: block;
       margin-bottom: 8px;
@@ -803,8 +878,8 @@
     }
 
     .vip-head { margin-bottom: 12px; }
-    .vip-head h2 { font-size: 24px; color: var(--gold-bright); }
-    .vip-head p { font-size: 12.5px; color: #c4cad2; margin-top: 2px; }
+    .vip-head h2 { font-size: 24px; color: var(--gold-bright); display: flex; align-items: center; }
+    .vip-head p { font-size: 12.5px; color: #c4cad2; margin-top: 4px; }
 
     .vip-strip {
       display: grid;
@@ -837,7 +912,6 @@
     .vip-tile small { font-size: 11px; color: #b7bec7; display: block; }
     .vip-tile .btn { padding: 6px 10px; font-size: 11.5px; margin-top: auto; }
 
-    /* Modern Fin de Série Matricule + Live Car Fabrication */
     .serie-modern-card {
       background:
         radial-gradient(circle at 92% 15%, rgba(200, 157, 40, 0.16), transparent 40%),
@@ -860,7 +934,7 @@
       border-bottom: 1px solid var(--line-dark);
     }
 
-    .serie-modern-top h3 { font-size: 26px; color: #fff; }
+    .serie-modern-top h3 { font-size: 26px; color: #fff; display: flex; align-items: center; }
     .serie-modern-top p { font-size: 13.5px; color: #c5cbd3; max-width: 58ch; margin-top: 4px; }
 
     .matricule-widget {
@@ -993,7 +1067,7 @@
       box-shadow: var(--sh-sm);
     }
 
-    .flow-schema-card h3 { font-size: 22px; color: var(--obsidian); margin-bottom: 4px; }
+    .flow-schema-card h3 { font-size: 22px; color: var(--obsidian); margin-bottom: 4px; display: flex; align-items: center; }
     .flow-schema-card p { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
 
     .schema-steps {
@@ -1028,48 +1102,6 @@
     .schema-step h4 { font-size: 15px; font-weight: 800; color: var(--obsidian); margin-bottom: 4px; }
     .schema-step p { font-size: 12.5px; color: var(--muted); margin: 0; }
 
-    .marquee-wrap {
-      margin-top: 18px;
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-md);
-      padding: 12px 0;
-      overflow: hidden;
-      box-shadow: var(--sh-sm);
-    }
-
-    .marquee-track {
-      display: flex;
-      gap: 10px;
-      width: max-content;
-      animation: marqueeScroll 28s linear infinite;
-    }
-
-    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
-
-    .brand-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 14px;
-      border-radius: var(--r-pill);
-      background: var(--ivory);
-      border: 1px solid var(--hairline);
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--obsidian);
-      white-space: nowrap;
-    }
-
-    .brand-chip::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--crimson);
-    }
-
-    /* Upgraded Legal & Conditions Section */
     .legal-shell {
       background: var(--surface);
       border: 1px solid var(--hairline);
@@ -1128,7 +1160,7 @@
       border-radius: var(--r-pill);
     }
 
-    .policy-card h3 { font-size: 19px; color: var(--obsidian); }
+    .policy-card h3 { font-size: 19px; color: var(--obsidian); display: flex; align-items: center; }
     .policy-card p { font-size: 13px; color: var(--muted); }
 
     .payment-logos-bar {
@@ -1144,11 +1176,14 @@
       font-weight: 800;
       color: var(--obsidian);
       margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .payment-logos-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
       gap: 8px;
     }
 
@@ -1540,7 +1575,7 @@
       <span data-i="iaFab"></span>
     </button>
 
-    <a class="wa-float" id="waFloat" href="https://wa.me/21621289073" target="_blank" rel="noopener">
+    <a class="wa-float" id="waFloat" href="https://wa.me/21621289073" target="_blank" rel="noopener noreferrer">
       <span>💬</span>
       <span>WhatsApp</span>
     </a>
@@ -1596,6 +1631,42 @@
     </div>
   </div>
 
+  <div class="top-ticker" role="region" aria-label="Actualités flotte et marques">
+    <div class="wrap top-ticker-inner">
+      <span class="ticker-tag" data-i="tickerBadge"></span>
+      <div class="ticker-viewport">
+        <div class="ticker-track">
+          <span class="ticker-item"><i>🚗</i> Dacia Sandero Stepway</span>
+          <span class="ticker-item"><i>🚗</i> Dacia Logan</span>
+          <span class="ticker-item"><i>🚙</i> Kia Stonic</span>
+          <span class="ticker-item"><i>🚗</i> Suzuki Swift</span>
+          <span class="ticker-item"><i>🚗</i> Renault Clio 5</span>
+          <span class="ticker-item"><i>🚗</i> Seat Ibiza</span>
+          <span class="ticker-item"><i>🚙</i> Land Rover Defender</span>
+          <span class="ticker-item"><i>⚡</i> BYD</span>
+          <span class="ticker-item"><i>🚗</i> Citroën C3</span>
+          <span class="ticker-item"><i>🚗</i> Hyundai i20</span>
+          <span class="ticker-item"><i>🚙</i> Kia Sportage</span>
+          <span class="ticker-item"><i>✦</i> Mercedes C200</span>
+          <span class="ticker-item"><i>✦</i> Mazda</span>
+          <span class="ticker-item"><i>🚗</i> Dacia Sandero Stepway</span>
+          <span class="ticker-item"><i>🚗</i> Dacia Logan</span>
+          <span class="ticker-item"><i>🚙</i> Kia Stonic</span>
+          <span class="ticker-item"><i>🚗</i> Suzuki Swift</span>
+          <span class="ticker-item"><i>🚗</i> Renault Clio 5</span>
+          <span class="ticker-item"><i>🚗</i> Seat Ibiza</span>
+          <span class="ticker-item"><i>🚙</i> Land Rover Defender</span>
+          <span class="ticker-item"><i>⚡</i> BYD</span>
+          <span class="ticker-item"><i>🚗</i> Citroën C3</span>
+          <span class="ticker-item"><i>🚗</i> Hyundai i20</span>
+          <span class="ticker-item"><i>🚙</i> Kia Sportage</span>
+          <span class="ticker-item"><i>✦</i> Mercedes C200</span>
+          <span class="ticker-item"><i>✦</i> Mazda</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <main id="top">
     <section class="hero">
       <div class="hero-aura" aria-hidden="true"></div>
@@ -1608,7 +1679,7 @@
             <div class="hero-cta-row">
               <a class="btn btn-red" href="#flotte" data-i="seeCars"></a>
               <a class="btn btn-gold" href="#serie-auto" data-i="seeSerie"></a>
-              <a class="btn btn-wa" id="heroWa" href="https://wa.me/21621289073" target="_blank" rel="noopener">WhatsApp</a>
+              <a class="btn btn-wa" id="heroWa" href="https://wa.me/21621289073" target="_blank" rel="noopener noreferrer">WhatsApp</a>
             </div>
           </div>
 
@@ -1667,7 +1738,7 @@
     <section class="section reveal" id="flotte">
       <div class="wrap">
         <div class="sec-head">
-          <h2 data-i="fleetTitle"></h2>
+          <h2><span class="sec-icon" aria-hidden="true">🚘</span><span data-i="fleetTitle"></span></h2>
           <p data-i="fleetDesc"></p>
         </div>
 
@@ -1675,7 +1746,7 @@
 
         <div class="vip-panel reveal" id="vip">
           <div class="vip-head">
-            <h2 data-i="vipTitle"></h2>
+            <h2><span class="sec-icon" aria-hidden="true">✦</span><span data-i="vipTitle"></span></h2>
             <p data-i="vipDesc"></p>
           </div>
           <div class="vip-strip" id="vipFleet"></div>
@@ -1683,18 +1754,17 @@
       </div>
     </section>
 
-    <!-- Single Modern Fin de Série Matricule + Live Car Fabrication + Fast Booking Flow -->
     <section class="section section-alt reveal" id="serie-auto">
       <div class="wrap">
         <div class="sec-head">
-          <h2 data-i="serieSecTitle"></h2>
+          <h2><span class="sec-icon" aria-hidden="true">📡</span><span data-i="serieSecTitle"></span></h2>
           <p data-i="serieSecDesc"></p>
         </div>
 
         <div class="serie-modern-card">
           <div class="serie-modern-top">
             <div>
-              <h3 data-i="finSerieTitle"></h3>
+              <h3><span class="sec-icon" aria-hidden="true">🇹🇳</span><span data-i="finSerieTitle"></span></h3>
               <p data-i="finSerieDesc"></p>
             </div>
 
@@ -1757,7 +1827,7 @@
         </div>
 
         <div class="flow-schema-card">
-          <h3 data-i="flowTitle"></h3>
+          <h3><span class="sec-icon" aria-hidden="true">⚡</span><span data-i="flowTitle"></span></h3>
           <p data-i="flowDesc"></p>
           <div class="schema-steps">
             <article class="schema-step">
@@ -1782,43 +1852,13 @@
             </article>
           </div>
         </div>
-
-        <div class="marquee-wrap" aria-label="Marques automobiles en Tunisie">
-          <div class="marquee-track">
-            <span class="brand-chip">Peugeot</span>
-            <span class="brand-chip">Renault</span>
-            <span class="brand-chip">Volkswagen</span>
-            <span class="brand-chip">Hyundai</span>
-            <span class="brand-chip">Kia</span>
-            <span class="brand-chip">Toyota</span>
-            <span class="brand-chip">Citroën</span>
-            <span class="brand-chip">Dacia</span>
-            <span class="brand-chip">Suzuki</span>
-            <span class="brand-chip">Mercedes-Benz</span>
-            <span class="brand-chip">Land Rover</span>
-            <span class="brand-chip">BYD</span>
-            <span class="brand-chip">Peugeot</span>
-            <span class="brand-chip">Renault</span>
-            <span class="brand-chip">Volkswagen</span>
-            <span class="brand-chip">Hyundai</span>
-            <span class="brand-chip">Kia</span>
-            <span class="brand-chip">Toyota</span>
-            <span class="brand-chip">Citroën</span>
-            <span class="brand-chip">Dacia</span>
-            <span class="brand-chip">Suzuki</span>
-            <span class="brand-chip">Mercedes-Benz</span>
-            <span class="brand-chip">Land Rover</span>
-            <span class="brand-chip">BYD</span>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- Upgraded Legal & Conditions Section -->
     <section class="section reveal" id="politique">
       <div class="wrap">
         <div class="sec-head">
-          <h2 data-i="polTitle"></h2>
+          <h2><span class="sec-icon" aria-hidden="true">⚖️</span><span data-i="polTitle"></span></h2>
           <p data-i="polDesc"></p>
         </div>
 
@@ -1829,7 +1869,7 @@
                 <span class="policy-idx">01</span>
                 <span class="policy-src" data-i="srcFinance2026"></span>
               </div>
-              <h3 data-i="polFiscalT"></h3>
+              <h3><span class="sec-icon" aria-hidden="true">🧾</span><span data-i="polFiscalT"></span></h3>
               <p data-i="polFiscalP"></p>
             </article>
 
@@ -1838,7 +1878,7 @@
                 <span class="policy-idx">02</span>
                 <span class="policy-src" data-i="srcCodeAssur"></span>
               </div>
-              <h3 data-i="polInsBrandT"></h3>
+              <h3><span class="sec-icon" aria-hidden="true">🛡️</span><span data-i="polInsBrandT"></span></h3>
               <p data-i="polInsBrandP"></p>
             </article>
 
@@ -1847,7 +1887,7 @@
                 <span class="policy-idx">03</span>
                 <span class="policy-src" data-i="srcContratLoc"></span>
               </div>
-              <h3 data-i="polGpsTrackT"></h3>
+              <h3><span class="sec-icon" aria-hidden="true">📍</span><span data-i="polGpsTrackT"></span></h3>
               <p data-i="polGpsTrackP"></p>
             </article>
 
@@ -1856,7 +1896,7 @@
                 <span class="policy-idx">04</span>
                 <span class="policy-src" data-i="srcContratLoc"></span>
               </div>
-              <h3 data-i="polCautionT"></h3>
+              <h3><span class="sec-icon" aria-hidden="true">🔒</span><span data-i="polCautionT"></span></h3>
               <p data-i="polCautionP"></p>
             </article>
 
@@ -1865,7 +1905,7 @@
                 <span class="policy-idx">05</span>
                 <span class="policy-src" data-i="srcContratLoc"></span>
               </div>
-              <h3 data-i="polKmDelayT"></h3>
+              <h3><span class="sec-icon" aria-hidden="true">⏱️</span><span data-i="polKmDelayT"></span></h3>
               <p data-i="polKmDelayP"></p>
             </article>
 
@@ -1874,13 +1914,16 @@
                 <span class="policy-idx">06</span>
                 <span class="policy-src" data-i="srcCodeRoute"></span>
               </div>
-              <h3 data-i="polAgeVideoT"></h3>
+              <h3><span class="sec-icon" aria-hidden="true">🎥</span><span data-i="polAgeVideoT"></span></h3>
               <p data-i="polAgeVideoP"></p>
             </article>
           </div>
 
           <div class="payment-logos-bar">
-            <div class="payment-logos-title" data-i="payStripLbl"></div>
+            <div class="payment-logos-title">
+              <span>💳</span>
+              <span data-i="payStripLbl"></span>
+            </div>
             <div class="payment-logos-grid">
               <div class="pay-logo-tile"><span class="pay-badge gold-b">RIA</span><span class="pay-name-txt">Ria</span></div>
               <div class="pay-logo-tile"><span class="pay-badge">WU</span><span class="pay-name-txt">Western Union</span></div>
@@ -1923,8 +1966,8 @@
           <p data-i="agenciesText"></p>
           <p style="color:var(--gold-bright);font-weight:700;font-size:12.5px" data-i="brandEquivNote"></p>
           <div class="social-row">
-            <a href="https://www.tiktok.com/@amine.rentacar" target="_blank" rel="noopener">TikTok</a>
-            <a id="footerWa" href="https://wa.me/21621289073" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="https://www.tiktok.com/@amine.rentacar" target="_blank" rel="noopener noreferrer">TikTok</a>
+            <a id="footerWa" href="https://wa.me/21621289073" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           </div>
         </div>
         <div>
@@ -1965,7 +2008,7 @@
           style="padding:6px 12px;font-size:12px;color:#fff;border-color:rgba(255,255,255,0.25)"
           href="https://maps.app.goo.gl/pwhUuGSvdzpbf6JY7?g_st=ac"
           target="_blank"
-          rel="noopener"
+          rel="noopener noreferrer"
           data-i="openMapBtn"
         ></a>
       </div>
@@ -1983,6 +2026,7 @@
         <div>
           <label for="reqName" data-i="nameLbl"></label>
           <input id="reqName" autocomplete="name" required />
+          <div class="err-text" id="nameErr" data-i="nameErr"></div>
         </div>
 
         <div>
@@ -2019,7 +2063,7 @@
         <p data-i="okDesc" style="margin-bottom: 14px; font-size: 14px"></p>
         <div style="display: flex; flex-wrap: wrap; gap: 8px">
           <a class="btn btn-red" id="payActionLink" data-i="payLink"></a>
-          <a class="btn btn-wa" id="waActionLink" target="_blank" rel="noopener" data-i="openWa"></a>
+          <a class="btn btn-wa" id="waActionLink" target="_blank" rel="noopener noreferrer" data-i="openWa"></a>
           <button class="btn btn-dark" type="button" id="doneCloseBtn" data-i="close"></button>
         </div>
       </div>
@@ -2028,24 +2072,27 @@
 
   <script>
     const WA_DEFAULT = "21621289073";
+    const SUPABASE_BUCKET_BASE =
+      "https://tadaqaqvtjcnanspcboj.supabase.co/storage/v1/object/public/vehicle-images";
+    const sbImg = (fileName) => `${SUPABASE_BUCKET_BASE}/${encodeURIComponent(fileName)}`;
 
     const DEFAULT_CAR_PHOTOS = {
-      "Dacia Logan": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Dacia_Logan_2023_Front_2_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
-      "Suzuki Swift": "https://images.motorfinity.ai/v/e99c79a526acfca9206ae5e90a4b834c1ebc7fb6335754160f3fe41675342cd4/1280.webp",
-      "Kia Picanto": "https://images.motorfinity.ai/v/e99c79a526acfca9206ae5e90a4b834c1ebc7fb6335754160f3fe41675342cd4/1280.webp",
-      "Citroën C3 Manuelle": "https://images.motorfinity.ai/v/e99c79a526acfca9206ae5e90a4b834c1ebc7fb6335754160f3fe41675342cd4/1280.webp",
-      "Dacia Sandero Stepway": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Dacia_Logan_2023_Front_2_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
-      "Kia Stonic": "https://www.kia.com/content/dam/kia/us/en/vehicles/sportage-phev/2027/mep/gallery/my27-sportage-phev-mep-gallery-ext2.jpg",
-      "Volkswagen Virtus Manuelle": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Dacia_Logan_2023_Front_2_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
-      "Renault Clio 5": "https://images.motorfinity.ai/v/e99c79a526acfca9206ae5e90a4b834c1ebc7fb6335754160f3fe41675342cd4/1280.webp",
-      "Seat Ibiza": "https://images.motorfinity.ai/v/e99c79a526acfca9206ae5e90a4b834c1ebc7fb6335754160f3fe41675342cd4/1280.webp",
-      "Hyundai i20": "https://images.motorfinity.ai/v/e99c79a526acfca9206ae5e90a4b834c1ebc7fb6335754160f3fe41675342cd4/1280.webp",
-      "Volkswagen Golf 8": "https://images.motorfinity.ai/v/e99c79a526acfca9206ae5e90a4b834c1ebc7fb6335754160f3fe41675342cd4/1280.webp",
-      "Mazda": "https://di-uploads-pod1.dealerinspire.com/mercedesbenzofcherryhill/uploads/2021/07/7-9-cclass.jpg",
-      "Mercedes C200": "https://di-uploads-pod1.dealerinspire.com/mercedesbenzofcherryhill/uploads/2021/07/7-9-cclass.jpg",
-      "Land Rover Defender": "https://www.kia.com/content/dam/kia/us/en/vehicles/sportage-phev/2027/mep/gallery/my27-sportage-phev-mep-gallery-ext2.jpg",
-      "BYD": "https://di-uploads-pod1.dealerinspire.com/mercedesbenzofcherryhill/uploads/2021/07/7-9-cclass.jpg",
-      "Kia Sportage": "https://www.kia.com/content/dam/kia/us/en/vehicles/sportage-phev/2027/mep/gallery/my27-sportage-phev-mep-gallery-ext2.jpg"
+      "Dacia Sandero Stepway": sbImg("47670.png"),
+      "Dacia Logan": sbImg("47672.png"),
+      "Kia Stonic": sbImg("47738.jpg"),
+      "Suzuki Swift": sbImg("image51.png"),
+      "Renault Clio 5": sbImg("images (1).jpeg"),
+      "Seat Ibiza": sbImg("images (2).jpeg"),
+      "Land Rover Defender": sbImg("images (3).jpeg"),
+      "BYD": sbImg("images (4).jpeg"),
+      "Citroën C3 Manuelle": sbImg("C3_Max_trim-card.png"),
+      "Hyundai i20": sbImg("i20-exterior-right-front-three-quarter-13 (1).webp"),
+      "Kia Sportage": sbImg("kia-sportage-hev-gtl-my26-1920×1080.png"),
+      "Mercedes C200": sbImg("mercedes-benz-c200-01.png"),
+      "Mazda": sbImg("png-transparent-2008-mazda-cx-7-car-2007-maz-cx-7-car-thumbnail.png"),
+      "Kia Picanto": sbImg("47738.jpg"),
+      "Volkswagen Virtus Manuelle": sbImg("47672.png"),
+      "Volkswagen Golf 8": sbImg("images (1).jpeg")
     };
 
     const OFFICIAL_HOLIDAYS = {
@@ -2087,39 +2134,39 @@
         price: 71,
         title: ["Économiques", "اقتصادية", "Economiche", "Economy"],
         cars: [
-          ["Dacia Logan", 71, true, ["Manuelle · Grand coffre · GPS", "يدوي · صندوق واسع · GPS", "Manuale · Ampio bagagliaio · GPS", "Manual · Large boot · GPS"]],
-          ["Suzuki Swift", 71, true, ["Manuelle · Faible conso · GPS", "يدوي · استهلاك منخفض · GPS", "Manuale · Bassi consumi · GPS", "Manual · Low fuel · GPS"]],
-          ["Kia Picanto", 71, true, ["Manuelle ou Auto · GPS", "يدوي أو أوتوماتيك · GPS", "Manuale o Auto · GPS", "Manual or Auto · GPS"]],
-          ["Citroën C3 Manuelle", 71, true, ["Manuelle · Souple · GPS", "يدوي · سلسة · GPS", "Manuale · Fluida · GPS", "Manual · Smooth · GPS"]]
+          ["Dacia Logan", 71, true, ["Boîte manuelle · Grand coffre · GPS", "ناقل يدوي · صندوق واسع · GPS", "Cambio manuale · Ampio bagagliaio · GPS", "Manual · Large boot · GPS"]],
+          ["Suzuki Swift", 71, true, ["Boîte manuelle · Faible consommation · GPS", "ناقل يدوي · استهلاك منخفض · GPS", "Cambio manuale · Bassi consumi · GPS", "Manual · Low fuel · GPS"]],
+          ["Kia Picanto", 71, true, ["Manuelle ou Automatique · GPS", "يدوي أو أوتوماتيك · GPS", "Manuale o Automatico · GPS", "Manual or Automatic · GPS"]],
+          ["Citroën C3 Manuelle", 71, true, ["Boîte manuelle · Conduite souple · GPS", "ناقل يدوي · قيادة سلسة · GPS", "Cambio manuale · Guida fluida · GPS", "Manual · Smooth drive · GPS"]]
         ]
       },
       {
         price: 81,
         title: ["Confort", "راحة", "Comfort", "Comfort"],
         cars: [
-          ["Dacia Sandero Stepway", 81, true, ["Robuste · Confort · GPS", "متينة · مريحة · GPS", "Robusta · Comfort · GPS", "Sturdy · Comfort · GPS"]],
-          ["Kia Stonic", 81, true, ["Automatique · Crossover · GPS", "أوتوماتيك · كروس أوفر · GPS", "Automatica · Crossover · GPS", "Automatic · Crossover · GPS"]],
-          ["Volkswagen Virtus Manuelle", 81, true, ["Manuelle · Espace · GPS", "يدوي · رحابة · GPS", "Manuale · Spazio · GPS", "Manual · Spacious · GPS"]]
+          ["Dacia Sandero Stepway", 81, true, ["Robuste · Confortable · GPS", "متينة · مريحة · GPS", "Robusta · Confortevole · GPS", "Sturdy · Comfortable · GPS"]],
+          ["Kia Stonic", 81, true, ["Automatique · Crossover · GPS", "أوتوماتيك · كروس أوفر · GPS", "Automatico · Crossover · GPS", "Automatic · Crossover · GPS"]],
+          ["Volkswagen Virtus Manuelle", 81, true, ["Boîte manuelle · Habitacle spacieux · GPS", "ناقل يدوي · مقصورة واسعة · GPS", "Cambio manuale · Abitacolo spazioso · GPS", "Manual · Spacious cabin · GPS"]]
         ]
       },
       {
         price: 91,
         title: ["Citadines & Berlines", "مدمجة وسيدان", "Compatti & Berline", "Compact & Sedans"],
         cars: [
-          ["Renault Clio 5", 91, true, ["Manuelle · Essence · GPS", "يدوي · بنزين · GPS", "Manuale · Benzina · GPS", "Manual · Petrol · GPS"]],
-          ["Seat Ibiza", 91, true, ["Manuelle · Essence · GPS", "يدوي · بنزين · GPS", "Manuale · Benzina · GPS", "Manual · Petrol · GPS"]],
-          ["Hyundai i20", 91, true, ["Manuelle · Essence · GPS", "يدوي · بنزين · GPS", "Manuale · Benzina · GPS", "Manual · Petrol · GPS"]],
+          ["Renault Clio 5", 91, true, ["Boîte manuelle · Essence · GPS", "ناقل يدوي · بنزين · GPS", "Cambio manuale · Benzina · GPS", "Manual · Petrol · GPS"]],
+          ["Seat Ibiza", 91, true, ["Boîte manuelle · Essence · GPS", "ناقل يدوي · بنزين · GPS", "Cambio manuale · Benzina · GPS", "Manual · Petrol · GPS"]],
+          ["Hyundai i20", 91, true, ["Boîte manuelle · Essence · GPS", "ناقل يدوي · بنزين · GPS", "Cambio manuale · Benzina · GPS", "Manual · Petrol · GPS"]],
           ["Volkswagen Golf 8", 91, false, ["Boîte DSG · GPS", "ناقل DSG · GPS", "Cambio DSG · GPS", "DSG Gearbox · GPS"]]
         ]
       }
     ];
 
     const VIP_CATALOG = [
-      ["Mazda", ["Chauffeur pro · GPS", "مع سائق محترف · GPS", "Autista pro · GPS", "Pro chauffeur · GPS"]],
-      ["Mercedes C200", ["AMG · Auto · GPS", "AMG · أوتوماتيك · GPS", "AMG · Auto · GPS", "AMG · Auto · GPS"]],
-      ["Land Rover Defender", ["7 places · Prestige · GPS", "7 مقاعد · هيبة · GPS", "7 posti · Prestige · GPS", "7 seats · Prestige · GPS"]],
+      ["Mazda", ["Chauffeur professionnel · GPS", "مع سائق محترف · GPS", "Autista professionista · GPS", "Professional chauffeur · GPS"]],
+      ["Mercedes C200", ["Finition AMG · Automatique · GPS", "فئة AMG · أوتوماتيك · GPS", "Allestimento AMG · Automatico · GPS", "AMG trim · Automatic · GPS"]],
+      ["Land Rover Defender", ["7 places · Prestige · GPS", "7 مقاعد · فخامة · GPS", "7 posti · Prestige · GPS", "7 seats · Prestige · GPS"]],
       ["BYD", ["Électrique / Hybride · GPS", "كهربائي / هجين · GPS", "Elettrica / Ibrida · GPS", "Electric / Hybrid · GPS"]],
-      ["Kia Sportage", ["SUV · Confort · GPS", "SUV · راحة · GPS", "SUV · Comfort · GPS", "SUV · Comfort · GPS"]]
+      ["Kia Sportage", ["SUV · Grand confort · GPS", "SUV · راحة عالية · GPS", "SUV · Massimo comfort · GPS", "SUV · High comfort · GPS"]]
     ];
 
     const T = {
@@ -2136,9 +2183,10 @@
       kOffices: ["agences officielles", "وكالات رسمية", "sedi ufficiali", "official agencies"],
       kPartners: ["sous-traitances", "شراكات ومناولة", "partner locali", "local partners"],
       kSince: ["Depuis 2007", "منذ 2007", "Dal 2007", "Since 2007"],
-      badge: ["Réseau de référence en Tunisie · GPS & suivi en compte", "من أقوى وكالات الكراء في تونس · GPS ومتابعة في الحساب", "Rete di riferimento in Tunisia · GPS e controllo in account", "Leading rental network in Tunisia · GPS & account tracking"],
+      tickerBadge: ["Flotte & Infos", "الأسطول والجديد", "Flotta & Info", "Fleet & News"],
+      badge: ["Réseau de référence en Tunisie · GPS & suivi en compte", "من أبرز وكالات الكراء في تونس · GPS ومتابعة في الحساب", "Rete di riferimento in Tunisia · GPS e controllo in account", "Leading rental network in Tunisia · GPS & account tracking"],
       h1: ["Louez votre voiture en Tunisie simplement.", "اكتري سيارتك في تونس بكل سهولة.", "Noleggia la tua auto in Tunisia.", "Rent your car in Tunisia easily."],
-      lede: ["Plus de 150 véhicules et plus de 12 000 clients depuis 2007. Nos voitures sont équipées GPS et vous avez l'accès de suivi dans votre compte pendant toute la durée de location.", "أكثر من 150 سيارة وأكثر من 12 ألف حريف منذ 2007. سياراتنا فيها GPS ومع الكراء نعطيوك وصول في حسابك باش تتفقد سيارتك طوال مدة الكراء.", "Oltre 150 veicoli e 12.000 clienti dal 2007. Auto con GPS e accesso di controllo nel tuo account per tutta la durata del noleggio.", "Over 150 vehicles and 12,000+ clients since 2007. GPS-equipped cars with account tracking access throughout your rental period."],
+      lede: ["Plus de 150 véhicules et plus de 12 000 clients depuis 2007. Nos voitures sont équipées GPS et vous avez l'accès de suivi dans votre compte pendant toute la durée de location.", "أكثر من 150 سيارة وأكثر من 12 ألف حريف منذ 2007. سياراتنا مجهزة بـ GPS ومع الكراء نعطيوك وصولاً في حسابك لمتابعة سيارتك طوال مدة الكراء.", "Oltre 150 veicoli e oltre 12.000 clienti dal 2007. Auto dotate di GPS e accesso di controllo nel tuo account per tutta la durata del noleggio.", "Over 150 vehicles and 12,000+ clients since 2007. GPS-equipped cars with account tracking access throughout your rental period."],
       seeCars: ["Voir la flotte", "تصفح الأسطول", "Vedi flotta", "See fleet"],
       seeSerie: ["Série & Live", "السلسلة ومباشر", "Serie & Live", "Series & Live"],
       helpTitle: ["Ligne directe", "خط مباشر للمساعدة", "Linea diretta", "Direct line"],
@@ -2152,7 +2200,7 @@
       all: ["Tous les modèles", "كل الموديلات", "Tutti i modelli", "All models"],
       go: ["Voir les voitures disponibles", "عرض السيارات المتاحة", "Vedi auto disponibili", "Show available cars"],
       pick: ["Choisissez la date de prise puis la date de retour", "اختر تاريخ الاستلام ثم تاريخ الإرجاع", "Scegli data di ritiro e riconsegna", "Choose pickup then return date"],
-      min: ["Durée minimale : {n} jours.", "أدنى مدة كراء: {n} أيام.", "Durata minima: {n} giorni.", "Minimum rental: {n} days."],
+      min: ["Durée minimale : {n} jours.", "أدنى مدة للكراء: {n} أيام.", "Durata minima: {n} giorni.", "Minimum rental: {n} days."],
       days: ["jours", "أيام", "giorni", "days"],
       pd: ["/ jour HT", "/ اليوم دون أداء", "/ giorno IVA escl.", "/ day excl. VAT"],
       tot: ["≈ {n} TND HT pour {d} jours", "≈ {n} د.ت دون أداء لمدة {d} أيام", "≈ {n} TND IVA escl. per {d} giorni", "≈ {n} TND excl. VAT for {d} days"],
@@ -2199,7 +2247,7 @@
       polInsBrandP: ["Pas d'assurance tous risques, ni vol ou bris de glace. Amine Rent A Car est la même société que Cargo Rent A Car et Genial Rent A Car.", "لا يوجد تأمين كل الأخطار ولا سرقة وكسر البلور. Amine Rent A Car هي نفسها Cargo Rent A Car وهي نفسها Genial Rent A Car."],
       srcCodeAssur: ["Conditions & Assurance", "الشروط والتأمين"],
       polGpsTrackT: ["GPS & accès de suivi en compte", "GPS ووصول المتابعة في حسابك"],
-      polGpsTrackP: ["Nos véhicules disposent d'un suivi GPS : lors de la location, vous recevez l'accès dans votre compte pour vérifier votre voiture pendant toute la durée.", "سياراتنا مجهزة بـ GPS: وقت الكراء نعطيوك الوصول في حسابك باش تتفقد كرهبتك طوال مدة الكراء."],
+      polGpsTrackP: ["Nos véhicules disposent d'un suivi GPS : lors de la location, vous recevez l'accès dans votre compte pour vérifier votre voiture pendant toute la durée.", "سياراتنا مجهزة بـ GPS: وقت الكراء نعطيوك الوصول في حسابك باش تتفقد سيارتك طوال مدة الكراء."],
       srcContratLoc: ["Contrat de location", "عقد الكراء"],
       polCautionT: ["Caution 1000 DT & durée min. 3j", "الضمان 1000 د.ت وأدنى مدة 3 أيام"],
       polCautionP: ["Caution de 1000 DT vérifiée à la prise et au retour ; location minimale de 3 jours.", "ضمان 1000 د.ت يُراجع عند التسليم والإرجاع؛ أدنى مدة للكراء 3 أيام."],
@@ -2235,6 +2283,7 @@
       iaChip3: ["Paiement Tunisie", "الخلاص في تونس"],
       reqTitle: ["Demande de réservation", "طلب حجز"],
       nameLbl: ["Nom et prénom *", "الاسم واللقب *"],
+      nameErr: ["Veuillez saisir votre nom complet.", "يرجى إدخال الاسم واللقب."],
       phoneLbl: ["Téléphone *", "رقم الهاتف *"],
       phoneErr: ["Numéro invalide (8 chiffres, ex. 22123456).", "رقم غير صالح (8 أرقام، مثال: 22123456)."],
       fromLbl: ["Date de début *", "تاريخ البداية *"],
@@ -2301,7 +2350,8 @@
 
     function renderVehicleMedia(carName, altText, imgClass = "car-media") {
       const src = getVehicleImageSrc(carName);
-      return `<img class="${imgClass}" loading="lazy" src="${esc(src)}" alt="${esc(altText)}" />`;
+      const fallback = sbImg("47670.png");
+      return `<img class="${imgClass}" loading="lazy" src="${esc(src)}" alt="${esc(altText)}" onerror="if(this.dataset.fb)return;this.dataset.fb='1';this.src='${esc(fallback)}';" />`;
     }
 
     function getHolidayLabel(dStr) {
@@ -2436,7 +2486,7 @@
             <a
               class="btn btn-wa"
               target="_blank"
-              rel="noopener"
+              rel="noopener noreferrer"
               href="https://wa.me/${esc(waClean)}?text=${encodeURIComponent(
                 `${item.name} ${state.range.s} -> ${state.range.e}`
               )}"
@@ -2510,7 +2560,7 @@
 
         return `
           <div class="cat-box">
-            <h3>${esc(groupTitle)}</h3>
+            <h3><span class="sec-icon" aria-hidden="true">🚗</span><span>${esc(groupTitle)}</span></h3>
             <small class="cat-sub">${esc(grp.price)} TND ${esc(tr("day"))}</small>
             ${itemsHtml}
           </div>
@@ -2567,7 +2617,7 @@
           .replace("{p}", state.modalPrice)
           .replace("{tot}", d * state.modalPrice);
       } else {
-        box.textContent = tr("onReq");
+        box.textContent = tr("rq");
       }
     }
 
@@ -2577,7 +2627,6 @@
       $("reqCarName").textContent = carTitle;
 
       const todayStr = todayIso();
-      const minEndStr = addDaysIso(todayStr, minRentalDays());
       const startVal = presetStart && presetStart >= todayStr ? presetStart : todayStr;
       const endMinForStart = addDaysIso(startVal, minRentalDays());
       const endVal = presetEnd && diffDays(startVal, presetEnd) >= minRentalDays() ? presetEnd : endMinForStart;
@@ -2587,6 +2636,7 @@
       $("reqEnd").min = endMinForStart;
       $("reqEnd").value = endVal;
 
+      $("nameErr").style.display = "none";
       $("phoneErr").style.display = "none";
       $("dateErr").style.display = "none";
       $("reqForm").hidden = false;
@@ -2677,7 +2727,7 @@
       const q = (rawText || "").toLowerCase();
       if (q.includes("gps") || q.includes("متابع") || q.includes("حساب") || q.includes("compte") || q.includes("suivi")) {
         return lang === "ar"
-          ? "سياراتنا مجهزة بـ GPS، ومع الكراء نعطيوك وصول في حسابك باش تتفقد سيارتك طوال مدة الكراء."
+          ? "سياراتنا مجهزة بـ GPS، ومع الكراء نعطيوك وصولاً في حسابك لمتابعة سيارتك طوال مدة الكراء."
           : "Nos véhicules ont un suivi GPS et vous recevez l'accès dans votre compte pendant toute la durée de location.";
       }
       if (q.includes("caution") || q.includes("ضمان") || q.includes("3") || q.includes("jour") || q.includes("أيام") || q.includes("permis") || q.includes("رخصة")) {
@@ -2884,17 +2934,20 @@
       const endVal = $("reqEnd").value;
       const locVal = $("reqLoc").value;
 
+      const nameOk = fullName.length >= 2;
       const phoneOk = /^(\+216)?[2459][0-9]{7}$/.test(phoneVal);
       const datesOk =
         Boolean(startVal && endVal) &&
         startVal >= todayIso() &&
         diffDays(startVal, endVal) >= minRentalDays();
 
+      $("nameErr").style.display = nameOk ? "none" : "block";
       $("phoneErr").style.display = phoneOk ? "none" : "block";
       $("dateErr").style.display = datesOk ? "none" : "block";
 
-      if (!phoneOk || !datesOk || !fullName) {
-        if (!fullName) $("reqName").focus();
+      if (!nameOk || !phoneOk || !datesOk) {
+        if (!nameOk) $("reqName").focus();
+        else if (!phoneOk) $("reqPhone").focus();
         return;
       }
 
