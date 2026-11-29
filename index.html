@@ -2,7 +2,7 @@
 <html lang="fr" dir="ltr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Amine Rent A Car | Location de voitures en Tunisie</title>
   <meta
     name="description"
@@ -253,24 +253,28 @@
       box-shadow: 0 3px 10px rgba(15, 19, 24, 0.16);
     }
 
-    .sec-icon {
+    .sec-tag-mark {
       display: inline-grid;
       place-items: center;
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
+      min-width: 32px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 7px;
       background: var(--obsidian);
       color: var(--gold-bright);
-      font-size: 14px;
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
       vertical-align: middle;
-      margin-inline-end: 8px;
+      margin-inline-end: 10px;
     }
 
     .topbar {
       position: sticky;
       top: 0;
       z-index: 80;
-      background: rgba(245, 243, 237, 0.94);
+      background: rgba(245, 243, 237, 0.95);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--hairline);
     }
@@ -439,7 +443,7 @@
     .ticker-item {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       font-size: 12px;
       font-weight: 700;
       color: #f1f5f9;
@@ -451,8 +455,11 @@
     }
 
     .ticker-item i {
-      font-style: normal;
-      color: var(--gold-bright);
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      display: inline-block;
     }
 
     .hero {
@@ -503,7 +510,7 @@
     }
 
     .hero h1 {
-      font-size: clamp(36px, 5.4vw, 58px);
+      font-size: clamp(34px, 5.4vw, 58px);
       max-width: 18ch;
       color: #fff;
     }
@@ -729,21 +736,85 @@
       font-weight: 600;
     }
 
-    .section { padding: 48px 0; }
+    .section { padding: 52px 0; }
     .section-alt {
       background: var(--surface);
       border-top: 1px solid var(--hairline);
       border-bottom: 1px solid var(--hairline);
     }
 
-    .sec-head { margin-bottom: 20px; }
-    .sec-head h2 { font-size: clamp(28px, 3.8vw, 40px); color: var(--obsidian); display: flex; align-items: center; flex-wrap: wrap; }
+    .sec-head { margin-bottom: 22px; }
+    .sec-head h2 {
+      font-size: clamp(28px, 3.8vw, 40px);
+      color: var(--obsidian);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+    }
     .sec-head p { margin-top: 6px; color: var(--muted); max-width: 68ch; font-size: 15px; }
 
-    .cars-grid {
+    /* ============================================================
+       NOUVEAU DESIGN FLOTTE & CARTES VÉHICULES (DESKTOP + MOBILE)
+       ============================================================ */
+    .fleet-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-md);
+      box-shadow: var(--sh-sm);
+    }
+
+    .tier-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tier-tab {
+      border: 1.5px solid var(--hairline-strong);
+      background: var(--ivory);
+      color: var(--obsidian);
+      padding: 7px 14px;
+      border-radius: var(--r-pill);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tier-tab:hover {
+      border-color: var(--obsidian);
+      background: var(--parchment);
+    }
+
+    .tier-tab.is-active {
+      background: var(--obsidian);
+      border-color: var(--obsidian);
+      color: var(--gold-bright);
+      box-shadow: 0 4px 12px rgba(15, 19, 24, 0.16);
+    }
+
+    .fleet-count-pill {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--muted);
+      background: var(--parchment);
+      padding: 5px 12px;
+      border-radius: var(--r-pill);
+    }
+
+    .cars-grid,
+    .fleet-cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
     }
 
     .car-card {
@@ -754,29 +825,101 @@
       display: flex;
       flex-direction: column;
       box-shadow: var(--sh-sm);
-      transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s ease;
     }
 
-    .car-card:hover { transform: translateY(-4px); box-shadow: var(--sh-md); }
+    .car-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--sh-md);
+      border-color: rgba(200, 157, 40, 0.55);
+    }
+
+    .car-media-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(145deg, #f3f1eb, #e3dfd4);
+      overflow: hidden;
+      border-bottom: 1px solid var(--hairline);
+    }
 
     .car-media {
       width: 100%;
-      aspect-ratio: 16 / 9;
+      height: 100%;
       object-fit: cover;
-      background: #e2ddd2;
+      transition: transform 0.45s var(--ease-out);
     }
 
-    .car-body { padding: 13px; display: grid; gap: 8px; flex: 1; align-content: start; }
-    .car-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .car-top h3 { font-size: 21px; }
+    .car-card:hover .car-media {
+      transform: scale(1.04);
+    }
 
-    .avail-pill {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--emerald);
-      background: var(--emerald-soft);
-      padding: 2px 8px;
+    .car-cat-badge {
+      position: absolute;
+      top: 10px;
+      inset-inline-start: 10px;
+      background: rgba(15, 19, 24, 0.86);
+      backdrop-filter: blur(6px);
+      color: var(--gold-bright);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      padding: 4px 10px;
       border-radius: var(--r-pill);
+      border: 1px solid rgba(200, 157, 40, 0.35);
+    }
+
+    .car-status-float {
+      position: absolute;
+      top: 10px;
+      inset-inline-end: 10px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+    }
+
+    .car-status-float.ok {
+      background: var(--emerald);
+      color: #fff;
+    }
+
+    .car-status-float.no {
+      background: var(--crimson);
+      color: #fff;
+    }
+
+    .car-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .car-title-row h3 {
+      font-size: 22px;
+      color: var(--obsidian);
+      line-height: 1.15;
+    }
+
+    .car-specs-line {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    .car-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--ivory);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-sm);
     }
 
     .tn-plate {
@@ -790,8 +933,9 @@
       padding: 2px 9px;
       direction: ltr;
       font-family: "Barlow Condensed", sans-serif;
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 800;
+      line-height: 1.1;
     }
 
     .tn-plate i {
@@ -807,108 +951,89 @@
     .tn-plate em {
       font-style: normal;
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 11.5px;
-      font-weight: 700;
+      font-size: 11px;
+      font-weight: 800;
     }
 
-    .cat-cols {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
-    }
-
-    .cat-box {
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-md);
-      padding: 15px;
-      box-shadow: var(--sh-sm);
-    }
-
-    .cat-box h3 { font-size: 21px; display: flex; align-items: center; }
-    .cat-sub {
-      display: block;
-      margin-bottom: 8px;
+    .car-per-day {
       font-size: 12px;
       font-weight: 700;
       color: var(--muted);
+      text-align: end;
     }
 
-    .cat-item {
-      border-top: 1px solid var(--hairline);
-      padding: 10px 0;
+    .car-actions-row {
+      margin-top: auto;
       display: grid;
-      gap: 6px;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
     }
 
-    .cat-box .car-media {
-      aspect-ratio: 16 / 9;
-      border-radius: var(--r-xs);
+    .car-actions-row .btn {
+      padding: 10px 14px;
+      font-size: 13.5px;
     }
-
-    .cat-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .cat-row strong { font-size: 14.5px; display: block; }
-    .cat-row small { display: block; font-size: 12px; color: var(--muted); }
-
-    .status-tag {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #fff;
-      border-radius: var(--r-pill);
-      padding: 3px 8px;
-      white-space: nowrap;
-    }
-
-    .status-tag.ok { background: var(--emerald); }
-    .status-tag.no { background: var(--crimson); }
-
-    .price-line { font-size: 12.5px; font-weight: 800; color: var(--crimson-deep); }
-    .cat-box .btn { padding: 7px 12px; font-size: 12.5px; }
 
     .vip-panel {
-      margin-top: 22px;
-      background: linear-gradient(150deg, var(--obsidian), var(--charcoal));
+      margin-top: 28px;
+      background:
+        radial-gradient(circle at 90% 12%, rgba(200, 157, 40, 0.18), transparent 42%),
+        linear-gradient(155deg, var(--obsidian), var(--charcoal));
       color: #fff;
-      border-radius: var(--r-md);
-      padding: 18px 20px;
-      border: 1px solid rgba(200, 157, 40, 0.42);
+      border-radius: var(--r-lg);
+      padding: 22px;
+      border: 1px solid rgba(200, 157, 40, 0.45);
       box-shadow: var(--sh-md);
     }
 
-    .vip-head { margin-bottom: 12px; }
-    .vip-head h2 { font-size: 24px; color: var(--gold-bright); display: flex; align-items: center; }
-    .vip-head p { font-size: 13px; color: #c4cad2; margin-top: 4px; }
+    .vip-head { margin-bottom: 16px; }
+    .vip-head h2 { font-size: 26px; color: var(--gold-bright); display: flex; align-items: center; }
+    .vip-head p { font-size: 13.5px; color: #c4cad2; margin-top: 4px; }
 
     .vip-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 14px;
     }
 
     .vip-tile {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: var(--r-sm);
-      padding: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--r-md);
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      transition: border-color 0.25s ease, transform 0.25s ease;
     }
 
     .vip-tile:hover {
-      border-color: rgba(200, 157, 40, 0.55);
-      transform: translateY(-2px);
+      border-color: var(--gold-bright);
+      transform: translateY(-3px);
     }
 
-    .vip-tile .car-media {
-      aspect-ratio: 16 / 9;
-      border-radius: var(--r-xs);
+    .vip-tile .car-media-wrap {
+      aspect-ratio: 16 / 10;
+      background: #141920;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    .vip-tile strong { font-size: 13.5px; color: #fff; display: block; }
-    .vip-tile small { font-size: 11.5px; color: #b7bec7; display: block; }
-    .vip-tile .btn { padding: 6px 10px; font-size: 11.5px; margin-top: auto; }
+    .vip-tile-body {
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .vip-tile strong { font-size: 16px; color: #fff; display: block; }
+    .vip-tile small { font-size: 12px; color: #cbd5e1; display: block; }
+    .vip-rate-tag {
+      display: inline-block;
+      color: var(--gold-bright);
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .vip-tile .btn { padding: 8px 12px; font-size: 12.5px; margin-top: auto; width: 100%; }
 
     .serie-modern-card {
       background:
@@ -1176,7 +1301,7 @@
       margin-bottom: 10px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
 
     .payment-logos-grid {
@@ -1350,6 +1475,9 @@
       color: #cbd5e1;
     }
 
+    /* ============================================================
+       FLOATING WIDGETS & NAVIGATION MOBILE DÉDIÉE
+       ============================================================ */
     .float-stack {
       position: fixed;
       bottom: 18px;
@@ -1490,13 +1618,18 @@
       padding: 8px 10px;
       border: 1.5px solid var(--hairline-strong);
       border-radius: var(--r-xs);
-      font-size: 12.5px;
+      font-size: 13px;
     }
 
     .ia-form button {
       padding: 8px 12px;
       font-size: 12.5px;
       border-radius: var(--r-xs);
+    }
+
+    /* Barre de navigation mobile dédiée (cachée sur ordinateur) */
+    .mobile-dock {
+      display: none;
     }
 
     .modal-backdrop {
@@ -1548,7 +1681,7 @@
       padding: 10px 12px;
       border: 1.5px solid var(--hairline-strong);
       border-radius: var(--r-xs);
-      font-size: 14px;
+      font-size: 15px;
     }
 
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -1560,7 +1693,6 @@
       .hero-grid, .policy-grid, .footer-top-grid { grid-template-columns: 1fr; }
       .live-prod-grid { grid-template-columns: repeat(2, 1fr); }
       .schema-steps { grid-template-columns: repeat(2, 1fr); }
-      .cat-cols { grid-template-columns: 1fr 1fr; }
       .legal-meta-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
@@ -1571,10 +1703,189 @@
       .nav-links { display: none; }
     }
 
-    @media (max-width: 640px) {
-      .schema-steps, .cat-cols, .two-col, .legal-meta-grid, .live-prod-grid { grid-template-columns: 1fr; }
+    /* ============================================================
+       VERSION MOBILE SPÉCIFIQUE & INDÉPENDANTE (<= 680px)
+       ============================================================ */
+    @media (max-width: 680px) {
+      body {
+        padding-bottom: calc(68px + env(safe-area-inset-bottom));
+        font-size: 15px;
+      }
+
+      .wrap { padding: 0 14px; }
+
+      .nav { padding: 9px 0; }
+      .classic-logo-badge { width: 34px; height: 34px; }
+      .brand-word { font-size: 20px; }
+      .brand-word small { font-size: 9.5px; }
       .nav-actions .btn-red { display: none; }
-      .brand-word { font-size: 21px; }
+      .nav-actions .btn-dark { padding: 7px 10px; font-size: 12px; }
+      .lang-select { padding: 7px 8px; font-size: 12px; }
+
+      .kpi-strip { padding: 8px 0; }
+      .kpi-row {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        scrollbar-width: none;
+        gap: 14px;
+        padding-bottom: 2px;
+      }
+      .kpi-row::-webkit-scrollbar { display: none; }
+      .kpi-pill { flex-shrink: 0; font-size: 12px; }
+
+      .hero { padding: 26px 0 34px; }
+      .hero h1 { font-size: 32px; }
+      .hero-lead { font-size: 14px; margin: 10px 0 14px; }
+      .hero-cta-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .hero-cta-row .btn-wa { grid-column: 1 / -1; }
+
+      .concierge-card { padding: 14px; }
+      .phone-banner { font-size: 20px; padding: 8px; }
+
+      .search-panel { padding: 12px; gap: 10px; }
+      .range-box { padding: 14px; }
+      .range-label { font-size: 18px; }
+
+      .section { padding: 34px 0; }
+      .sec-head h2 { font-size: 26px; }
+      .sec-head p { font-size: 13.5px; }
+
+      /* Onglets de filtres défilables horizontalement sur mobile */
+      .fleet-toolbar {
+        padding: 8px 10px;
+        gap: 8px;
+      }
+      .tier-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        width: 100%;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+      .tier-tabs::-webkit-scrollbar { display: none; }
+      .tier-tab {
+        flex-shrink: 0;
+        padding: 7px 13px;
+        font-size: 12.5px;
+      }
+
+      /* Cartes flotte mobile pleine largeur et ergonomiques */
+      .cars-grid,
+      .fleet-cards-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .car-media-wrap { aspect-ratio: 16 / 9; }
+      .car-body { padding: 13px; gap: 9px; }
+      .car-title-row h3 { font-size: 20px; }
+      .car-actions-row {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      /* VIP Mobile : défilement fluide horizontal en cartes */
+      .vip-panel {
+        padding: 16px 14px;
+        border-radius: var(--r-md);
+      }
+      .vip-strip {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 12px;
+        padding-bottom: 6px;
+        scrollbar-width: none;
+      }
+      .vip-strip::-webkit-scrollbar { display: none; }
+      .vip-tile {
+        flex: 0 0 82%;
+        scroll-snap-align: start;
+      }
+
+      .schema-steps, .two-col, .legal-meta-grid, .live-prod-grid {
+        grid-template-columns: 1fr;
+      }
+      .serie-modern-card { padding: 16px; }
+      .matricule-widget { width: 100%; min-width: 0; }
+      .legal-shell { padding: 15px; }
+      .payment-logos-grid { grid-template-columns: repeat(3, 1fr); }
+
+      /* Ajustement des boutons flottants au-dessus du dock mobile */
+      .float-stack {
+        bottom: calc(74px + env(safe-area-inset-bottom));
+        inset-inline-end: 12px;
+        gap: 8px;
+      }
+      .wa-float { display: none; }
+      .ia-fab {
+        padding: 9px 13px;
+        font-size: 12px;
+      }
+      .ia-drawer {
+        width: calc(100vw - 24px);
+      }
+
+      /* Modal style Bottom-Sheet sur mobile */
+      .modal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+      .modal-card {
+        border-radius: 20px 20px 0 0;
+        padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+        max-height: 90vh;
+      }
+
+      /* Dock de navigation mobile fixe en bas */
+      .mobile-dock {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        position: fixed;
+        bottom: 0;
+        inset-inline: 0;
+        z-index: 100;
+        background: var(--obsidian);
+        border-top: 1px solid rgba(200, 157, 40, 0.35);
+        padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+        box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25);
+      }
+
+      .mobile-dock a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        color: #cbd5e1;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 5px 4px;
+        border-radius: 8px;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+
+      .mobile-dock a:active,
+      .mobile-dock a.dock-primary {
+        color: var(--gold-bright);
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .mobile-dock a.dock-wa {
+        color: #4ade80;
+      }
+
+      .dock-badge {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 13px;
+        font-weight: 900;
+        letter-spacing: 0.03em;
+        line-height: 1;
+      }
     }
   </style>
 </head>
@@ -1596,15 +1907,34 @@
     </div>
 
     <button type="button" class="ia-fab" id="iaToggle" aria-expanded="false">
-      <span>✦</span>
+      <span>IA</span>
       <span data-i="iaFab"></span>
     </button>
 
     <a class="wa-float" id="waFloat" href="https://wa.me/21621289073" target="_blank" rel="noopener noreferrer">
-      <span>💬</span>
       <span>WhatsApp</span>
     </a>
   </div>
+
+  <!-- Barre mobile dédiée -->
+  <nav class="mobile-dock" aria-label="Navigation mobile">
+    <a href="#flotte" class="dock-primary">
+      <span class="dock-badge">AUTO</span>
+      <span data-i="nFleet"></span>
+    </a>
+    <a href="#serie-auto">
+      <span class="dock-badge">TU</span>
+      <span data-i="nSerie"></span>
+    </a>
+    <a href="compte.html">
+      <span class="dock-badge">GPS</span>
+      <span data-i="nAccount"></span>
+    </a>
+    <a class="dock-wa" id="dockWa" href="https://wa.me/21621289073" target="_blank" rel="noopener noreferrer">
+      <span class="dock-badge">24/7</span>
+      <span>WhatsApp</span>
+    </a>
+  </nav>
 
   <header class="topbar">
     <div class="wrap nav">
@@ -1661,21 +1991,21 @@
       <span class="ticker-tag" data-i="tickerBadge"></span>
       <div class="ticker-viewport">
         <div class="ticker-track">
-          <span class="ticker-item"><i>🚗</i> Dacia Sandero Stepway</span>
-          <span class="ticker-item"><i>🚗</i> Dacia Logan</span>
-          <span class="ticker-item"><i>🚙</i> Kia Stonic</span>
-          <span class="ticker-item"><i>🚗</i> Suzuki Swift</span>
-          <span class="ticker-item"><i>🚗</i> Fiat Panda</span>
-          <span class="ticker-item"><i>🚗</i> Renault Clio 5</span>
-          <span class="ticker-item"><i>🚗</i> Seat Ibiza</span>
-          <span class="ticker-item"><i>🚗</i> Volkswagen Virtus</span>
-          <span class="ticker-item"><i>🚙</i> Land Rover Defender</span>
-          <span class="ticker-item"><i>⚡</i> BYD</span>
-          <span class="ticker-item"><i>🚗</i> Citroën C3</span>
-          <span class="ticker-item"><i>🚗</i> Volkswagen Golf 8</span>
-          <span class="ticker-item"><i>🚙</i> Kia Sportage</span>
-          <span class="ticker-item"><i>✦</i> Mercedes C200</span>
-          <span class="ticker-item"><i>✦</i> Mazda</span>
+          <span class="ticker-item"><i></i> Dacia Sandero Stepway</span>
+          <span class="ticker-item"><i></i> Dacia Logan</span>
+          <span class="ticker-item"><i></i> Kia Stonic</span>
+          <span class="ticker-item"><i></i> Suzuki Swift</span>
+          <span class="ticker-item"><i></i> Fiat Panda</span>
+          <span class="ticker-item"><i></i> Renault Clio 5</span>
+          <span class="ticker-item"><i></i> Seat Ibiza</span>
+          <span class="ticker-item"><i></i> Volkswagen Virtus</span>
+          <span class="ticker-item"><i></i> Land Rover Defender</span>
+          <span class="ticker-item"><i></i> BYD</span>
+          <span class="ticker-item"><i></i> Citroën C3</span>
+          <span class="ticker-item"><i></i> Volkswagen Golf 8</span>
+          <span class="ticker-item"><i></i> Kia Sportage</span>
+          <span class="ticker-item"><i></i> Mercedes C200</span>
+          <span class="ticker-item"><i></i> Mazda</span>
         </div>
       </div>
     </div>
@@ -1752,15 +2082,25 @@
     <section class="section reveal" id="flotte">
       <div class="wrap">
         <div class="sec-head">
-          <h2><span class="sec-icon" aria-hidden="true">🚘</span><span data-i="fleetTitle"></span></h2>
+          <h2><span class="sec-tag-mark" aria-hidden="true">FLOTTE</span><span data-i="fleetTitle"></span></h2>
           <p data-i="fleetDesc"></p>
         </div>
 
-        <div class="cat-cols" id="normalFleet"></div>
+        <div class="fleet-toolbar">
+          <div class="tier-tabs" id="tierTabs" role="tablist">
+            <button type="button" class="tier-tab is-active" data-tier="all" data-i="tabAll"></button>
+            <button type="button" class="tier-tab" data-tier="76" data-i="tab76"></button>
+            <button type="button" class="tier-tab" data-tier="84" data-i="tab84"></button>
+            <button type="button" class="tier-tab" data-tier="101" data-i="tab101"></button>
+          </div>
+          <span class="fleet-count-pill" id="fleetCountPill"></span>
+        </div>
+
+        <div class="fleet-cards-grid" id="normalFleet"></div>
 
         <div class="vip-panel reveal" id="vip">
           <div class="vip-head">
-            <h2><span class="sec-icon" aria-hidden="true">✦</span><span data-i="vipTitle"></span></h2>
+            <h2><span class="sec-tag-mark" aria-hidden="true">VIP</span><span data-i="vipTitle"></span></h2>
             <p data-i="vipDesc"></p>
           </div>
           <div class="vip-strip" id="vipFleet"></div>
@@ -1771,14 +2111,14 @@
     <section class="section section-alt reveal" id="serie-auto">
       <div class="wrap">
         <div class="sec-head">
-          <h2><span class="sec-icon" aria-hidden="true">📡</span><span data-i="serieSecTitle"></span></h2>
+          <h2><span class="sec-tag-mark" aria-hidden="true">LIVE</span><span data-i="serieSecTitle"></span></h2>
           <p data-i="serieSecDesc"></p>
         </div>
 
         <div class="serie-modern-card">
           <div class="serie-modern-top">
             <div>
-              <h3><span class="sec-icon" aria-hidden="true">🇹🇳</span><span data-i="finSerieTitle"></span></h3>
+              <h3><span class="sec-tag-mark" aria-hidden="true">TN</span><span data-i="finSerieTitle"></span></h3>
               <p data-i="finSerieDesc"></p>
             </div>
 
@@ -1841,7 +2181,7 @@
         </div>
 
         <div class="flow-schema-card">
-          <h3><span class="sec-icon" aria-hidden="true">⚡</span><span data-i="flowTitle"></span></h3>
+          <h3><span class="sec-tag-mark" aria-hidden="true">4 STEPS</span><span data-i="flowTitle"></span></h3>
           <p data-i="flowDesc"></p>
           <div class="schema-steps">
             <article class="schema-step">
@@ -1872,7 +2212,7 @@
     <section class="section reveal" id="politique">
       <div class="wrap">
         <div class="sec-head">
-          <h2><span class="sec-icon" aria-hidden="true">⚖️</span><span data-i="polTitle"></span></h2>
+          <h2><span class="sec-tag-mark" aria-hidden="true">LOI 2026</span><span data-i="polTitle"></span></h2>
           <p data-i="polDesc"></p>
         </div>
 
@@ -1883,7 +2223,7 @@
                 <span class="policy-idx">01</span>
                 <span class="policy-src" data-i="srcFinance2026"></span>
               </div>
-              <h3><span class="sec-icon" aria-hidden="true">🧾</span><span data-i="polFiscalT"></span></h3>
+              <h3><span data-i="polFiscalT"></span></h3>
               <p data-i="polFiscalP"></p>
             </article>
 
@@ -1892,7 +2232,7 @@
                 <span class="policy-idx">02</span>
                 <span class="policy-src" data-i="srcCodeAssur"></span>
               </div>
-              <h3><span class="sec-icon" aria-hidden="true">🛡️</span><span data-i="polInsBrandT"></span></h3>
+              <h3><span data-i="polInsBrandT"></span></h3>
               <p data-i="polInsBrandP"></p>
             </article>
 
@@ -1901,7 +2241,7 @@
                 <span class="policy-idx">03</span>
                 <span class="policy-src" data-i="srcContratLoc"></span>
               </div>
-              <h3><span class="sec-icon" aria-hidden="true">📍</span><span data-i="polGpsTrackT"></span></h3>
+              <h3><span data-i="polGpsTrackT"></span></h3>
               <p data-i="polGpsTrackP"></p>
             </article>
 
@@ -1910,7 +2250,7 @@
                 <span class="policy-idx">04</span>
                 <span class="policy-src" data-i="srcContratLoc"></span>
               </div>
-              <h3><span class="sec-icon" aria-hidden="true">🔒</span><span data-i="polCautionT"></span></h3>
+              <h3><span data-i="polCautionT"></span></h3>
               <p data-i="polCautionP"></p>
             </article>
 
@@ -1919,7 +2259,7 @@
                 <span class="policy-idx">05</span>
                 <span class="policy-src" data-i="srcContratLoc"></span>
               </div>
-              <h3><span class="sec-icon" aria-hidden="true">⏱️</span><span data-i="polKmDelayT"></span></h3>
+              <h3><span data-i="polKmDelayT"></span></h3>
               <p data-i="polKmDelayP"></p>
             </article>
 
@@ -1928,14 +2268,14 @@
                 <span class="policy-idx">06</span>
                 <span class="policy-src" data-i="srcCodeRoute"></span>
               </div>
-              <h3><span class="sec-icon" aria-hidden="true">🎥</span><span data-i="polAgeVideoT"></span></h3>
+              <h3><span data-i="polAgeVideoT"></span></h3>
               <p data-i="polAgeVideoP"></p>
             </article>
           </div>
 
           <div class="payment-logos-bar">
             <div class="payment-logos-title">
-              <span>💳</span>
+              <span class="sec-tag-mark" style="margin-inline-end:4px">PAY</span>
               <span data-i="payStripLbl"></span>
             </div>
             <div class="payment-logos-grid">
@@ -1959,7 +2299,7 @@
 
         <div class="maps-standalone-card" id="localisation">
           <div>
-            <h3><span class="sec-icon" aria-hidden="true">📌</span><span data-i="mapBoxTitle"></span></h3>
+            <h3><span class="sec-tag-mark" aria-hidden="true">MAPS</span><span data-i="mapBoxTitle"></span></h3>
             <p data-i="mapBoxDesc"></p>
           </div>
           <a
@@ -2105,7 +2445,7 @@
       "https://tadaqaqvtjcnanspcboj.supabase.co/storage/v1/object/public/vehicle-images";
     const sbImg = (fileName) => `${SUPABASE_BUCKET_BASE}/${encodeURIComponent(fileName)}`;
 
-    // Images exactes du bucket Supabase vehicle-images
+    // Correspondance exacte avec les fichiers présents dans Supabase Storage (vehicle-images)
     const DEFAULT_CAR_PHOTOS = {
       "Dacia Logan": sbImg("47672.png"),
       "Dacia Sandero Stepway": sbImg("47670.png"),
@@ -2114,10 +2454,10 @@
       "Suzuki Swift": sbImg("image51.png"),
       "Fiat Panda": sbImg("images (2).jpeg"),
       "Citroën C3": sbImg("C3_Max_trim-card.png"),
-      "Kia Stonic": sbImg("47738.jpg"),
-      "Seat Ibiza": sbImg("images (2).jpeg"),
+      "Kia Stonic": sbImg("46905.jpg"),
+      "Seat Ibiza": sbImg("images (6).jpeg"),
       "Volkswagen Virtus": sbImg("47672.png"),
-      "Volkswagen Golf 8": sbImg("47670.png"),
+      "Volkswagen Golf 8": sbImg("images (5).jpeg"),
       "Mazda": sbImg("png-transparent-2008-mazda-cx-7-car-2007-mazda-cx-7-car-thumbnail.png"),
       "Mercedes C200": sbImg("mercedes-benz-c200-01.png"),
       "Land Rover Defender": sbImg("images (3).jpeg"),
@@ -2156,12 +2496,10 @@
       ["Aéroport Tunis-Carthage", "مطار تونس قرطاج"]
     ];
 
-    // Prix HTVA calculés : (TTC - 2 DT) / 1.19 (TVA 19%)
-    // 92 TTC -> 76 HTVA | 102 TTC -> 84 HTVA | 122 TTC -> 101 HTVA | 152 TTC -> 126 HTVA
     const CATALOG_GROUPS = [
       {
         price: 76,
-        title: ["Économiques · 76 DT HTVA", "اقتصادية · 76 د.ت HTVA", "Economiche · 76 DT HTVA", "Economy · 76 DT HTVA"],
+        badge: ["Économique", "اقتصادية", "Economica", "Economy"],
         cars: [
           ["Dacia Logan", 76, true, ["Manuelle · Grand coffre · GPS", "يدوي · صندوق واسع · GPS", "Manuale · Ampio bagagliaio · GPS", "Manual · Large boot · GPS"]],
           ["Dacia Sandero Stepway", 76, true, ["Robuste · Confort · GPS", "متينة · مريحة · GPS", "Robusta · Comfort · GPS", "Sturdy · Comfort · GPS"]],
@@ -2174,7 +2512,7 @@
       },
       {
         price: 84,
-        title: ["Confort · 84 DT HTVA", "راحة · 84 د.ت HTVA", "Comfort · 84 DT HTVA", "Comfort · 84 DT HTVA"],
+        badge: ["Confort", "راحة", "Comfort", "Comfort"],
         cars: [
           ["Kia Stonic", 84, true, ["Automatique · Crossover · GPS", "أوتوماتيك · كروس أوفر · GPS", "Automatica · Crossover · GPS", "Automatic · Crossover · GPS"]],
           ["Seat Ibiza", 84, true, ["Manuelle · Essence · GPS", "يدوي · بنزين · GPS", "Manuale · Benzina · GPS", "Manual · Petrol · GPS"]],
@@ -2183,7 +2521,7 @@
       },
       {
         price: 101,
-        title: ["Supérieures · 101 DT HTVA", "ممتازة · 101 د.ت HTVA", "Superiori · 101 DT HTVA", "Upper · 101 DT HTVA"],
+        badge: ["Supérieure", "ممتازة", "Superiore", "Upper"],
         cars: [
           ["Volkswagen Golf 8", 101, true, ["Boîte DSG · GPS", "ناقل DSG · GPS", "Cambio DSG · GPS", "DSG Gearbox · GPS"]],
           ["Mazda", 101, true, ["Confort · Route · GPS", "راحة · طرقات · GPS", "Comfort · Strada · GPS", "Comfort · Road · GPS"]]
@@ -2220,9 +2558,9 @@
       seeSerie: ["Série & Live", "السلسلة ومباشر", "Serie & Live", "Series & Live"],
       helpTitle: ["Ligne directe", "خط مباشر", "Linea diretta", "Direct line"],
       helpDesc: ["Réservation, livraison et suivi en compte.", "حجز، تسليم ومتابعة في حسابك.", "Prenotazione, consegna e account.", "Booking, delivery and account."],
-      trNote1: ["✓ Caution : 1000 DT", "✓ الضمان : 1000 د.ت", "✓ Cauzione: 1000 DT", "✓ Deposit: 1000 DT"],
-      trNote2: ["✓ GPS & suivi en compte", "✓ GPS ومتابعة في الحساب", "✓ GPS e controllo in account", "✓ GPS & account tracking"],
-      trNote3: ["✓ Le Bardo · Ezzouhour · Aéroport", "✓ باردو · حي الزهور · المطار", "✓ Le Bardo · Ezzouhour · Aeroporto", "✓ Le Bardo · Ezzouhour · Airport"],
+      trNote1: ["Caution : 1000 DT", "الضمان : 1000 د.ت", "Cauzione: 1000 DT", "Deposit: 1000 DT"],
+      trNote2: ["GPS & suivi en compte", "GPS ومتابعة في الحساب", "GPS e controllo in account", "GPS & account tracking"],
+      trNote3: ["Le Bardo · Ezzouhour · Aéroport", "باردو · حي الزهور · المطار", "Le Bardo · Ezzouhour · Aeroporto", "Le Bardo · Ezzouhour · Airport"],
       pl: ["Lieu de prise en charge", "مكان الاستلام", "Luogo di ritiro", "Pickup location"],
       rl: ["Lieu de retour", "مكان الإرجاع", "Luogo di riconsegna", "Return location"],
       fc: ["Modèle", "الموديل", "Modello", "Model"],
@@ -2242,10 +2580,13 @@
       lh: ["Jour férié officiel", "عطلة رسمية", "Festività ufficiale", "Official holiday"],
       fleetTitle: ["Notre flotte", "أسطول السيارات", "La nostra flotta", "Our fleet"],
       fleetDesc: ["Tarifs HTVA (hors 2 DT et TVA 19%) · Min. 3 jours · Caution 1000 DT · GPS en compte.", "أسعار HTVA (بعد طرح 2 د.ت وTVA 19%) · أدنى مدة 3 أيام · الضمان 1000 د.ت · GPS في الحساب.", "Tariffe HTVA · Min. 3 giorni · Cauzione 1000 DT · GPS in account.", "HTVA rates · Min. 3 days · 1000 DT deposit · GPS in account."],
+      tabAll: ["Tous (12)", "الكل (12)", "Tutti (12)", "All (12)"],
+      tab76: ["Économiques · 76 DT", "اقتصادية · 76 د.ت", "Economiche · 76 DT", "Economy · 76 DT"],
+      tab84: ["Confort · 84 DT", "راحة · 84 د.ت", "Comfort · 84 DT", "Comfort · 84 DT"],
+      tab101: ["Supérieures · 101 DT", "ممتازة · 101 د.ت", "Superiori · 101 DT", "Upper · 101 DT"],
       vipTitle: ["Prestige & SUV · 126 DT HTVA", "فخامة وSUV · 126 د.ت HTVA", "Prestige & SUV · 126 DT HTVA", "Prestige & SUV · 126 DT HTVA"],
       vipDesc: ["Mercedes C200, Land Rover Defender, Kia Sportage et BYD à 126 DT / jour HTVA.", "مرسيدس C200، لاند روفر ديفندر، كيا سبورتاج وBYD بـ 126 د.ت / اليوم HTVA.", "Mercedes C200, Land Rover Defender, Kia Sportage e BYD a 126 DT / giorno HTVA.", "Mercedes C200, Land Rover Defender, Kia Sportage and BYD at 126 DT / day HTVA."],
       day: ["/ jour HTVA", "/ اليوم HTVA", "/ giorno HTVA", "/ day HTVA"],
-      onReq: ["Sur demande", "عند الطلب", "Su richiesta", "On request"],
       avTag: ["Disponible", "متوفرة", "Disponibile", "Available"],
       naTag: ["Indisponible", "غير متوفرة", "Non disponibile", "Unavailable"],
       reserveBtn: ["Réserver", "احجز", "Prenota", "Book"],
@@ -2341,6 +2682,7 @@
     const state = {
       settings: { min_days: "3", whatsapp: WA_DEFAULT, company_phone: "+216 21 289 073" },
       imagesByName: { ...DEFAULT_CAR_PHOTOS },
+      activeTier: "all",
       range: { s: "", e: "" },
       monthOffset: 0,
       resultsShown: false,
@@ -2498,12 +2840,13 @@
       state.resultsShown = true;
       const filterModel = $("modelFilter").value;
       const allCatalog = [
-        ...CATALOG_GROUPS.flatMap((g) => g.cars.map((c) => ({ name: c[0], price: c[1], avail: c[2] }))),
-        ...VIP_CATALOG.map((v) => ({ name: v[0], price: v[1], avail: true }))
+        ...CATALOG_GROUPS.flatMap((g) => g.cars.map((c) => ({ name: c[0], price: c[1], avail: c[2], badge: g.badge }))),
+        ...VIP_CATALOG.map((v) => ({ name: v[0], price: v[1], avail: true, badge: ["VIP", "VIP", "VIP", "VIP"] }))
       ];
 
       const matched = allCatalog.filter((c) => c.avail && (!filterModel || c.name === filterModel));
       const days = diffDays(state.range.s, state.range.e);
+      const idx = langIdx();
 
       $("resultsSection").hidden = false;
 
@@ -2519,17 +2862,21 @@
       }
 
       const cardsHtml = matched.map((item) => {
+        const catTxt = item.badge[idx] || item.badge[0];
         return `
           <article class="car-card">
-            ${renderVehicleMedia(item.name, item.name, "car-media")}
+            <div class="car-media-wrap">
+              ${renderVehicleMedia(item.name, item.name, "car-media")}
+              <span class="car-cat-badge">${esc(catTxt)}</span>
+              <span class="car-status-float ok">GPS · ${esc(tr("avTag"))}</span>
+            </div>
             <div class="car-body">
-              <div class="car-top">
+              <div class="car-title-row">
                 <h3>${esc(item.name)}</h3>
-                <span class="avail-pill">GPS · ${esc(tr("avTag"))}</span>
               </div>
-              <div>
+              <div class="car-price-row">
                 <span class="tn-plate"><b>${esc(item.price)}</b><i>تونس</i><em>HTVA</em></span>
-                <span class="small-muted">${esc(tr("pd"))}</span>
+                <span class="car-per-day">${esc(tr("pd"))}</span>
               </div>
               <p class="small-muted">${esc(
                 tr("tot").replace("{n}", (item.price * days).toFixed(0)).replace("{d}", days)
@@ -2559,43 +2906,62 @@
 
     function renderFleetCatalogue() {
       const idx = langIdx();
+      const waDigits = (state.settings.whatsapp || WA_DEFAULT).replace(/\D/g, "");
 
-      $("normalFleet").innerHTML = CATALOG_GROUPS.map((grp) => {
-        const groupTitle = grp.title[idx] || grp.title[0];
-        const itemsHtml = grp.cars.map((c) => {
-          const [carName, rate, isAvail, descArr] = c;
-          const descText = descArr[idx] || descArr[0];
-          const mediaHtml = renderVehicleMedia(carName, carName, "car-media");
+      const filteredGroups = CATALOG_GROUPS.filter(
+        (g) => state.activeTier === "all" || String(g.price) === state.activeTier
+      );
 
-          return `
-            <div class="cat-item">
-              ${mediaHtml}
-              <div class="cat-row">
-                <div>
-                  <strong>${esc(carName)}</strong>
-                  <small>${esc(descText)}</small>
-                </div>
-                <span class="status-tag ${isAvail ? "ok" : "no"}">${esc(
-                  isAvail ? tr("avTag") : tr("naTag")
-                )}</span>
-              </div>
-              <div class="price-line">${esc(rate)} TND ${esc(tr("day"))}</div>
-              <button
-                class="btn btn-dark"
-                type="button"
-                data-quick-car="${esc(carName)}"
-                data-quick-price="${esc(rate)}"
-              >${esc(isAvail ? tr("reserveBtn") : tr("waitBtn"))}</button>
-            </div>
-          `;
-        }).join("");
+      const flatCars = filteredGroups.flatMap((grp) =>
+        grp.cars.map((c) => ({
+          name: c[0],
+          rate: c[1],
+          isAvail: c[2],
+          desc: c[3][idx] || c[3][0],
+          badge: grp.badge[idx] || grp.badge[0]
+        }))
+      );
 
+      if ($("fleetCountPill")) {
+        $("fleetCountPill").textContent = `${flatCars.length} ${tr("kVehicles")}`;
+      }
+
+      $("normalFleet").innerHTML = flatCars.map((car) => {
+        const waText = encodeURIComponent(`Bonjour Amine Rent A Car, je souhaite réserver : ${car.name} (${car.rate} DT HTVA/jour).`);
         return `
-          <div class="cat-box">
-            <h3><span class="sec-icon" aria-hidden="true">🚗</span><span>${esc(groupTitle)}</span></h3>
-            <small class="cat-sub">${esc(grp.price)} TND ${esc(tr("day"))}</small>
-            ${itemsHtml}
-          </div>
+          <article class="car-card">
+            <div class="car-media-wrap">
+              ${renderVehicleMedia(car.name, car.name, "car-media")}
+              <span class="car-cat-badge">${esc(car.badge)}</span>
+              <span class="car-status-float ${car.isAvail ? "ok" : "no"}">${esc(
+                car.isAvail ? tr("avTag") : tr("naTag")
+              )}</span>
+            </div>
+            <div class="car-body">
+              <div class="car-title-row">
+                <h3>${esc(car.name)}</h3>
+                <p class="car-specs-line">${esc(car.desc)}</p>
+              </div>
+              <div class="car-price-row">
+                <span class="tn-plate"><b>${esc(car.rate)}</b><i>تونس</i><em>HTVA</em></span>
+                <span class="car-per-day">${esc(tr("day"))}</span>
+              </div>
+              <div class="car-actions-row">
+                <button
+                  class="btn btn-dark"
+                  type="button"
+                  data-quick-car="${esc(car.name)}"
+                  data-quick-price="${esc(car.rate)}"
+                >${esc(car.isAvail ? tr("reserveBtn") : tr("waitBtn"))}</button>
+                <a
+                  class="btn btn-wa"
+                  href="https://wa.me/${waDigits}?text=${waText}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >WhatsApp</a>
+              </div>
+            </div>
+          </article>
         `;
       }).join("");
 
@@ -2604,20 +2970,23 @@
         const mediaHtml = renderVehicleMedia(vipName, vipName, "car-media");
 
         return `
-          <div class="vip-tile">
-            ${mediaHtml}
-            <div>
-              <strong>${esc(vipName)}</strong>
-              <small>✦ ${esc(descText)}</small>
-              <small style="color:#FCE49C;font-weight:700;margin-top:3px">${esc(rate)} TND ${esc(tr("day"))}</small>
+          <article class="vip-tile">
+            <div class="car-media-wrap">
+              ${mediaHtml}
+              <span class="car-cat-badge">VIP · 126 DT</span>
             </div>
-            <button
-              class="btn btn-gold"
-              type="button"
-              data-quick-car="${esc(vipName)}"
-              data-quick-price="${esc(rate)}"
-            >${esc(tr("reserveBtn"))}</button>
-          </div>
+            <div class="vip-tile-body">
+              <strong>${esc(vipName)}</strong>
+              <small>${esc(descText)}</small>
+              <span class="vip-rate-tag">${esc(rate)} TND ${esc(tr("day"))}</span>
+              <button
+                class="btn btn-gold"
+                type="button"
+                data-quick-car="${esc(vipName)}"
+                data-quick-price="${esc(rate)}"
+              >${esc(tr("reserveBtn"))}</button>
+            </div>
+          </article>
         `;
       }).join("");
 
@@ -2846,7 +3215,7 @@
       $("heroPhone").href = `tel:${phoneRaw.replace(/\s+/g, "")}`;
       $("footerPhone").textContent = phoneRaw;
 
-      ["waFloat", "heroWa", "footerWa"].forEach((id) => {
+      ["waFloat", "heroWa", "footerWa", "dockWa"].forEach((id) => {
         if ($(id)) $(id).href = waHref;
       });
     }
@@ -2880,6 +3249,16 @@
       );
       revealEls.forEach((el) => observer.observe(el));
     }
+
+    $("tierTabs").addEventListener("click", (e) => {
+      const tab = e.target.closest("[data-tier]");
+      if (!tab) return;
+      state.activeTier = tab.dataset.tier;
+      $("tierTabs").querySelectorAll(".tier-tab").forEach((b) => {
+        b.classList.toggle("is-active", b === tab);
+      });
+      renderFleetCatalogue();
+    });
 
     $("langSel").addEventListener("change", () => {
       lang = $("langSel").value;
