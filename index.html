@@ -1665,25 +1665,14 @@
           <span class="ticker-item"><i>🚗</i> Dacia Logan</span>
           <span class="ticker-item"><i>🚙</i> Kia Stonic</span>
           <span class="ticker-item"><i>🚗</i> Suzuki Swift</span>
+          <span class="ticker-item"><i>🚗</i> Fiat Panda</span>
           <span class="ticker-item"><i>🚗</i> Renault Clio 5</span>
           <span class="ticker-item"><i>🚗</i> Seat Ibiza</span>
+          <span class="ticker-item"><i>🚗</i> Volkswagen Virtus</span>
           <span class="ticker-item"><i>🚙</i> Land Rover Defender</span>
           <span class="ticker-item"><i>⚡</i> BYD</span>
           <span class="ticker-item"><i>🚗</i> Citroën C3</span>
-          <span class="ticker-item"><i>🚗</i> Hyundai i20</span>
-          <span class="ticker-item"><i>🚙</i> Kia Sportage</span>
-          <span class="ticker-item"><i>✦</i> Mercedes C200</span>
-          <span class="ticker-item"><i>✦</i> Mazda</span>
-          <span class="ticker-item"><i>🚗</i> Dacia Sandero Stepway</span>
-          <span class="ticker-item"><i>🚗</i> Dacia Logan</span>
-          <span class="ticker-item"><i>🚙</i> Kia Stonic</span>
-          <span class="ticker-item"><i>🚗</i> Suzuki Swift</span>
-          <span class="ticker-item"><i>🚗</i> Renault Clio 5</span>
-          <span class="ticker-item"><i>🚗</i> Seat Ibiza</span>
-          <span class="ticker-item"><i>🚙</i> Land Rover Defender</span>
-          <span class="ticker-item"><i>⚡</i> BYD</span>
-          <span class="ticker-item"><i>🚗</i> Citroën C3</span>
-          <span class="ticker-item"><i>🚗</i> Hyundai i20</span>
+          <span class="ticker-item"><i>🚗</i> Volkswagen Golf 8</span>
           <span class="ticker-item"><i>🚙</i> Kia Sportage</span>
           <span class="ticker-item"><i>✦</i> Mercedes C200</span>
           <span class="ticker-item"><i>✦</i> Mazda</span>
@@ -2116,23 +2105,24 @@
       "https://tadaqaqvtjcnanspcboj.supabase.co/storage/v1/object/public/vehicle-images";
     const sbImg = (fileName) => `${SUPABASE_BUCKET_BASE}/${encodeURIComponent(fileName)}`;
 
+    // Images exactes du bucket Supabase vehicle-images
     const DEFAULT_CAR_PHOTOS = {
-      "Dacia Sandero Stepway": sbImg("47670.png"),
       "Dacia Logan": sbImg("47672.png"),
-      "Kia Stonic": sbImg("47738.jpg"),
-      "Suzuki Swift": sbImg("image51.png"),
+      "Dacia Sandero Stepway": sbImg("47670.png"),
       "Renault Clio 5": sbImg("images (1).jpeg"),
-      "Seat Ibiza": sbImg("images (2).jpeg"),
-      "Land Rover Defender": sbImg("images (3).jpeg"),
-      "BYD": sbImg("images (4).jpeg"),
-      "Citroën C3 Manuelle": sbImg("C3_Max_trim-card.png"),
-      "Hyundai i20": sbImg("i20-exterior-right-front-three-quarter-13 (1).webp"),
-      "Kia Sportage": sbImg("kia-sportage-hev-gtl-my26-1920×1080.png"),
-      "Mercedes C200": sbImg("mercedes-benz-c200-01.png"),
-      "Mazda": sbImg("png-transparent-2008-mazda-cx-7-car-2007-maz-cx-7-car-thumbnail.png"),
       "Kia Picanto": sbImg("47738.jpg"),
-      "Volkswagen Virtus Manuelle": sbImg("47672.png"),
-      "Volkswagen Golf 8": sbImg("47670.png")
+      "Suzuki Swift": sbImg("image51.png"),
+      "Fiat Panda": sbImg("images (2).jpeg"),
+      "Citroën C3": sbImg("C3_Max_trim-card.png"),
+      "Kia Stonic": sbImg("47738.jpg"),
+      "Seat Ibiza": sbImg("images (2).jpeg"),
+      "Volkswagen Virtus": sbImg("47672.png"),
+      "Volkswagen Golf 8": sbImg("47670.png"),
+      "Mazda": sbImg("png-transparent-2008-mazda-cx-7-car-2007-mazda-cx-7-car-thumbnail.png"),
+      "Mercedes C200": sbImg("mercedes-benz-c200-01.png"),
+      "Land Rover Defender": sbImg("images (3).jpeg"),
+      "Kia Sportage": sbImg("kia-sportage-hev-gtl-my26-1920x1080 (1).png"),
+      "BYD": sbImg("images (4).jpeg")
     };
 
     const OFFICIAL_HOLIDAYS = {
@@ -2166,44 +2156,46 @@
       ["Aéroport Tunis-Carthage", "مطار تونس قرطاج"]
     ];
 
+    // Prix HTVA calculés : (TTC - 2 DT) / 1.19 (TVA 19%)
+    // 92 TTC -> 76 HTVA | 102 TTC -> 84 HTVA | 122 TTC -> 101 HTVA | 152 TTC -> 126 HTVA
     const CATALOG_GROUPS = [
       {
-        price: 71,
-        title: ["Économiques", "اقتصادية", "Economiche", "Economy"],
+        price: 76,
+        title: ["Économiques · 76 DT HTVA", "اقتصادية · 76 د.ت HTVA", "Economiche · 76 DT HTVA", "Economy · 76 DT HTVA"],
         cars: [
-          ["Dacia Logan", 71, true, ["Manuelle · Grand coffre · GPS", "يدوي · صندوق واسع · GPS", "Manuale · Ampio bagagliaio · GPS", "Manual · Large boot · GPS"]],
-          ["Suzuki Swift", 71, true, ["Manuelle · Faible conso · GPS", "يدوي · استهلاك منخفض · GPS", "Manuale · Bassi consumi · GPS", "Manual · Low fuel · GPS"]],
-          ["Kia Picanto", 71, true, ["Manuelle ou Auto · GPS", "يدوي أو أوتوماتيك · GPS", "Manuale o Auto · GPS", "Manual or Auto · GPS"]],
-          ["Citroën C3 Manuelle", 71, true, ["Manuelle · Conduite souple · GPS", "يدوي · قيادة سلسة · GPS", "Manuale · Guida fluida · GPS", "Manual · Smooth drive · GPS"]]
+          ["Dacia Logan", 76, true, ["Manuelle · Grand coffre · GPS", "يدوي · صندوق واسع · GPS", "Manuale · Ampio bagagliaio · GPS", "Manual · Large boot · GPS"]],
+          ["Dacia Sandero Stepway", 76, true, ["Robuste · Confort · GPS", "متينة · مريحة · GPS", "Robusta · Comfort · GPS", "Sturdy · Comfort · GPS"]],
+          ["Renault Clio 5", 76, true, ["Manuelle · Essence · GPS", "يدوي · بنزين · GPS", "Manuale · Benzina · GPS", "Manual · Petrol · GPS"]],
+          ["Kia Picanto", 76, true, ["Manuelle ou Auto · GPS", "يدوي أو أوتوماتيك · GPS", "Manuale o Auto · GPS", "Manual or Auto · GPS"]],
+          ["Suzuki Swift", 76, true, ["Manuelle · Faible conso · GPS", "يدوي · استهلاك منخفض · GPS", "Manuale · Bassi consumi · GPS", "Manual · Low fuel · GPS"]],
+          ["Fiat Panda", 76, true, ["Citadine · Agile · GPS", "عملية للمدينة · GPS", "Citycar · Agile · GPS", "City car · Agile · GPS"]],
+          ["Citroën C3", 76, true, ["Manuelle · Conduite souple · GPS", "يدوي · قيادة سلسة · GPS", "Manuale · Guida fluida · GPS", "Manual · Smooth drive · GPS"]]
         ]
       },
       {
-        price: 81,
-        title: ["Confort", "راحة", "Comfort", "Comfort"],
+        price: 84,
+        title: ["Confort · 84 DT HTVA", "راحة · 84 د.ت HTVA", "Comfort · 84 DT HTVA", "Comfort · 84 DT HTVA"],
         cars: [
-          ["Dacia Sandero Stepway", 81, true, ["Robuste · Confort · GPS", "متينة · مريحة · GPS", "Robusta · Comfort · GPS", "Sturdy · Comfort · GPS"]],
-          ["Kia Stonic", 81, true, ["Automatique · Crossover · GPS", "أوتوماتيك · كروس أوفر · GPS", "Automatica · Crossover · GPS", "Automatic · Crossover · GPS"]],
-          ["Volkswagen Virtus Manuelle", 81, true, ["Manuelle · Espace · GPS", "يدوي · رحابة · GPS", "Manuale · Spazio · GPS", "Manual · Spacious cabin · GPS"]]
+          ["Kia Stonic", 84, true, ["Automatique · Crossover · GPS", "أوتوماتيك · كروس أوفر · GPS", "Automatica · Crossover · GPS", "Automatic · Crossover · GPS"]],
+          ["Seat Ibiza", 84, true, ["Manuelle · Essence · GPS", "يدوي · بنزين · GPS", "Manuale · Benzina · GPS", "Manual · Petrol · GPS"]],
+          ["Volkswagen Virtus", 84, true, ["Berline · Espace · GPS", "سيدان · رحابة · GPS", "Berlina · Spazio · GPS", "Sedan · Spacious cabin · GPS"]]
         ]
       },
       {
-        price: 91,
-        title: ["Citadines & Berlines", "مدمجة وسيدان", "Compatti & Berline", "Compact & Sedans"],
+        price: 101,
+        title: ["Supérieures · 101 DT HTVA", "ممتازة · 101 د.ت HTVA", "Superiori · 101 DT HTVA", "Upper · 101 DT HTVA"],
         cars: [
-          ["Renault Clio 5", 91, true, ["Manuelle · Essence · GPS", "يدوي · بنزين · GPS", "Manuale · Benzina · GPS", "Manual · Petrol · GPS"]],
-          ["Seat Ibiza", 91, true, ["Manuelle · Essence · GPS", "يدوي · بنزين · GPS", "Manuale · Benzina · GPS", "Manual · Petrol · GPS"]],
-          ["Hyundai i20", 91, true, ["Manuelle · Essence · GPS", "يدوي · بنزين · GPS", "Manuale · Benzina · GPS", "Manual · Petrol · GPS"]],
-          ["Volkswagen Golf 8", 91, true, ["Boîte DSG · GPS", "ناقل DSG · GPS", "Cambio DSG · GPS", "DSG Gearbox · GPS"]]
+          ["Volkswagen Golf 8", 101, true, ["Boîte DSG · GPS", "ناقل DSG · GPS", "Cambio DSG · GPS", "DSG Gearbox · GPS"]],
+          ["Mazda", 101, true, ["Confort · Route · GPS", "راحة · طرقات · GPS", "Comfort · Strada · GPS", "Comfort · Road · GPS"]]
         ]
       }
     ];
 
     const VIP_CATALOG = [
-      ["Mazda", ["Chauffeur pro · GPS", "مع سائق محترف · GPS", "Autista pro · GPS", "Pro chauffeur · GPS"]],
-      ["Mercedes C200", ["AMG · Auto · GPS", "AMG · أوتوماتيك · GPS", "AMG · Auto · GPS", "AMG · Auto · GPS"]],
-      ["Land Rover Defender", ["7 places · Prestige · GPS", "7 مقاعد · فخامة · GPS", "7 posti · Prestige · GPS", "7 seats · Prestige · GPS"]],
-      ["BYD", ["Électrique / Hybride · GPS", "كهربائي / هجين · GPS", "Elettrica / Ibrida · GPS", "Electric / Hybrid · GPS"]],
-      ["Kia Sportage", ["SUV · Confort · GPS", "SUV · راحة · GPS", "SUV · Comfort · GPS", "SUV · High comfort · GPS"]]
+      ["Mercedes C200", 126, ["AMG · Auto · GPS", "AMG · أوتوماتيك · GPS", "AMG · Auto · GPS", "AMG · Auto · GPS"]],
+      ["Land Rover Defender", 126, ["7 places · Prestige · GPS", "7 مقاعد · فخامة · GPS", "7 posti · Prestige · GPS", "7 seats · Prestige · GPS"]],
+      ["Kia Sportage", 126, ["SUV · Confort · GPS", "SUV · راحة · GPS", "SUV · Comfort · GPS", "SUV · High comfort · GPS"]],
+      ["BYD", 126, ["Électrique / Hybride · GPS", "كهربائي / هجين · GPS", "Elettrica / Ibrida · GPS", "Electric / Hybrid · GPS"]]
     ];
 
     const T = {
@@ -2239,8 +2231,8 @@
       pick: ["Choisissez la date de début puis de fin", "اختر تاريخ البداية ثم النهاية", "Scegli data inizio e fine", "Pick start then end date"],
       min: ["Durée minimale : {n} jours.", "أدنى مدة : {n} أيام.", "Durata minima: {n} giorni.", "Minimum rental: {n} days."],
       days: ["jours", "أيام", "giorni", "days"],
-      pd: ["/ jour HT", "/ اليوم دون أداء", "/ giorno IVA escl.", "/ day excl. VAT"],
-      tot: ["≈ {n} TND HT pour {d} jours", "≈ {n} د.ت دون أداء لمدة {d} أيام", "≈ {n} TND IVA escl. per {d} giorni", "≈ {n} TND excl. VAT for {d} days"],
+      pd: ["/ jour HTVA", "/ اليوم HTVA", "/ giorno HTVA", "/ day HTVA"],
+      tot: ["≈ {n} TND HTVA pour {d} jours", "≈ {n} د.ت HTVA لمدة {d} أيام", "≈ {n} TND HTVA per {d} giorni", "≈ {n} TND HTVA for {d} days"],
       none: ["Aucun véhicule disponible sur ces dates.", "لا توجد سيارة متاحة في هذه التواريخ.", "Nessun veicolo disponibile in queste date.", "No vehicle available on these dates."],
       rq: ["Prix sur demande", "السعر عند الطلب", "Prezzo su richiesta", "Price on request"],
       bk: ["Réserver", "احجز", "Prenota", "Book"],
@@ -2249,10 +2241,10 @@
       lx: ["Indisponible", "غير متاح", "Non disponibile", "Unavailable"],
       lh: ["Jour férié officiel", "عطلة رسمية", "Festività ufficiale", "Official holiday"],
       fleetTitle: ["Notre flotte", "أسطول السيارات", "La nostra flotta", "Our fleet"],
-      fleetDesc: ["Tarifs HTVA · Min. 3 jours · Caution 1000 DT · GPS en compte.", "أسعار دون أداء · أدنى مدة 3 أيام · الضمان 1000 د.ت · GPS في الحساب.", "Tariffe IVA escl. · Min. 3 giorni · Cauzione 1000 DT · GPS in account.", "Excl. VAT · Min. 3 days · 1000 DT deposit · GPS in account."],
-      vipTitle: ["VIP & Chauffeur", "VIP وسائق خاص", "VIP & Autista", "VIP & Chauffeur"],
-      vipDesc: ["Sélection sur demande.", "مجموعة مختارة عند الطلب.", "Selezione su richiesta.", "Selection on request."],
-      day: ["/ jour HTVA", "/ اليوم دون أداء", "/ giorno IVA escl.", "/ day excl. VAT"],
+      fleetDesc: ["Tarifs HTVA (hors 2 DT et TVA 19%) · Min. 3 jours · Caution 1000 DT · GPS en compte.", "أسعار HTVA (بعد طرح 2 د.ت وTVA 19%) · أدنى مدة 3 أيام · الضمان 1000 د.ت · GPS في الحساب.", "Tariffe HTVA · Min. 3 giorni · Cauzione 1000 DT · GPS in account.", "HTVA rates · Min. 3 days · 1000 DT deposit · GPS in account."],
+      vipTitle: ["Prestige & SUV · 126 DT HTVA", "فخامة وSUV · 126 د.ت HTVA", "Prestige & SUV · 126 DT HTVA", "Prestige & SUV · 126 DT HTVA"],
+      vipDesc: ["Mercedes C200, Land Rover Defender, Kia Sportage et BYD à 126 DT / jour HTVA.", "مرسيدس C200، لاند روفر ديفندر، كيا سبورتاج وBYD بـ 126 د.ت / اليوم HTVA.", "Mercedes C200, Land Rover Defender, Kia Sportage e BYD a 126 DT / giorno HTVA.", "Mercedes C200, Land Rover Defender, Kia Sportage and BYD at 126 DT / day HTVA."],
+      day: ["/ jour HTVA", "/ اليوم HTVA", "/ giorno HTVA", "/ day HTVA"],
       onReq: ["Sur demande", "عند الطلب", "Su richiesta", "On request"],
       avTag: ["Disponible", "متوفرة", "Disponibile", "Available"],
       naTag: ["Indisponible", "غير متوفرة", "Non disponibile", "Unavailable"],
@@ -2278,7 +2270,7 @@
       polTitle: ["Conditions & Loi de Finances 2026", "الشروط وقانون المالية 2026"],
       polDesc: ["Règles essentielles applicables en Tunisie.", "القواعد الأساسية المعمول بها في تونس."],
       polFiscalT: ["Fiscalité · Loi 2026", "الجباية · قانون 2026"],
-      polFiscalP: ["2 TND/jour, TVA 19 %, timbre 1 TND et enregistrement du contrat.", "2 د.ت/يوم، TVA 19%، طابع 1 د.ت، وتسجيل العقد."],
+      polFiscalP: ["TVA 19% et 2 DT déduits pour calculer le tarif HTVA, timbre 1 TND et enregistrement du contrat.", "احتساب السعر HTVA بعد طرح 2 د.ت وTVA 19%، طابع 1 د.ت، وتسجيل العقد."],
       srcFinance2026: ["Loi de Finances 2026", "قانون المالية 2026"],
       polInsBrandT: ["Assurance & sociétés", "التأمين والشركات"],
       polInsBrandP: ["Pas de tous risques, vol ou bris de glace. Même société que Cargo Rent A Car et Genial Rent A Car.", "لا يوجد كل الأخطار ولا سرقة وكسر البلور. نفس الشركة مع Cargo Rent A Car وGenial Rent A Car."],
@@ -2315,7 +2307,7 @@
       metaSiegeVal: ["Le Bardo · Ezzouhour · Aéroport", "باردو · حي الزهور · المطار"],
       refreshSerie: ["Actualiser", "تحديث"],
       iaFab: ["Assistant IA", "مساعد IA"],
-      iaGreeting: ["Bonjour ! Posez-moi une question sur les tarifs, la caution, le GPS ou les paiements.", "أهلاً بك! اسألني على الأسوام، الضمان 1000 د.ت، الـ GPS أو الخلاص."],
+      iaGreeting: ["Bonjour ! Posez-moi une question sur les tarifs HTVA, la caution, le GPS ou les paiements.", "أهلاً بك! اسألني على الأسوام HTVA، الضمان 1000 د.ت، الـ GPS أو الخلاص."],
       iaPlaceholder: ["Écrivez votre question...", "اكتب سؤالك هنا..."],
       iaChip1: ["Caution & durée", "الضمان والمدة"],
       iaChip2: ["GPS & suivi", "GPS والمتابعة"],
@@ -2336,7 +2328,7 @@
       payLink: ["Ouvrir Mon compte", "افتح حسابي"],
       openWa: ["Envoyer sur WhatsApp", "إرسال عبر واتساب"],
       close: ["Fermer", "إغلاق"],
-      estBox: ["Estimation : {d} jours × {p} TND = {tot} TND HT", "تقدير: {d} أيام × {p} د.ت = {tot} د.ت دون أداء"]
+      estBox: ["Estimation : {d} jours × {p} TND HTVA = {tot} TND HTVA", "تقدير: {d} أيام × {p} د.ت HTVA = {tot} د.ت HTVA"]
     };
 
     let lang = "fr";
@@ -2384,7 +2376,7 @@
     }
 
     function getVehicleImageSrc(carName) {
-      return state.imagesByName[carName] || DEFAULT_CAR_PHOTOS[carName] || "";
+      return state.imagesByName[carName] || DEFAULT_CAR_PHOTOS[carName] || sbImg("47670.png");
     }
 
     function renderVehicleMedia(carName, altText, imgClass = "car-media") {
@@ -2507,12 +2499,11 @@
       const filterModel = $("modelFilter").value;
       const allCatalog = [
         ...CATALOG_GROUPS.flatMap((g) => g.cars.map((c) => ({ name: c[0], price: c[1], avail: c[2] }))),
-        ...VIP_CATALOG.map((v) => ({ name: v[0], price: null, avail: true }))
+        ...VIP_CATALOG.map((v) => ({ name: v[0], price: v[1], avail: true }))
       ];
 
       const matched = allCatalog.filter((c) => c.avail && (!filterModel || c.name === filterModel));
       const days = diffDays(state.range.s, state.range.e);
-      const waClean = (state.settings.whatsapp || WA_DEFAULT).replace(/\D/g, "");
 
       $("resultsSection").hidden = false;
 
@@ -2528,29 +2519,6 @@
       }
 
       const cardsHtml = matched.map((item) => {
-        const priceActionHtml = item.price != null
-          ? `
-            <div>
-              <span class="tn-plate"><b>${esc(item.price)}</b><i>تونس</i><em>TND</em></span>
-              <span class="small-muted">${esc(tr("pd"))}</span>
-            </div>
-            <p class="small-muted">${esc(
-              tr("tot").replace("{n}", (item.price * days).toFixed(0)).replace("{d}", days)
-            )}</p>
-            <button class="btn btn-red" type="button" data-res-name="${esc(item.name)}" data-res-price="${esc(item.price)}">${esc(tr("bk"))}</button>
-          `
-          : `
-            <p class="small-muted">${esc(tr("rq"))}</p>
-            <a
-              class="btn btn-wa"
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://wa.me/${esc(waClean)}?text=${encodeURIComponent(
-                `${item.name} ${state.range.s} -> ${state.range.e}`
-              )}"
-            >${esc(tr("wa"))}</a>
-          `;
-
         return `
           <article class="car-card">
             ${renderVehicleMedia(item.name, item.name, "car-media")}
@@ -2559,7 +2527,14 @@
                 <h3>${esc(item.name)}</h3>
                 <span class="avail-pill">GPS · ${esc(tr("avTag"))}</span>
               </div>
-              ${priceActionHtml}
+              <div>
+                <span class="tn-plate"><b>${esc(item.price)}</b><i>تونس</i><em>HTVA</em></span>
+                <span class="small-muted">${esc(tr("pd"))}</span>
+              </div>
+              <p class="small-muted">${esc(
+                tr("tot").replace("{n}", (item.price * days).toFixed(0)).replace("{d}", days)
+              )}</p>
+              <button class="btn btn-red" type="button" data-res-name="${esc(item.name)}" data-res-price="${esc(item.price)}">${esc(tr("bk"))}</button>
             </div>
           </article>
         `;
@@ -2624,7 +2599,7 @@
         `;
       }).join("");
 
-      $("vipFleet").innerHTML = VIP_CATALOG.map(([vipName, descArr]) => {
+      $("vipFleet").innerHTML = VIP_CATALOG.map(([vipName, rate, descArr]) => {
         const descText = descArr[idx] || descArr[0];
         const mediaHtml = renderVehicleMedia(vipName, vipName, "car-media");
 
@@ -2634,12 +2609,13 @@
             <div>
               <strong>${esc(vipName)}</strong>
               <small>✦ ${esc(descText)}</small>
+              <small style="color:#FCE49C;font-weight:700;margin-top:3px">${esc(rate)} TND ${esc(tr("day"))}</small>
             </div>
             <button
               class="btn btn-gold"
               type="button"
-              data-quick-car="${esc(`${vipName} (VIP)`)}"
-              data-quick-price="0"
+              data-quick-car="${esc(vipName)}"
+              data-quick-price="${esc(rate)}"
             >${esc(tr("reserveBtn"))}</button>
           </div>
         `;
@@ -2796,8 +2772,8 @@
           : "Le suivi et le règlement s'effectuent via votre espace compte et les canaux confirmés par l'agence.";
       }
       return lang === "ar"
-        ? "الأسعار تبدأ من 71 د.ت/اليوم HTVA (أدنى مدة 3 أيام، الضمان 1000 د.ت). الهاتف: +216 21 289 073."
-        : "Tarifs dès 71 TND/jour HTVA (min. 3 jours, caution 1000 DT). Tél : +216 21 289 073.";
+        ? "الأسعار تبدأ من 76 د.ت/اليوم HTVA (أدنى مدة 3 أيام، الضمان 1000 د.ت). الهاتف: +216 21 289 073."
+        : "Tarifs dès 76 TND/jour HTVA (min. 3 jours, caution 1000 DT). Tél : +216 21 289 073.";
     }
 
     function renderIaUI() {
