@@ -102,7 +102,6 @@ input,select{
 input:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(201,162,39,.22);outline:none}
 input[type=file]{padding:9px 10px;background:#fff;font-size:13.5px}
 
-/* ملاحظة هادئة باللون الأحمر للعطل */
 .holiday-soft-note{
   margin-top:12px;padding:10px 12px;border-radius:10px;
   border:1px solid rgba(214,40,40,.45);background:rgba(214,40,40,.06);
@@ -378,7 +377,6 @@ button:disabled{opacity:.55;cursor:not-allowed}
   <section id="app" hidden>
     <div class="page-stack">
 
-      <!-- 1. بطاقة طلب حجز سيارة -->
       <div class="card" id="bookingBuilderCard">
         <div class="card-head">
           <div>
@@ -451,7 +449,6 @@ button:disabled{opacity:.55;cursor:not-allowed}
         </div>
       </div>
 
-      <!-- 2. بطاقة حجوزاتي ووصل الحجز -->
       <div class="card" id="secBookings">
         <div class="card-head">
           <div>
@@ -467,7 +464,6 @@ button:disabled{opacity:.55;cursor:not-allowed}
         <div id="bkList"></div>
       </div>
 
-      <!-- 3. بطاقة ملف الحريف والوثائق -->
       <div class="card" id="secProfile">
         <div class="card-head">
           <div style="display:flex;align-items:center;gap:10px">
@@ -489,7 +485,6 @@ button:disabled{opacity:.55;cursor:not-allowed}
         <div id="steps"></div>
       </div>
 
-      <!-- 4. بطاقة الموقع الجغرافي وشروط الكراء -->
       <div class="card" id="secLegal">
         <div class="card-head">
           <div>
@@ -559,6 +554,8 @@ const ADMIN_WA = "21622192727";
 const SESSION_KEY = "amine_sql_session_token";
 const ADMIN_INVOICE_QUEUE_KEY = "amine_admin_mini_invoices";
 const ADMIN_LOG_KEY = "amine_admin_reservation_notifications";
+const ADMIN_STATUS_SYNC_KEY = "amine_booking_status_sync_v1";
+const ADMIN_BANKS_KEY = "amine_admin_bank_accounts_v1";
 const RAW_REF = new URLSearchParams(location.search).get("b") || "";
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
@@ -854,6 +851,85 @@ let BANKS = [];
 let SET = {};
 let QP = null, QPPH = "", QP_ID = "";
 let toastT = null, timerInterval = null, pollInterval = null;
+const adminBc = ("BroadcastChannel" in window) ? new BroadcastChannel("amine_rental_sync") : null;
+
+function readStorageJSON(key, fallback){
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (_) {
+    return fallback;
+  }
+}
+
+function getAdminStatusOverride(bookingId){
+  const syncMap = readStorageJSON(ADMIN_STATUS_SYNC_KEY, {});
+  const ref = shortRef(bookingId);
+  return syncMap[ref] || syncMap[String(bookingId)] || null;
+}
+
+function applyAdminLocalBridge(){
+  const localBanks = readStorageJSON(ADMIN_BANKS_KEY, []);
+  if (Array.isArray(localBanks) && localBanks.length && !BANKS.length) {
+    BANKS = localBanks;
+  }
+
+  const queueItems = readStorageJSON(ADMIN_INVOICE_QUEUE_KEY, []);
+  const byRef = new Map();
+
+  for (const b of BOOKINGS) {
+    const ref = shortRef(b.id);
+    const ov = getAdminStatusOverride(b.id);
+    byRef.set(ref, {
+      ...b,
+      status: ov?.status || b.status,
+      updated_at: ov?.updated_at || b.updated_at
+    });
+  }
+
+  for (const item of queueItems) {
+    const ref = shortRef(item.booking_ref || item.booking_id || item.invoice_ref);
+    if (!ref) continue;
+    const ov = getAdminStatusOverride(item.booking_id || ref);
+    const nextStatus = ov?.status || item.status || "pending";
+    const total = Number(item.total_ttc || 0);
+    const deposit = Number(item.deposit_20 ?? total * 0.2);
+
+    if (byRef.has(ref)) {
+      const existing = byRef.get(ref);
+      byRef.set(ref, {
+        ...existing,
+        status: nextStatus,
+        updated_at: ov?.updated_at || item.updated_at || existing.updated_at
+      });
+    } else if (PROFILE) {
+      byRef.set(ref, {
+        id: item.booking_id || ref,
+        status: nextStatus,
+        created_at: item.issued_at || new Date().toISOString(),
+        start_at: item.start_at || null,
+        end_at: item.end_at || null,
+        pickup_text: item.pickup_location || "—",
+        dropoff_text: item.dropoff_location || item.pickup_location || "—",
+        guest_name: item.client_name || PROFILE.full_name || PROFILE.username || "Client",
+        guest_phone: item.client_phone || PROFILE.phone || "",
+        vehicles: { name: item.vehicle || "Véhicule" },
+        quote: { days: item.days || 1, subtotal_htva: total, total_ttc: total, deposit },
+        payments: []
+      });
+    }
+  }
+
+  let statusChanged = false;
+  const merged = [...byRef.values()].map(b => {
+    const old = BOOKINGS.find(x => shortRef(x.id) === shortRef(b.id));
+    if (old && old.status !== b.status) statusChanged = true;
+    return b;
+  });
+
+  BOOKINGS = merged.sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
+  return statusChanged;
+}
 
 function todayIsoDate(){
   const now = new Date();
@@ -1239,6 +1315,9 @@ const AdminInvoiceAuthority = {
         total_ttc: inv.total_ttc
       }, ...notifLog].slice(0, 100)));
       window.dispatchEvent(new CustomEvent("amine:admin_mini_invoice", { detail: inv }));
+      if (adminBc) {
+        try { adminBc.postMessage({ type: "NEW_CLIENT_BOOKING", payload: inv }); } catch (_) {}
+      }
     } catch (_) {}
     return inv;
   }
@@ -1328,6 +1407,7 @@ $("submitBookingBtn").onclick = async () => {
 
     BOOKINGS = [newBookingObj, ...BOOKINGS];
     await AdminInvoiceAuthority.dispatchMiniInvoice(newBookingObj);
+    applyAdminLocalBridge();
     $("sentConfirmationBox").hidden = false;
     $("sentTimerClock").textContent = formatMMSS(computeRemaining60Min(newBookingObj.created_at));
     renderBookings();
@@ -1346,12 +1426,16 @@ $("qpBtn").onclick = async () => {
   const { data, error } = await sb.rpc("get_payment_info", { p_booking: refIn, p_phone: ph });
   $("qpBtn").disabled = false;
   if (error || !data || !data.ok) { $("qpErr").textContent = tr("errInvalidLogin"); return; }
-  QP = data; QPPH = ph; QP_ID = data.booking_id || refIn;
+  const ov = getAdminStatusOverride(data.booking_id || refIn);
+  QP = { ...data, status: ov?.status || data.status };
+  QPPH = ph; QP_ID = data.booking_id || refIn;
   $("qpGate").hidden = true; $("qpRes").hidden = false; renderQp();
 };
 
 function renderQp(){
-  const isAccepted = QP.status === "confirmed";
+  const ov = getAdminStatusOverride(QP_ID);
+  const currentStatus = ov?.status || QP.status;
+  const isAccepted = currentStatus === "confirmed";
   $("qpStatusBox").innerHTML = isAccepted
     ? `<div class="ok">${esc(tr("bonConfirmed"))}</div>`
     : `<div class="warn">${esc(tr("bonPending"))}</div>`;
@@ -1363,7 +1447,8 @@ function renderQp(){
   ];
   $("qpTable").innerHTML = rows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("");
   if (isAccepted) {
-    $("qpBanks").innerHTML = renderPaymentMethods(Array.isArray(QP.accounts) ? QP.accounts : []);
+    const bankList = (Array.isArray(QP.accounts) && QP.accounts.length) ? QP.accounts : readStorageJSON(ADMIN_BANKS_KEY, []);
+    $("qpBanks").innerHTML = renderPaymentMethods(bankList);
     bindCopyButtons($("qpBanks"));
   }
 }
@@ -1398,8 +1483,9 @@ async function loadPortal(){
   if (error || !data || !data.ok) { setToken(""); $("authSec").hidden = false; $("app").hidden = true; return; }
   PROFILE = data.profile || {};
   BOOKINGS = Array.isArray(data.bookings) ? data.bookings : [];
-  BANKS = Array.isArray(data.banks) ? data.banks : [];
+  BANKS = Array.isArray(data.banks) && data.banks.length ? data.banks : readStorageJSON(ADMIN_BANKS_KEY, []);
   SET = data.settings || {};
+  applyAdminLocalBridge();
   $("authSec").hidden = true; $("app").hidden = false; $("outBtn").hidden = false;
   await loadAvailableCarsAndHolidays();
   initDefaultDateAndTime();
@@ -1410,19 +1496,24 @@ async function loadPortal(){
   clearInterval(pollInterval);
   pollInterval = setInterval(async () => {
     if (!TOKEN || document.hidden) return;
+    if (applyAdminLocalBridge()) {
+      renderBookings();
+      toast("تم تحديث حالة الحجز من الإدارة ✓");
+    }
     try {
       const { data: fresh } = await sb.rpc("get_client_portal", { p_token: TOKEN });
       if (fresh && fresh.ok && Array.isArray(fresh.bookings) && fresh.bookings.length) {
-        const prev = BOOKINGS.map(x => `${x.id}:${x.status}`).join("|");
+        const prev = BOOKINGS.map(x => `${shortRef(x.id)}:${x.status}`).join("|");
         BOOKINGS = fresh.bookings;
-        BANKS = Array.isArray(fresh.banks) ? fresh.banks : BANKS;
-        if (prev !== BOOKINGS.map(x => `${x.id}:${x.status}`).join("|")) {
+        if (Array.isArray(fresh.banks) && fresh.banks.length) BANKS = fresh.banks;
+        applyAdminLocalBridge();
+        if (prev !== BOOKINGS.map(x => `${shortRef(x.id)}:${x.status}`).join("|")) {
           renderBookings();
           toast("تم تحديث حالة الحجز من الإدارة");
         }
       }
     } catch (_) {}
-  }, 15000);
+  }, 5000);
 }
 
 const STEPS = [
@@ -1511,6 +1602,7 @@ document.querySelectorAll(".pills [data-f]").forEach(b => {
 const isHist = b => ["completed","cancelled","expired"].includes(b.status) || (b.end_at && new Date(b.end_at) < Date.now() && b.status !== "pending");
 
 function renderBookings(){
+  applyAdminLocalBridge();
   const list = BOOKINGS.filter(b => FILTER === "all" || (FILTER === "history") === isHist(b));
   if (!list.length) { $("bkList").innerHTML = `<p class="sub" style="padding:12px 0">—</p>`; return; }
 
@@ -1682,6 +1774,26 @@ function openBonModal(b){
 $("bonX").onclick = () => { $("bon").hidden = true; };
 $("bon").onclick = e => { if (e.target === $("bon")) $("bon").hidden = true; };
 $("bonPrint").onclick = () => window.print();
+
+const onAdminSyncSignal = () => {
+  if (applyAdminLocalBridge()) {
+    if (PROFILE) renderBookings();
+    if (QP) renderQp();
+    toast("تم تحديث حالة الحجز من الإدارة ✓");
+  }
+};
+
+window.addEventListener("storage", e => {
+  if ([ADMIN_STATUS_SYNC_KEY, ADMIN_INVOICE_QUEUE_KEY, ADMIN_BANKS_KEY].includes(e.key)) {
+    onAdminSyncSignal();
+  }
+});
+window.addEventListener("amine:booking_status_updated", onAdminSyncSignal);
+if (adminBc) {
+  adminBc.onmessage = ev => {
+    if (ev?.data?.type === "BOOKING_STATUS_UPDATED") onAdminSyncSignal();
+  };
+}
 
 renderTicker();
 renderBrandsStrip();
