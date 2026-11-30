@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src https://*.supabase.co; object-src 'none'; base-uri 'self'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Amine Rent A Car | Location de voitures en Tunisie</title>
   <meta
     name="description"
@@ -24,6 +26,8 @@
       "@type": "AutoRental",
       "name": "Amine Rent A Car",
       "telephone": "+21621289073",
+      "priceRange": "76-126 TND HTVA/jour",
+      "address": {"@type": "PostalAddress", "addressLocality": "Tunis", "addressCountry": "TN"},
       "areaServed": [
         "Le Bardo",
         "Cité Ezzouhour",
@@ -1871,6 +1875,22 @@
         line-height: 1;
       }
     }
+
+    /* ===== V3 : calendrier compact, vacances scolaires, logos marques, note VD ===== */
+    .range-box { max-width: 580px; margin-inline: auto; padding: 12px 14px; }
+    .range-label { font-size: 18px; }
+    .months-grid { gap: 16px; }
+    .month-card h3 { font-size: 16px; margin-bottom: 5px; }
+    .days-grid { gap: 3px; }
+    .days-grid b { font-size: 10.5px; padding-bottom: 2px; }
+    .day-btn { aspect-ratio: 1.15; font-size: 11.5px; border-radius: 5px; }
+    .month-nav button { width: 28px; height: 28px; font-size: 16px; }
+    .day-btn.is-school:not(.is-selected):not(.is-between):not(.is-past) { background: #fbe6b0; color: #6b4a00; }
+    .brand-logo { position: absolute; bottom: 8px; inset-inline-start: 8px; height: 28px; width: auto; max-width: 64px; object-fit: contain; background: #fff; border-radius: 8px; padding: 3px 7px; box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+    .ticker-logo { height: 18px; width: auto; max-width: 40px; object-fit: contain; background: #fff; border-radius: 4px; padding: 1px 3px; }
+    .vd-note { margin-top: 16px; background: var(--surface); border: 1px solid var(--hairline); border-inline-start: 4px solid var(--gold); border-radius: var(--r-sm); padding: 12px 15px; font-size: 13.5px; font-weight: 600; }
+    .vd-link { display: block; text-align: center; margin-top: 8px; font-size: 12.5px; font-weight: 700; color: var(--emerald); text-decoration: underline; text-underline-offset: 3px; }
+    .formula-box { margin-top: 10px; background: var(--surface); border: 1px dashed var(--hairline-strong); border-radius: var(--r-xs); padding: 8px 10px; font-size: 12.5px; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -1905,8 +1925,8 @@
       <span class="dock-badge">AUTO</span>
       <span data-i="nFleet"></span>
     </a>
-    <a href="#serie-auto">
-      <span class="dock-badge">TU</span>
+    <a href="#etapes">
+      <span class="dock-badge">1-4</span>
       <span data-i="nSerie"></span>
     </a>
     <a href="compte.html">
@@ -1940,7 +1960,7 @@
 
       <nav class="nav-links" aria-label="Navigation principale">
         <a href="#flotte" data-i="nFleet"></a>
-        <a href="#serie-auto" data-i="nSerie"></a>
+        <a href="#etapes" data-i="nSerie"></a>
         <a href="#politique" data-i="nPolicy"></a>
         <a href="#localisation" data-i="nMap"></a>
         <a href="compte.html" data-i="nAccount"></a>
@@ -1973,21 +1993,7 @@
     <div class="wrap top-ticker-inner">
       <span class="ticker-tag" data-i="tickerBadge"></span>
       <div class="ticker-viewport">
-        <div class="ticker-track">
-          <span class="ticker-item"><i></i> Dacia Sandero Stepway</span>
-          <span class="ticker-item"><i></i> Dacia Logan</span>
-          <span class="ticker-item"><i></i> Kia Stonic</span>
-          <span class="ticker-item"><i></i> Suzuki Swift</span>
-          <span class="ticker-item"><i></i> Fiat Panda</span>
-          <span class="ticker-item"><i></i> Renault Clio 5</span>
-          <span class="ticker-item"><i></i> Seat Ibiza</span>
-          <span class="ticker-item"><i></i> Volkswagen Virtus</span>
-          <span class="ticker-item"><i></i> Land Rover Defender</span>
-          <span class="ticker-item"><i></i> BYD</span>
-          <span class="ticker-item"><i></i> Citroën C3</span>
-          <span class="ticker-item"><i></i> Volkswagen Golf 8</span>
-          <span class="ticker-item"><i></i> Kia Sportage</span>
-          <span class="ticker-item"><i></i> Mercedes C200</span>
+        <div class="ticker-track" id="tickerTrack">
         </div>
       </div>
     </div>
@@ -2004,7 +2010,7 @@
             <p class="hero-lead" data-i="lede"></p>
             <div class="hero-cta-row">
               <a class="btn btn-red" href="#flotte" data-i="seeCars"></a>
-              <a class="btn btn-gold" href="#serie-auto" data-i="seeSerie"></a>
+              <a class="btn btn-gold" href="#politique" data-i="seeSerie"></a>
               <a class="btn btn-wa" id="heroWa" href="https://wa.me/21621289073" target="_blank" rel="noopener noreferrer">WhatsApp</a>
             </div>
           </div>
@@ -2050,6 +2056,7 @@
             <span style="--c: #ccead9"><i aria-hidden="true"></i><em data-i="lf" style="font-style: normal"></em></span>
             <span style="--c: #f8d7da"><i aria-hidden="true"></i><em data-i="lx" style="font-style: normal"></em></span>
             <span style="--c: #c81e1e"><i aria-hidden="true"></i><em data-i="lh" style="font-style: normal"></em></span>
+            <span style="--c: #fbe6b0"><i aria-hidden="true"></i><em data-i="lSchool" style="font-style: normal"></em></span>
           </div>
         </div>
 
@@ -2078,7 +2085,8 @@
           <span class="fleet-count-pill" id="fleetCountPill"></span>
         </div>
 
-        <div class="fleet-cards-grid" id="normalFleet"></div>
+        <p class="vd-note" data-i="vdNote"></p>
+        <div class="fleet-cards-grid" id="normalFleet" style="margin-top:16px"></div>
 
         <div class="vip-panel reveal" id="vip">
           <div class="vip-head">
@@ -2090,78 +2098,8 @@
       </div>
     </section>
 
-    <section class="section section-alt reveal" id="serie-auto">
+    <section class="section section-alt reveal" id="etapes">
       <div class="wrap">
-        <div class="sec-head">
-          <h2><span class="sec-tag-mark" aria-hidden="true">LIVE</span><span data-i="serieSecTitle"></span></h2>
-          <p data-i="serieSecDesc"></p>
-        </div>
-
-        <div class="serie-modern-card">
-          <div class="serie-modern-top">
-            <div>
-              <h3><span class="sec-tag-mark" aria-hidden="true">TN</span><span data-i="finSerieTitle"></span></h3>
-              <p data-i="finSerieDesc"></p>
-            </div>
-
-            <div class="matricule-widget">
-              <div class="matricule-plate-ui" aria-label="Plaque série Tunisie">
-                <span class="mat-num" id="matNum">250</span>
-                <span class="mat-zone" id="matZone">تونس</span>
-                <span class="mat-tu">TU</span>
-              </div>
-              <div class="mat-meter" aria-hidden="true">
-                <div class="mat-meter-fill" id="matMeterFill"></div>
-              </div>
-              <div class="mat-meta-row">
-                <span id="matMeta">auto · 2026</span>
-                <button
-                  type="button"
-                  class="btn btn-gold"
-                  style="padding:4px 10px;font-size:11.5px;border-radius:6px"
-                  id="refreshSerieBtn"
-                  data-i="refreshSerie"
-                ></button>
-              </div>
-            </div>
-          </div>
-
-          <div class="live-prod-grid">
-            <div class="prod-card accent-gold">
-              <div class="prod-brand">
-                <span data-i="prodGlobalLbl"></span>
-                <span style="color:#4ade80">● LIVE</span>
-              </div>
-              <div class="prod-num" id="liveGlobalCars">68,420,000</div>
-              <div class="prod-sub" data-i="prodGlobalSub"></div>
-            </div>
-            <div class="prod-card">
-              <div class="prod-brand">
-                <span>TOYOTA</span>
-                <span style="color:#4ade80">● LIVE</span>
-              </div>
-              <div class="prod-num" id="liveToyota">10,450,000</div>
-              <div class="prod-sub" data-i="prodBrandSub"></div>
-            </div>
-            <div class="prod-card">
-              <div class="prod-brand">
-                <span>VOLKSWAGEN</span>
-                <span style="color:#4ade80">● LIVE</span>
-              </div>
-              <div class="prod-num" id="liveVw">5,120,000</div>
-              <div class="prod-sub" data-i="prodBrandSub"></div>
-            </div>
-            <div class="prod-card">
-              <div class="prod-brand">
-                <span>HYUNDAI</span>
-                <span style="color:#4ade80">● LIVE</span>
-              </div>
-              <div class="prod-num" id="liveHyundai">7,280,000</div>
-              <div class="prod-sub" data-i="prodBrandSub"></div>
-            </div>
-          </div>
-        </div>
-
         <div class="flow-schema-card">
           <h3><span class="sec-tag-mark" aria-hidden="true">4 STEPS</span><span data-i="flowTitle"></span></h3>
           <p data-i="flowDesc"></p>
@@ -2651,6 +2589,74 @@
       estBox: ["Estimation : {d} jours × {p} TND HTVA = {tot} TND HTVA", "تقدير: {d} أيام × {p} د.ت HTVA = {tot} د.ت HTVA"]
     };
 
+
+    /* ===== V3 : Supabase (envoi direct vers admin), logos marques, textes ===== */
+    const SB_URL = "https://tadaqaqvtjcnanspcboj.supabase.co";
+    const SB_KEY = "sb_publishable_fA2Est6rYrP6Sx1xfyhdOA_IA5TQ6MO";
+    const SCHOOL_BREAKS = [["2026-12-14", "2026-12-27"]]; /* seule période confirmée : à compléter */
+    const BRAND_FILES = { dacia: "dacia", kia: "kia", suzuki: "suzuki", fiat: "fiat", renault: "renault", seat: "seat", volkswagen: "volkswagen", "land rover": "landrover", byd: "byd", citroen: "citroen", mercedes: "mercedes" };
+    const brandKey = (name) => {
+      const n = String(name || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      return Object.keys(BRAND_FILES).find((k) => n.startsWith(k)) || "";
+    };
+    const brandLogoUrl = (name) => {
+      const k = brandKey(name);
+      return k ? sbImg(`logo-${BRAND_FILES[k]}.png`) : "";
+    };
+    const brandLogoHtml = (name) => {
+      const u = brandLogoUrl(name);
+      return u ? `<img class="brand-logo" loading="lazy" src="${esc(u)}" alt="" onerror="this.remove()" />` : "";
+    };
+    function buildTicker() {
+      const names = [...CATALOG_GROUPS.flatMap((g) => g.cars.map((c) => c[0])), ...VIP_CATALOG.map((v) => v[0])];
+      const one = names.map((n) => {
+        const u = brandLogoUrl(n);
+        const logo = u ? `<img class="ticker-logo" src="${esc(u)}" alt="" onerror="this.remove()" />` : "<i></i>";
+        return `<span class="ticker-item">${logo} ${esc(n)}</span>`;
+      }).join("");
+      $("tickerTrack").innerHTML = one + one;
+    }
+    async function sendBookingToAdmin(d) {
+      const htva = d.price * d.days;
+      const ttc = +(htva * 1.19 + 2 * d.days + 1).toFixed(3);
+      const body = {
+        guest_name: d.name, guest_phone: d.phone, pickup_text: d.loc, status: "pending",
+        start_at: new Date(d.start + "T10:00:00+01:00").toISOString(),
+        end_at: new Date(d.end + "T10:00:00+01:00").toISOString(),
+        quote: { vehicle_name: d.car, days: d.days, daily_htva: d.price, subtotal_htva: htva, total_ttc: ttc, deposit: +(ttc * 0.2).toFixed(3) }
+      };
+      try {
+        const ctl = new AbortController();
+        const to = setTimeout(() => ctl.abort(), 9000);
+        const r = await fetch(`${SB_URL}/rest/v1/bookings`, {
+          method: "POST", signal: ctl.signal,
+          headers: { "Content-Type": "application/json", apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, Prefer: "return=minimal" },
+          body: JSON.stringify(body)
+        });
+        clearTimeout(to);
+        return r.ok;
+      } catch (e) { return false; }
+    }
+    Object.assign(T, {
+      nSerie: ["Étapes", "المراحل", "Passaggi", "Steps"],
+      seeSerie: ["Conditions", "الشروط", "Condizioni", "Conditions"],
+      lSchool: ["Vacances scolaires", "عطلة مدرسية", "Vacanze scolastiche", "School break"],
+      vdNote: ["Vous voulez voir la vraie voiture, à l'intérieur et à l'extérieur ? Écrivez-nous sur WhatsApp : nous vous envoyons une vidéo (VD) du véhicule.", "تحب تشوف السيارة الحقيقية من الداخل والخارج؟ اكتبلنا على واتساب ونبعثولك فيديو (VD) للسيارة.", "Vuoi vedere l'auto vera, dentro e fuori? Scrivici su WhatsApp e ti inviamo un video (VD).", "Want to see the real car, inside and out? Message us on WhatsApp and we will send you a video (VD)."],
+      vdBtn: ["Voir photos & vidéo réelles", "شوف صور وفيديو حقيقي", "Foto e video reali", "See real photos & video"],
+      okSent: ["Votre demande est arrivée à l'agence. Confirmez aussi sur WhatsApp pour aller plus vite.", "طلبك وصل للوكالة. أكّد على واتساب باش يكون أسرع.", "La richiesta è arrivata in agenzia. Conferma anche su WhatsApp.", "Your request reached the agency. Confirm on WhatsApp to be faster."],
+      okFb: ["Demande préparée : envoyez-la sur WhatsApp pour la confirmer.", "الطلب جاهز: ابعثو على واتساب باش يتأكد.", "Richiesta pronta: inviala su WhatsApp per confermare.", "Request ready: send it on WhatsApp to confirm."],
+      polTitle: ["Conditions de location & loi de finances 2026", "شروط الكراء وقانون المالية 2026", "Condizioni di noleggio e legge di bilancio 2026", "Rental conditions & 2026 finance law"],
+      polDesc: ["Ce qu'il faut savoir avant de réserver, expliqué simplement.", "كل ما تحتاج تعرفو قبل الحجز، بكل وضوح.", "Cosa sapere prima di prenotare, in modo semplice.", "What to know before booking, explained simply."],
+      polFiscalT: ["Prix HTVA puis TTC", "السعر HTVA ثم TTC", "Prezzo HTVA poi TTC", "HTVA price, then TTC"],
+      polFiscalP: ["Le site affiche le prix HTVA par jour. Dans votre espace compte, le total devient TTC : prix HTVA × jours, plus TVA 19 %, plus 2 DT par jour, plus 1 DT de timbre fiscal. Exemple : 3 jours à 76 DT = 228 + 43,32 + 6 + 1 = 278,32 DT TTC.", "الموقع يعرض السعر HTVA لليوم. في فضاء حسابك المبلغ يتحول إلى TTC: السعر HTVA × الأيام + TVA 19% + 2 د.ت في اليوم + 1 د.ت طابع جبائي. مثال: 3 أيام بـ 76 د.ت = 228 + 43,32 + 6 + 1 = 278,32 د.ت TTC.", "Il sito mostra il prezzo HTVA al giorno. Nel tuo account il totale diventa TTC: HTVA × giorni + IVA 19% + 2 DT al giorno + 1 DT di bollo. Esempio: 3 giorni a 76 DT = 278,32 DT TTC.", "The site shows the daily HTVA price. In your account the total becomes TTC: HTVA × days + 19% VAT + 2 DT per day + 1 DT stamp duty. Example: 3 days at 76 DT = 278.32 DT TTC."],
+      polInsBrandT: ["Assurance", "التأمين", "Assicurazione", "Insurance"],
+      polInsBrandP: ["Assurance de base uniquement. Pas de tous risques, ni de couverture vol ou bris de glace : les dommages restent à la charge du client. Même société que Cargo Rent A Car et Genial Rent A Car.", "تأمين أساسي فقط. لا يوجد كل الأخطار ولا سرقة ولا كسر البلور: الأضرار على مسؤولية الحريف. نفس الشركة مع Cargo Rent A Car وGenial Rent A Car.", "Solo assicurazione base. Niente kasko, furto o cristalli: i danni sono a carico del cliente. Stessa società di Cargo Rent A Car e Genial Rent A Car.", "Basic insurance only. No comprehensive, theft or glass cover: damage is the renter's responsibility. Same company as Cargo Rent A Car and Genial Rent A Car."],
+      polCautionP: ["Caution de 1000 DT à la remise du véhicule. Location minimale de 3 jours.", "ضمان 1000 د.ت عند تسليم السيارة. أدنى مدة كراء 3 أيام.", "Cauzione di 1000 DT alla consegna. Noleggio minimo di 3 giorni.", "Deposit of 1000 DT at pickup. Minimum rental of 3 days."],
+      polKmDelayP: ["Kilométrage limité. Tout retard de plus d'une heure est facturé.", "الكيلومتراج محدود. كل تأخير يفوق ساعة يتم خلاصه.", "Chilometraggio limitato. Ogni ritardo oltre un'ora è addebitato.", "Mileage is limited. Any delay over one hour is charged."],
+      polAgeVideoP: ["Tunisiens : permis de plus de 2 ans et âge de plus de 23 ans. Non-Tunisiens : 18 ans minimum. Une vidéo VD de l'état du véhicule est envoyée sur WhatsApp à la remise et au retour.", "للتونسي: رخصة أكثر من سنتين وعمر أكثر من 23 سنة. لغير التونسي: 18 سنة على الأقل. فيديو VD لحالة السيارة يتبعث على واتساب عند التسليم والإرجاع.", "Tunisini: patente da oltre 2 anni ed età oltre 23. Non tunisini: minimo 18. Un video VD dello stato dell'auto è inviato su WhatsApp alla consegna e al rientro.", "Tunisians: licence over 2 years and age over 23. Non-Tunisians: 18 minimum. A VD video of the car's condition is sent on WhatsApp at pickup and return."],
+      polGpsTrackP: ["Le suivi GPS est accessible dans votre compte pendant toute la location.", "متابعة GPS تلقاها في حسابك طوال مدة الكراء.", "Il tracciamento GPS è nel tuo account per tutto il noleggio.", "GPS tracking is available in your account throughout the rental."]
+    });
+
     let lang = "fr";
     try { lang = localStorage.getItem("lang") || "fr"; } catch (e) {}
     if (!LANGS.includes(lang)) lang = "fr";
@@ -2701,6 +2707,10 @@
     }
 
     function renderVehicleMedia(carName, altText, imgClass = "car-media") {
+      return renderVehicleImg(carName, altText, imgClass) + (imgClass === "car-media" ? brandLogoHtml(carName) : "");
+    }
+
+    function renderVehicleImg(carName, altText, imgClass) {
       const src = getVehicleImageSrc(carName);
       const fallback = sbImg("47670.png");
       return `<img class="${imgClass}" loading="lazy" src="${esc(src)}" alt="${esc(altText)}" onerror="if(this.dataset.fb)return;this.dataset.fb='1';this.src='${esc(fallback)}';" />`;
@@ -2756,7 +2766,7 @@
           const dotHtml = holLabel ? "<u></u>" : "";
           const disabledAttr = past ? " disabled" : "";
 
-          html += `<button type="button" class="day-btn ${cls}" data-date="${dStr}"${disabledAttr}${titleAttr}>${day}${dotHtml}</button>`;
+          html += `<button type="button" class="day-btn ${cls}${SCHOOL_BREAKS.some((r) => dStr >= r[0] && dStr <= r[1]) ? " is-school" : ""}" data-date="${dStr}"${disabledAttr}${titleAttr}>${day}${dotHtml}</button>`;
         }
 
         html += `</div></div>`;
@@ -2769,599 +2779,4 @@
       $("rangeCal").querySelectorAll("[data-date]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const picked = btn.dataset.date;
-          if (!state.range.s || state.range.e || picked <= state.range.s) {
-            state.range = { s: picked, e: "" };
-          } else {
-            state.range.e = picked;
-          }
-          setSearchMessage("");
-          renderRangeCalendar();
-        });
-      });
-
-      $("rangeOut").textContent = state.range.s
-        ? `${fmtDate(state.range.s)} – ${state.range.e ? fmtDate(state.range.e) : "..."}`
-        : tr("pick");
-    }
-
-    function populateLocationSelects() {
-      const locIdx = lang === "ar" ? 1 : 0;
-      const opts = DEFAULT_LOCS
-        .map((l) => `<option value="${esc(l[0])}">${esc(l[locIdx])}</option>`)
-        .join("");
-
-      const prevPick = $("pickupLoc").value;
-      const prevRet = $("returnLoc").value;
-      const prevReq = $("reqLoc").value;
-
-      $("pickupLoc").innerHTML = opts;
-      $("returnLoc").innerHTML = opts;
-      $("reqLoc").innerHTML = opts;
-
-      if (prevPick) $("pickupLoc").value = prevPick;
-      if (prevRet) $("returnLoc").value = prevRet;
-      if (prevReq) $("reqLoc").value = prevReq;
-    }
-
-    function populateModelSelect() {
-      const prev = $("modelFilter").value;
-      const names = new Set(CATALOG_GROUPS.flatMap((g) => g.cars.map((c) => c[0])));
-      VIP_CATALOG.forEach((v) => names.add(v[0]));
-      const sorted = [...names].sort();
-
-      $("modelFilter").innerHTML =
-        `<option value="">${esc(tr("all"))}</option>` +
-        sorted.map((n) => `<option value="${esc(n)}">${esc(n)}</option>`).join("");
-      $("modelFilter").value = prev;
-    }
-
-    function renderSearchResults() {
-      state.resultsShown = true;
-      const filterModel = $("modelFilter").value;
-      const allCatalog = [
-        ...CATALOG_GROUPS.flatMap((g) => g.cars.map((c) => ({ name: c[0], price: c[1], avail: c[2], badge: g.badge }))),
-        ...VIP_CATALOG.map((v) => ({ name: v[0], price: v[1], avail: true, badge: ["VIP", "VIP", "VIP", "VIP"] }))
-      ];
-
-      const matched = allCatalog.filter((c) => c.avail && (!filterModel || c.name === filterModel));
-      const days = diffDays(state.range.s, state.range.e);
-      const idx = langIdx();
-
-      $("resultsSection").hidden = false;
-
-      if (!matched.length) {
-        $("resultsContainer").innerHTML = `
-          <div class="sec-head">
-            <h2>${esc(fmtDate(state.range.s))} – ${esc(fmtDate(state.range.e))}</h2>
-            <p>${esc(tr("none"))}</p>
-          </div>
-        `;
-        $("resultsSection").scrollIntoView({ behavior: "smooth" });
-        return;
-      }
-
-      const cardsHtml = matched.map((item) => {
-        const catTxt = item.badge[idx] || item.badge[0];
-        return `
-          <article class="car-card">
-            <div class="car-media-wrap">
-              ${renderVehicleMedia(item.name, item.name, "car-media")}
-              <span class="car-cat-badge">${esc(catTxt)}</span>
-              <span class="car-status-float ok">GPS · ${esc(tr("avTag"))}</span>
-            </div>
-            <div class="car-body">
-              <div class="car-title-row">
-                <h3>${esc(item.name)}</h3>
-              </div>
-              <div class="car-price-row">
-                <span class="tn-plate"><b>${esc(item.price)}</b><i>تونس</i><em>HTVA</em></span>
-                <span class="car-per-day">${esc(tr("pd"))}</span>
-              </div>
-              <p class="small-muted">${esc(
-                tr("tot").replace("{n}", (item.price * days).toFixed(0)).replace("{d}", days)
-              )}</p>
-              <button class="btn btn-red" type="button" data-res-name="${esc(item.name)}" data-res-price="${esc(item.price)}">${esc(tr("bk"))}</button>
-            </div>
-          </article>
-        `;
-      }).join("");
-
-      $("resultsContainer").innerHTML = `
-        <div class="sec-head">
-          <h2>${esc(fmtDate(state.range.s))} – ${esc(fmtDate(state.range.e))}</h2>
-          <p>${esc(`${days} ${tr("days")}`)}</p>
-        </div>
-        <div class="cars-grid">${cardsHtml}</div>
-      `;
-
-      $("resultsContainer").querySelectorAll("[data-res-name]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          openQuickModal(btn.dataset.resName, Number(btn.dataset.resPrice) || 0, state.range.s, state.range.e);
-        });
-      });
-
-      $("resultsSection").scrollIntoView({ behavior: "smooth" });
-    }
-
-    function renderFleetCatalogue() {
-      const idx = langIdx();
-      const waDigits = (state.settings.whatsapp || WA_DEFAULT).replace(/\D/g, "");
-
-      const filteredGroups = CATALOG_GROUPS.filter(
-        (g) => state.activeTier === "all" || String(g.price) === state.activeTier
-      );
-
-      const flatCars = filteredGroups.flatMap((grp) =>
-        grp.cars.map((c) => ({
-          name: c[0],
-          rate: c[1],
-          isAvail: c[2],
-          desc: c[3][idx] || c[3][0],
-          badge: grp.badge[idx] || grp.badge[0]
-        }))
-      );
-
-      if ($("fleetCountPill")) {
-        $("fleetCountPill").textContent = `${flatCars.length} ${tr("kVehicles")}`;
-      }
-
-      $("normalFleet").innerHTML = flatCars.map((car) => {
-        const waText = encodeURIComponent(`Bonjour Amine Rent A Car, je souhaite réserver : ${car.name} (${car.rate} DT HTVA/jour).`);
-        return `
-          <article class="car-card">
-            <div class="car-media-wrap">
-              ${renderVehicleMedia(car.name, car.name, "car-media")}
-              <span class="car-cat-badge">${esc(car.badge)}</span>
-              <span class="car-status-float ${car.isAvail ? "ok" : "no"}">${esc(
-                car.isAvail ? tr("avTag") : tr("naTag")
-              )}</span>
-            </div>
-            <div class="car-body">
-              <div class="car-title-row">
-                <h3>${esc(car.name)}</h3>
-                <p class="car-specs-line">${esc(car.desc)}</p>
-              </div>
-              <div class="car-price-row">
-                <span class="tn-plate"><b>${esc(car.rate)}</b><i>تونس</i><em>HTVA</em></span>
-                <span class="car-per-day">${esc(tr("day"))}</span>
-              </div>
-              <div class="car-actions-row">
-                <button
-                  class="btn btn-dark"
-                  type="button"
-                  data-quick-car="${esc(car.name)}"
-                  data-quick-price="${esc(car.rate)}"
-                >${esc(car.isAvail ? tr("reserveBtn") : tr("waitBtn"))}</button>
-                <a
-                  class="btn btn-wa"
-                  href="https://wa.me/${waDigits}?text=${waText}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >WhatsApp</a>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-
-      $("vipFleet").innerHTML = VIP_CATALOG.map(([vipName, rate, descArr]) => {
-        const descText = descArr[idx] || descArr[0];
-        const mediaHtml = renderVehicleMedia(vipName, vipName, "car-media");
-
-        return `
-          <article class="vip-tile">
-            <div class="car-media-wrap">
-              ${mediaHtml}
-              <span class="car-cat-badge">VIP · 126 DT</span>
-            </div>
-            <div class="vip-tile-body">
-              <strong>${esc(vipName)}</strong>
-              <small>${esc(descText)}</small>
-              <span class="vip-rate-tag">${esc(rate)} TND ${esc(tr("day"))}</span>
-              <button
-                class="btn btn-gold"
-                type="button"
-                data-quick-car="${esc(vipName)}"
-                data-quick-price="${esc(rate)}"
-              >${esc(tr("reserveBtn"))}</button>
-            </div>
-          </article>
-        `;
-      }).join("");
-
-      populateLocationSelects();
-
-      document.querySelectorAll("[data-quick-car]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          openQuickModal(btn.dataset.quickCar, Number(btn.dataset.quickPrice) || 0);
-        });
-      });
-    }
-
-    function updateQuickQuote() {
-      const sVal = $("reqStart").value;
-      const eVal = $("reqEnd").value;
-      const box = $("reqQuoteBox");
-      const d = sVal && eVal ? diffDays(sVal, eVal) : 0;
-
-      if (d < minRentalDays()) {
-        box.hidden = true;
-        return;
-      }
-
-      box.hidden = false;
-      if (state.modalPrice > 0) {
-        box.textContent = tr("estBox")
-          .replace("{d}", d)
-          .replace("{p}", state.modalPrice)
-          .replace("{tot}", d * state.modalPrice);
-      } else {
-        box.textContent = tr("rq");
-      }
-    }
-
-    function openQuickModal(carTitle, dailyRate, presetStart = "", presetEnd = "") {
-      state.modalCar = carTitle;
-      state.modalPrice = dailyRate;
-      $("reqCarName").textContent = carTitle;
-
-      const todayStr = todayIso();
-      const startVal = presetStart && presetStart >= todayStr ? presetStart : todayStr;
-      const endMinForStart = addDaysIso(startVal, minRentalDays());
-      const endVal = presetEnd && diffDays(startVal, presetEnd) >= minRentalDays() ? presetEnd : endMinForStart;
-
-      $("reqStart").min = todayStr;
-      $("reqStart").value = startVal;
-      $("reqEnd").min = endMinForStart;
-      $("reqEnd").value = endVal;
-
-      $("nameErr").style.display = "none";
-      $("phoneErr").style.display = "none";
-      $("dateErr").style.display = "none";
-      $("reqForm").hidden = false;
-      $("reqSuccessBox").hidden = true;
-
-      $("reqModal").classList.add("is-open");
-      updateQuickQuote();
-      setTimeout(() => $("reqName").focus(), 60);
-    }
-
-    function closeQuickModal() {
-      $("reqModal").classList.remove("is-open");
-    }
-
-    const SERIE_CACHE_KEY = "amine_tn_serie_cache_v6";
-    function estimateTnSerie(dateObj = new Date()) {
-      const refDate = new Date("2025-11-01T00:00:00Z");
-      const months = (dateObj.getTime() - refDate.getTime()) / (1000 * 60 * 60 * 24 * 30.4375);
-      return Math.max(1, Math.round(248 + months * 1.15));
-    }
-
-    let serieState = {
-      serie: estimateTnSerie(),
-      source: "auto",
-      updatedAt: new Date().toISOString()
-    };
-
-    try {
-      const cached = JSON.parse(localStorage.getItem(SERIE_CACHE_KEY) || "null");
-      if (cached && cached.serie) serieState = cached;
-    } catch (e) {}
-
-    function renderTnSerie() {
-      if ($("matNum")) $("matNum").textContent = String(serieState.serie);
-      if ($("matZone")) $("matZone").textContent = lang === "ar" ? "تونس" : "TUNIS";
-      if ($("matMeterFill")) {
-        const pct = Math.min(96, Math.max(24, ((serieState.serie % 100) / 100) * 100 || 72));
-        $("matMeterFill").style.width = `${pct}%`;
-      }
-      const dt = new Date(serieState.updatedAt);
-      const dateTxt = isNaN(dt.getTime()) ? "" : dt.toLocaleDateString(LOCALES[lang]);
-      if ($("matMeta")) $("matMeta").textContent = `${serieState.source} · ${dateTxt}`;
-    }
-
-    function syncTnSerie() {
-      const d = new Date();
-      serieState = {
-        serie: estimateTnSerie(d),
-        source: "live sync",
-        updatedAt: d.toISOString()
-      };
-      try { localStorage.setItem(SERIE_CACHE_KEY, JSON.stringify(serieState)); } catch (e) {}
-      renderTnSerie();
-    }
-
-    const startEpoch = new Date("2026-01-01T00:00:00Z").getTime();
-    const prodRates = {
-      global: { base: 68420000, perSec: 2.45 },
-      toyota: { base: 10450000, perSec: 0.33 },
-      vw: { base: 5120000, perSec: 0.17 },
-      hyundai: { base: 7280000, perSec: 0.23 }
-    };
-
-    function tickGlobalProduction() {
-      const elapsedSec = Math.max(0, (Date.now() - startEpoch) / 1000);
-      const fmtInt = (n) => Math.floor(n).toLocaleString("en-US");
-      if ($("liveGlobalCars")) $("liveGlobalCars").textContent = fmtInt(prodRates.global.base + elapsedSec * prodRates.global.perSec);
-      if ($("liveToyota")) $("liveToyota").textContent = fmtInt(prodRates.toyota.base + elapsedSec * prodRates.toyota.perSec);
-      if ($("liveVw")) $("liveVw").textContent = fmtInt(prodRates.vw.base + elapsedSec * prodRates.vw.perSec);
-      if ($("liveHyundai")) $("liveHyundai").textContent = fmtInt(prodRates.hyundai.base + elapsedSec * prodRates.hyundai.perSec);
-    }
-
-    setInterval(tickGlobalProduction, 1000);
-
-    let iaInitialized = false;
-
-    function addIaMessage(text, sender = "bot") {
-      const box = $("iaMessages");
-      if (!box) return;
-      const div = document.createElement("div");
-      div.className = `ia-msg ${sender}`;
-      div.textContent = text;
-      box.appendChild(div);
-      box.scrollTop = box.scrollHeight;
-    }
-
-    function answerIaQuery(rawText) {
-      const q = (rawText || "").toLowerCase();
-      if (q.includes("gps") || q.includes("متابع") || q.includes("حساب") || q.includes("compte") || q.includes("suivi")) {
-        return lang === "ar"
-          ? "GPS ومتابعة في حسابك طوال مدة الكراء."
-          : "GPS inclus et suivi dans votre compte pendant toute la location.";
-      }
-      if (q.includes("caution") || q.includes("ضمان") || q.includes("3") || q.includes("jour") || q.includes("أيام") || q.includes("permis") || q.includes("رخصة")) {
-        return lang === "ar"
-          ? "أدنى مدة 3 أيام والضمان 1000 د.ت. للتونسي: رخصة > سنتين وعمر > 23 سنة؛ لغير التونسي: ≥ 18 سنة."
-          : "Min. 3 jours et caution 1000 DT. Tunisiens : permis > 2 ans et âge > 23 ans ; non-Tunisiens : ≥ 18 ans.";
-      }
-      if (q.includes("pai") || q.includes("خلاص") || q.includes("d17") || q.includes("flouci") || q.includes("ria") || q.includes("stb") || q.includes("biat")) {
-        return lang === "ar"
-          ? "المتابعة والخلاص يتمّان عبر فضاء حسابك والقنوات المؤكّدة من طرف الوكالة."
-          : "Le suivi et le règlement s'effectuent via votre espace compte et les canaux confirmés par l'agence.";
-      }
-      return lang === "ar"
-        ? "الأسعار تبدأ من 76 د.ت/اليوم HTVA (أدنى مدة 3 أيام، الضمان 1000 د.ت). الهاتف: +216 21 289 073."
-        : "Tarifs dès 76 TND/jour HTVA (min. 3 jours, caution 1000 DT). Tél : +216 21 289 073.";
-    }
-
-    function renderIaUI() {
-      if ($("iaInput")) $("iaInput").placeholder = tr("iaPlaceholder");
-      if ($("iaChip1")) $("iaChip1").textContent = tr("iaChip1");
-      if ($("iaChip2")) $("iaChip2").textContent = tr("iaChip2");
-      if ($("iaChip3")) $("iaChip3").textContent = tr("iaChip3");
-
-      const chips = $("iaChips");
-      if (chips && !chips.dataset.bound) {
-        chips.dataset.bound = "1";
-        chips.innerHTML = `
-          <button type="button" class="ia-chip" id="iaChip1"></button>
-          <button type="button" class="ia-chip" id="iaChip2"></button>
-          <button type="button" class="ia-chip" id="iaChip3"></button>
-        `;
-        renderIaUI();
-        $("iaChip1").addEventListener("click", () => {
-          const txt = tr("iaChip1");
-          addIaMessage(txt, "user");
-          addIaMessage(answerIaQuery(txt), "bot");
-        });
-        $("iaChip2").addEventListener("click", () => {
-          const txt = tr("iaChip2");
-          addIaMessage(txt, "user");
-          addIaMessage(answerIaQuery(txt), "bot");
-        });
-        $("iaChip3").addEventListener("click", () => {
-          const txt = tr("iaChip3");
-          addIaMessage(txt, "user");
-          addIaMessage(answerIaQuery(txt), "bot");
-        });
-      }
-
-      if (!iaInitialized && $("iaMessages")) {
-        iaInitialized = true;
-        addIaMessage(tr("iaGreeting"), "bot");
-      }
-    }
-
-    function applyLanguage() {
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-      $("langSel").value = lang;
-
-      document.querySelectorAll("[data-i]").forEach((el) => {
-        el.textContent = tr(el.dataset.i);
-      });
-
-      populateLocationSelects();
-      populateModelSelect();
-      renderRangeCalendar();
-      renderFleetCatalogue();
-      updateQuickQuote();
-      renderTnSerie();
-      tickGlobalProduction();
-      renderIaUI();
-
-      if (state.resultsShown && state.range.s && state.range.e) {
-        renderSearchResults();
-      }
-    }
-
-    function syncContactLinks() {
-      const phoneRaw = state.settings.company_phone || "+216 21 289 073";
-      const waDigits = (state.settings.whatsapp || WA_DEFAULT).replace(/\D/g, "");
-      const waHref = `https://wa.me/${waDigits}`;
-
-      $("heroPhone").textContent = phoneRaw;
-      $("heroPhone").href = `tel:${phoneRaw.replace(/\s+/g, "")}`;
-      $("footerPhone").textContent = phoneRaw;
-
-      ["waFloat", "heroWa", "footerWa", "dockWa"].forEach((id) => {
-        if ($(id)) $(id).href = waHref;
-      });
-    }
-
-    function initMotionEffects() {
-      const bar = $("scrollBar");
-      const updateProgress = () => {
-        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)) : 0;
-        if (bar) bar.style.width = `${pct}%`;
-      };
-      window.addEventListener("scroll", updateProgress, { passive: true });
-      updateProgress();
-
-      const revealEls = document.querySelectorAll(".reveal");
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
-        revealEls.forEach((el) => el.classList.add("is-visible"));
-        return;
-      }
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
-      );
-      revealEls.forEach((el) => observer.observe(el));
-    }
-
-    $("tierTabs").addEventListener("click", (e) => {
-      const tab = e.target.closest("[data-tier]");
-      if (!tab) return;
-      state.activeTier = tab.dataset.tier;
-      $("tierTabs").querySelectorAll(".tier-tab").forEach((b) => {
-        b.classList.toggle("is-active", b === tab);
-      });
-      renderFleetCatalogue();
-    });
-
-    $("langSel").addEventListener("change", () => {
-      lang = $("langSel").value;
-      try { localStorage.setItem("lang", lang); } catch (e) {}
-      applyLanguage();
-    });
-
-    $("prevMonth").addEventListener("click", () => {
-      state.monthOffset = Math.max(0, state.monthOffset - 1);
-      renderRangeCalendar();
-    });
-
-    $("nextMonth").addEventListener("click", () => {
-      state.monthOffset = Math.min(5, state.monthOffset + 1);
-      renderRangeCalendar();
-    });
-
-    $("modelFilter").addEventListener("change", () => {
-      renderRangeCalendar();
-      if (state.resultsShown && state.range.s && state.range.e) renderSearchResults();
-    });
-
-    $("searchForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      setSearchMessage("");
-      if (!state.range.s || !state.range.e) return setSearchMessage(tr("pick"));
-      if (diffDays(state.range.s, state.range.e) < minRentalDays()) {
-        return setSearchMessage(tr("min").replace("{n}", minRentalDays()));
-      }
-      renderSearchResults();
-    });
-
-    $("refreshSerieBtn").addEventListener("click", syncTnSerie);
-
-    $("iaToggle").addEventListener("click", () => {
-      const open = $("iaDrawer").hidden;
-      $("iaDrawer").hidden = !open;
-      $("iaToggle").setAttribute("aria-expanded", String(open));
-      if (open) setTimeout(() => $("iaInput").focus(), 40);
-    });
-
-    $("iaClose").addEventListener("click", () => {
-      $("iaDrawer").hidden = true;
-      $("iaToggle").setAttribute("aria-expanded", "false");
-    });
-
-    $("iaForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const val = $("iaInput").value.trim();
-      if (!val) return;
-      addIaMessage(val, "user");
-      addIaMessage(answerIaQuery(val), "bot");
-      $("iaInput").value = "";
-    });
-
-    $("reqClose").addEventListener("click", closeQuickModal);
-    $("doneCloseBtn").addEventListener("click", closeQuickModal);
-    $("reqModal").addEventListener("click", (e) => {
-      if (e.target === $("reqModal")) closeQuickModal();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        closeQuickModal();
-        $("iaDrawer").hidden = true;
-        $("iaToggle").setAttribute("aria-expanded", "false");
-      }
-    });
-
-    $("reqStart").addEventListener("change", () => {
-      if (!$("reqStart").value) return;
-      const isoMin = addDaysIso($("reqStart").value, minRentalDays());
-      $("reqEnd").min = isoMin;
-      if ($("reqEnd").value < isoMin) $("reqEnd").value = isoMin;
-      updateQuickQuote();
-    });
-
-    $("reqEnd").addEventListener("change", updateQuickQuote);
-
-    $("reqForm").addEventListener("submit", (ev) => {
-      ev.preventDefault();
-      const fullName = $("reqName").value.trim();
-      const phoneVal = $("reqPhone").value.replace(/\s+/g, "");
-      const startVal = $("reqStart").value;
-      const endVal = $("reqEnd").value;
-      const locVal = $("reqLoc").value;
-
-      const nameOk = fullName.length >= 2;
-      const phoneOk = /^(\+216)?[2459][0-9]{7}$/.test(phoneVal);
-      const datesOk =
-        Boolean(startVal && endVal) &&
-        startVal >= todayIso() &&
-        diffDays(startVal, endVal) >= minRentalDays();
-
-      $("nameErr").style.display = nameOk ? "none" : "block";
-      $("phoneErr").style.display = phoneOk ? "none" : "block";
-      $("dateErr").style.display = datesOk ? "none" : "block";
-
-      if (!nameOk || !phoneOk || !datesOk) {
-        if (!nameOk) $("reqName").focus();
-        else if (!phoneOk) $("reqPhone").focus();
-        return;
-      }
-
-      const waDigits = (state.settings.whatsapp || WA_DEFAULT).replace(/\D/g, "");
-      const daysCount = diffDays(startVal, endVal);
-      const summaryText =
-        `Bonjour, demande de réservation - AMINE RENT A CAR\n` +
-        `Véhicule : ${state.modalCar}\n` +
-        `Nom : ${fullName}\n` +
-        `Tél : ${phoneVal}\n` +
-        `Du : ${startVal} Au : ${endVal} (${daysCount} ${tr("days")})\n` +
-        `Prise en charge : ${locVal}`;
-
-      $("waActionLink").href = `https://wa.me/${waDigits}?text=${encodeURIComponent(summaryText)}`;
-      $("payActionLink").href = "compte.html";
-
-      $("reqForm").hidden = true;
-      $("reqSuccessBox").hidden = false;
-    });
-
-    syncContactLinks();
-    applyLanguage();
-    initMotionEffects();
-    syncTnSerie();
-  </script>
-</body>
-</html>
+          if (!state.range.s || state.range.e
