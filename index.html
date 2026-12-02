@@ -1,381 +1,2804 @@
--- AMINE RENT A CAR - corrective Supabase SQL
--- Run this script in Supabase > SQL Editor.
--- It keeps the existing custom client login/session system.
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src https://*.supabase.co; object-src 'none'; base-uri 'self'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Amine Rent A Car | Location de voitures en Tunisie</title>
+  <meta
+    name="description"
+    content="Amine Rent A Car : flotte de plus de 150 véhicules en Tunisie, GPS et suivi en compte. Agences au Bardo, Cité Ezzouhour et Aéroport Tunis-Carthage."
+  />
+  <meta property="og:title" content="Amine Rent A Car | Location de voitures en Tunisie" />
+  <meta
+    property="og:description"
+    content="Plus de 150 véhicules et 12 000 clients depuis 2007. GPS et suivi dans votre compte."
+  />
+  <meta property="og:type" content="website" />
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='56' fill='%2314171a'/%3E%3Cg stroke='%23f3f2ee' stroke-width='6' stroke-linecap='round'%3E%3Cline x1='35' y1='42' x2='35' y2='80'/%3E%3Cline x1='60' y1='42' x2='60' y2='80'/%3E%3Cline x1='85' y1='42' x2='85' y2='80'/%3E%3Cline x1='35' y1='61' x2='85' y2='61'/%3E%3C/g%3E%3C/svg%3E"
+  />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "AutoRental",
+      "name": "Amine Rent A Car",
+      "telephone": "+21621289073",
+      "priceRange": "76-126 TND HTVA/jour",
+      "address": {"@type": "PostalAddress", "addressLocality": "Tunis", "addressCountry": "TN"},
+      "areaServed": [
+        "Le Bardo",
+        "Cité Ezzouhour",
+        "Aéroport Tunis-Carthage"
+      ],
+      "sameAs": [
+        "https://www.tiktok.com/@amine.rentacar",
+        "https://www.facebook.com"
+      ]
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --obsidian: #0f1318;
+      --charcoal: #181e26;
+      --slate-panel: #1f2732;
+      --ivory: #f5f3ed;
+      --parchment: #eae5d9;
+      --surface: #ffffff;
+      --crimson: #c81e1e;
+      --crimson-deep: #981313;
+      --gold: #c89d28;
+      --gold-bright: #e7be48;
+      --gold-tint: rgba(200, 157, 40, 0.14);
+      --emerald: #168049;
+      --emerald-soft: #e4f5ec;
+      --ruby: #b42318;
+      --ruby-soft: #fdecec;
+      --ink: #14171a;
+      --muted: #5b626c;
+      --hairline: rgba(20, 23, 26, 0.12);
+      --hairline-strong: rgba(20, 23, 26, 0.24);
+      --line-dark: rgba(255, 255, 255, 0.12);
+      --r-xs: 6px;
+      --r-sm: 10px;
+      --r-md: 16px;
+      --r-lg: 22px;
+      --r-pill: 999px;
+      --sh-sm: 0 4px 16px rgba(15, 19, 24, 0.06);
+      --sh-md: 0 14px 36px rgba(15, 19, 24, 0.11);
+      --sh-lg: 0 26px 64px rgba(8, 10, 13, 0.24);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
 
-begin;
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
--- 1) Public users must only see active vehicles.
--- The old vehicles_select_public policy used USING (true), which overrode
--- the active-only restriction because permissive policies are OR-combined.
-drop policy if exists vehicles_select_public on public.vehicles;
-drop policy if exists p_veh_public on public.vehicles;
-create policy p_veh_public
-on public.vehicles
-for select
-to anon, authenticated
-using (status::text = 'active' or public.is_admin());
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
 
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--ivory);
+      overflow-x: clip;
+    }
 
--- 2a) Shared blocked-account guard for token-based client operations.
-create or replace function public.client_account_is_blocked(p_account_id uuid)
-returns boolean
-language sql
-stable
-security definer
-set search_path = public
-as $function$
-  select coalesce((select cp.blocked from public.client_profiles cp where cp.account_id = p_account_id), false)
-$function$;
-revoke all on function public.client_account_is_blocked(uuid) from public;
--- This helper is called internally by SECURITY DEFINER RPCs; keep it unavailable to browser roles.
+    html[lang="ar"] body,
+    html[lang="ar"] h1,
+    html[lang="ar"] h2,
+    html[lang="ar"] h3,
+    html[lang="ar"] button,
+    html[lang="ar"] select,
+    html[lang="ar"] input,
+    [dir="rtl"] body {
+      font-family: "Cairo", "Plus Jakarta Sans", sans-serif;
+    }
 
--- Blocked accounts cannot upload payment proofs.
-create or replace function public.attach_booking_receipt(p_token text, p_booking uuid, p_receipt_path text)
-returns jsonb
-language plpgsql
-security definer
-set search_path = public
-as $function$
-declare
-  v_acc public.client_accounts%rowtype;
-  v_b public.bookings%rowtype;
-  v_name text;
-begin
-  select a.* into v_acc
-  from public.client_sessions s
-  join public.client_accounts a on a.id = s.account_id
-  where s.token = coalesce(p_token, '') and s.expires_at > now();
-  if not found then return jsonb_build_object('ok', false, 'error', 'session_expired'); end if;
-  if public.client_account_is_blocked(v_acc.id) then return jsonb_build_object('ok', false, 'error', 'blocked'); end if;
+    h1, h2, h3 {
+      font-family: "Barlow Condensed", "Cairo", sans-serif;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+    }
 
-  select * into v_b from public.bookings
-  where id = p_booking and account_id = v_acc.id and status::text = 'confirmed';
-  if not found then return jsonb_build_object('ok', false, 'error', 'not_allowed'); end if;
+    html[lang="ar"] h1,
+    html[lang="ar"] h2,
+    html[lang="ar"] h3 {
+      font-family: "Cairo", sans-serif;
+      letter-spacing: 0;
+    }
 
-  if not starts_with(coalesce(p_receipt_path, ''), 'receipts/' || v_acc.id::text || '_') then
-    return jsonb_build_object('ok', false, 'error', 'bad_path');
-  end if;
-  if (select count(*) from public.payments where booking_id = p_booking and status::text = 'proof_uploaded') >= 5 then
-    return jsonb_build_object('ok', false, 'error', 'too_many');
-  end if;
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button, select, input { font-family: inherit; }
 
-  insert into public.payments (booking_id, amount, status, proof_path)
-  values (p_booking, 0, 'proof_uploaded', p_receipt_path);
+    :focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
 
-  select name into v_name from public.vehicles where id = v_b.vehicle_id;
-  insert into public.admin_notifications (event_type, account_id, client_name, client_phone, title, payload)
-  values (
-    'payment_proof', v_acc.id, v_acc.full_name, v_acc.phone,
-    'Preuve de paiement #' || upper(left(regexp_replace(v_b.id::text, '[^a-zA-Z0-9]', '', 'g'), 8)) || ' — ' || coalesce(v_name, ''),
-    '{}'::jsonb
-  );
-  return jsonb_build_object('ok', true);
-end;
-$function$;
+    [hidden] { display: none !important; }
 
--- Blocked accounts cannot request cancellation through their client token.
-create or replace function public.request_cancellation(p_token text, p_booking uuid, p_reason text)
-returns jsonb
-language plpgsql
-security definer
-set search_path = public
-as $function$
-declare
-  v_acc public.client_accounts%rowtype;
-  v_b public.bookings%rowtype;
-  v_name text;
-begin
-  select a.* into v_acc
-  from public.client_sessions s
-  join public.client_accounts a on a.id = s.account_id
-  where s.token = coalesce(p_token, '') and s.expires_at > now();
-  if not found then return jsonb_build_object('ok', false, 'error', 'session_expired'); end if;
-  if public.client_account_is_blocked(v_acc.id) then return jsonb_build_object('ok', false, 'error', 'blocked'); end if;
+    @keyframes auraDrift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(18px, -14px, 0) scale(1.05); }
+    }
 
-  update public.bookings set status = 'cancellation_requested',
-    cancel_reason = left(coalesce(p_reason, ''), 300), updated_at = now()
-  where id = p_booking and account_id = v_acc.id and status::text in ('pending', 'confirmed')
-  returning * into v_b;
-  if not found then return jsonb_build_object('ok', false, 'error', 'not_allowed'); end if;
+    @keyframes livePulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.6; }
+    }
 
-  select name into v_name from public.vehicles where id = v_b.vehicle_id;
-  insert into public.admin_notifications (event_type, account_id, client_name, client_phone, title, payload)
-  values (
-    'cancellation_request', v_acc.id, v_acc.full_name, v_acc.phone,
-    'Annulation demandée #' || upper(left(regexp_replace(v_b.id::text, '[^a-zA-Z0-9]', '', 'g'), 8)) || ' — ' || coalesce(v_name, ''),
-    jsonb_build_object('reason', left(coalesce(p_reason, ''), 300))
-  );
-  insert into public.audit_log (action, entity, entity_id, detail)
-  values ('cancellation_requested', 'booking', p_booking::text, jsonb_build_object('account', v_acc.id));
-  return jsonb_build_object('ok', true);
-end;
-$function$;
+    @keyframes modalRise {
+      from { opacity: 0; transform: translateY(16px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
 
--- Blocked accounts cannot change profile details or upload identity documents.
-create or replace function public.save_client_profile(p_token text, p_patch jsonb)
-returns jsonb
-language plpgsql
-security definer
-set search_path = public
-as $function$
-declare
-  v_acc uuid;
-  v_name text;
-  v_phone text;
-begin
-  select account_id into v_acc from public.client_sessions
-  where token = coalesce(p_token, '') and expires_at > now() limit 1;
-  if v_acc is null then return jsonb_build_object('ok', false, 'error', 'session_expired'); end if;
-  if public.client_account_is_blocked(v_acc) then return jsonb_build_object('ok', false, 'error', 'blocked'); end if;
-  if p_patch is null or jsonb_typeof(p_patch) <> 'object' then
-    return jsonb_build_object('ok', false, 'error', 'bad_patch');
-  end if;
+    @keyframes btnSheen {
+      0% { transform: translateX(-130%) skewX(-18deg); }
+      100% { transform: translateX(250%) skewX(-18deg); }
+    }
 
-  insert into public.client_profiles (account_id, full_name, username, phone)
-  select id, full_name, username, phone from public.client_accounts where id = v_acc
-  on conflict do nothing;
+    @keyframes marqueeScroll {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
 
-  v_name := left(trim(coalesce(p_patch->>'full_name', '')), 120);
-  v_phone := left(trim(coalesce(p_patch->>'phone', '')), 32);
-  if v_name <> '' then update public.client_accounts set full_name = v_name where id = v_acc; end if;
-  if v_phone <> '' then update public.client_accounts set phone = v_phone where id = v_acc; end if;
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+    }
 
-  update public.client_profiles set
-    full_name = case when v_name <> '' then v_name else full_name end,
-    phone = case when v_phone <> '' then v_phone else phone end,
-    billing_address = case when p_patch ? 'billing_address' then left(trim(coalesce(p_patch->>'billing_address', '')), 200) else billing_address end,
-    tax_id = case when p_patch ? 'tax_id' then left(trim(coalesce(p_patch->>'tax_id', '')), 40) else tax_id end,
-    id_doc_type = case when p_patch->>'id_doc_type' in ('cin', 'passport') then p_patch->>'id_doc_type' else id_doc_type end,
-    id_doc_number = case when p_patch ? 'id_doc_number' then left(trim(coalesce(p_patch->>'id_doc_number', '')), 45) else id_doc_number end,
-    id_doc_path = case when starts_with(coalesce(p_patch->>'id_doc_path', ''), 'id_docs/' || v_acc::text || '_') then p_patch->>'id_doc_path' else id_doc_path end,
-    license_number = case when p_patch ? 'license_number' then left(trim(coalesce(p_patch->>'license_number', '')), 40) else license_number end,
-    license_date = case when p_patch ? 'license_date' then nullif(trim(coalesce(p_patch->>'license_date', '')), '')::date else license_date end,
-    birth_date = case when p_patch ? 'birth_date' then nullif(trim(coalesce(p_patch->>'birth_date', '')), '')::date else birth_date end,
-    license_path = case when starts_with(coalesce(p_patch->>'license_path', ''), 'licenses/' || v_acc::text || '_') then p_patch->>'license_path' else license_path end,
-    flight_ticket = case when p_patch ? 'flight_ticket' then left(trim(coalesce(p_patch->>'flight_ticket', '')), 70) else flight_ticket end,
-    updated_at = now()
-  where account_id = v_acc;
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
-  return jsonb_build_object('ok', true);
-end;
-$function$;
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.08ms !important;
+      }
+    }
 
--- 2) Booking creation for a logged-in client using the existing token session.
--- No direct INSERT into bookings from the browser is needed.
-create or replace function public.create_client_booking(
-  p_token text,
-  p_vehicle_id uuid,
-  p_pickup_text text,
-  p_start_at timestamptz,
-  p_end_at timestamptz,
-  p_quote jsonb
-)
-returns jsonb
-language plpgsql
-security definer
-set search_path = public, extensions
-as $function$
-declare
-  v_account public.client_accounts%rowtype;
-  v_vehicle public.vehicles%rowtype;
-  v_blocked boolean := false;
-  v_min_days integer := 3;
-  v_hold_minutes integer := 60;
-  v_days integer;
-  v_booking_id uuid;
-begin
-  if coalesce(trim(p_token), '') = '' then
-    return jsonb_build_object('ok', false, 'error', 'session_expired');
-  end if;
+    .scroll-bar {
+      position: fixed;
+      top: 0;
+      inset-inline-start: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--crimson), var(--gold-bright));
+      z-index: 120;
+      transition: width 0.1s linear;
+    }
 
-  select a.* into v_account
-  from public.client_sessions s
-  join public.client_accounts a on a.id = s.account_id
-  where s.token = trim(p_token) and s.expires_at > now()
-  limit 1;
-  if not found then
-    return jsonb_build_object('ok', false, 'error', 'session_expired');
-  end if;
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
 
-  select coalesce(cp.blocked, false) into v_blocked
-  from public.client_profiles cp
-  where cp.account_id = v_account.id;
-  if coalesce(v_blocked, false) then
-    return jsonb_build_object('ok', false, 'error', 'blocked');
-  end if;
+    .btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: var(--r-sm);
+      padding: 11px 17px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-spring), background-color 0.2s ease, box-shadow 0.25s ease, opacity 0.2s ease;
+    }
 
-  if p_vehicle_id is null or p_start_at is null or p_end_at is null
-     or p_end_at <= p_start_at or p_start_at < now() - interval '5 minutes' then
-    return jsonb_build_object('ok', false, 'error', 'invalid_dates_or_vehicle');
-  end if;
+    .btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateX(-140%) skewX(-18deg);
+      pointer-events: none;
+    }
 
-  v_days := greatest(1, ceil(extract(epoch from (p_end_at - p_start_at)) / 86400.0)::integer);
-  select coalesce(nullif(value, '')::integer, 3) into v_min_days
-  from public.settings where key = 'min_days';
-  v_min_days := greatest(1, coalesce(v_min_days, 3));
-  if v_days < v_min_days then
-    return jsonb_build_object('ok', false, 'error', 'minimum_days', 'min_days', v_min_days);
-  end if;
+    .btn:hover:not(:disabled)::after { animation: btnSheen 0.6s var(--ease-out); }
+    .btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: var(--sh-sm); }
+    .btn:active:not(:disabled) { transform: translateY(0) scale(0.985); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-  select * into v_vehicle
-  from public.vehicles
-  where id = p_vehicle_id and status::text = 'active'
-  for update;
-  if not found then
-    return jsonb_build_object('ok', false, 'error', 'vehicle_unavailable');
-  end if;
+    .btn-red { background: var(--crimson); }
+    .btn-red:hover:not(:disabled) { background: var(--crimson-deep); }
+    .btn-wa { background: var(--emerald); }
+    .btn-wa:hover:not(:disabled) { background: #116639; }
+    .btn-dark { background: var(--obsidian); }
+    .btn-dark:hover:not(:disabled) { background: var(--crimson); }
+    .btn-gold { background: var(--gold); color: var(--obsidian); }
+    .btn-gold:hover:not(:disabled) { background: var(--gold-bright); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--hairline-strong);
+    }
+    .btn-ghost:hover:not(:disabled) { background: var(--parchment); }
 
-  -- Expire timed holds before checking overlap.
-  perform public.expire_holds();
+    .classic-logo-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--obsidian);
+      border: 2px solid var(--gold);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(15, 19, 24, 0.16);
+    }
 
-  if exists (
-    select 1 from public.bookings b
-    where b.vehicle_id = p_vehicle_id
-      and b.start_at < p_end_at
-      and b.end_at > p_start_at
-      and (
-        b.status::text in ('confirmed', 'cancellation_requested')
-        or (b.status::text = 'pending' and (b.hold_expires_at is null or b.hold_expires_at > now()))
-      )
-  ) then
-    return jsonb_build_object('ok', false, 'error', 'vehicle_dates_unavailable');
-  end if;
+    .sec-tag-mark {
+      display: inline-grid;
+      place-items: center;
+      min-width: 32px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 7px;
+      background: var(--obsidian);
+      color: var(--gold-bright);
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      vertical-align: middle;
+      margin-inline-end: 10px;
+    }
 
-  select coalesce(nullif(value, '')::integer, 60) into v_hold_minutes
-  from public.settings where key = 'hold_minutes';
-  v_hold_minutes := greatest(5, least(1440, coalesce(v_hold_minutes, 60)));
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: rgba(245, 243, 237, 0.95);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--hairline);
+    }
 
-  insert into public.bookings (
-    account_id, guest_name, guest_phone, vehicle_id, pickup_text,
-    start_at, end_at, status, hold_expires_at, quote
-  ) values (
-    v_account.id,
-    v_account.full_name,
-    v_account.phone,
-    p_vehicle_id,
-    left(coalesce(p_pickup_text, ''), 250),
-    p_start_at,
-    p_end_at,
-    'pending',
-    now() + make_interval(mins => v_hold_minutes),
-    coalesce(p_quote, '{}'::jsonb) || jsonb_build_object('days', v_days, 'vehicle_name', v_vehicle.name)
-  ) returning id into v_booking_id;
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 11px 0;
+    }
 
-  return jsonb_build_object('ok', true, 'booking_id', v_booking_id);
-exception
-  when others then
-    raise warning 'create_client_booking failed: %', sqlerrm;
-    return jsonb_build_object('ok', false, 'error', 'booking_save_failed');
-end;
-$function$;
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-revoke all on function public.create_client_booking(text, uuid, text, timestamptz, timestamptz, jsonb) from public;
-grant execute on function public.create_client_booking(text, uuid, text, timestamptz, timestamptz, jsonb) to anon, authenticated;
+    .brand-word {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 25px;
+      font-weight: 900;
+      line-height: 0.95;
+      color: var(--obsidian);
+      letter-spacing: 0.02em;
+    }
 
--- 3) Public website booking requests (guest flow).
--- The RPC chooses an active matching vehicle that has no overlapping booking.
--- If the catalog vehicle has no matching active row, it returns an error instead
--- of pretending the request was saved.
-create or replace function public.create_guest_booking(
-  p_guest_name text,
-  p_guest_phone text,
-  p_vehicle_name text,
-  p_pickup_text text,
-  p_start_at timestamptz,
-  p_end_at timestamptz,
-  p_quote jsonb
-)
-returns jsonb
-language plpgsql
-security definer
-set search_path = public, extensions
-as $function$
-declare
-  v_vehicle_id uuid;
-  v_vehicle_name text;
-  v_booking_id uuid;
-  v_min_days integer := 3;
-  v_hold_minutes integer := 60;
-  v_days integer;
-begin
-  if char_length(trim(coalesce(p_guest_name, ''))) < 2
-     or char_length(regexp_replace(coalesce(p_guest_phone, ''), '[^0-9]', '', 'g')) < 8
-     or char_length(trim(coalesce(p_vehicle_name, ''))) < 2 then
-    return jsonb_build_object('ok', false, 'error', 'invalid_client_details');
-  end if;
+    .brand-word small {
+      display: block;
+      margin-top: 3px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--crimson);
+      letter-spacing: 0.04em;
+    }
 
-  if p_start_at is null or p_end_at is null or p_end_at <= p_start_at
-     or p_start_at < now() - interval '5 minutes' then
-    return jsonb_build_object('ok', false, 'error', 'invalid_dates');
-  end if;
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+      font-weight: 700;
+    }
 
-  v_days := greatest(1, ceil(extract(epoch from (p_end_at - p_start_at)) / 86400.0)::integer);
-  select coalesce(nullif(value, '')::integer, 3) into v_min_days
-  from public.settings where key = 'min_days';
-  v_min_days := greatest(1, coalesce(v_min_days, 3));
-  if v_days < v_min_days then
-    return jsonb_build_object('ok', false, 'error', 'minimum_days', 'min_days', v_min_days);
-  end if;
+    .nav-links a {
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.2s ease;
+    }
 
-  perform public.expire_holds();
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      inset-inline-start: 0;
+      width: 0;
+      height: 2px;
+      background: var(--crimson);
+      transition: width 0.22s var(--ease-out);
+    }
 
-  select v.id, v.name into v_vehicle_id, v_vehicle_name
-  from public.vehicles v
-  where v.status::text = 'active'
-    and (
-      lower(trim(v.name)) = lower(trim(p_vehicle_name))
-      or lower(v.name) like lower(trim(p_vehicle_name)) || ' %'
-      or lower(v.name) like '%' || lower(trim(p_vehicle_name)) || '%'
-    )
-    and not exists (
-      select 1 from public.bookings b
-      where b.vehicle_id = v.id
-        and b.start_at < p_end_at
-        and b.end_at > p_start_at
-        and (
-          b.status::text in ('confirmed', 'cancellation_requested')
-          or (b.status::text = 'pending' and (b.hold_expires_at is null or b.hold_expires_at > now()))
+    .nav-links a:hover { color: var(--crimson); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-actions .btn,
+    .nav-actions select {
+      padding: 8px 12px;
+      font-size: 13px;
+      border-radius: var(--r-xs);
+    }
+
+    .lang-select {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1.5px solid var(--hairline-strong);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .kpi-strip {
+      background: var(--parchment);
+      border-bottom: 1px solid var(--hairline);
+      padding: 10px 0;
+    }
+
+    .kpi-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 24px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--obsidian);
+    }
+
+    .kpi-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .kpi-pill b {
+      color: var(--crimson);
+      font-weight: 800;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 4px rgba(22, 128, 73, 0.18);
+      animation: livePulse 2.2s infinite;
+    }
+
+    .top-ticker {
+      background: var(--obsidian);
+      color: #fff;
+      border-bottom: 1px solid rgba(200, 157, 40, 0.35);
+      padding: 8px 0;
+      overflow: hidden;
+    }
+
+    .top-ticker-inner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      overflow: hidden;
+    }
+
+    .ticker-tag {
+      flex-shrink: 0;
+      background: var(--crimson);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: var(--r-pill);
+    }
+
+    .ticker-viewport {
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .ticker-track {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+
+    .top-ticker:hover .ticker-track { animation-play-state: paused; }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #f1f5f9;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 3px 11px;
+      border-radius: var(--r-pill);
+      white-space: nowrap;
+    }
+
+    .ticker-item i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      display: inline-block;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 84% 16%, rgba(200, 30, 30, 0.2), transparent 44%),
+        radial-gradient(circle at 14% 86%, rgba(200, 157, 40, 0.14), transparent 42%),
+        linear-gradient(165deg, var(--obsidian), var(--charcoal));
+      color: #fff;
+      padding: 42px 0 52px;
+    }
+
+    .hero-aura {
+      position: absolute;
+      top: -95px;
+      inset-inline-end: -75px;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200, 157, 40, 0.15), transparent 70%);
+      pointer-events: none;
+      animation: auraDrift 10s ease-in-out infinite;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.38fr 0.62fr;
+      gap: 24px;
+      align-items: start;
+      margin-bottom: 22px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: var(--r-pill);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(200, 157, 40, 0.35);
+      color: var(--gold-bright);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 5.4vw, 58px);
+      max-width: 18ch;
+      color: #fff;
+    }
+
+    .hero-lead {
+      margin: 12px 0 18px;
+      color: #cfd5dd;
+      max-width: 54ch;
+      font-size: 15.5px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .concierge-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--r-md);
+      padding: 18px;
+      backdrop-filter: blur(8px);
+    }
+
+    .concierge-card h3 { font-size: 22px; color: #fff; }
+    .concierge-card p { margin: 6px 0 12px; font-size: 13.5px; color: #c4cad2; }
+
+    .phone-banner {
+      display: block;
+      text-align: center;
+      background: #fff;
+      color: var(--crimson);
+      border: 2px solid var(--obsidian);
+      border-radius: var(--r-sm);
+      padding: 9px 12px;
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      direction: ltr;
+      transition: transform 0.2s var(--ease-spring);
+    }
+
+    .phone-banner:hover { transform: translateY(-2px); }
+
+    .trust-mini {
+      margin-top: 11px;
+      display: grid;
+      gap: 5px;
+      font-size: 13px;
+      color: #e2e6ec;
+    }
+
+    .search-panel {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr) auto;
+      gap: 12px;
+      align-items: end;
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: var(--r-md);
+      padding: 15px;
+      box-shadow: var(--sh-lg);
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .field select,
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--hairline-strong);
+      border-radius: var(--r-xs);
+      background: #fff;
+      color: var(--ink);
+      font-size: 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field select:focus,
+    .field input:focus {
+      border-color: var(--obsidian);
+      box-shadow: 0 0 0 3px var(--gold-tint);
+    }
+
+    .range-box {
+      position: relative;
+      z-index: 1;
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: var(--r-md);
+      margin-top: 12px;
+      padding: 16px 18px;
+      box-shadow: var(--sh-md);
+    }
+
+    .range-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      padding-inline-end: 84px;
+    }
+
+    .range-label {
+      font-family: "Barlow Condensed", "Cairo", sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--obsidian);
+    }
+
+    .month-nav {
+      position: absolute;
+      top: 13px;
+      inset-inline-end: 16px;
+      display: flex;
+      gap: 6px;
+    }
+
+    .month-nav button {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--hairline-strong);
+      background: #fff;
+      color: var(--obsidian);
+      font-size: 18px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s var(--ease-spring);
+    }
+
+    .month-nav button:hover:not(:disabled) {
+      background: var(--parchment);
+      transform: scale(1.06);
+    }
+
+    .month-nav button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .months-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .month-card h3 { font-size: 19px; margin-bottom: 7px; text-transform: capitalize; }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+
+    .days-grid b { font-size: 11.5px; color: var(--muted); padding-bottom: 4px; }
+
+    .day-btn {
+      position: relative;
+      aspect-ratio: 1;
+      border: 0;
+      border-radius: var(--r-xs);
+      background: var(--emerald-soft);
+      color: #114d2e;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s var(--ease-spring), background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .day-btn:hover:not(:disabled) {
+      background: var(--emerald);
+      color: #fff;
+      transform: scale(1.06);
+    }
+
+    .day-btn.is-past { background: transparent; color: #b5bac2; cursor: default; }
+    .day-btn.is-busy { background: var(--ruby-soft); color: var(--ruby); text-decoration: line-through; cursor: not-allowed; }
+    .day-btn.is-between { background: #ccead9; color: #104528; }
+    .day-btn.is-selected { background: var(--obsidian); color: #fff; }
+
+    .day-btn u {
+      position: absolute;
+      bottom: 3px;
+      inset-inline-start: 50%;
+      width: 6px;
+      height: 6px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: var(--crimson);
+      box-shadow: 0 0 0 1.5px #fff;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 11px;
+      padding-top: 9px;
+      border-top: 1px solid var(--hairline);
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .legend i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; background: var(--c, var(--emerald)); }
+
+    .alert-bar {
+      position: relative;
+      z-index: 1;
+      margin-top: 10px;
+      min-height: 18px;
+      color: #ffc4c4;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .section { padding: 52px 0; }
+    .section-alt {
+      background: var(--surface);
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .sec-head { margin-bottom: 22px; }
+    .sec-head h2 {
+      font-size: clamp(28px, 3.8vw, 40px);
+      color: var(--obsidian);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .sec-head p { margin-top: 6px; color: var(--muted); max-width: 68ch; font-size: 15px; }
+
+    .fleet-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-md);
+      box-shadow: var(--sh-sm);
+    }
+
+    .tier-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tier-tab {
+      border: 1.5px solid var(--hairline-strong);
+      background: var(--ivory);
+      color: var(--obsidian);
+      padding: 7px 14px;
+      border-radius: var(--r-pill);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tier-tab:hover {
+      border-color: var(--obsidian);
+      background: var(--parchment);
+    }
+
+    .tier-tab.is-active {
+      background: var(--obsidian);
+      border-color: var(--obsidian);
+      color: var(--gold-bright);
+      box-shadow: 0 4px 12px rgba(15, 19, 24, 0.16);
+    }
+
+    .fleet-count-pill {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--muted);
+      background: var(--parchment);
+      padding: 5px 12px;
+      border-radius: var(--r-pill);
+    }
+
+    .cars-grid,
+    .fleet-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .car-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--sh-sm);
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s ease;
+    }
+
+    .car-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--sh-md);
+      border-color: rgba(200, 157, 40, 0.55);
+    }
+
+    .car-media-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(145deg, #f3f1eb, #e3dfd4);
+      overflow: hidden;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .car-media {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s var(--ease-out);
+    }
+
+    .car-card:hover .car-media {
+      transform: scale(1.04);
+    }
+
+    .car-cat-badge {
+      position: absolute;
+      top: 10px;
+      inset-inline-start: 10px;
+      background: rgba(15, 19, 24, 0.86);
+      backdrop-filter: blur(6px);
+      color: var(--gold-bright);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      border: 1px solid rgba(200, 157, 40, 0.35);
+    }
+
+    .car-status-float {
+      position: absolute;
+      top: 10px;
+      inset-inline-end: 10px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+    }
+
+    .car-status-float.ok {
+      background: var(--emerald);
+      color: #fff;
+    }
+
+    .car-status-float.no {
+      background: var(--crimson);
+      color: #fff;
+    }
+
+    .car-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .car-title-row h3 {
+      font-size: 22px;
+      color: var(--obsidian);
+      line-height: 1.15;
+    }
+
+    .car-specs-line {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    .car-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--ivory);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-sm);
+    }
+
+    .car-rate-num {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--obsidian);
+      line-height: 1;
+    }
+
+    .car-per-day {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: end;
+    }
+
+    .car-actions-row {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .car-actions-row .btn {
+      padding: 10px 14px;
+      font-size: 13.5px;
+    }
+
+    .vip-panel {
+      margin-top: 28px;
+      background:
+        radial-gradient(circle at 90% 12%, rgba(200, 157, 40, 0.18), transparent 42%),
+        linear-gradient(155deg, var(--obsidian), var(--charcoal));
+      color: #fff;
+      border-radius: var(--r-lg);
+      padding: 22px;
+      border: 1px solid rgba(200, 157, 40, 0.45);
+      box-shadow: var(--sh-md);
+    }
+
+    .vip-head { margin-bottom: 16px; }
+    .vip-head h2 { font-size: 26px; color: var(--gold-bright); display: flex; align-items: center; }
+    .vip-head p { font-size: 13.5px; color: #c4cad2; margin-top: 4px; }
+
+    .vip-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 14px;
+    }
+
+    .vip-tile {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .vip-tile:hover {
+      border-color: var(--gold-bright);
+      transform: translateY(-3px);
+    }
+
+    .vip-tile .car-media-wrap {
+      aspect-ratio: 16 / 10;
+      background: #141920;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .vip-tile-body {
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .vip-tile strong { font-size: 16px; color: #fff; display: block; }
+    .vip-tile small { font-size: 12px; color: #cbd5e1; display: block; }
+    .vip-rate-tag {
+      display: inline-block;
+      color: var(--gold-bright);
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .vip-tile .btn { padding: 8px 12px; font-size: 12.5px; margin-top: auto; width: 100%; }
+
+    .flow-schema-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-md);
+      padding: 18px;
+      box-shadow: var(--sh-sm);
+    }
+
+    .flow-schema-card h3 { font-size: 22px; color: var(--obsidian); margin-bottom: 4px; display: flex; align-items: center; }
+    .flow-schema-card p { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
+
+    .schema-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .schema-step {
+      background: var(--ivory);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-sm);
+      padding: 14px;
+      transition: transform 0.2s var(--ease-out), border-color 0.2s ease;
+    }
+
+    .schema-step:hover { transform: translateY(-2px); border-color: var(--crimson); }
+
+    .schema-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--obsidian);
+      color: var(--gold-bright);
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .schema-step h4 { font-size: 15px; font-weight: 800; color: var(--obsidian); margin-bottom: 4px; }
+    .schema-step p { font-size: 13px; color: var(--muted); margin: 0; }
+
+    .legal-shell {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-lg);
+      padding: 22px;
+      box-shadow: var(--sh-sm);
+    }
+
+    .policy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .policy-card {
+      background: var(--ivory);
+      border: 1px solid var(--hairline);
+      border-top: 3px solid var(--obsidian);
+      border-radius: var(--r-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.2s var(--ease-out), border-top-color 0.2s ease;
+    }
+
+    .policy-card:hover {
+      transform: translateY(-2px);
+      border-top-color: var(--crimson);
+    }
+
+    .policy-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .policy-idx {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--obsidian);
+      background: var(--parchment);
+      padding: 2px 8px;
+      border-radius: var(--r-xs);
+    }
+
+    .policy-src {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--crimson-deep);
+      background: #fff;
+      border: 1px solid rgba(200, 30, 30, 0.2);
+      padding: 2px 8px;
+      border-radius: var(--r-pill);
+    }
+
+    .policy-card h3 { font-size: 19px; color: var(--obsidian); display: flex; align-items: center; }
+    .policy-card p { font-size: 13.5px; color: var(--muted); }
+
+    .payment-logos-bar {
+      margin-top: 16px;
+      background: var(--parchment);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--r-md);
+      padding: 14px 16px;
+    }
+
+    .payment-logos-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--obsidian);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .payment-logos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 8px;
+    }
+
+    .pay-logo-tile {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-sm);
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: 0 2px 6px rgba(15, 19, 24, 0.04);
+    }
+
+    .pay-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 7px;
+      border-radius: 5px;
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      color: #fff;
+      background: var(--obsidian);
+    }
+
+    .pay-badge.gold-b { background: var(--gold); color: var(--obsidian); }
+    .pay-badge.red-b { background: var(--crimson); }
+    .pay-badge.green-b { background: var(--emerald); }
+
+    .pay-name-txt {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .security-note {
+      margin-top: 12px;
+      background: var(--parchment);
+      border-inline-start: 4px solid var(--gold);
+      border-radius: var(--r-xs);
+      padding: 12px 15px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .maps-standalone-card {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--r-lg);
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: var(--sh-sm);
+    }
+
+    .maps-standalone-card h3 {
+      font-size: 23px;
+      color: var(--obsidian);
+      display: flex;
+      align-items: center;
+    }
+
+    .maps-standalone-card p {
+      margin-top: 4px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    footer {
+      background: var(--obsidian);
+      color: #fff;
+      padding: 38px 0 34px;
+      border-top: 3px solid var(--crimson);
+    }
+
+    .footer-top-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 24px;
+    }
+
+    footer h3 { font-size: 24px; color: #fff; }
+    footer p { color: #b5bcc5; font-size: 13.5px; margin-top: 6px; }
+    footer .gold-phone { color: var(--gold-bright); font-size: 19px; font-weight: 800; }
+
+    .footer-story-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: var(--r-sm);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line-dark);
+    }
+
+    .footer-story-box h4 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+    }
+
+    .footer-story-box p {
+      margin: 0;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .legal-meta-grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .legal-meta-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--r-sm);
+      padding: 10px 12px;
+    }
+
+    .legal-meta-box span {
+      display: block;
+      font-size: 10.5px;
+      color: var(--gold-bright);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .legal-meta-box strong {
+      display: block;
+      margin-top: 2px;
+      color: #f1f5f9;
+      font-weight: 700;
+    }
+
+    .social-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .social-row a {
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: var(--r-pill);
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .social-row a:hover { background: var(--crimson); border-color: var(--crimson); }
+
+    .footer-bottom {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+
+    .float-stack {
+      position: fixed;
+      bottom: 18px;
+      inset-inline-end: 18px;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .wa-float {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--emerald);
+      color: #fff;
+      border-radius: var(--r-pill);
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(22, 128, 73, 0.35);
+      transition: transform 0.2s var(--ease-spring), background-color 0.2s ease;
+    }
+
+    .wa-float:hover { transform: translateY(-2px); background: #116639; }
+
+    .ia-fab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--obsidian);
+      color: var(--gold-bright);
+      border: 1.5px solid var(--gold);
+      border-radius: var(--r-pill);
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--sh-md);
+      transition: transform 0.2s var(--ease-spring), background-color 0.2s ease;
+    }
+
+    .ia-fab:hover { transform: translateY(-2px); background: var(--charcoal); }
+
+    .ia-drawer {
+      width: min(350px, calc(100vw - 32px));
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--r-md);
+      box-shadow: var(--sh-lg);
+      overflow: hidden;
+    }
+
+    .ia-head {
+      background: var(--obsidian);
+      color: #fff;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .ia-head b { color: var(--gold-bright); }
+
+    .ia-close {
+      background: transparent;
+      border: 0;
+      color: #fff;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+
+    .ia-body {
+      padding: 12px;
+      max-height: 250px;
+      overflow-y: auto;
+      display: grid;
+      gap: 8px;
+      background: var(--ivory);
+    }
+
+    .ia-msg {
+      padding: 9px 11px;
+      border-radius: var(--r-sm);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .ia-msg.bot {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      color: var(--ink);
+    }
+
+    .ia-msg.user {
+      background: var(--obsidian);
+      color: #fff;
+      justify-self: end;
+      max-width: 85%;
+    }
+
+    .ia-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 8px 12px 0;
+      background: var(--surface);
+    }
+
+    .ia-chip {
+      border: 1px solid var(--hairline-strong);
+      background: var(--parchment);
+      color: var(--obsidian);
+      border-radius: var(--r-pill);
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ia-chip:hover { background: var(--gold-tint); border-color: var(--gold); }
+
+    .ia-form {
+      display: flex;
+      gap: 6px;
+      padding: 10px 12px 12px;
+      background: var(--surface);
+    }
+
+    .ia-form input {
+      flex: 1;
+      padding: 8px 10px;
+      border: 1.5px solid var(--hairline-strong);
+      border-radius: var(--r-xs);
+      font-size: 13px;
+    }
+
+    .ia-form button {
+      padding: 8px 12px;
+      font-size: 12.5px;
+      border-radius: var(--r-xs);
+    }
+
+    .mobile-dock {
+      display: none;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: rgba(10, 12, 16, 0.76);
+      backdrop-filter: blur(3px);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.is-open { display: flex; }
+
+    .modal-card {
+      position: relative;
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: var(--r-lg);
+      padding: 22px;
+      max-width: 510px;
+      width: 100%;
+      max-height: 92vh;
+      overflow: auto;
+      box-shadow: var(--sh-lg);
+      animation: modalRise 0.25s var(--ease-out);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      inset-inline-end: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--parchment);
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .req-form { display: grid; gap: 10px; margin-top: 12px; }
+    .req-form label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+    .req-form input, .req-form select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--hairline-strong);
+      border-radius: var(--r-xs);
+      font-size: 15px;
+    }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .err-text { display: none; margin-top: 4px; color: var(--ruby); font-size: 12px; font-weight: 700; }
+    .quote-box { background: var(--parchment); border-radius: var(--r-xs); padding: 11px; font-size: 13px; font-weight: 600; }
+    .small-muted { font-size: 12px; color: var(--muted); }
+
+    @media (max-width: 980px) {
+      .hero-grid, .policy-grid, .footer-top-grid { grid-template-columns: 1fr; }
+      .schema-steps { grid-template-columns: repeat(2, 1fr); }
+      .legal-meta-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 860px) {
+      .search-panel { grid-template-columns: 1fr; }
+      .months-grid { grid-template-columns: 1fr; }
+      .months-grid .month-card:nth-child(2) { display: none; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 680px) {
+      body {
+        padding-bottom: calc(68px + env(safe-area-inset-bottom));
+        font-size: 15px;
+      }
+
+      .wrap { padding: 0 14px; }
+
+      .nav { padding: 9px 0; }
+      .classic-logo-badge { width: 34px; height: 34px; }
+      .brand-word { font-size: 20px; }
+      .brand-word small { font-size: 9.5px; }
+      .nav-actions .btn-red { display: none; }
+      .nav-actions .btn-dark { padding: 7px 10px; font-size: 12px; }
+      .lang-select { padding: 7px 8px; font-size: 12px; }
+
+      .kpi-strip { padding: 8px 0; }
+      .kpi-row {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        scrollbar-width: none;
+        gap: 14px;
+        padding-bottom: 2px;
+      }
+      .kpi-row::-webkit-scrollbar { display: none; }
+      .kpi-pill { flex-shrink: 0; font-size: 12px; }
+
+      .hero { padding: 26px 0 34px; }
+      .hero h1 { font-size: 32px; }
+      .hero-lead { font-size: 14px; margin: 10px 0 14px; }
+      .hero-cta-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .hero-cta-row .btn-wa { grid-column: 1 / -1; }
+
+      .concierge-card { padding: 14px; }
+      .phone-banner { font-size: 20px; padding: 8px; }
+
+      .search-panel { padding: 12px; gap: 10px; }
+      .range-box { padding: 14px; }
+      .range-label { font-size: 18px; }
+
+      .section { padding: 34px 0; }
+      .sec-head h2 { font-size: 26px; }
+      .sec-head p { font-size: 13.5px; }
+
+      .fleet-toolbar {
+        padding: 8px 10px;
+        gap: 8px;
+      }
+      .tier-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        width: 100%;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+      .tier-tabs::-webkit-scrollbar { display: none; }
+      .tier-tab {
+        flex-shrink: 0;
+        padding: 7px 13px;
+        font-size: 12.5px;
+      }
+
+      .cars-grid,
+      .fleet-cards-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .car-media-wrap { aspect-ratio: 16 / 9; }
+      .car-body { padding: 13px; gap: 9px; }
+      .car-title-row h3 { font-size: 20px; }
+      .car-actions-row {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .vip-panel {
+        padding: 16px 14px;
+        border-radius: var(--r-md);
+      }
+      .vip-strip {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 12px;
+        padding-bottom: 6px;
+        scrollbar-width: none;
+      }
+      .vip-strip::-webkit-scrollbar { display: none; }
+      .vip-tile {
+        flex: 0 0 82%;
+        scroll-snap-align: start;
+      }
+
+      .schema-steps, .two-col, .legal-meta-grid {
+        grid-template-columns: 1fr;
+      }
+      .legal-shell { padding: 15px; }
+      .payment-logos-grid { grid-template-columns: repeat(3, 1fr); }
+
+      .float-stack {
+        bottom: calc(74px + env(safe-area-inset-bottom));
+        inset-inline-end: 12px;
+        gap: 8px;
+      }
+      .wa-float { display: none; }
+      .ia-fab {
+        padding: 9px 13px;
+        font-size: 12px;
+      }
+      .ia-drawer {
+        width: calc(100vw - 24px);
+      }
+
+      .modal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+      .modal-card {
+        border-radius: 20px 20px 0 0;
+        padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+        max-height: 90vh;
+      }
+
+      .mobile-dock {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        position: fixed;
+        bottom: 0;
+        inset-inline: 0;
+        z-index: 100;
+        background: var(--obsidian);
+        border-top: 1px solid rgba(200, 157, 40, 0.35);
+        padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+        box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25);
+      }
+
+      .mobile-dock a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        color: #cbd5e1;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 5px 4px;
+        border-radius: 8px;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+
+      .mobile-dock a:active,
+      .mobile-dock a.dock-primary {
+        color: var(--gold-bright);
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .mobile-dock a.dock-wa {
+        color: #4ade80;
+      }
+
+      .dock-badge {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 13px;
+        font-weight: 900;
+        letter-spacing: 0.03em;
+        line-height: 1;
+      }
+    }
+
+    .range-box { max-width: 580px; margin-inline: auto; padding: 12px 14px; }
+    .range-label { font-size: 18px; }
+    .months-grid { gap: 16px; }
+    .month-card h3 { font-size: 16px; margin-bottom: 5px; }
+    .days-grid { gap: 3px; }
+    .days-grid b { font-size: 10.5px; padding-bottom: 2px; }
+    .day-btn { aspect-ratio: 1.15; font-size: 11.5px; border-radius: 5px; }
+    .month-nav button { width: 28px; height: 28px; font-size: 16px; }
+    .day-btn.is-school:not(.is-selected):not(.is-between):not(.is-past) { background: #fbe6b0; color: #6b4a00; }
+    .brand-logo { position: absolute; bottom: 8px; inset-inline-start: 8px; height: 28px; width: auto; max-width: 64px; object-fit: contain; background: #fff; border-radius: 8px; padding: 3px 7px; box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+    .ticker-logo { height: 18px; width: auto; max-width: 40px; object-fit: contain; background: #fff; border-radius: 4px; padding: 1px 3px; }
+    .vd-note { margin-top: 16px; background: var(--surface); border: 1px solid var(--hairline); border-inline-start: 4px solid var(--gold); border-radius: var(--r-sm); padding: 12px 15px; font-size: 13.5px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="scroll-bar" id="scrollBar" aria-hidden="true"></div>
+
+  <div class="float-stack">
+    <div class="ia-drawer" id="iaDrawer" hidden role="region" aria-label="Assistant IA">
+      <div class="ia-head">
+        <span><b>Assistant IA</b> · Amine</span>
+        <button type="button" class="ia-close" id="iaClose" aria-label="Close">&times;</button>
+      </div>
+      <div class="ia-body" id="iaMessages"></div>
+      <div class="ia-chips" id="iaChips"></div>
+      <form class="ia-form" id="iaForm">
+        <input type="text" id="iaInput" autocomplete="off" />
+        <button type="submit" class="btn btn-red" id="iaSend">OK</button>
+      </form>
+    </div>
+
+    <button type="button" class="ia-fab" id="iaToggle" aria-expanded="false">
+      <span>IA</span>
+      <span data-i="iaFab"></span>
+    </button>
+
+    <a class="wa-float" id="waFloat" href="https://wa.me/21621289073" target="_blank" rel="noopener noreferrer">
+      <span>WhatsApp</span>
+    </a>
+  </div>
+
+  <nav class="mobile-dock" aria-label="Navigation mobile">
+    <a href="#flotte" class="dock-primary">
+      <span class="dock-badge">AUTO</span>
+      <span data-i="nFleet"></span>
+    </a>
+    <a href="#etapes">
+      <span class="dock-badge">1-4</span>
+      <span data-i="nSerie"></span>
+    </a>
+    <a href="compte.html">
+      <span class="dock-badge">GPS</span>
+      <span data-i="nAccount"></span>
+    </a>
+    <a class="dock-wa" id="dockWa" href="https://wa.me/21621289073" target="_blank" rel="noopener noreferrer">
+      <span class="dock-badge">24/7</span>
+      <span>WhatsApp</span>
+    </a>
+  </nav>
+
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Amine Rent A Car">
+        <span class="classic-logo-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 120 120" fill="none">
+            <g stroke="#f4f2ec" stroke-width="8" stroke-linecap="round">
+              <line x1="35" y1="38" x2="35" y2="82"/>
+              <line x1="60" y1="38" x2="60" y2="82"/>
+              <line x1="85" y1="38" x2="85" y2="82"/>
+              <line x1="35" y1="60" x2="85" y2="60"/>
+            </g>
+          </svg>
+        </span>
+        <span class="brand-word">
+          AMINE
+          <small data-i="brandSub"></small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#flotte" data-i="nFleet"></a>
+        <a href="#etapes" data-i="nSerie"></a>
+        <a href="#politique" data-i="nPolicy"></a>
+        <a href="#localisation" data-i="nMap"></a>
+        <a href="compte.html" data-i="nAccount"></a>
+      </nav>
+
+      <div class="nav-actions">
+        <select id="langSel" class="lang-select" aria-label="Language">
+          <option value="fr">Français</option>
+          <option value="ar">العربية</option>
+          <option value="it">Italiano</option>
+          <option value="en">English</option>
+        </select>
+        <a class="btn btn-dark" href="compte.html" data-i="acct"></a>
+        <a class="btn btn-red" href="#flotte" data-i="bookNow"></a>
+      </div>
+    </div>
+  </header>
+
+  <div class="kpi-strip" role="region" aria-label="Indicateurs clés">
+    <div class="wrap kpi-row">
+      <span class="kpi-pill"><span class="live-dot" aria-hidden="true"></span><b>+150</b> <span data-i="kVehicles"></span></span>
+      <span class="kpi-pill"><b>+12 000</b> <span data-i="kClients"></span></span>
+      <span class="kpi-pill"><b>GPS</b> <span data-i="kGps"></span></span>
+      <span class="kpi-pill"><b>3</b> <span data-i="kOffices"></span></span>
+      <span class="kpi-pill"><span data-i="kSince"></span></span>
+    </div>
+  </div>
+
+  <div class="top-ticker" role="region" aria-label="Flotte et marques">
+    <div class="wrap top-ticker-inner">
+      <span class="ticker-tag" data-i="tickerBadge"></span>
+      <div class="ticker-viewport">
+        <div class="ticker-track" id="tickerTrack"></div>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-aura" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-badge" data-i="badge"></div>
+            <h1 data-i="h1"></h1>
+            <p class="hero-lead" data-i="lede"></p>
+            <div class="hero-cta-row">
+              <a class="btn btn-red" href="#flotte" data-i="seeCars"></a>
+              <a class="btn btn-gold" href="#politique" data-i="seeSerie"></a>
+              <a class="btn btn-wa" id="heroWa" href="https://wa.me/21621289073" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+          </div>
+
+          <aside class="concierge-card" aria-label="Assistance directe">
+            <h3 data-i="helpTitle"></h3>
+            <p data-i="helpDesc"></p>
+            <a class="phone-banner" id="heroPhone" href="tel:+21621289073">+216 21 289 073</a>
+            <div class="trust-mini">
+              <span data-i="trNote1"></span>
+              <span data-i="trNote2"></span>
+              <span data-i="trNote3"></span>
+            </div>
+          </aside>
+        </div>
+
+        <form class="search-panel" id="searchForm" novalidate>
+          <div class="field">
+            <label for="pickupLoc" data-i="pl"></label>
+            <select id="pickupLoc"></select>
+          </div>
+          <div class="field">
+            <label for="returnLoc" data-i="rl"></label>
+            <select id="returnLoc"></select>
+          </div>
+          <div class="field">
+            <label for="modelFilter" data-i="fc"></label>
+            <select id="modelFilter"></select>
+          </div>
+          <button type="submit" class="btn btn-red" id="searchBtn" data-i="go"></button>
+        </form>
+
+        <div class="range-box">
+          <div class="range-header">
+            <output class="range-label" id="rangeOut"></output>
+          </div>
+          <div class="month-nav">
+            <button type="button" id="prevMonth" aria-label="Previous">&lsaquo;</button>
+            <button type="button" id="nextMonth" aria-label="Next">&rsaquo;</button>
+          </div>
+          <div class="months-grid" id="rangeCal"></div>
+          <div class="legend">
+            <span style="--c: #ccead9"><i aria-hidden="true"></i><em data-i="lf" style="font-style: normal"></em></span>
+            <span style="--c: #f8d7da"><i aria-hidden="true"></i><em data-i="lx" style="font-style: normal"></em></span>
+            <span style="--c: #c81e1e"><i aria-hidden="true"></i><em data-i="lh" style="font-style: normal"></em></span>
+            <span style="--c: #fbe6b0"><i aria-hidden="true"></i><em data-i="lSchool" style="font-style: normal"></em></span>
+          </div>
+        </div>
+
+        <p class="alert-bar" id="searchMsg" role="alert"></p>
+      </div>
+    </section>
+
+    <section class="section" id="resultsSection" aria-live="polite" hidden>
+      <div class="wrap" id="resultsContainer"></div>
+    </section>
+
+    <section class="section reveal" id="flotte">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2><span class="sec-tag-mark" aria-hidden="true">FLOTTE</span><span data-i="fleetTitle"></span></h2>
+          <p data-i="fleetDesc"></p>
+        </div>
+
+        <div class="fleet-toolbar">
+          <div class="tier-tabs" id="tierTabs" role="tablist">
+            <button type="button" class="tier-tab is-active" data-tier="all" data-i="tabAll"></button>
+            <button type="button" class="tier-tab" data-tier="76" data-i="tab76"></button>
+            <button type="button" class="tier-tab" data-tier="84" data-i="tab84"></button>
+            <button type="button" class="tier-tab" data-tier="101" data-i="tab101"></button>
+          </div>
+          <span class="fleet-count-pill" id="fleetCountPill"></span>
+        </div>
+
+        <p class="vd-note" data-i="vdNote"></p>
+        <div class="fleet-cards-grid" id="normalFleet" style="margin-top:16px"></div>
+
+        <div class="vip-panel reveal" id="vip">
+          <div class="vip-head">
+            <h2><span class="sec-tag-mark" aria-hidden="true">VIP</span><span data-i="vipTitle"></span></h2>
+            <p data-i="vipDesc"></p>
+          </div>
+          <div class="vip-strip" id="vipFleet"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt reveal" id="etapes">
+      <div class="wrap">
+        <div class="flow-schema-card">
+          <h3><span class="sec-tag-mark" aria-hidden="true">4 STEPS</span><span data-i="flowTitle"></span></h3>
+          <p data-i="flowDesc"></p>
+          <div class="schema-steps">
+            <article class="schema-step">
+              <div class="schema-num">1</div>
+              <h4 data-i="sc1T"></h4>
+              <p data-i="sc1P"></p>
+            </article>
+            <article class="schema-step">
+              <div class="schema-num">2</div>
+              <h4 data-i="sc2T"></h4>
+              <p data-i="sc2P"></p>
+            </article>
+            <article class="schema-step">
+              <div class="schema-num">3</div>
+              <h4 data-i="sc3T"></h4>
+              <p data-i="sc3P"></p>
+            </article>
+            <article class="schema-step">
+              <div class="schema-num">4</div>
+              <h4 data-i="sc4T"></h4>
+              <p data-i="sc4P"></p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="politique">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2><span class="sec-tag-mark" aria-hidden="true">LOI 2026</span><span data-i="polTitle"></span></h2>
+          <p data-i="polDesc"></p>
+        </div>
+
+        <div class="legal-shell">
+          <div class="policy-grid">
+            <article class="policy-card">
+              <div class="policy-top">
+                <span class="policy-idx">01</span>
+                <span class="policy-src" data-i="srcFinance2026"></span>
+              </div>
+              <h3><span data-i="polFiscalT"></span></h3>
+              <p data-i="polFiscalP"></p>
+            </article>
+
+            <article class="policy-card">
+              <div class="policy-top">
+                <span class="policy-idx">02</span>
+                <span class="policy-src" data-i="srcCodeAssur"></span>
+              </div>
+              <h3><span data-i="polInsBrandT"></span></h3>
+              <p data-i="polInsBrandP"></p>
+            </article>
+
+            <article class="policy-card">
+              <div class="policy-top">
+                <span class="policy-idx">03</span>
+                <span class="policy-src" data-i="srcContratLoc"></span>
+              </div>
+              <h3><span data-i="polGpsTrackT"></span></h3>
+              <p data-i="polGpsTrackP"></p>
+            </article>
+
+            <article class="policy-card">
+              <div class="policy-top">
+                <span class="policy-idx">04</span>
+                <span class="policy-src" data-i="srcContratLoc"></span>
+              </div>
+              <h3><span data-i="polCautionT"></span></h3>
+              <p data-i="polCautionP"></p>
+            </article>
+
+            <article class="policy-card">
+              <div class="policy-top">
+                <span class="policy-idx">05</span>
+                <span class="policy-src" data-i="srcContratLoc"></span>
+              </div>
+              <h3><span data-i="polKmDelayT"></span></h3>
+              <p data-i="polKmDelayP"></p>
+            </article>
+
+            <article class="policy-card">
+              <div class="policy-top">
+                <span class="policy-idx">06</span>
+                <span class="policy-src" data-i="srcCodeRoute"></span>
+              </div>
+              <h3><span data-i="polAgeVideoT"></span></h3>
+              <p data-i="polAgeVideoP"></p>
+            </article>
+          </div>
+
+          <div class="payment-logos-bar">
+            <div class="payment-logos-title">
+              <span class="sec-tag-mark" style="margin-inline-end:4px">PAY</span>
+              <span data-i="payStripLbl"></span>
+            </div>
+            <div class="payment-logos-grid">
+              <div class="pay-logo-tile"><span class="pay-badge gold-b">RIA</span><span class="pay-name-txt">Ria</span></div>
+              <div class="pay-logo-tile"><span class="pay-badge">WU</span><span class="pay-name-txt">Western Union</span></div>
+              <div class="pay-logo-tile"><span class="pay-badge red-b">MG</span><span class="pay-name-txt">MoneyGram</span></div>
+              <div class="pay-logo-tile"><span class="pay-badge green-b">WFC</span><span class="pay-name-txt">Wafacash</span></div>
+              <div class="pay-logo-tile"><span class="pay-badge gold-b">D17</span><span class="pay-name-txt">D17</span></div>
+              <div class="pay-logo-tile"><span class="pay-badge red-b">FLC</span><span class="pay-name-txt">Flouci</span></div>
+              <div class="pay-logo-tile"><span class="pay-badge">MP</span><span class="pay-name-txt">Mandat Poste</span></div>
+              <div class="pay-logo-tile"><span class="pay-badge">STB</span><span class="pay-name-txt">Virement</span></div>
+              <div class="pay-logo-tile"><span class="pay-badge">UIB</span><span class="pay-name-txt">Virement</span></div>
+              <div class="pay-logo-tile"><span class="pay-badge">ATB</span><span class="pay-name-txt">Virement</span></div>
+              <div class="pay-logo-tile"><span class="pay-badge">BTL</span><span class="pay-name-txt">Virement</span></div>
+              <div class="pay-logo-tile"><span class="pay-badge">BIAT</span><span class="pay-name-txt">Virement</span></div>
+            </div>
+          </div>
+
+          <p class="security-note" data-i="paySecurity"></p>
+        </div>
+
+        <div class="maps-standalone-card" id="localisation">
+          <div>
+            <h3><span class="sec-tag-mark" aria-hidden="true">MAPS</span><span data-i="mapBoxTitle"></span></h3>
+            <p data-i="mapBoxDesc"></p>
+          </div>
+          <a
+            class="btn btn-red"
+            href="https://maps.app.goo.gl/pwhUuGSvdzpbf6JY7?g_st=ac"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i="openMapBtn"
+          ></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div class="footer-top-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="classic-logo-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 120 120" fill="none">
+                <g stroke="#f4f2ec" stroke-width="8" stroke-linecap="round">
+                  <line x1="35" y1="38" x2="35" y2="82"/>
+                  <line x1="60" y1="38" x2="60" y2="82"/>
+                  <line x1="85" y1="38" x2="85" y2="82"/>
+                  <line x1="35" y1="60" x2="85" y2="60"/>
+                </g>
+              </svg>
+            </span>
+            <h3>AMINE RENT A CAR</h3>
+          </div>
+          <p data-i="agenciesText"></p>
+          <p style="color:var(--gold-bright);font-weight:700;font-size:12.5px" data-i="brandEquivNote"></p>
+          <div class="social-row">
+            <a href="https://www.tiktok.com/@amine.rentacar" target="_blank" rel="noopener noreferrer">TikTok</a>
+            <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a id="footerWa" href="https://wa.me/21621289073" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </div>
+        </div>
+        <div>
+          <p data-i="resContact" style="color: #fff; font-weight: 700"></p>
+          <p class="gold-phone" id="footerPhone">+216 21 289 073</p>
+          <p><span data-i="assistLabel"></span> +216 29 855 924</p>
+        </div>
+      </div>
+
+      <div class="footer-story-box">
+        <h4 data-i="footerStoryTitle"></h4>
+        <p data-i="footerStoryText"></p>
+      </div>
+
+      <div class="legal-meta-grid">
+        <div class="legal-meta-box">
+          <span data-i="metaCompanyLbl"></span>
+          <strong data-i="metaCompanyVal"></strong>
+        </div>
+        <div class="legal-meta-box">
+          <span data-i="metaCapitalLbl"></span>
+          <strong data-i="metaCapitalVal"></strong>
+        </div>
+        <div class="legal-meta-box">
+          <span data-i="metaRneLbl"></span>
+          <strong data-i="metaRneVal"></strong>
+        </div>
+        <div class="legal-meta-box">
+          <span data-i="metaSiegeLbl"></span>
+          <strong data-i="metaSiegeVal"></strong>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i="polSiegeP"></span>
+        <a
+          class="btn btn-ghost"
+          style="padding:6px 12px;font-size:12px;color:#fff;border-color:rgba(255,255,255,0.25)"
+          href="https://maps.app.goo.gl/pwhUuGSvdzpbf6JY7?g_st=ac"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i="openMapBtn"
+        ></a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="reqModal" role="dialog" aria-modal="true" aria-labelledby="reqTitle">
+    <div class="modal-card">
+      <button class="modal-close" type="button" id="reqClose" aria-label="Close">&times;</button>
+      <h3 style="font-size: 26px">
+        <span data-i="reqTitle"></span> : <span id="reqCarName"></span>
+      </h3>
+
+      <form class="req-form" id="reqForm" novalidate>
+        <div>
+          <label for="reqName" data-i="nameLbl"></label>
+          <input id="reqName" autocomplete="name" required />
+          <div class="err-text" id="nameErr" data-i="nameErr"></div>
+        </div>
+
+        <div>
+          <label for="reqPhone" data-i="phoneLbl"></label>
+          <input id="reqPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="22123456" required />
+          <div class="err-text" id="phoneErr" data-i="phoneErr"></div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <label for="reqStart" data-i="fromLbl"></label>
+            <input id="reqStart" type="date" required />
+          </div>
+          <div>
+            <label for="reqEnd" data-i="toLbl"></label>
+            <input id="reqEnd" type="date" required />
+          </div>
+        </div>
+        <div class="err-text" id="dateErr" data-i="dateErr"></div>
+
+        <div>
+          <label for="reqLoc" data-i="pickLbl"></label>
+          <select id="reqLoc"></select>
+        </div>
+
+        <div class="quote-box" id="reqQuoteBox"></div>
+        <p class="small-muted" data-i="reqHint"></p>
+
+        <button class="btn btn-red" type="submit" id="reqSubmitBtn" data-i="sendBtn"></button>
+      </form>
+
+      <div id="reqSuccessBox" hidden>
+        <h3 style="font-size: 24px; margin: 10px 0" data-i="okTitle"></h3>
+        <p id="reqSuccessStatus" style="margin-bottom: 14px; font-size: 14px; font-weight: 600"></p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <a class="btn btn-red" href="compte.html" data-i="payLink"></a>
+          <a class="btn btn-wa" id="waActionLink" target="_blank" rel="noopener noreferrer" data-i="openWa"></a>
+          <button class="btn btn-dark" type="button" id="doneCloseBtn" data-i="close"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WA_DEFAULT = "21621289073";
+    const SB_URL = "https://tadaqaqvtjcnanspcboj.supabase.co";
+    const SB_KEY = "sb_publishable_fA2Est6rYrP6Sx1xfyhdOA_IA5TQ6MO";
+    const SUPABASE_BUCKET_BASE = `${SB_URL}/storage/v1/object/public/vehicle-images`;
+    const sbImg = (fileName) => `${SUPABASE_BUCKET_BASE}/${encodeURIComponent(fileName)}`;
+
+    const DEFAULT_CAR_PHOTOS = {
+      "Dacia Logan": sbImg("47672.png"),
+      "Dacia Sandero Stepway": sbImg("47670.png"),
+      "Renault Clio 5": sbImg("images (1).jpeg"),
+      "Kia Picanto": sbImg("kia-picanto-my25-gtl-AdventurousGreen.png"),
+      "Suzuki Swift": sbImg("image51.png"),
+      "Fiat Panda": sbImg("images (6).jpeg"),
+      "Citroën C3": sbImg("C3_Max_trim-card.png"),
+      "Kia Stonic": sbImg("47738.jpg"),
+      "Seat Ibiza": sbImg("images (2).jpeg"),
+      "Volkswagen Virtus": sbImg("46905.jpg"),
+      "Volkswagen Golf 8": sbImg("images (5).jpeg"),
+      "Mercedes C200": sbImg("mercedes-benz-c200-01.png"),
+      "Land Rover Defender": sbImg("images (3).jpeg"),
+      "Kia Sportage": sbImg("kia-sportage-hev-gtl-my26-1920x1080 (1).png"),
+      "BYD": sbImg("images (4).jpeg")
+    };
+
+    const OFFICIAL_HOLIDAYS = {
+      "2026-01-01": ["Jour de l'an", "رأس السنة الإدارية", "Capodanno", "New Year's Day"],
+      "2026-01-14": ["Révolution et Jeunesse", "عيد الثورة والشباب", "Festa della Rivoluzione", "Revolution Day"],
+      "2026-03-20": ["Fête de l'Indépendance", "عيد الاستقلال", "Festa dell'Indipendenza", "Independence Day"],
+      "2026-04-09": ["Journée des Martyrs", "عيد الشهداء", "Giorno dei Martiri", "Martyrs' Day"],
+      "2026-05-01": ["Fête du Travail", "عيد الشغل", "Festa del Lavoro", "Labor Day"],
+      "2026-07-25": ["Fête de la République", "عيد الجمهورية", "Festa della Repubblica", "Republic Day"],
+      "2026-08-13": ["Fête de la Femme", "عيد المرأة", "Festa della Donna", "Women's Day"],
+      "2026-10-15": ["Fête de l'Évacuation", "عيد الجلاء", "Festa dell'Evacuazione", "Evacuation Day"],
+      "2027-01-01": ["Jour de l'an", "رأس السنة الإدارية", "Capodanno", "New Year's Day"],
+      "2027-01-14": ["Révolution et Jeunesse", "عيد الثورة والشباب", "Festa della Rivoluzione", "Revolution Day"],
+      "2027-03-20": ["Fête de l'Indépendance", "عيد الاستقلال", "Festa dell'Indipendenza", "Independence Day"],
+      "2027-04-09": ["Journée des Martyrs", "عيد الشهداء", "Giorno dei Martiri", "Martyrs' Day"],
+      "2027-05-01": ["Fête du Travail", "عيد الشغل", "Festa del Lavoro", "Labor Day"]
+    };
+
+    const SCHOOL_BREAKS = [["2026-12-14", "2026-12-27"]];
+
+    const BRAND_FILES = {
+      dacia: "dacia",
+      kia: "kia",
+      suzuki: "suzuki",
+      fiat: "fiat",
+      renault: "renault",
+      seat: "seat",
+      volkswagen: "volkswagen",
+      "land rover": "landrover",
+      byd: "byd",
+      citroen: "citroen",
+      mercedes: "mercedes"
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) =>
+      String(s ?? "").replace(/[&<>"']/g, (ch) =>
+        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch])
+      );
+
+    const LANGS = ["fr", "ar", "it", "en"];
+    const LOCALES = { fr: "fr-FR", ar: "ar-TN", it: "it-IT", en: "en-GB" };
+
+    const DEFAULT_LOCS = [
+      ["Le Bardo", "باردو"],
+      ["Cité Ezzouhour", "حي الزهور"],
+      ["Aéroport Tunis-Carthage", "مطار تونس قرطاج"]
+    ];
+
+    const CATALOG_GROUPS = [
+      {
+        price: 76,
+        badge: ["Économique", "اقتصادية", "Economica", "Economy"],
+        cars: [
+          ["Dacia Logan", 76, true, ["Manuelle · Grand coffre · GPS", "يدوي · صندوق واسع · GPS", "Manuale · Ampio bagagliaio · GPS", "Manual · Large boot · GPS"]],
+          ["Dacia Sandero Stepway", 76, true, ["Robuste · Confort · GPS", "متينة · مريحة · GPS", "Robusta · Comfort · GPS", "Sturdy · Comfort · GPS"]],
+          ["Renault Clio 5", 76, true, ["Manuelle · Essence · GPS", "يدوي · بنزين · GPS", "Manuale · Benzina · GPS", "Manual · Petrol · GPS"]],
+          ["Kia Picanto", 76, true, ["Manuelle ou Auto · GPS", "يدوي أو أوتوماتيك · GPS", "Manuale o Auto · GPS", "Manual or Auto · GPS"]],
+          ["Suzuki Swift", 76, true, ["Manuelle · Faible conso · GPS", "يدوي · استهلاك منخفض · GPS", "Manuale · Bassi consumi · GPS", "Manual · Low fuel · GPS"]],
+          ["Fiat Panda", 76, true, ["Citadine · Agile · GPS", "عملية للمدينة · GPS", "Citycar · Agile · GPS", "City car · Agile · GPS"]],
+          ["Citroën C3", 76, true, ["Manuelle · Conduite souple · GPS", "يدوي · قيادة سلسة · GPS", "Manuale · Guida fluida · GPS", "Manual · Smooth drive · GPS"]]
+        ]
+      },
+      {
+        price: 84,
+        badge: ["Confort", "راحة", "Comfort", "Comfort"],
+        cars: [
+          ["Kia Stonic", 84, true, ["Automatique · Crossover · GPS", "أوتوماتيك · كروس أوفر · GPS", "Automatica · Crossover · GPS", "Automatic · Crossover · GPS"]],
+          ["Seat Ibiza", 84, true, ["Manuelle · Essence · GPS", "يدوي · بنزين · GPS", "Manuale · Benzina · GPS", "Manual · Petrol · GPS"]],
+          ["Volkswagen Virtus", 84, true, ["Berline · Espace · GPS", "سيدان · رحابة · GPS", "Berlina · Spazio · GPS", "Sedan · Spacious cabin · GPS"]]
+        ]
+      },
+      {
+        price: 101,
+        badge: ["Supérieure", "ممتازة", "Superiore", "Upper"],
+        cars: [
+          ["Volkswagen Golf 8", 101, true, ["Boîte DSG · GPS", "ناقل DSG · GPS", "Cambio DSG · GPS", "DSG Gearbox · GPS"]]
+        ]
+      }
+    ];
+
+    const VIP_CATALOG = [
+      ["Mercedes C200", 126, ["AMG · Auto · GPS", "AMG · أوتوماتيك · GPS", "AMG · Auto · GPS", "AMG · Auto · GPS"]],
+      ["Land Rover Defender", 126, ["7 places · Prestige · GPS", "7 مقاعد · فخامة · GPS", "7 posti · Prestige · GPS", "7 seats · Prestige · GPS"]],
+      ["Kia Sportage", 126, ["SUV · Confort · GPS", "SUV · راحة · GPS", "SUV · Comfort · GPS", "SUV · High comfort · GPS"]],
+      ["BYD", 126, ["Électrique / Hybride · GPS", "كهربائي / هجين · GPS", "Elettrica / Ibrida · GPS", "Electric / Hybrid · GPS"]]
+    ];
+
+    const T = {
+      brandSub: ["Rent a Car · Tunis", "لتأجير السيارات · تونس", "Rent a Car · Tunisi", "Rent a Car · Tunis"],
+      nFleet: ["Flotte", "الأسطول", "Flotta", "Fleet"],
+      nSerie: ["Étapes", "المراحل", "Passaggi", "Steps"],
+      nPolicy: ["Loi 2026 & Règles", "قانون 2026 والقواعد", "Legge 2026 & Regole", "2026 Law & Rules"],
+      nMap: ["Google Maps", "خرائط غوغل", "Google Maps", "Google Maps"],
+      nAccount: ["Mon compte", "حسابي", "Il mio account", "My account"],
+      acct: ["Mon compte", "حسابي", "Il mio account", "My account"],
+      bookNow: ["Réserver", "احجز الآن", "Prenota", "Book now"],
+      kVehicles: ["véhicules actifs", "سيارة نشطة", "veicoli attivi", "active vehicles"],
+      kClients: ["clients servis", "حريف", "clienti serviti", "clients served"],
+      kGps: ["GPS & suivi en compte", "GPS ومتابعة في الحساب", "GPS & controllo in account", "GPS & account tracking"],
+      kOffices: ["points de service", "نقاط خدمة", "punti di servizio", "service points"],
+      kSince: ["Depuis 2007", "منذ 2007", "Dal 2007", "Since 2007"],
+      tickerBadge: ["Flotte & Infos", "الأسطول والجديد", "Flotta & Info", "Fleet & News"],
+      badge: ["Le Bardo · Cité Ezzouhour · Aéroport", "باردو · حي الزهور · المطار", "Le Bardo · Cité Ezzouhour · Aeroporto", "Le Bardo · Cité Ezzouhour · Airport"],
+      h1: ["Louez votre voiture en Tunisie.", "اكتري سيارتك في تونس بكل سهولة.", "Noleggia la tua auto in Tunisia.", "Rent your car in Tunisia."],
+      lede: ["Plus de 150 véhicules et 12 000 clients depuis 2007. GPS inclus et suivi en compte.", "أكثر من 150 سيارة و12 ألف حريف منذ 2007. GPS ومتابعة في حسابك طوال الكراء.", "Oltre 150 veicoli e 12.000 clienti dal 2007. GPS e controllo in account.", "Over 150 vehicles and 12,000 clients since 2007. GPS and account tracking."],
+      seeCars: ["Voir la flotte", "تصفح الأسطول", "Vedi flotta", "See fleet"],
+      seeSerie: ["Conditions", "الشروط", "Condizioni", "Conditions"],
+      helpTitle: ["Ligne directe", "خط مباشر", "Linea diretta", "Direct line"],
+      helpDesc: ["Réservation, livraison et suivi en compte.", "حجز، تسليم ومتابعة في حسابك.", "Prenotazione, consegna e account.", "Booking, delivery and account."],
+      trNote1: ["Caution : 1000 DT", "الضمان : 1000 د.ت", "Cauzione: 1000 DT", "Deposit: 1000 DT"],
+      trNote2: ["GPS & suivi en compte", "GPS ومتابعة في الحساب", "GPS e controllo in account", "GPS & account tracking"],
+      trNote3: ["Le Bardo · Ezzouhour · Aéroport", "باردو · حي الزهور · المطار", "Le Bardo · Ezzouhour · Aeroporto", "Le Bardo · Ezzouhour · Airport"],
+      pl: ["Lieu de prise en charge", "مكان الاستلام", "Luogo di ritiro", "Pickup location"],
+      rl: ["Lieu de retour", "مكان الإرجاع", "Luogo di riconsegna", "Return location"],
+      fc: ["Modèle", "الموديل", "Modello", "Model"],
+      all: ["Tous les modèles", "كل الموديلات", "Tutti i modelli", "All models"],
+      go: ["Voir les disponibilités", "عرض المتوفر", "Vedi disponibilità", "Show availability"],
+      pick: ["Choisissez la date de début puis de fin", "اختر تاريخ البداية ثم النهاية", "Scegli data inizio e fine", "Pick start then end date"],
+      min: ["Durée minimale : {n} jours.", "أدنى مدة : {n} أيام.", "Durata minima: {n} giorni.", "Minimum rental: {n} days."],
+      days: ["jours", "أيام", "giorni", "days"],
+      pd: ["/ jour HTVA", "/ اليوم HTVA", "/ giorno HTVA", "/ day HTVA"],
+      tot: ["≈ {n} TND HTVA pour {d} jours", "≈ {n} د.ت HTVA لمدة {d} أيام", "≈ {n} TND HTVA per {d} giorni", "≈ {n} TND HTVA for {d} days"],
+      none: ["Aucun véhicule disponible sur ces dates.", "لا توجد سيارة متاحة في هذه التواريخ.", "Nessun veicolo disponibile in queste date.", "No vehicle available on these dates."],
+      bk: ["Réserver", "احجز", "Prenota", "Book"],
+      wa: ["WhatsApp", "واتساب", "WhatsApp", "WhatsApp"],
+      lf: ["Disponible", "متاح", "Libero", "Available"],
+      lx: ["Indisponible", "غير متاح", "Non disponibile", "Unavailable"],
+      lh: ["Jour férié officiel", "عطلة رسمية", "Festività ufficiale", "Official holiday"],
+      lSchool: ["Vacances scolaires", "عطلة مدرسية", "Vacanze scolastiche", "School break"],
+      fleetTitle: ["Notre flotte", "أسطول السيارات", "La nostra flotta", "Our fleet"],
+      fleetDesc: ["Tarifs HTVA · Min. 3 jours · Caution 1000 DT · GPS en compte.", "أسعار HTVA · أدنى مدة 3 أيام · الضمان 1000 د.ت · GPS في الحساب.", "Tariffe HTVA · Min. 3 giorni · Cauzione 1000 DT · GPS in account.", "HTVA rates · Min. 3 days · 1000 DT deposit · GPS in account."],
+      tabAll: ["Tous (11)", "الكل (11)", "Tutti (11)", "All (11)"],
+      tab76: ["Économiques · 76 DT", "اقتصادية · 76 د.ت", "Economiche · 76 DT", "Economy · 76 DT"],
+      tab84: ["Confort · 84 DT", "راحة · 84 د.ت", "Comfort · 84 DT", "Comfort · 84 DT"],
+      tab101: ["Supérieures · 101 DT", "ممتازة · 101 د.ت", "Superiori · 101 DT", "Upper · 101 DT"],
+      vdNote: ["Vous voulez voir la vraie voiture, à l'intérieur et à l'extérieur ? Écrivez-nous sur WhatsApp : nous vous envoyons une vidéo (VD) du véhicule.", "تحب تشوف السيارة الحقيقية من الداخل والخارج؟ اكتبلنا على واتساب ونبعثولك فيديو (VD) للسيارة.", "Vuoi vedere l'auto vera, dentro e fuori? Scrivici su WhatsApp e ti inviamo un video (VD).", "Want to see the real car, inside and out? Message us on WhatsApp and we will send you a video (VD)."],
+      vipTitle: ["Prestige & SUV · 126 DT HTVA", "فخامة وSUV · 126 د.ت HTVA", "Prestige & SUV · 126 DT HTVA", "Prestige & SUV · 126 DT HTVA"],
+      vipDesc: ["Mercedes C200, Land Rover Defender, Kia Sportage et BYD à 126 DT / jour HTVA.", "مرسيدس C200، لاند روفر ديفندر، كيا سبورتاج وBYD بـ 126 د.ت / اليوم HTVA.", "Mercedes C200, Land Rover Defender, Kia Sportage e BYD a 126 DT / giorno HTVA.", "Mercedes C200, Land Rover Defender, Kia Sportage and BYD at 126 DT / day HTVA."],
+      day: ["/ jour HTVA", "/ اليوم HTVA", "/ giorno HTVA", "/ day HTVA"],
+      avTag: ["Disponible", "متوفرة", "Disponibile", "Available"],
+      reserveBtn: ["Réserver", "احجز", "Prenota", "Book"],
+      flowTitle: ["Étapes de location", "مراحل الكراء"],
+      flowDesc: ["Simple et rapide en 4 étapes.", "واضح وسريع في 4 خطوات.", "Semplice e veloce in 4 passaggi.", "Simple and fast in 4 steps."],
+      sc1T: ["1. Choix & dates", "1. المدة والمكان"],
+      sc1P: ["Choisissez vos dates et le lieu.", "حدّد التواريخ والمكان."],
+      sc2T: ["2. Compte & GPS", "2. الحساب وGPS"],
+      sc2P: ["Accédez au suivi dans votre compte.", "تابع سيارتك في حسابك."],
+      sc3T: ["3. Livraison", "3. التسليم"],
+      sc3P: ["Réception à l'heure convenue.", "استلام في الموعد."],
+      sc4T: ["4. Retour & VD", "4. الإرجاع وفيديو VD"],
+      sc4P: ["Retour à la même heure avec vidéo VD.", "إرجاع في نفس التوقيت مع فيديو VD."],
+      polTitle: ["Conditions de location & loi de finances 2026", "شروط الكراء وقانون المالية 2026", "Condizioni di noleggio e legge di bilancio 2026", "Rental conditions & 2026 finance law"],
+      polDesc: ["Ce qu'il faut savoir avant de réserver, expliqué simplement.", "كل ما تحتاج تعرفو قبل الحجز، بكل وضوح.", "Cosa sapere prima di prenotare, in modo semplice.", "What to know before booking, explained simply."],
+      polFiscalT: ["Prix HTVA puis TTC", "السعر HTVA ثم TTC", "Prezzo HTVA poi TTC", "HTVA price, then TTC"],
+      polFiscalP: ["Le site affiche le prix HTVA par jour. Dans votre espace compte, le total devient TTC : prix HTVA × jours, plus TVA 19 %, plus 2 DT par jour, plus 1 DT de timbre fiscal. Exemple : 3 jours à 76 DT = 228 + 43,32 + 6 + 1 = 278,32 DT TTC.", "الموقع يعرض السعر HTVA لليوم. في فضاء حسابك المبلغ يتحول إلى TTC: السعر HTVA × الأيام + TVA 19% + 2 د.ت في اليوم + 1 د.ت طابع جبائي. مثال: 3 أيام بـ 76 د.ت = 228 + 43,32 + 6 + 1 = 278,32 د.ت TTC.", "Il sito mostra il prezzo HTVA al giorno. Nel tuo account il totale diventa TTC: HTVA × giorni + IVA 19% + 2 DT al giorno + 1 DT di bollo. Esempio: 3 giorni a 76 DT = 228 + 43,32 + 6 + 1 = 278,32 DT TTC.", "The site shows the daily HTVA price. In your account the total becomes TTC: HTVA × days + 19% VAT + 2 DT per day + 1 DT stamp duty. Example: 3 days at 76 DT = 228 + 43.32 + 6 + 1 = 278.32 DT TTC."],
+      srcFinance2026: ["Loi de Finances 2026", "قانون المالية 2026"],
+      polInsBrandT: ["Assurance", "التأمين", "Assicurazione", "Insurance"],
+      polInsBrandP: ["Assurance de base uniquement. Pas de tous risques, ni de couverture vol ou bris de glace : les dommages restent à la charge du client. Même société que Cargo Rent A Car et Genial Rent A Car.", "تأمين أساسي فقط. لا يوجد كل الأخطار ولا سرقة ولا كسر البلور: الأضرار على مسؤولية الحريف. نفس الشركة مع Cargo Rent A Car وGenial Rent A Car.", "Solo assicurazione base. Niente kasko, furto o cristalli: i danni sono a carico del cliente. Stessa società di Cargo Rent A Car e Genial Rent A Car.", "Basic insurance only. No comprehensive, theft or glass cover: damage is the renter's responsibility. Same company as Cargo Rent A Car and Genial Rent A Car."],
+      srcCodeAssur: ["Assurance", "التأمين"],
+      polGpsTrackT: ["GPS & compte", "GPS والحساب"],
+      polGpsTrackP: ["Le suivi GPS est accessible dans votre compte pendant toute la location.", "متابعة GPS تلقاها في حسابك طوال مدة الكراء.", "Il tracciamento GPS è nel tuo account per tutto il noleggio.", "GPS tracking is available in your account throughout the rental."],
+      srcContratLoc: ["Contrat", "العقد"],
+      polCautionT: ["Caution 1000 DT & min. 3j", "الضمان 1000 د.ت وأدنى مدة 3 أيام"],
+      polCautionP: ["Caution de 1000 DT à la remise du véhicule. Location minimale de 3 jours.", "ضمان 1000 د.ت عند تسليم السيارة. أدنى مدة كراء 3 أيام.", "Cauzione di 1000 DT alla consegna. Noleggio minimo di 3 giorni.", "Deposit of 1000 DT at pickup. Minimum rental of 3 days."],
+      polKmDelayT: ["Kilométrage & retard (> 1h)", "الكيلومتراج والتأخير (> ساعة)"],
+      polKmDelayP: ["Kilométrage limité. Tout retard de plus d'une heure est facturé.", "الكيلومتراج محدود. كل تأخير يفوق ساعة يتم خلاصه.", "Chilometraggio limitato. Ogni ritardo oltre un'ora è addebitato.", "Mileage is limited. Any delay over one hour is charged."],
+      polAgeVideoT: ["Âge, permis & vidéo VD", "السن، الرخصة وفيديو VD"],
+      polAgeVideoP: ["Tunisiens : permis de plus de 2 ans et âge de plus de 23 ans. Non-Tunisiens : 18 ans minimum. Une vidéo VD de l'état du véhicule est envoyée sur WhatsApp à la remise et au retour.", "للتونسي: رخصة أكثر من سنتين وعمر أكثر من 23 سنة. لغير التونسي: 18 سنة على الأقل. فيديو VD لحالة السيارة يتبعث على واتساب عند التسليم والإرجاع.", "Tunisini: patente da oltre 2 anni ed età oltre 23. Non tunisini: minimo 18. Un video VD dello stato dell'auto è inviato su WhatsApp alla consegna e al rientro.", "Tunisians: licence over 2 years and age over 23. Non-Tunisians: 18 minimum. A VD video of the car's condition is sent on WhatsApp at pickup and return."],
+      srcCodeRoute: ["Règles", "القواعد"],
+      mapBoxTitle: ["Localisation Google Maps", "الموقع على خرائط غوغل"],
+      mapBoxDesc: ["Accès direct vers notre localisation sur Google Maps.", "وصول مباشر إلى موقعنا عبر خرائط غوغل."],
+      polSiegeP: ["Le Bardo · Cité Ezzouhour · Aéroport Tunis-Carthage.", "باردو · حي الزهور · مطار تونس قرطاج."],
+      openMapBtn: ["Ouvrir Google Maps", "فتح خرائط غوغل", "Apri Google Maps", "Open Google Maps"],
+      payStripLbl: ["Moyens de paiement & transfert :", "وسائل الدفع والتحويل :"],
+      paySecurity: ["Le suivi et le règlement s'effectuent via votre espace compte et les canaux confirmés par l'agence.", "المتابعة والخلاص يتمّان عبر فضاء حسابك والقنوات المؤكّدة من طرف الوكالة."],
+      agenciesText: ["Le Bardo · Cité Ezzouhour · Aéroport Tunis-Carthage", "باردو · حي الزهور · مطار تونس قرطاج"],
+      brandEquivNote: ["Amine Rent A Car = Cargo Rent A Car = Genial Rent A Car", "Amine Rent A Car = Cargo Rent A Car = Genial Rent A Car"],
+      resContact: ["Réservations :", "الحجوزات:"],
+      assistLabel: ["Assistance 24/7 :", "مساعدة 24/7:"],
+      footerStoryTitle: ["À propos d'Amine Rent A Car", "عن Amine Rent A Car"],
+      footerStoryText: ["Plus de 150 véhicules et plus de 12 000 clients depuis 2007, présents au Bardo, à Cité Ezzouhour et à l'Aéroport Tunis-Carthage.", "أكثر من 150 سيارة وأكثر من 12 ألف حريف منذ 2007 في باردو، حي الزهور ومطار تونس قرطاج."],
+      metaCompanyLbl: ["Société", "الشركة"],
+      metaCompanyVal: ["Amine Rent A Car", "Amine Rent A Car"],
+      metaCapitalLbl: ["Capital social", "رأس المال"],
+      metaCapitalVal: ["50 000 TND", "50 000 د.ت"],
+      metaRneLbl: ["Numéro RNE", "رقم RNE"],
+      metaRneVal: ["1170155X", "1170155X"],
+      metaSiegeLbl: ["Zones", "المناطق"],
+      metaSiegeVal: ["Le Bardo · Ezzouhour · Aéroport", "باردو · حي الزهور · المطار"],
+      iaFab: ["Assistant IA", "مساعد IA"],
+      iaGreeting: ["Bonjour ! Posez-moi une question sur les tarifs HTVA, la caution, le GPS ou les paiements.", "أهلاً بك! اسألني على الأسوام HTVA، الضمان 1000 د.ت، الـ GPS أو الخلاص."],
+      iaPlaceholder: ["Écrivez votre question...", "اكتب سؤالك هنا..."],
+      iaChip1: ["Caution & durée", "الضمان والمدة"],
+      iaChip2: ["GPS & suivi", "GPS والمتابعة"],
+      iaChip3: ["Paiement", "الخلاص"],
+      reqTitle: ["Demande de réservation", "طلب حجز"],
+      nameLbl: ["Nom et prénom *", "الاسم واللقب *"],
+      nameErr: ["Veuillez saisir votre nom complet.", "يرجى إدخال الاسم واللقب."],
+      phoneLbl: ["Téléphone *", "رقم الهاتف *"],
+      phoneErr: ["Numéro invalide (8 chiffres, ex. 22123456).", "رقم غير صالح (8 أرقام، مثال: 22123456)."],
+      fromLbl: ["Date de début *", "تاريخ البداية *"],
+      toLbl: ["Date de fin *", "تاريخ النهاية *"],
+      dateErr: ["Durée minimale : 3 jours à partir d'aujourd'hui.", "أدنى مدة 3 أيام ابتداءً من اليوم."],
+      pickLbl: ["Lieu de prise en charge *", "مكان الاستلام *"],
+      reqHint: ["Le suivi et le règlement s'effectuent via votre espace compte et les canaux confirmés par l'agence.", "المتابعة والخلاص يتمّان عبر فضاء حسابك والقنوات المؤكّدة من طرف الوكالة."],
+      sendBtn: ["Envoyer la demande", "إرسال الطلب"],
+      okTitle: ["Demande enregistrée", "تم تسجيل الطلب بنجاح"],
+      okSent: ["Votre demande est arrivée à l'agence. Confirmez aussi sur WhatsApp pour aller plus vite.", "طلبك وصل للوكالة. أكّد على واتساب باش يكون أسرع.", "La richiesta è arrivata in agenzia. Conferma anche su WhatsApp.", "Your request reached the agency. Confirm on WhatsApp to be faster."],
+      okFb: ["Demande préparée : envoyez-la sur WhatsApp pour la confirmer.", "الطلب جاهز: ابعثو على واتساب باش يتأكد.", "Richiesta pronta: inviala su WhatsApp per confermare.", "Request ready: send it on WhatsApp to confirm."],
+      payLink: ["Ouvrir Mon compte", "افتح حسابي"],
+      openWa: ["Envoyer sur WhatsApp", "إرسال عبر واتساب"],
+      close: ["Fermer", "إغلاق"],
+      estBox: ["Estimation : {d} jours × {p} TND HTVA = {tot} TND HTVA", "تقدير: {d} أيام × {p} د.ت HTVA = {tot} د.ت HTVA"]
+    };
+
+    let lang = "fr";
+    try { lang = localStorage.getItem("lang") || "fr"; } catch (e) {}
+    if (!LANGS.includes(lang)) lang = "fr";
+
+    const langIdx = () => Math.max(0, LANGS.indexOf(lang));
+    const tr = (key) => (T[key] && (T[key][langIdx()] ?? T[key][0])) || key;
+
+    const state = {
+      settings: { min_days: "3", whatsapp: WA_DEFAULT, company_phone: "+216 21 289 073" },
+      imagesByName: { ...DEFAULT_CAR_PHOTOS },
+      activeTier: "all",
+      range: { s: "", e: "" },
+      monthOffset: 0,
+      resultsShown: false,
+      modalCar: "",
+      modalPrice: 0
+    };
+
+    const pad2 = (n) => String(n).padStart(2, "0");
+    const parseIsoParts = (isoStr) => {
+      const [y, m, d] = String(isoStr).split("-").map(Number);
+      return { y, m, d };
+    };
+    const toUtcMidnight = (isoStr) => {
+      const { y, m, d } = parseIsoParts(isoStr);
+      return Date.UTC(y, m - 1, d);
+    };
+    const diffDays = (a, b) => Math.round((toUtcMidnight(b) - toUtcMidnight(a)) / 86400000);
+    const addDaysIso = (isoStr, deltaDays) =>
+      new Date(toUtcMidnight(isoStr) + deltaDays * 86400000).toISOString().slice(0, 10);
+    const tunisDate = (d) => new Date(d).toLocaleDateString("sv-SE", { timeZone: "Africa/Tunis" });
+    const todayIso = () => tunisDate(new Date());
+    const minRentalDays = () => Math.max(1, Number(state.settings.min_days) || 3);
+    const fmtDate = (isoStr) =>
+      new Date(toUtcMidnight(isoStr)).toLocaleDateString(LOCALES[lang], {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC"
+      });
+
+    function setSearchMessage(text) {
+      $("searchMsg").textContent = text || "";
+    }
+
+    function getVehicleImageSrc(carName) {
+      return state.imagesByName[carName] || DEFAULT_CAR_PHOTOS[carName] || sbImg("47670.png");
+    }
+
+    function brandKey(name) {
+      const n = String(name || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      return Object.keys(BRAND_FILES).find((k) => n.startsWith(k)) || "";
+    }
+
+    function brandLogoUrl(name) {
+      const k = brandKey(name);
+      return k ? sbImg(`logo-${BRAND_FILES[k]}.png`) : "";
+    }
+
+    function brandLogoHtml(name) {
+      const u = brandLogoUrl(name);
+      return u ? `<img class="brand-logo" loading="lazy" src="${esc(u)}" alt="" onerror="this.remove()" />` : "";
+    }
+
+    function renderVehicleImg(carName, altText, imgClass) {
+      const src = getVehicleImageSrc(carName);
+      const fallback = sbImg("47670.png");
+      return `<img class="${imgClass}" loading="lazy" src="${esc(src)}" alt="${esc(altText)}" onerror="if(this.dataset.fb)return;this.dataset.fb='1';this.src='${esc(fallback)}';" />`;
+    }
+
+    function renderVehicleMedia(carName, altText, imgClass = "car-media") {
+      return renderVehicleImg(carName, altText, imgClass) + (imgClass === "car-media" ? brandLogoHtml(carName) : "");
+    }
+
+    function getHolidayLabel(dStr) {
+      const arr = OFFICIAL_HOLIDAYS[dStr];
+      if (!arr) return "";
+      return arr[langIdx()] || arr[0];
+    }
+
+    function updateRangeLabel() {
+      const { s, e } = state.range;
+      if (!s) {
+        $("rangeOut").textContent = tr("pick");
+        return;
+      }
+      if (!e) {
+        $("rangeOut").textContent = `${fmtDate(s)} → ...`;
+        return;
+      }
+      const d = diffDays(s, e);
+      $("rangeOut").textContent = `${fmtDate(s)} → ${fmtDate(e)} (${d} ${tr("days")})`;
+    }
+
+    function renderRangeCalendar() {
+      const today = todayIso();
+      const { y: ty, m: tm } = parseIsoParts(today);
+      let html = "";
+
+      for (let k = 0; k < 2; k++) {
+        const mDate = new Date(Date.UTC(ty, tm - 1 + state.monthOffset + k, 1));
+        const y = mDate.getUTCFullYear();
+        const m = mDate.getUTCMonth();
+        const daysInMonth = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+        const monthTitle = mDate.toLocaleDateString(LOCALES[lang], {
+          month: "long",
+          year: "numeric",
+          timeZone: "UTC"
+        });
+
+        html += `<div class="month-card"><h3>${esc(monthTitle)}</h3><div class="days-grid">`;
+        for (let w = 0; w < 7; w++) {
+          const wd = new Date(Date.UTC(2024, 0, 1 + w)).toLocaleDateString(LOCALES[lang], {
+            weekday: "narrow",
+            timeZone: "UTC"
+          });
+          html += `<b>${esc(wd)}</b>`;
+        }
+
+        const leadingBlanks = (mDate.getUTCDay() + 6) % 7;
+        for (let b = 0; b < leadingBlanks; b++) html += `<i></i>`;
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const dStr = `${y}-${pad2(m + 1)}-${pad2(day)}`;
+          const past = dStr < today;
+          const holLabel = getHolidayLabel(dStr);
+
+          let cls = "";
+          if (past) cls = "is-past";
+          else if (dStr === state.range.s || dStr === state.range.e) cls = "is-selected";
+          else if (state.range.s && state.range.e && dStr > state.range.s && dStr < state.range.e) {
+            cls = "is-between";
+          }
+
+          const titleAttr = holLabel ? ` title="${esc(holLabel)}"` : "";
+          const dotHtml = holLabel ? "<u></u>" : "";
+          const disabledAttr = past ? " disabled" : "";
+          const isSchool = SCHOOL_BREAKS.some((r) => dStr >= r[0] && dStr <= r[1]);
+
+          html += `<button type="button" class="day-btn ${cls}${isSchool ? " is-school" : ""}" data-date="${dStr}"${disabledAttr}${titleAttr}>${day}${dotHtml}</button>`;
+        }
+
+        html += `</div></div>`;
+      }
+
+      $("rangeCal").innerHTML = html;
+      $("prevMonth").disabled = state.monthOffset <= 0;
+      $("nextMonth").disabled = state.monthOffset >= 5;
+      updateRangeLabel();
+
+      $("rangeCal").querySelectorAll("[data-date]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const picked = btn.dataset.date;
+          setSearchMessage("");
+          if (!state.range.s || state.range.e) {
+            state.range = { s: picked, e: "" };
+          } else if (picked <= state.range.s) {
+            state.range = { s: picked, e: "" };
+          } else {
+            const minD = minRentalDays();
+            const span = diffDays(state.range.s, picked);
+            if (span < minD) {
+              const autoEnd = addDaysIso(state.range.s, minD);
+              state.range.e = autoEnd;
+              setSearchMessage(tr("min").replace("{n}", minD));
+            } else {
+              state.range.e = picked;
+            }
+          }
+          renderRangeCalendar();
+        });
+      });
+    }
+
+    function getAllVehicles() {
+      const normal = CATALOG_GROUPS.flatMap((g) =>
+        g.cars.map(([name, price, ok, specArr]) => ({
+          name,
+          price,
+          ok: ok !== false,
+          cat: g.badge[langIdx()] || g.badge[0],
+          spec: (Array.isArray(specArr) ? specArr[langIdx()] || specArr[0] : specArr) || "",
+          vip: false
+        }))
+      );
+      const vip = VIP_CATALOG.map(([name, price, specArr]) => ({
+        name,
+        price,
+        ok: true,
+        cat: "VIP",
+        spec: (Array.isArray(specArr) ? specArr[langIdx()] || specArr[0] : specArr) || "",
+        vip: true
+      }));
+      return [...normal, ...vip];
+    }
+
+    function renderFleet() {
+      const allNormal = CATALOG_GROUPS.flatMap((g) =>
+        g.cars.map(([name, price, ok, specArr]) => ({
+          name,
+          price,
+          ok: ok !== false,
+          tier: String(price),
+          cat: g.badge[langIdx()] || g.badge[0],
+          spec: (Array.isArray(specArr) ? specArr[langIdx()] || specArr[0] : specArr) || ""
+        }))
+      );
+
+      const filtered =
+        state.activeTier === "all"
+          ? allNormal
+          : allNormal.filter((c) => c.tier === state.activeTier);
+
+      $("fleetCountPill").textContent = `${filtered.length} / ${allNormal.length}`;
+
+      $("normalFleet").innerHTML = filtered
+        .map(
+          (c) => `
+          <article class="car-card">
+            <div class="car-media-wrap">
+              ${renderVehicleMedia(c.name, c.name, "car-media")}
+              <span class="car-cat-badge">${esc(c.cat)}</span>
+              <span class="car-status-float ${c.ok ? "ok" : "no"}">${esc(tr("avTag"))}</span>
+            </div>
+            <div class="car-body">
+              <div class="car-title-row">
+                <h3>${esc(c.name)}</h3>
+                <p class="car-specs-line">${esc(c.spec)}</p>
+              </div>
+              <div class="car-price-row">
+                <span class="car-rate-num">${esc(c.price)} TND</span>
+                <span class="car-per-day">${esc(tr("day"))}</span>
+              </div>
+              <div class="car-actions-row">
+                <button type="button" class="btn btn-red" data-book-car="${esc(c.name)}" data-book-price="${esc(c.price)}">${esc(tr("reserveBtn"))}</button>
+                <a class="btn btn-wa" href="https://wa.me/${esc(state.settings.whatsapp || WA_DEFAULT)}?text=${encodeURIComponent(c.name)}" target="_blank" rel="noopener noreferrer">${esc(tr("wa"))}</a>
+              </div>
+            </div>
+          </article>`
         )
-    )
-  order by v.sort nulls last, v.created_at
-  limit 1
-  for update skip locked;
+        .join("");
 
-  if v_vehicle_id is null then
-    return jsonb_build_object('ok', false, 'error', 'vehicle_unavailable');
-  end if;
+      $("vipFleet").innerHTML = VIP_CATALOG.map(([name, price, specArr]) => {
+        const spec = (Array.isArray(specArr) ? specArr[langIdx()] || specArr[0] : specArr) || "";
+        return `
+          <article class="vip-tile">
+            <div class="car-media-wrap">
+              ${renderVehicleMedia(name, name, "car-media")}
+            </div>
+            <div class="vip-tile-body">
+              <strong>${esc(name)}</strong>
+              <small>${esc(spec)}</small>
+              <span class="vip-rate-tag">${esc(price)} TND ${esc(tr("day"))}</span>
+              <button type="button" class="btn btn-gold" data-book-car="${esc(name)}" data-book-price="${esc(price)}">${esc(tr("reserveBtn"))}</button>
+            </div>
+          </article>`;
+      }).join("");
 
-  select coalesce(nullif(value, '')::integer, 60) into v_hold_minutes
-  from public.settings where key = 'hold_minutes';
-  v_hold_minutes := greatest(5, least(1440, coalesce(v_hold_minutes, 60)));
+      document.querySelectorAll("[data-book-car]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openBookingModal(btn.dataset.bookCar, Number(btn.dataset.bookPrice) || 76);
+        });
+      });
+    }
 
-  insert into public.bookings (
-    guest_name, guest_phone, vehicle_id, pickup_text,
-    start_at, end_at, status, hold_expires_at, quote
-  ) values (
-    left(trim(p_guest_name), 120),
-    left(regexp_replace(coalesce(p_guest_phone, ''), '[^0-9+]', '', 'g'), 32),
-    v_vehicle_id,
-    left(coalesce(p_pickup_text, ''), 250),
-    p_start_at,
-    p_end_at,
-    'pending',
-    now() + make_interval(mins => v_hold_minutes),
-    coalesce(p_quote, '{}'::jsonb) || jsonb_build_object('days', v_days, 'vehicle_name', v_vehicle_name)
-  ) returning id into v_booking_id;
+    function renderSearchResults() {
+      const modelVal = $("modelFilter").value;
+      const days = state.range.s && state.range.e ? Math.max(minRentalDays(), diffDays(state.range.s, state.range.e)) : minRentalDays();
+      const all = getAllVehicles().filter((v) => modelVal === "ALL" || v.name === modelVal);
 
-  return jsonb_build_object('ok', true, 'booking_id', v_booking_id);
-exception
-  when others then
-    raise warning 'create_guest_booking failed: %', sqlerrm;
-    return jsonb_build_object('ok', false, 'error', 'booking_save_failed');
-end;
-$function$;
+      if (!all.length) {
+        $("resultsContainer").innerHTML = `<p style="font-weight:700">${esc(tr("none"))}</p>`;
+        $("resultsSection").hidden = false;
+        return;
+      }
 
-revoke all on function public.create_guest_booking(text, text, text, text, timestamptz, timestamptz, jsonb) from public;
-grant execute on function public.create_guest_booking(text, text, text, text, timestamptz, timestamptz, jsonb) to anon, authenticated;
+      $("resultsContainer").innerHTML = `
+        <div class="sec-head">
+          <h2><span class="sec-tag-mark">DISPO</span>${esc(tr("go"))} (${all.length})</h2>
+        </div>
+        <div class="cars-grid">
+          ${all
+            .map((v) => {
+              const est = v.price * days;
+              return `
+                <article class="car-card">
+                  <div class="car-media-wrap">
+                    ${renderVehicleMedia(v.name, v.name, "car-media")}
+                    <span class="car-cat-badge">${esc(v.cat)}</span>
+                  </div>
+                  <div class="car-body">
+                    <div class="car-title-row">
+                      <h3>${esc(v.name)}</h3>
+                      <p class="car-specs-line">${esc(v.spec)}</p>
+                    </div>
+                    <div class="car-price-row">
+                      <span class="car-rate-num">${esc(v.price)} TND</span>
+                      <span class="car-per-day">${esc(tr("pd"))}<br/>${esc(tr("tot").replace("{n}", est).replace("{d}", days))}</span>
+                    </div>
+                    <div class="car-actions-row">
+                      <button type="button" class="btn btn-red" data-book-car="${esc(v.name)}" data-book-price="${esc(v.price)}">${esc(tr("bk"))}</button>
+                      <a class="btn btn-wa" href="https://wa.me/${esc(state.settings.whatsapp || WA_DEFAULT)}?text=${encodeURIComponent(`${v.name} (${days}j)`)}" target="_blank" rel="noopener noreferrer">${esc(tr("wa"))}</a>
+                    </div>
+                  </div>
+                </article>`;
+            })
+            .join("")}
+        </div>`;
 
-commit;
+      $("resultsSection").hidden = false;
+      $("resultsContainer").querySelectorAll("[data-book-car]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openBookingModal(btn.dataset.bookCar, Number(btn.dataset.bookPrice) || 76);
+        });
+      });
+    }
 
--- After running, test these functions from the site. Do not expose the service_role key
--- in HTML/JavaScript. The publishable/anon key is the only browser key.
+    function updateModalQuote() {
+      const s = $("reqStart").value;
+      const e = $("reqEnd").value;
+      const p = state.modalPrice || 76;
+      const d = s && e && e > s ? diffDays(s, e) : minRentalDays();
+      $("reqQuoteBox").textContent = tr("estBox")
+        .replace("{d}", d)
+        .replace("{p}", p)
+        .replace("{tot}", d * p);
+    }
+
+    function openBookingModal(carName, price) {
+      state.modalCar = carName || "Dacia Logan";
+      state.modalPrice = Number(price) || 76;
+      $("reqCarName").textContent = state.modalCar;
+
+      const today = todayIso();
+      const startVal = state.range.s && state.range.s >= today ? state.range.s : addDaysIso(today, 1);
+      const minD = minRentalDays();
+      const endVal =
+        state.range.e && state.range.e > startVal && diffDays(startVal, state.range.e) >= minD
+          ? state.range.e
+          : addDaysIso(startVal, minD);
+
+      $("reqStart").min = today;
+      $("reqStart").value = startVal;
+      $("reqEnd").min = addDaysIso(startVal, minD);
+      $("reqEnd").value = endVal;
+
+      const pickupVal = $("pickupLoc").value || DEFAULT_LOCS[0][langIdx()];
+      $("reqLoc").value = pickupVal;
+
+      $("nameErr").style.display = "none";
+      $("phoneErr").style.display = "none";
+      $("dateErr").style.display = "none";
+      $("reqForm").hidden = false;
+      $("reqSuccessBox").hidden = true;
+      const successTitle = $("reqSuccessBox").querySelector("[data-i='okTitle']");
+      if (successTitle) successTitle.textContent = tr("okTitle");
+      updateModalQuote();
+      $("reqModal").classList.add("is-open");
+    }
+
+    function closeBookingModal() {
+      $("reqModal").classList.remove("is-open");
+    }
+
+    async function sendBookingToAdmin(d) {
+      const htva = d.price * d.days;
+      const ttc = +(htva * 1.19 + 2 * d.days + 1).toFixed(3);
+      const quote = {
+        vehicle_name: d.car,
+        days: d.days,
+        daily_htva: d.price,
+        subtotal_htva: htva,
+        total_ttc: ttc,
+        deposit: +(ttc * 0.2).toFixed(3)
+      };
+      try {
+        const ctl = new AbortController();
+        const to = setTimeout(() => ctl.abort(), 12000);
+        const r = await fetch(`${SB_URL}/rest/v1/rpc/create_guest_booking`, {
+          method: "POST",
+          signal: ctl.signal,
+          headers: {
+            "Content-
