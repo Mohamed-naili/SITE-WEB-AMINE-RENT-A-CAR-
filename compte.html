@@ -1468,62 +1468,28 @@ $("submitBookingBtn").onclick = async () => {
   isSubmittingBooking = true;
   $("submitBookingBtn").disabled = true;
   try {
-    let createdId = null;
-
-    if (sb) {
-      let savedViaRpc = false;
-      if (TOKEN) {
-        try {
-          const { data: rpcData, error: rpcErr } = await sb.rpc("create_client_booking", {
-            p_token: TOKEN,
-            p_vehicle_id: validUuid,
-            p_pickup_text: routeText,
-            p_start_at: startIso,
-            p_end_at: endIso,
-            p_quote: quotePayload
-          });
-          if (!rpcErr && rpcData && rpcData.ok) {
-            createdId = rpcData.booking_id || rpcData.id || null;
-            savedViaRpc = true;
-          }
-        } catch (_) {}
-      }
-
-      if (!savedViaRpc) {
-        let authUid = UUID_RE.test(String(PROFILE?.id || "")) ? PROFILE.id : null;
-        if (!authUid) {
-          try {
-            const { data: uData } = await sb.auth.getUser();
-            if (uData?.user?.id) authUid = uData.user.id;
-          } catch (_) {}
-        }
-
-        const insertPayload = {
-          user_id: authUid,
-          vehicle_id: validUuid,
-          guest_name: PROFILE?.full_name || PROFILE?.username || "حريف",
-          guest_phone: PROFILE?.phone || "",
-          pickup_text: routeText,
-          start_at: startIso,
-          end_at: endIso,
-          status: "pending",
-          quote: quotePayload
-        };
-
-        const { data: insData, error: insErr } = await sb
-          .from("bookings")
-          .insert(insertPayload)
-          .select("id")
-          .maybeSingle();
-
-        if (!insErr && insData?.id) {
-          createdId = insData.id;
-        }
-      }
+    if (!sb || !TOKEN || !validUuid) {
+      throw new Error("Session invalide ou véhicule indisponible. Reconnectez-vous puis réessayez.");
     }
 
+    const { data: rpcData, error: rpcErr } = await sb.rpc("create_client_booking", {
+      p_token: TOKEN,
+      p_vehicle_id: validUuid,
+      p_pickup_text: routeText,
+      p_start_at: startIso,
+      p_end_at: endIso,
+      p_quote: quotePayload
+    });
+
+    if (rpcErr) throw rpcErr;
+    if (!rpcData || rpcData.ok !== true || !(rpcData.booking_id || rpcData.id)) {
+      const reason = rpcData?.error || "booking_not_saved";
+      throw new Error(reason);
+    }
+
+    const createdId = rpcData.booking_id || rpcData.id;
     const newBookingObj = {
-      id: createdId || ("BK" + Date.now().toString(36).toUpperCase()),
+      id: createdId,
       status: "pending",
       created_at: nowIso,
       updated_at: nowIso,
@@ -1545,6 +1511,9 @@ $("submitBookingBtn").onclick = async () => {
     $("sentTimerClock").textContent = formatMMSS(computeRemaining60Min(newBookingObj.created_at));
     renderBookings();
     toast("تم إرسال الطلب بنجاح وبدأ عدّاد 60 دقيقة ✓");
+  } catch (err) {
+    console.error("Booking save failed:", err);
+    $("bkErr").textContent = "لم يتم حفظ الحجز. تحقق من الاتصال أو جرّب من جديد.";
   } finally {
     isSubmittingBooking = false;
     $("submitBookingBtn").disabled = false;
