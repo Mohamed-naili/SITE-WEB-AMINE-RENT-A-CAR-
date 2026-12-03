@@ -1521,18 +1521,26 @@ button:disabled{opacity:.5;cursor:not-allowed}
     $("outBtn").hidden = !loggedIn;
     if (!loggedIn) return;
 
+    // Fail closed: admin access requires an explicit admin/staff role.
+    let prof = null;
+    let roleError = null;
     try {
-      const { data: prof } = await sb.from("profiles").select("role").eq("id", session.user.id).maybeSingle();
-      if (prof && prof.role && !["admin", "staff"].includes(prof.role)) {
-        await sb.auth.signOut();
-        $("loginBox").hidden = false;
-        $("adminApp").hidden = true;
-        $("rfBtn").hidden = true;
-        $("outBtn").hidden = true;
-        $("loginMsg").textContent = "Ce compte n'est pas autorisé dans l'espace admin.";
-        return;
-      }
-    } catch (_) {}
+      const result = await sb.from("profiles").select("role").eq("id", session.user.id).maybeSingle();
+      prof = result.data || null;
+      roleError = result.error || null;
+    } catch (err) {
+      roleError = err;
+    }
+
+    if (roleError || !prof || !["admin", "staff"].includes(String(prof.role || "").toLowerCase())) {
+      await sb.auth.signOut();
+      $("loginBox").hidden = false;
+      $("adminApp").hidden = true;
+      $("rfBtn").hidden = true;
+      $("outBtn").hidden = true;
+      $("loginMsg").textContent = "Accès refusé : compte administrateur ou staff requis.";
+      return;
+    }
 
     await loadAll();
     subscribeRealtime();
