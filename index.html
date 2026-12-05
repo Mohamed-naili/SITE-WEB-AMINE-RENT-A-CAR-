@@ -2,516 +2,1881 @@
 <html lang="fr" dir="ltr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src https://*.supabase.co; object-src 'none'; base-uri 'self'" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Amine Rent A Car | Location de voitures en Tunisie</title>
-  <meta name="description" content="Amine Rent A Car : plus de 150 véhicules, GPS inclus, agences au Bardo, Cité Ezzouhour et Aéroport Tunis-Carthage." />
+  <meta
+    name="description"
+    content="Amine Rent A Car : flotte de plus de 150 véhicules en Tunisie, GPS et suivi en compte. Agences au Bardo, Cité Ezzouhour et Aéroport Tunis-Carthage."
+  />
   <meta property="og:title" content="Amine Rent A Car | Location de voitures en Tunisie" />
-  <meta property="og:description" content="Plus de 150 véhicules et 12 000 clients depuis 2007. GPS et suivi dans votre compte." />
+  <meta
+    property="og:description"
+    content="Plus de 150 véhicules et 12 000 clients depuis 2007. GPS et suivi dans votre compte."
+  />
   <meta property="og:type" content="website" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%23d3202a'/%3E%3Cpath d='M35 38v44M60 38v44M85 38v44M35 60h50' stroke='%23fff' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoRental","name":"Amine Rent A Car","telephone":"+21621289073","priceRange":"76-126 TND HTVA/jour","address":{"@type":"PostalAddress","addressLocality":"Tunis","addressCountry":"TN"},"areaServed":["Le Bardo","Cité Ezzouhour","Aéroport Tunis-Carthage"],"sameAs":["https://www.tiktok.com/@amine.rentacar"]}</script>
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='56' fill='%2314171a'/%3E%3Cg stroke='%23f3f2ee' stroke-width='6' stroke-linecap='round'%3E%3Cline x1='35' y1='42' x2='35' y2='80'/%3E%3Cline x1='60' y1='42' x2='60' y2='80'/%3E%3Cline x1='85' y1='42' x2='85' y2='80'/%3E%3Cline x1='35' y1='61' x2='85' y2='61'/%3E%3C/g%3E%3C/svg%3E"
+  />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "AutoRental",
+      "name": "Amine Rent A Car",
+      "telephone": "+21621289073",
+      "areaServed": [
+        "Le Bardo",
+        "Cité Ezzouhour",
+        "Aéroport Tunis-Carthage"
+      ],
+      "sameAs": [
+        "https://www.tiktok.com/@amine.rentacar",
+        "https://www.facebook.com"
+      ]
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
   <style>
     :root {
-      --ink: #0b0f14;
-      --red: #d3202a;
-      --red-d: #a8171f;
-      --amb: #ffc629;
-      --cl: #f3f4f6;
-      --ln: #e2e5ea;
-      --mu: #5d6672;
-      --ok: #12814a;
-      --r: 14px;
+      --obsidian: #0f1318;
+      --charcoal: #181e26;
+      --slate-panel: #1f2732;
+      --ivory: #f5f3ed;
+      --parchment: #eae5d9;
+      --surface: #ffffff;
+      --crimson: #c81e1e;
+      --crimson-deep: #981313;
+      --gold: #c89d28;
+      --gold-bright: #e7be48;
+      --gold-tint: rgba(200, 157, 40, 0.14);
+      --emerald: #168049;
+      --emerald-soft: #e4f5ec;
+      --ruby: #b42318;
+      --ruby-soft: #fdecec;
+      --ink: #14171a;
+      --muted: #5b626c;
+      --hairline: rgba(20, 23, 26, 0.12);
+      --hairline-strong: rgba(20, 23, 26, 0.24);
+      --line-dark: rgba(255, 255, 255, 0.12);
+      --r-xs: 6px;
+      --r-sm: 10px;
+      --r-md: 16px;
+      --r-lg: 22px;
+      --r-pill: 999px;
+      --sh-sm: 0 4px 16px rgba(15, 19, 24, 0.06);
+      --sh-md: 0 14px 36px rgba(15, 19, 24, 0.11);
+      --sh-lg: 0 26px 64px rgba(8, 10, 13, 0.24);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
-    body { font: 16px/1.55 Archivo, Cairo, system-ui, sans-serif; color: var(--ink); background: #fff; overflow-x: clip; }
-    [dir=rtl] body, [dir=rtl] button, [dir=rtl] input, [dir=rtl] select { font-family: Cairo, Archivo, sans-serif; }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--ivory);
+      overflow-x: clip;
+    }
+
+    html[lang="ar"] body,
+    html[lang="ar"] h1,
+    html[lang="ar"] h2,
+    html[lang="ar"] h3,
+    html[lang="ar"] button,
+    html[lang="ar"] select,
+    html[lang="ar"] input,
+    [dir="rtl"] body {
+      font-family: "Cairo", "Plus Jakarta Sans", sans-serif;
+    }
+
+    h1, h2, h3 {
+      font-family: "Barlow Condensed", "Cairo", sans-serif;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+    }
+
+    html[lang="ar"] h1,
+    html[lang="ar"] h2,
+    html[lang="ar"] h3 {
+      font-family: "Cairo", sans-serif;
+      letter-spacing: 0;
+    }
+
     a { color: inherit; text-decoration: none; }
     img { display: block; max-width: 100%; }
-    button, input, select { font: inherit; }
-    :focus-visible { outline: 3px solid var(--amb); outline-offset: 2px; }
+    button, select, input { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+
     [hidden] { display: none !important; }
 
-    .scroll-bar { position: fixed; top: 0; inset-inline-start: 0; height: 3px; width: 0%; background: linear-gradient(90deg, var(--red), var(--amb)); z-index: 120; transition: width .1s linear; }
-    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-    h1, h2, h3 { line-height: 1.05; letter-spacing: -.02em; font-weight: 900; }
+    @keyframes auraDrift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(18px, -14px, 0) scale(1.05); }
+    }
 
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 10px; padding: 12px 18px; font-weight: 800; font-size: 15px; cursor: pointer; color: #fff; background: var(--ink); transition: transform .15s, background .2s; }
-    .btn:hover:not(:disabled) { transform: translateY(-1px); }
-    .btn:disabled { opacity: .55; cursor: not-allowed; }
-    .b-amb { background: var(--amb); color: var(--ink); }
-    .b-red { background: var(--red); }
-    .b-red:hover:not(:disabled) { background: var(--red-d); }
-    .b-wa { background: var(--ok); }
-    .b-ln { background: #fff; color: var(--ink); border: 1.5px solid var(--ln); }
+    @keyframes livePulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.6; }
+    }
 
-    .util { background: var(--ink); color: #cfd4db; font-size: 13px; }
-    .util .wrap { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 6px; padding-bottom: 6px; }
-    .util-r { display: flex; gap: 10px; align-items: center; }
-    .util select { background: transparent; color: #fff; border: 1px solid #38414d; border-radius: 6px; padding: 2px 6px; }
-    .util option { color: #000; }
-    .curs { display: inline-flex; border: 1px solid #38414d; border-radius: 7px; overflow: hidden; }
-    .curs button { border: 0; background: transparent; color: #fff; padding: 2px 10px; font-weight: 800; cursor: pointer; }
-    .curs button.on { background: var(--amb); color: var(--ink); }
+    @keyframes modalRise {
+      from { opacity: 0; transform: translateY(16px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
 
-    header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--ln); }
-    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 21px; letter-spacing: -.03em; }
-    .logo { width: 36px; height: 36px; border-radius: 9px; background: var(--red); display: grid; place-items: center; flex-shrink: 0; }
-    .nav-l { display: flex; gap: 22px; font-weight: 700; font-size: 14.5px; }
-    .nav-l a { border-bottom: 2px solid transparent; padding: 6px 0; }
-    .nav-l a:hover { border-color: var(--red); }
-    .nav-c { display: flex; gap: 8px; }
-    .nav-c .btn { padding: 9px 14px; font-size: 13.5px; }
+    @keyframes btnSheen {
+      0% { transform: translateX(-130%) skewX(-18deg); }
+      100% { transform: translateX(250%) skewX(-18deg); }
+    }
 
-    .tick { background: #141a22; color: #e8ebef; overflow: hidden; border-bottom: 3px solid var(--red); direction: ltr; }
-    .tick-t { display: flex; gap: 34px; width: max-content; padding: 9px 0; animation: mq 38s linear infinite; font-weight: 700; font-size: 13px; }
-    .tick:hover .tick-t { animation-play-state: paused; }
-    .tick-t span { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
-    .tick-t img { height: 20px; width: auto; background: #fff; border-radius: 4px; padding: 1px 4px; }
-    .tick-t i { width: 6px; height: 6px; border-radius: 50%; background: var(--amb); }
-    @keyframes mq { to { transform: translateX(-50%); } }
+    @keyframes marqueeScroll {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
 
-    .hero { background: radial-gradient(circle at 78% 30%, #2a1216, transparent 55%), linear-gradient(120deg, var(--ink) 50%, #151c26); color: #fff; padding: 48px 0 88px; overflow: hidden; }
-    .hg { display: grid; grid-template-columns: 1fr 1.1fr; gap: 30px; align-items: center; }
-    .hero h1 { font-size: clamp(36px, 5.6vw, 68px); max-width: 12ch; }
-    .hero .lead { margin: 14px 0 20px; color: #c3c9d1; max-width: 46ch; }
-    .pts { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; font-weight: 700; }
-    .pts span::before { content: "✓"; color: var(--amb); margin-inline-end: 7px; }
-    .hcar { position: relative; }
-    .hcar img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 22px 22px 22px 86px; box-shadow: 0 30px 70px rgba(0,0,0,.5); background: #1c2430; }
-    .htag { position: absolute; bottom: 14px; inset-inline-start: 14px; background: var(--amb); color: var(--ink); border-radius: 12px; padding: 8px 14px; font-weight: 900; font-size: 14.5px; }
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+    }
 
-    .bar-wrap { margin-top: -46px; position: relative; z-index: 6; max-width: 1160px; margin-inline: auto; padding: 0 20px; }
-    .bar { background: #fff; border-radius: 18px; box-shadow: 0 22px 60px rgba(11,15,20,.22); padding: 16px; display: grid; grid-template-columns: 1.2fr 1.2fr 1fr 1fr auto; gap: 12px; align-items: end; }
-    .fl label { display: block; font-size: 12px; font-weight: 800; color: var(--mu); margin-bottom: 4px; }
-    .fl input, .fl select { width: 100%; padding: 11px 12px; border: 1.5px solid var(--ln); border-radius: 9px; background: #fff; color: var(--ink); font-size: 14.5px; }
-    .fl input:focus, .fl select:focus { border-color: var(--ink); outline: 0; box-shadow: 0 0 0 3px rgba(255,198,41,.5); }
-    .bar .btn { padding: 13px 20px; }
-    .msg { grid-column: 1/-1; color: var(--red); font-weight: 800; font-size: 13.5px; }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
-    /* Mini Calendrier 2 mois (V1) */
-    .cal-box { margin-top: 12px; background: #fff; border: 1px solid var(--ln); border-radius: 16px; padding: 14px 16px; box-shadow: 0 12px 30px rgba(11,15,20,.1); position: relative; max-width: 680px; margin-inline: auto; }
-    .cal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; padding-inline-end: 74px; }
-    .cal-out { font-size: 16px; font-weight: 900; color: var(--ink); }
-    .cal-nav { position: absolute; top: 11px; inset-inline-end: 14px; display: flex; gap: 6px; }
-    .cal-nav button { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--ln); background: #fff; font-weight: 900; font-size: 16px; cursor: pointer; }
-    .cal-nav button:hover:not(:disabled) { background: var(--cl); }
-    .cal-nav button:disabled { opacity: .4; cursor: not-allowed; }
-    .months-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .month-card h3 { font-size: 15px; margin-bottom: 6px; text-transform: capitalize; }
-    .days-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; }
-    .days-grid b { font-size: 10.5px; color: var(--mu); padding-bottom: 2px; }
-    .day-btn { position: relative; aspect-ratio: 1.15; border: 0; border-radius: 5px; background: #e4f5ec; color: #114d2e; font-size: 11.5px; font-weight: 800; cursor: pointer; }
-    .day-btn:hover:not(:disabled) { background: var(--ok); color: #fff; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.08ms !important;
+      }
+    }
+
+    .scroll-bar {
+      position: fixed;
+      top: 0;
+      inset-inline-start: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--crimson), var(--gold-bright));
+      z-index: 120;
+      transition: width 0.1s linear;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: var(--r-sm);
+      padding: 11px 17px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-spring), background-color 0.2s ease, box-shadow 0.25s ease, opacity 0.2s ease;
+    }
+
+    .btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateX(-140%) skewX(-18deg);
+      pointer-events: none;
+    }
+
+    .btn:hover:not(:disabled)::after { animation: btnSheen 0.6s var(--ease-out); }
+    .btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: var(--sh-sm); }
+    .btn:active:not(:disabled) { transform: translateY(0) scale(0.985); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-red { background: var(--crimson); }
+    .btn-red:hover:not(:disabled) { background: var(--crimson-deep); }
+    .btn-wa { background: var(--emerald); }
+    .btn-wa:hover:not(:disabled) { background: #116639; }
+    .btn-dark { background: var(--obsidian); }
+    .btn-dark:hover:not(:disabled) { background: var(--crimson); }
+    .btn-gold { background: var(--gold); color: var(--obsidian); }
+    .btn-gold:hover:not(:disabled) { background: var(--gold-bright); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--hairline-strong);
+    }
+    .btn-ghost:hover:not(:disabled) { background: var(--parchment); }
+
+    .classic-logo-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--obsidian);
+      border: 2px solid var(--gold);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(15, 19, 24, 0.16);
+    }
+
+    .sec-tag-mark {
+      display: inline-grid;
+      place-items: center;
+      min-width: 32px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 7px;
+      background: var(--obsidian);
+      color: var(--gold-bright);
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      vertical-align: middle;
+      margin-inline-end: 10px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: rgba(245, 243, 237, 0.95);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 11px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-word {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 25px;
+      font-weight: 900;
+      line-height: 0.95;
+      color: var(--obsidian);
+      letter-spacing: 0.02em;
+    }
+
+    .brand-word small {
+      display: block;
+      margin-top: 3px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--crimson);
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      inset-inline-start: 0;
+      width: 0;
+      height: 2px;
+      background: var(--crimson);
+      transition: width 0.22s var(--ease-out);
+    }
+
+    .nav-links a:hover { color: var(--crimson); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-actions .btn,
+    .nav-actions select {
+      padding: 8px 12px;
+      font-size: 13px;
+      border-radius: var(--r-xs);
+    }
+
+    .lang-select {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1.5px solid var(--hairline-strong);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .kpi-strip {
+      background: var(--parchment);
+      border-bottom: 1px solid var(--hairline);
+      padding: 10px 0;
+    }
+
+    .kpi-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 24px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--obsidian);
+    }
+
+    .kpi-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .kpi-pill b {
+      color: var(--crimson);
+      font-weight: 800;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 4px rgba(22, 128, 73, 0.18);
+      animation: livePulse 2.2s infinite;
+    }
+
+    .top-ticker {
+      background: var(--obsidian);
+      color: #fff;
+      border-bottom: 1px solid rgba(200, 157, 40, 0.35);
+      padding: 8px 0;
+      overflow: hidden;
+    }
+
+    .top-ticker-inner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      overflow: hidden;
+    }
+
+    .ticker-tag {
+      flex-shrink: 0;
+      background: var(--crimson);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: var(--r-pill);
+    }
+
+    .ticker-viewport {
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .ticker-track {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+
+    .top-ticker:hover .ticker-track { animation-play-state: paused; }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #f1f5f9;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 3px 11px;
+      border-radius: var(--r-pill);
+      white-space: nowrap;
+    }
+
+    .ticker-item i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      display: inline-block;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 84% 16%, rgba(200, 30, 30, 0.2), transparent 44%),
+        radial-gradient(circle at 14% 86%, rgba(200, 157, 40, 0.14), transparent 42%),
+        linear-gradient(165deg, var(--obsidian), var(--charcoal));
+      color: #fff;
+      padding: 42px 0 52px;
+    }
+
+    .hero-aura {
+      position: absolute;
+      top: -95px;
+      inset-inline-end: -75px;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200, 157, 40, 0.15), transparent 70%);
+      pointer-events: none;
+      animation: auraDrift 10s ease-in-out infinite;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.38fr 0.62fr;
+      gap: 24px;
+      align-items: start;
+      margin-bottom: 22px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: var(--r-pill);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(200, 157, 40, 0.35);
+      color: var(--gold-bright);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 5.4vw, 58px);
+      max-width: 18ch;
+      color: #fff;
+    }
+
+    .hero-lead {
+      margin: 12px 0 18px;
+      color: #cfd5dd;
+      max-width: 54ch;
+      font-size: 15.5px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .concierge-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--r-md);
+      padding: 18px;
+      backdrop-filter: blur(8px);
+    }
+
+    .concierge-card h3 { font-size: 22px; color: #fff; }
+    .concierge-card p { margin: 6px 0 12px; font-size: 13.5px; color: #c4cad2; }
+
+    .phone-banner {
+      display: block;
+      text-align: center;
+      background: #fff;
+      color: var(--crimson);
+      border: 2px solid var(--obsidian);
+      border-radius: var(--r-sm);
+      padding: 9px 12px;
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      direction: ltr;
+      transition: transform 0.2s var(--ease-spring);
+    }
+
+    .phone-banner:hover { transform: translateY(-2px); }
+
+    .trust-mini {
+      margin-top: 11px;
+      display: grid;
+      gap: 5px;
+      font-size: 13px;
+      color: #e2e6ec;
+    }
+
+    .search-panel {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr) auto;
+      gap: 12px;
+      align-items: end;
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: var(--r-md);
+      padding: 15px;
+      box-shadow: var(--sh-lg);
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .field select,
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--hairline-strong);
+      border-radius: var(--r-xs);
+      background: #fff;
+      color: var(--ink);
+      font-size: 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field select:focus,
+    .field input:focus {
+      border-color: var(--obsidian);
+      box-shadow: 0 0 0 3px var(--gold-tint);
+    }
+
+    .range-box {
+      position: relative;
+      z-index: 1;
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: var(--r-md);
+      margin-top: 12px;
+      padding: 16px 18px;
+      box-shadow: var(--sh-md);
+    }
+
+    .range-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      padding-inline-end: 84px;
+    }
+
+    .range-label {
+      font-family: "Barlow Condensed", "Cairo", sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--obsidian);
+    }
+
+    .month-nav {
+      position: absolute;
+      top: 13px;
+      inset-inline-end: 16px;
+      display: flex;
+      gap: 6px;
+    }
+
+    .month-nav button {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--hairline-strong);
+      background: #fff;
+      color: var(--obsidian);
+      font-size: 18px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s var(--ease-spring);
+    }
+
+    .month-nav button:hover:not(:disabled) {
+      background: var(--parchment);
+      transform: scale(1.06);
+    }
+
+    .month-nav button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .months-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .month-card h3 { font-size: 19px; margin-bottom: 7px; text-transform: capitalize; }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+
+    .days-grid b { font-size: 11.5px; color: var(--muted); padding-bottom: 4px; }
+
+    .day-btn {
+      position: relative;
+      aspect-ratio: 1;
+      border: 0;
+      border-radius: var(--r-xs);
+      background: var(--emerald-soft);
+      color: #114d2e;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s var(--ease-spring), background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .day-btn:hover:not(:disabled) {
+      background: var(--emerald);
+      color: #fff;
+      transform: scale(1.06);
+    }
+
     .day-btn.is-past { background: transparent; color: #b5bac2; cursor: default; }
+    .day-btn.is-busy { background: var(--ruby-soft); color: var(--ruby); text-decoration: line-through; cursor: not-allowed; }
     .day-btn.is-between { background: #ccead9; color: #104528; }
-    .day-btn.is-selected { background: var(--ink); color: #fff; }
-    .day-btn.is-school:not(.is-selected):not(.is-between):not(.is-past) { background: #fbe6b0; color: #6b4a00; }
-    .day-btn u { position: absolute; bottom: 2px; inset-inline-start: 50%; width: 5px; height: 5px; transform: translateX(-50%); border-radius: 50%; background: var(--red); }
-    .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--ln); font-size: 11.5px; color: var(--mu); font-weight: 700; }
-    .legend span { display: inline-flex; align-items: center; gap: 5px; }
-    .legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; background: var(--c); }
+    .day-btn.is-selected { background: var(--obsidian); color: #fff; }
 
-    .stats { padding: 34px 0 8px; }
-    .stats .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-    .stat b { display: block; font-size: 30px; font-weight: 900; letter-spacing: -.03em; }
-    .stat span { font-size: 13.5px; color: var(--mu); }
+    .day-btn u {
+      position: absolute;
+      bottom: 3px;
+      inset-inline-start: 50%;
+      width: 6px;
+      height: 6px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: var(--crimson);
+      box-shadow: 0 0 0 1.5px #fff;
+    }
 
-    section { padding: 54px 0; }
-    .alt { background: var(--cl); }
-    .sh { margin-bottom: 20px; }
-    .sh h2 { font-size: clamp(28px, 3.6vw, 42px); }
-    .sh p { color: var(--mu); margin-top: 8px; max-width: 64ch; }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 11px;
+      padding-top: 9px;
+      border-top: 1px solid var(--hairline);
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
 
-    .vd-note { margin-bottom: 18px; background: var(--cl); border-inline-start: 4px solid var(--amb); border-radius: 10px; padding: 11px 15px; font-size: 13.5px; font-weight: 700; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .legend i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; background: var(--c, var(--emerald)); }
 
-    .tools { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
-    .tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
-    .tab { flex-shrink: 0; border: 1.5px solid var(--ln); background: #fff; border-radius: 999px; padding: 8px 16px; font-weight: 800; font-size: 14px; cursor: pointer; }
-    .tab.on { background: var(--ink); border-color: var(--ink); color: #fff; }
-    .tools select { padding: 9px 12px; border: 1.5px solid var(--ln); border-radius: 9px; background: #fff; font-weight: 700; }
+    .alert-bar {
+      position: relative;
+      z-index: 1;
+      margin-top: 10px;
+      min-height: 18px;
+      color: #ffc4c4;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
 
-    .cars { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
-    .car { background: #fff; border: 1px solid var(--ln); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; transition: box-shadow .2s, transform .2s; }
-    .car:hover { box-shadow: 0 16px 38px rgba(11,15,20,.14); transform: translateY(-3px); }
-    .ci { aspect-ratio: 16/10; background: var(--cl); position: relative; cursor: pointer; overflow: hidden; }
-    .ci img { width: 100%; height: 100%; object-fit: cover; }
-    .tg { position: absolute; top: 10px; inset-inline-start: 10px; background: #fff; border-radius: 6px; padding: 3px 9px; font-size: 12px; font-weight: 800; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
-    .st-pill { position: absolute; top: 10px; inset-inline-end: 10px; border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 800; color: #fff; background: var(--ok); }
-    .st-pill.no { background: var(--red); }
-    .brand-logo { position: absolute; bottom: 8px; inset-inline-start: 8px; height: 26px; width: auto; max-width: 60px; object-fit: contain; background: #fff; border-radius: 7px; padding: 2px 6px; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
-    .cb { padding: 16px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
-    .cb h3 { font-size: 21px; }
-    .sp { font-size: 13.5px; color: var(--mu); }
-    .pr { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin-top: auto; }
-    .pr b { font-size: 32px; font-weight: 900; letter-spacing: -.03em; }
-    .pr small { color: var(--mu); font-size: 13px; }
-    .tt { font-size: 13px; font-weight: 800; color: var(--ok); }
-    .f2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .f2 .btn { padding: 11px 10px; font-size: 14px; }
+    .section { padding: 52px 0; }
+    .section-alt {
+      background: var(--surface);
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+    }
 
-    .pay { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
-    .pt { background: #fff; border: 1px solid var(--ln); border-radius: 12px; padding: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; font-weight: 800; font-size: 13px; }
-    .pt img { height: 26px; max-width: 70px; object-fit: contain; }
-    .pt em { font-style: normal; background: var(--ink); color: #fff; border-radius: 5px; padding: 2px 7px; font-size: 12px; }
+    .sec-head { margin-bottom: 22px; }
+    .sec-head h2 {
+      font-size: clamp(28px, 3.8vw, 40px);
+      color: var(--obsidian);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .sec-head p { margin-top: 6px; color: var(--muted); max-width: 68ch; font-size: 15px; }
 
-    .steps, .pol { display: grid; gap: 16px; }
-    .steps { grid-template-columns: repeat(4, 1fr); counter-reset: s; }
-    .pol { grid-template-columns: repeat(3, 1fr); }
-    .st, .pc { background: #fff; border: 1px solid var(--ln); border-radius: var(--r); padding: 20px; }
-    .st::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--amb); font-weight: 900; margin-bottom: 12px; }
-    .pc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .pc-tag { font-size: 11px; font-weight: 800; background: var(--cl); color: var(--red-d); padding: 2px 8px; border-radius: 999px; }
-    .st h3, .pc h3 { font-size: 18px; margin-bottom: 5px; }
-    .st p, .pc p { font-size: 14px; color: var(--mu); }
+    .fleet-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-md);
+      box-shadow: var(--sh-sm);
+    }
 
-    .faq { max-width: 820px; margin-top: 30px; }
-    .faq details { border-bottom: 1px solid var(--ln); padding: 14px 0; }
-    .faq summary { cursor: pointer; font-weight: 800; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
-    .faq summary::after { content: "+"; font-size: 22px; line-height: 1; }
-    .faq details[open] summary::after { content: "–"; }
-    .faq p { margin-top: 8px; color: var(--mu); font-size: 14.5px; }
+    .tier-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
-    .locs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .loc { background: #fff; border: 1px solid var(--ln); border-radius: var(--r); padding: 20px; }
-    .loc h3 { font-size: 19px; margin-bottom: 12px; }
+    .tier-tab {
+      border: 1.5px solid var(--hairline-strong);
+      background: var(--ivory);
+      color: var(--obsidian);
+      padding: 7px 14px;
+      border-radius: var(--r-pill);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
 
-    footer { background: var(--ink); color: #c3c9d1; padding: 44px 0 30px; font-size: 14px; }
-    .fg { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 28px; }
-    footer h4 { color: #fff; margin-bottom: 10px; }
-    footer li { list-style: none; margin-bottom: 7px; }
-    footer a:hover { color: #fff; }
-    .fb { margin-top: 26px; padding-top: 16px; border-top: 1px solid #29313b; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 12.5px; color: #8f98a4; }
+    .tier-tab:hover {
+      border-color: var(--obsidian);
+      background: var(--parchment);
+    }
 
-    /* Assistant IA flottant (V1) */
-    .ia-stack { position: fixed; bottom: 18px; inset-inline-end: 18px; z-index: 70; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
-    .ia-fab { display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: var(--amb); border: 1.5px solid var(--amb); border-radius: 999px; padding: 10px 16px; font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: 0 10px 25px rgba(0,0,0,.22); }
-    .ia-drawer { width: min(340px, calc(100vw - 28px)); background: #fff; border: 1px solid var(--ln); border-radius: 16px; box-shadow: 0 20px 50px rgba(0,0,0,.25); overflow: hidden; }
-    .ia-head { background: var(--ink); color: #fff; padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; font-size: 13.5px; font-weight: 800; }
-    .ia-head b { color: var(--amb); }
-    .ia-close { background: transparent; border: 0; color: #fff; font-size: 20px; line-height: 1; cursor: pointer; }
-    .ia-body { padding: 12px; max-height: 230px; overflow-y: auto; display: grid; gap: 8px; background: var(--cl); }
-    .ia-msg { padding: 8px 11px; border-radius: 10px; font-size: 12.5px; line-height: 1.45; }
-    .ia-msg.bot { background: #fff; border: 1px solid var(--ln); color: var(--ink); }
-    .ia-msg.user { background: var(--ink); color: #fff; justify-self: end; max-width: 85%; }
-    .ia-chips { display: flex; flex-wrap: wrap; gap: 5px; padding: 8px 12px 0; background: #fff; }
-    .ia-chip { border: 1px solid var(--ln); background: var(--cl); color: var(--ink); border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 800; cursor: pointer; }
-    .ia-form { display: flex; gap: 6px; padding: 10px 12px 12px; background: #fff; }
-    .ia-form input { flex: 1; padding: 8px 10px; border: 1.5px solid var(--ln); border-radius: 8px; font-size: 13px; }
-    .ia-form button { padding: 8px 12px; font-size: 12.5px; border-radius: 8px; }
+    .tier-tab.is-active {
+      background: var(--obsidian);
+      border-color: var(--obsidian);
+      color: var(--gold-bright);
+      box-shadow: 0 4px 12px rgba(15, 19, 24, 0.16);
+    }
 
-    .dock { display: none; }
-    .modal { display: none; position: fixed; inset: 0; z-index: 90; background: rgba(10,12,16,.72); align-items: center; justify-content: center; padding: 14px; }
-    .modal.open { display: flex; }
-    .mc { position: relative; background: #fff; border-radius: 18px; padding: 22px; width: 100%; max-width: 560px; max-height: 92vh; overflow: auto; }
-    .mx { position: absolute; top: 12px; inset-inline-end: 12px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--cl); font-size: 22px; cursor: pointer; z-index: 2; }
-    .mc h3 { font-size: 24px; margin-bottom: 12px; padding-inline-end: 36px; }
-    .mc img.big { border-radius: 12px; margin-bottom: 14px; aspect-ratio: 16/10; object-fit: cover; width: 100%; background: var(--cl); }
-    .sg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
-    .sg div { background: var(--cl); border-radius: 10px; padding: 9px 12px; font-size: 13.5px; }
-    .sg b { display: block; color: var(--mu); font-size: 12px; font-weight: 700; }
-    .bd { border: 1.5px dashed #aab0b9; border-radius: 12px; padding: 12px 14px; margin: 10px 0; font-size: 14px; }
-    .bd div { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; }
-    .bd div:last-child { border-top: 1px solid var(--ln); margin-top: 5px; padding-top: 8px; font-weight: 900; font-size: 16px; }
-    .mc .fl { margin-bottom: 10px; }
-    .err { display: none; color: var(--red); font-size: 12.5px; font-weight: 800; margin: -4px 0 8px; }
-    .hint { font-size: 12.5px; color: var(--mu); margin: 6px 0 12px; }
+    .fleet-count-pill {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--muted);
+      background: var(--parchment);
+      padding: 5px 12px;
+      border-radius: var(--r-pill);
+    }
+
+    .cars-grid,
+    .fleet-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .car-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--sh-sm);
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s ease;
+    }
+
+    .car-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--sh-md);
+      border-color: rgba(200, 157, 40, 0.55);
+    }
+
+    .car-media-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(145deg, #f3f1eb, #e3dfd4);
+      overflow: hidden;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .car-media {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s var(--ease-out);
+    }
+
+    .car-card:hover .car-media {
+      transform: scale(1.04);
+    }
+
+    .car-cat-badge {
+      position: absolute;
+      top: 10px;
+      inset-inline-start: 10px;
+      background: rgba(15, 19, 24, 0.86);
+      backdrop-filter: blur(6px);
+      color: var(--gold-bright);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      border: 1px solid rgba(200, 157, 40, 0.35);
+    }
+
+    .car-status-float {
+      position: absolute;
+      top: 10px;
+      inset-inline-end: 10px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+    }
+
+    .car-status-float.ok {
+      background: var(--emerald);
+      color: #fff;
+    }
+
+    .car-status-float.no {
+      background: var(--crimson);
+      color: #fff;
+    }
+
+    .car-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .car-title-row h3 {
+      font-size: 22px;
+      color: var(--obsidian);
+      line-height: 1.15;
+    }
+
+    .car-specs-line {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    .car-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--ivory);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-sm);
+    }
+
+    .tn-plate {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #fff;
+      color: var(--obsidian);
+      border: 2px solid var(--obsidian);
+      border-radius: 6px;
+      padding: 2px 9px;
+      direction: ltr;
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .tn-plate i {
+      font-style: normal;
+      font-family: "Cairo", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--crimson);
+      border-inline: 2px solid var(--obsidian);
+      padding: 0 6px;
+    }
+
+    .tn-plate em {
+      font-style: normal;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .car-per-day {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: end;
+    }
+
+    .car-actions-row {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .car-actions-row .btn {
+      padding: 10px 14px;
+      font-size: 13.5px;
+    }
+
+    .vip-panel {
+      margin-top: 28px;
+      background:
+        radial-gradient(circle at 90% 12%, rgba(200, 157, 40, 0.18), transparent 42%),
+        linear-gradient(155deg, var(--obsidian), var(--charcoal));
+      color: #fff;
+      border-radius: var(--r-lg);
+      padding: 22px;
+      border: 1px solid rgba(200, 157, 40, 0.45);
+      box-shadow: var(--sh-md);
+    }
+
+    .vip-head { margin-bottom: 16px; }
+    .vip-head h2 { font-size: 26px; color: var(--gold-bright); display: flex; align-items: center; }
+    .vip-head p { font-size: 13.5px; color: #c4cad2; margin-top: 4px; }
+
+    .vip-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 14px;
+    }
+
+    .vip-tile {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .vip-tile:hover {
+      border-color: var(--gold-bright);
+      transform: translateY(-3px);
+    }
+
+    .vip-tile .car-media-wrap {
+      aspect-ratio: 16 / 10;
+      background: #141920;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .vip-tile-body {
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .vip-tile strong { font-size: 16px; color: #fff; display: block; }
+    .vip-tile small { font-size: 12px; color: #cbd5e1; display: block; }
+    .vip-rate-tag {
+      display: inline-block;
+      color: var(--gold-bright);
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .vip-tile .btn { padding: 8px 12px; font-size: 12.5px; margin-top: auto; width: 100%; }
+
+    .serie-modern-card {
+      background:
+        radial-gradient(circle at 92% 15%, rgba(200, 157, 40, 0.16), transparent 40%),
+        linear-gradient(155deg, var(--obsidian), var(--charcoal));
+      color: #fff;
+      border-radius: var(--r-lg);
+      padding: 24px;
+      border: 1px solid rgba(200, 157, 40, 0.38);
+      box-shadow: var(--sh-md);
+      margin-bottom: 20px;
+    }
+
+    .serie-modern-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .serie-modern-top h3 { font-size: 26px; color: #fff; display: flex; align-items: center; }
+    .serie-modern-top p { font-size: 13.5px; color: #c5cbd3; max-width: 54ch; margin-top: 4px; }
+
+    .matricule-widget {
+      background: var(--slate-panel);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--r-md);
+      padding: 12px 16px;
+      display: grid;
+      gap: 8px;
+      min-width: 250px;
+    }
+
+    .matricule-plate-ui {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #ffffff;
+      color: var(--obsidian);
+      border: 2.5px solid #0b0e12;
+      border-radius: 8px;
+      padding: 6px 12px;
+      direction: ltr;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .mat-num {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+
+    .mat-zone {
+      font-family: "Cairo", "Plus Jakarta Sans", sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--crimson);
+      border-inline: 2px solid #0b0e12;
+      padding: 2px 10px;
+      line-height: 1.1;
+    }
+
+    .mat-tu {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 12px;
+      font-weight: 900;
+      background: var(--obsidian);
+      color: var(--gold-bright);
+      padding: 4px 7px;
+      border-radius: 4px;
+    }
+
+    .mat-meter {
+      height: 5px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: var(--r-pill);
+      overflow: hidden;
+    }
+
+    .mat-meter-fill {
+      height: 100%;
+      width: 72%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+      border-radius: var(--r-pill);
+      transition: width 0.5s var(--ease-out);
+    }
+
+    .mat-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: #cbd5e1;
+    }
+
+    .live-prod-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .prod-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--r-md);
+      padding: 14px;
+    }
+
+    .prod-card.accent-gold {
+      border-color: rgba(231, 190, 72, 0.55);
+      background: rgba(200, 157, 40, 0.1);
+    }
+
+    .prod-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-bottom: 6px;
+    }
+
+    .prod-num {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 0.02em;
+      direction: ltr;
+      text-align: start;
+    }
+
+    .prod-sub {
+      font-size: 11.5px;
+      color: #aeb6c0;
+      margin-top: 3px;
+    }
+
+    .flow-schema-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-md);
+      padding: 18px;
+      box-shadow: var(--sh-sm);
+    }
+
+    .flow-schema-card h3 { font-size: 22px; color: var(--obsidian); margin-bottom: 4px; display: flex; align-items: center; }
+    .flow-schema-card p { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
+
+    .schema-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .schema-step {
+      background: var(--ivory);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-sm);
+      padding: 14px;
+      transition: transform 0.2s var(--ease-out), border-color 0.2s ease;
+    }
+
+    .schema-step:hover { transform: translateY(-2px); border-color: var(--crimson); }
+
+    .schema-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--obsidian);
+      color: var(--gold-bright);
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .schema-step h4 { font-size: 15px; font-weight: 800; color: var(--obsidian); margin-bottom: 4px; }
+    .schema-step p { font-size: 13px; color: var(--muted); margin: 0; }
+
+    .legal-shell {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-lg);
+      padding: 22px;
+      box-shadow: var(--sh-sm);
+    }
+
+    .policy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .policy-card {
+      background: var(--ivory);
+      border: 1px solid var(--hairline);
+      border-top: 3px solid var(--obsidian);
+      border-radius: var(--r-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.2s var(--ease-out), border-top-color 0.2s ease;
+    }
+
+    .policy-card:hover {
+      transform: translateY(-2px);
+      border-top-color: var(--crimson);
+    }
+
+    .policy-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .policy-idx {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--obsidian);
+      background: var(--parchment);
+      padding: 2px 8px;
+      border-radius: var(--r-xs);
+    }
+
+    .policy-src {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--crimson-deep);
+      background: #fff;
+      border: 1px solid rgba(200, 30, 30, 0.2);
+      padding: 2px 8px;
+      border-radius: var(--r-pill);
+    }
+
+    .policy-card h3 { font-size: 19px; color: var(--obsidian); display: flex; align-items: center; }
+    .policy-card p { font-size: 13.5px; color: var(--muted); }
+
+    .payment-logos-bar {
+      margin-top: 16px;
+      background: var(--parchment);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--r-md);
+      padding: 14px 16px;
+    }
+
+    .payment-logos-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--obsidian);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .payment-logos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 8px;
+    }
+
+    .pay-logo-tile {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-sm);
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: 0 2px 6px rgba(15, 19, 24, 0.04);
+    }
+
+    .pay-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 7px;
+      border-radius: 5px;
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      color: #fff;
+      background: var(--obsidian);
+    }
+
+    .pay-badge.gold-b { background: var(--gold); color: var(--obsidian); }
+    .pay-badge.red-b { background: var(--crimson); }
+    .pay-badge.green-b { background: var(--emerald); }
+
+    .pay-name-txt {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .security-note {
+      margin-top: 12px;
+      background: var(--parchment);
+      border-inline-start: 4px solid var(--gold);
+      border-radius: var(--r-xs);
+      padding: 12px 15px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .maps-standalone-card {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--r-lg);
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: var(--sh-sm);
+    }
+
+    .maps-standalone-card h3 {
+      font-size: 23px;
+      color: var(--obsidian);
+      display: flex;
+      align-items: center;
+    }
+
+    .maps-standalone-card p {
+      margin-top: 4px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    footer {
+      background: var(--obsidian);
+      color: #fff;
+      padding: 38px 0 34px;
+      border-top: 3px solid var(--crimson);
+    }
+
+    .footer-top-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 24px;
+    }
+
+    footer h3 { font-size: 24px; color: #fff; }
+    footer p { color: #b5bcc5; font-size: 13.5px; margin-top: 6px; }
+    footer .gold-phone { color: var(--gold-bright); font-size: 19px; font-weight: 800; }
+
+    .footer-story-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: var(--r-sm);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line-dark);
+    }
+
+    .footer-story-box h4 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+    }
+
+    .footer-story-box p {
+      margin: 0;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .legal-meta-grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .legal-meta-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--r-sm);
+      padding: 10px 12px;
+    }
+
+    .legal-meta-box span {
+      display: block;
+      font-size: 10.5px;
+      color: var(--gold-bright);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .legal-meta-box strong {
+      display: block;
+      margin-top: 2px;
+      color: #f1f5f9;
+      font-weight: 700;
+    }
+
+    .social-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .social-row a {
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: var(--r-pill);
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .social-row a:hover { background: var(--crimson); border-color: var(--crimson); }
+
+    .footer-bottom {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+
+    .float-stack {
+      position: fixed;
+      bottom: 18px;
+      inset-inline-end: 18px;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .wa-float {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--emerald);
+      color: #fff;
+      border-radius: var(--r-pill);
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(22, 128, 73, 0.35);
+      transition: transform 0.2s var(--ease-spring), background-color 0.2s ease;
+    }
+
+    .wa-float:hover { transform: translateY(-2px); background: #116639; }
+
+    .ia-fab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--obsidian);
+      color: var(--gold-bright);
+      border: 1.5px solid var(--gold);
+      border-radius: var(--r-pill);
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--sh-md);
+      transition: transform 0.2s var(--ease-spring), background-color 0.2s ease;
+    }
+
+    .ia-fab:hover { transform: translateY(-2px); background: var(--charcoal); }
+
+    .ia-drawer {
+      width: min(350px, calc(100vw - 32px));
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--r-md);
+      box-shadow: var(--sh-lg);
+      overflow: hidden;
+    }
+
+    .ia-head {
+      background: var(--obsidian);
+      color: #fff;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .ia-head b { color: var(--gold-bright); }
+
+    .ia-close {
+      background: transparent;
+      border: 0;
+      color: #fff;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+
+    .ia-body {
+      padding: 12px;
+      max-height: 250px;
+      overflow-y: auto;
+      display: grid;
+      gap: 8px;
+      background: var(--ivory);
+    }
+
+    .ia-msg {
+      padding: 9px 11px;
+      border-radius: var(--r-sm);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .ia-msg.bot {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      color: var(--ink);
+    }
+
+    .ia-msg.user {
+      background: var(--obsidian);
+      color: #fff;
+      justify-self: end;
+      max-width: 85%;
+    }
+
+    .ia-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 8px 12px 0;
+      background: var(--surface);
+    }
+
+    .ia-chip {
+      border: 1px solid var(--hairline-strong);
+      background: var(--parchment);
+      color: var(--obsidian);
+      border-radius: var(--r-pill);
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ia-chip:hover { background: var(--gold-tint); border-color: var(--gold); }
+
+    .ia-form {
+      display: flex;
+      gap: 6px;
+      padding: 10px 12px 12px;
+      background: var(--surface);
+    }
+
+    .ia-form input {
+      flex: 1;
+      padding: 8px 10px;
+      border: 1.5px solid var(--hairline-strong);
+      border-radius: var(--r-xs);
+      font-size: 13px;
+    }
+
+    .ia-form button {
+      padding: 8px 12px;
+      font-size: 12.5px;
+      border-radius: var(--r-xs);
+    }
+
+    .mobile-dock {
+      display: none;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: rgba(10, 12, 16, 0.76);
+      backdrop-filter: blur(3px);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.is-open { display: flex; }
+
+    .modal-card {
+      position: relative;
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: var(--r-lg);
+      padding: 22px;
+      max-width: 510px;
+      width: 100%;
+      max-height: 92vh;
+      overflow: auto;
+      box-shadow: var(--sh-lg);
+      animation: modalRise 0.25s var(--ease-out);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      inset-inline-end: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--parchment);
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .req-form { display: grid; gap: 10px; margin-top: 12px; }
+    .req-form label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+    .req-form input, .req-form select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--hairline-strong);
+      border-radius: var(--r-xs);
+      font-size: 15px;
+    }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .err-text { display: none; margin-top: 4px; color: var(--ruby); font-size: 12px; font-weight: 700; }
+    .quote-box { background: var(--parchment); border-radius: var(--r-xs); padding: 11px; font-size: 13px; font-weight: 600; }
+    .small-muted { font-size: 12px; color: var(--muted); }
 
     @media (max-width: 980px) {
-      .hg, .fg { grid-template-columns: 1fr; }
-      .bar { grid-template-columns: 1fr 1fr; }
-      .bar .btn { grid-column: 1/-1; }
-      .steps, .stats .wrap { grid-template-columns: 1fr 1fr; }
-      .pol, .locs { grid-template-columns: 1fr; }
-      .nav-l { display: none; }
-      .hero { padding-bottom: 70px; }
+      .hero-grid, .policy-grid, .footer-top-grid { grid-template-columns: 1fr; }
+      .live-prod-grid { grid-template-columns: repeat(2, 1fr); }
+      .schema-steps { grid-template-columns: repeat(2, 1fr); }
+      .legal-meta-grid { grid-template-columns: repeat(2, 1fr); }
     }
-    @media (max-width: 640px) {
-      body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
-      .wrap, .bar-wrap { padding: 0 14px; }
-      section { padding: 40px 0; }
-      .util-r a.hm { display: none; }
-      .nav-c .b-ln { display: none; }
-      .steps { grid-template-columns: 1fr; }
+
+    @media (max-width: 860px) {
+      .search-panel { grid-template-columns: 1fr; }
       .months-grid { grid-template-columns: 1fr; }
       .months-grid .month-card:nth-child(2) { display: none; }
-      .ia-stack { bottom: calc(74px + env(safe-area-inset-bottom)); inset-inline-end: 12px; }
-      .dock { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; inset-inline: 0; bottom: 0; z-index: 60; background: #fff; border-top: 1px solid var(--ln); padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); gap: 6px; }
-      .dock .btn { padding: 10px 4px; font-size: 12.5px; }
-      .modal { align-items: flex-end; padding: 0; }
-      .mc { border-radius: 20px 20px 0 0; }
+      .nav-links { display: none; }
     }
-    @media (prefers-reduced-motion: reduce) {
-      * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+
+    @media (max-width: 680px) {
+      body {
+        padding-bottom: calc(68px + env(safe-area-inset-bottom));
+        font-size: 15px;
+      }
+
+      .wrap { padding: 0 14px; }
+
+      .nav { padding: 9px 0; }
+      .classic-logo-badge { width: 34px; height: 34px; }
+      .brand-word { font-size: 20px; }
+      .brand-word small { font-size: 9.5px; }
+      .nav-actions .btn-red { display: none; }
+      .nav-actions .btn-dark { padding: 7px 10px; font-size: 12px; }
+      .lang-select { padding: 7px 8px; font-size: 12px; }
+
+      .kpi-strip { padding: 8px 0; }
+      .kpi-row {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        scrollbar-width: none;
+        gap: 14px;
+        padding-bottom: 2px;
+      }
+      .kpi-row::-webkit-scrollbar { display: none; }
+      .kpi-pill { flex-shrink: 0; font-size: 12px; }
+
+      .hero { padding: 26px 0 34px; }
+      .hero h1 { font-size: 32px; }
+      .hero-lead { font-size: 14px; margin: 10px 0 14px; }
+      .hero-cta-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .hero-cta-row .btn-wa { grid-column: 1 / -1; }
+
+      .concierge-card { padding: 14px; }
+      .phone-banner { font-size: 20px; padding: 8px; }
+
+      .search-panel { padding: 12px; gap: 10px; }
+      .range-box { padding: 14px; }
+      .range-label { font-size: 18px; }
+
+      .section { padding: 34px 0; }
+      .sec-head h2 { font-size: 26px; }
+      .sec-head p { font-size: 13.5px; }
+
+      .fleet-toolbar {
+        padding: 8px 10px;
+        gap: 8px;
+      }
+      .tier-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        width: 100%;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+      .tier-tabs::-webkit-scrollbar { display: none; }
+      .tier-tab {
+        flex-shrink: 0;
+        padding: 7px 13px;
+        font-size: 12.5px;
+      }
+
+      .cars-grid,
+      .fleet-cards-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .car-media-wrap { aspect-ratio: 16 / 9; }
+      .car-body { padding: 13px; gap: 9px; }
+      .car-title-row h3 { font-size: 20px; }
+      .car-actions-row {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .vip-panel {
+        padding: 16px 14px;
+        border-radius: var(--r-md);
+      }
+      .vip-strip {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 12px;
+        padding-bottom: 6px;
+        scrollbar-width: none;
+      }
+      .vip-strip::-webkit-scrollbar { display: none; }
+      .vip-tile {
+        flex: 0 0 82%;
+        scroll-snap-align: start;
+      }
+
+      .schema-steps, .two-col, .legal-meta-grid, .live-prod-grid {
+        grid-template-columns: 1fr;
+      }
+      .serie-modern-card { padding: 16px; }
+      .matricule-widget { width: 100%; min-width: 0; }
+      .legal-shell { padding: 15px; }
+      .payment-logos-grid { grid-template-columns: repeat(3, 1fr); }
+
+      .float-stack {
+        bottom: calc(74px + env(safe-area-inset-bottom));
+        inset-inline-end: 12px;
+        gap: 8px;
+      }
+      .wa-float { display: none; }
+      .ia-fab {
+        padding: 9px 13px;
+        font-size: 12px;
+      }
+      .ia-drawer {
+        width: calc(100vw - 24px);
+      }
+
+      .modal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+      .modal-card {
+        border-radius: 20px 20px 0 0;
+        padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+        max-height: 90vh;
+      }
+
+      .mobile-dock {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        position: fixed;
+        bottom: 0;
+        inset-inline: 0;
+        z-index: 100;
+        background: var(--obsidian);
+        border-top: 1px solid rgba(200, 157, 40, 0.35);
+        padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+        box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25);
+      }
+
+      .mobile-dock a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        color: #cbd5e1;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 5px 4px;
+        border-radius: 8px;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+
+      .mobile-dock a:active,
+      .mobile-dock a.dock-primary {
+        color: var(--gold-bright);
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .mobile-dock a.dock-wa {
+        color: #4ade80;
+      }
+
+      .dock-badge {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 13px;
+        font-weight: 900;
+        letter-spacing: 0.03em;
+        line-height: 1;
+      }
     }
   </style>
 </head>
 <body>
   <div class="scroll-bar" id="scrollBar" aria-hidden="true"></div>
 
-  <div class="util">
-    <div class="wrap">
-      <span data-i="uTop"></span>
-      <div class="util-r">
-        <div class="curs" id="curs" role="group" aria-label="Currency">
-          <button type="button" data-c="TND">TND</button>
-          <button type="button" data-c="EUR">EUR</button>
-        </div>
-        <a id="topPhone" href="tel:+21621289073" dir="ltr">+216 21 289 073</a>
-        <a class="hm" id="topWa" href="https://wa.me/21621289073" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <select id="langSel" aria-label="Language">
-          <option value="fr">FR</option>
-          <option value="ar">AR</option>
-          <option value="en">EN</option>
-          <option value="it">IT</option>
-        </select>
-      </div>
-    </div>
-  </div>
-
-  <header>
-    <div class="wrap nav">
-      <a class="brand" href="#top" aria-label="Amine Rent A Car">
-        <span class="logo">
-          <svg width="20" height="20" viewBox="0 0 120 120" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round">
-            <path d="M35 38v44M60 38v44M85 38v44M35 60h50"/>
-          </svg>
-        </span>
-        Amine
-      </a>
-      <nav class="nav-l" aria-label="Menu">
-        <a href="#reserver" data-i="nBook"></a>
-        <a href="#flotte" data-i="nFleet"></a>
-        <a href="#how" data-i="nHow"></a>
-        <a href="#conditions" data-i="nTerms"></a>
-        <a href="#faq" data-i="nFaq"></a>
-        <a href="#agences" data-i="nBr"></a>
-      </nav>
-      <div class="nav-c">
-        <a class="btn b-ln" href="compte.html" data-i="acct"></a>
-        <a class="btn b-red" href="#reserver" data-i="book"></a>
-      </div>
-    </div>
-  </header>
-
-  <div class="tick" aria-label="Brands">
-    <div class="tick-t" id="tick"></div>
-  </div>
-
-  <main id="top">
-    <div class="hero">
-      <div class="wrap hg">
-        <div>
-          <h1 data-i="h1"></h1>
-          <p class="lead" data-i="lede"></p>
-          <div class="pts">
-            <span data-i="p1"></span>
-            <span data-i="p2"></span>
-            <span data-i="p3"></span>
-          </div>
-        </div>
-        <div class="hcar">
-          <img id="heroImg" alt="" />
-          <span class="htag" id="heroTag"></span>
-        </div>
-      </div>
-    </div>
-
-    <div class="bar-wrap">
-      <form class="bar" id="reserver" novalidate>
-        <div class="fl">
-          <label for="pickLoc" data-i="pl"></label>
-          <select id="pickLoc"></select>
-        </div>
-        <div class="fl">
-          <label for="retLoc" data-i="rl"></label>
-          <select id="retLoc"></select>
-        </div>
-        <div class="fl">
-          <label for="sDate" data-i="from"></label>
-          <input type="date" id="sDate" />
-        </div>
-        <div class="fl">
-          <label for="eDate" data-i="to"></label>
-          <input type="date" id="eDate" />
-        </div>
-        <button class="btn b-amb" type="submit" data-i="go"></button>
-        <p class="msg" id="msg" role="alert"></p>
-      </form>
-
-      <div class="cal-box">
-        <div class="cal-head">
-          <output class="cal-out" id="rangeOut"></output>
-        </div>
-        <div class="cal-nav">
-          <button type="button" id="prevMonth" aria-label="Previous">&lsaquo;</button>
-          <button type="button" id="nextMonth" aria-label="Next">&rsaquo;</button>
-        </div>
-        <div class="months-grid" id="rangeCal"></div>
-        <div class="legend">
-          <span style="--c:#e4f5ec"><i aria-hidden="true"></i><em data-i="lf" style="font-style:normal"></em></span>
-          <span style="--c:#d3202a"><i aria-hidden="true"></i><em data-i="lh" style="font-style:normal"></em></span>
-          <span style="--c:#fbe6b0"><i aria-hidden="true"></i><em data-i="lSchool" style="font-style:normal"></em></span>
-        </div>
-      </div>
-    </div>
-
-    <div class="stats">
-      <div class="wrap">
-        <div class="stat"><b>150+</b><span data-i="s1"></span></div>
-        <div class="stat"><b>12 000+</b><span data-i="s2"></span></div>
-        <div class="stat"><b>3</b><span data-i="s3"></span></div>
-        <div class="stat"><b>2007</b><span data-i="s4"></span></div>
-      </div>
-    </div>
-
-    <section id="flotte">
-      <div class="wrap">
-        <div class="sh">
-          <h2 data-i="fTitle"></h2>
-          <p data-i="fDesc"></p>
-        </div>
-        <p class="vd-note" data-i="vdNote"></p>
-        <div class="tools">
-          <div class="tabs" id="tabs" role="tablist"></div>
-          <select id="sortSel" aria-label="Sort"></select>
-        </div>
-        <div class="cars" id="cars"></div>
-      </div>
-    </section>
-
-    <section class="alt">
-      <div class="wrap">
-        <div class="sh">
-          <h2 data-i="payT"></h2>
-          <p data-i="payD"></p>
-        </div>
-        <div class="pay" id="pay"></div>
-      </div>
-    </section>
-
-    <section id="how">
-      <div class="wrap">
-        <div class="sh">
-          <h2 data-i="hT"></h2>
-        </div>
-        <div class="steps">
-          <div class="st"><h3 data-i="st1t"></h3><p data-i="st1p"></p></div>
-          <div class="st"><h3 data-i="st2t"></h3><p data-i="st2p"></p></div>
-          <div class="st"><h3 data-i="st3t"></h3><p data-i="st3p"></p></div>
-          <div class="st"><h3 data-i="st4t"></h3><p data-i="st4p"></p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="alt" id="conditions">
-      <div class="wrap">
-        <div class="sh">
-          <h2 data-i="cT"></h2>
-          <p data-i="cD"></p>
-        </div>
-        <div class="pol">
-          <div class="pc">
-            <div class="pc-top"><b>01</b><span class="pc-tag" data-i="tagLoi"></span></div>
-            <h3 data-i="c1t"></h3><p data-i="c1p"></p>
-          </div>
-          <div class="pc">
-            <div class="pc-top"><b>02</b><span class="pc-tag" data-i="tagRoute"></span></div>
-            <h3 data-i="c2t"></h3><p data-i="c2p"></p>
-          </div>
-          <div class="pc">
-            <div class="pc-top"><b>03</b><span class="pc-tag" data-i="tagAssur"></span></div>
-            <h3 data-i="c3t"></h3><p data-i="c3p"></p>
-          </div>
-          <div class="pc">
-            <div class="pc-top"><b>04</b><span class="pc-tag" data-i="tagContrat"></span></div>
-            <h3 data-i="c4t"></h3><p data-i="c4p"></p>
-          </div>
-          <div class="pc">
-            <div class="pc-top"><b>05</b><span class="pc-tag" data-i="tagContrat"></span></div>
-            <h3 data-i="c5t"></h3><p data-i="c5p"></p>
-          </div>
-          <div class="pc">
-            <div class="pc-top"><b>06</b><span class="pc-tag" data-i="tagGps"></span></div>
-            <h3 data-i="c6t"></h3><p data-i="c6p"></p>
-          </div>
-        </div>
-
-        <div class="faq" id="faq">
-          <h2 style="font-size:30px;margin-bottom:8px" data-i="qT"></h2>
-          <details><summary data-i="q1"></summary><p data-i="a1"></p></details>
-          <details><summary data-i="q2"></summary><p data-i="a2"></p></details>
-          <details><summary data-i="q3"></summary><p data-i="a3"></p></details>
-          <details><summary data-i="q4"></summary><p data-i="a4"></p></details>
-        </div>
-      </div>
-    </section>
-
-    <section id="agences">
-      <div class="wrap">
-        <div class="sh">
-          <h2 data-i="lT"></h2>
-        </div>
-        <div class="locs">
-          <div class="loc"><h3 data-loc="0"></h3><a class="btn b-ln" href="https://maps.app.goo.gl/pwhUuGSvdzpbf6JY7?g_st=ac" target="_blank" rel="noopener noreferrer" data-i="map"></a></div>
-          <div class="loc"><h3 data-loc="1"></h3><a class="btn b-ln" href="https://maps.app.goo.gl/pwhUuGSvdzpbf6JY7?g_st=ac" target="_blank" rel="noopener noreferrer" data-i="map"></a></div>
-          <div class="loc"><h3 data-loc="2"></h3><a class="btn b-ln" href="https://maps.app.goo.gl/pwhUuGSvdzpbf6JY7?g_st=ac" target="_blank" rel="noopener noreferrer" data-i="map"></a></div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <div class="fg">
-        <div>
-          <h4>Amine Rent A Car</h4>
-          <p data-i="fAbout"></p>
-          <p style="margin-top:10px" dir="ltr">
-            <a href="tel:+21621289073">+216 21 289 073</a> · <a href="tel:+21629855924">+216 29 855 924</a>
-          </p>
-        </div>
-        <div>
-          <h4 data-i="fCo"></h4>
-          <ul>
-            <li><a href="#flotte" data-i="nFleet"></a></li>
-            <li><a href="#how" data-i="nHow"></a></li>
-            <li><a href="#agences" data-i="nBr"></a></li>
-            <li><a href="compte.html" data-i="acct"></a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 data-i="fLg"></h4>
-          <ul>
-            <li><a href="#conditions" data-i="nTerms"></a></li>
-            <li><a href="confidentialite.html" data-i="priv"></a></li>
-            <li><a href="conditions-generales.html" data-i="cgv"></a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 data-i="fFo"></h4>
-          <ul>
-            <li><a href="https://www.tiktok.com/@amine.rentacar" target="_blank" rel="noopener noreferrer">TikTok</a></li>
-            <li><a id="footWa" href="https://wa.me/21621289073" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="fb">
-        <span>© 2026 Amine Rent A Car · RNE 1170155X · <span data-i="cap"></span></span>
-        <span>Amine Rent A Car = Cargo Rent A Car = Genial Rent A Car</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Assistant IA (V1) -->
-  <div class="ia-stack">
+  <div class="float-stack">
     <div class="ia-drawer" id="iaDrawer" hidden role="region" aria-label="Assistant IA">
       <div class="ia-head">
         <span><b>Assistant IA</b> · Amine</span>
@@ -521,828 +1886,1482 @@
       <div class="ia-chips" id="iaChips"></div>
       <form class="ia-form" id="iaForm">
         <input type="text" id="iaInput" autocomplete="off" />
-        <button type="submit" class="btn b-red">OK</button>
+        <button type="submit" class="btn btn-red" id="iaSend">OK</button>
       </form>
     </div>
+
     <button type="button" class="ia-fab" id="iaToggle" aria-expanded="false">
       <span>IA</span>
       <span data-i="iaFab"></span>
     </button>
+
+    <a class="wa-float" id="waFloat" href="https://wa.me/21621289073" target="_blank" rel="noopener noreferrer">
+      <span>WhatsApp</span>
+    </a>
   </div>
 
-  <nav class="dock" aria-label="Actions">
-    <a class="btn b-amb" href="#reserver" data-i="book"></a>
-    <a class="btn b-wa" id="dockWa" href="https://wa.me/21621289073" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-    <a class="btn b-ln" href="compte.html" data-i="acct"></a>
-    <a class="btn" href="tel:+21621289073" data-i="call"></a>
+  <nav class="mobile-dock" aria-label="Navigation mobile">
+    <a href="#flotte" class="dock-primary">
+      <span class="dock-badge">AUTO</span>
+      <span data-i="nFleet"></span>
+    </a>
+    <a href="#serie-auto">
+      <span class="dock-badge">TU</span>
+      <span data-i="nSerie"></span>
+    </a>
+    <a href="compte.html">
+      <span class="dock-badge">GPS</span>
+      <span data-i="nAccount"></span>
+    </a>
+    <a class="dock-wa" id="dockWa" href="https://wa.me/21621289073" target="_blank" rel="noopener noreferrer">
+      <span class="dock-badge">24/7</span>
+      <span>WhatsApp</span>
+    </a>
   </nav>
 
-  <!-- Modal Fiche Technique (V2) -->
-  <div class="modal" id="mFiche" role="dialog" aria-modal="true" aria-labelledby="fN">
-    <div class="mc">
-      <button class="mx" type="button" data-x aria-label="Close">&times;</button>
-      <h3 id="fN"></h3>
-      <img class="big" id="fImg" alt="" />
-      <div class="sg" id="fSpecs"></div>
-      <div id="fBd"></div>
-      <div class="f2">
-        <button class="btn b-red" type="button" id="fBook" data-i="bk"></button>
-        <a class="btn b-wa" id="fWa" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Amine Rent A Car">
+        <span class="classic-logo-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 120 120" fill="none">
+            <g stroke="#f4f2ec" stroke-width="8" stroke-linecap="round">
+              <line x1="35" y1="38" x2="35" y2="82"/>
+              <line x1="60" y1="38" x2="60" y2="82"/>
+              <line x1="85" y1="38" x2="85" y2="82"/>
+              <line x1="35" y1="60" x2="85" y2="60"/>
+            </g>
+          </svg>
+        </span>
+        <span class="brand-word">
+          AMINE
+          <small data-i="brandSub"></small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#flotte" data-i="nFleet"></a>
+        <a href="#serie-auto" data-i="nSerie"></a>
+        <a href="#politique" data-i="nPolicy"></a>
+        <a href="#localisation" data-i="nMap"></a>
+        <a href="compte.html" data-i="nAccount"></a>
+      </nav>
+
+      <div class="nav-actions">
+        <select id="langSel" class="lang-select" aria-label="Language">
+          <option value="fr">Français</option>
+          <option value="ar">العربية</option>
+          <option value="it">Italiano</option>
+          <option value="en">English</option>
+        </select>
+        <a class="btn btn-dark" href="compte.html" data-i="acct"></a>
+        <a class="btn btn-red" href="#flotte" data-i="bookNow"></a>
+      </div>
+    </div>
+  </header>
+
+  <div class="kpi-strip" role="region" aria-label="Indicateurs clés">
+    <div class="wrap kpi-row">
+      <span class="kpi-pill"><span class="live-dot" aria-hidden="true"></span><b>+150</b> <span data-i="kVehicles"></span></span>
+      <span class="kpi-pill"><b>+12 000</b> <span data-i="kClients"></span></span>
+      <span class="kpi-pill"><b>GPS</b> <span data-i="kGps"></span></span>
+      <span class="kpi-pill"><b>3</b> <span data-i="kOffices"></span></span>
+      <span class="kpi-pill"><span data-i="kSince"></span></span>
+    </div>
+  </div>
+
+  <div class="top-ticker" role="region" aria-label="Flotte et marques">
+    <div class="wrap top-ticker-inner">
+      <span class="ticker-tag" data-i="tickerBadge"></span>
+      <div class="ticker-viewport">
+        <div class="ticker-track">
+          <span class="ticker-item"><i></i> Dacia Sandero Stepway</span>
+          <span class="ticker-item"><i></i> Dacia Logan</span>
+          <span class="ticker-item"><i></i> Kia Stonic</span>
+          <span class="ticker-item"><i></i> Suzuki Swift</span>
+          <span class="ticker-item"><i></i> Fiat Panda</span>
+          <span class="ticker-item"><i></i> Renault Clio 5</span>
+          <span class="ticker-item"><i></i> Seat Ibiza</span>
+          <span class="ticker-item"><i></i> Volkswagen Virtus</span>
+          <span class="ticker-item"><i></i> Land Rover Defender</span>
+          <span class="ticker-item"><i></i> BYD</span>
+          <span class="ticker-item"><i></i> Citroën C3</span>
+          <span class="ticker-item"><i></i> Volkswagen Golf 8</span>
+          <span class="ticker-item"><i></i> Kia Sportage</span>
+          <span class="ticker-item"><i></i> Mercedes C200</span>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Modal Réservation (V2 + fallback RPC V1) -->
-  <div class="modal" id="mBook" role="dialog" aria-modal="true" aria-labelledby="bT">
-    <div class="mc">
-      <button class="mx" type="button" data-x aria-label="Close">&times;</button>
-      <h3 id="bT"><span data-i="rT"></span> : <span id="bCar"></span></h3>
-      <form id="rForm" novalidate>
-        <div class="fl"><label for="rName" data-i="name"></label><input id="rName" autocomplete="name" /></div>
-        <div class="err" id="nErr" data-i="nErr"></div>
-        <div class="fl"><label for="rPhone" data-i="phone"></label><input id="rPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="22123456" dir="ltr" /></div>
-        <div class="err" id="pErr" data-i="pErr"></div>
-        <div class="f2">
-          <div class="fl"><label for="rS" data-i="from"></label><input id="rS" type="date" /></div>
-          <div class="fl"><label for="rE" data-i="to"></label><input id="rE" type="date" /></div>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-aura" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-badge" data-i="badge"></div>
+            <h1 data-i="h1"></h1>
+            <p class="hero-lead" data-i="lede"></p>
+            <div class="hero-cta-row">
+              <a class="btn btn-red" href="#flotte" data-i="seeCars"></a>
+              <a class="btn btn-gold" href="#serie-auto" data-i="seeSerie"></a>
+              <a class="btn btn-wa" id="heroWa" href="https://wa.me/21621289073" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+          </div>
+
+          <aside class="concierge-card" aria-label="Assistance directe">
+            <h3 data-i="helpTitle"></h3>
+            <p data-i="helpDesc"></p>
+            <a class="phone-banner" id="heroPhone" href="tel:+21621289073">+216 21 289 073</a>
+            <div class="trust-mini">
+              <span data-i="trNote1"></span>
+              <span data-i="trNote2"></span>
+              <span data-i="trNote3"></span>
+            </div>
+          </aside>
         </div>
-        <div class="err" id="dErr"></div>
-        <div class="fl"><label for="rLoc" data-i="pl"></label><select id="rLoc"></select></div>
-        <div id="rBd"></div>
-        <p class="hint" data-i="hint"></p>
-        <button class="btn b-red" id="rSubmit" style="width:100%" type="submit" data-i="send"></button>
+
+        <form class="search-panel" id="searchForm" novalidate>
+          <div class="field">
+            <label for="pickupLoc" data-i="pl"></label>
+            <select id="pickupLoc"></select>
+          </div>
+          <div class="field">
+            <label for="returnLoc" data-i="rl"></label>
+            <select id="returnLoc"></select>
+          </div>
+          <div class="field">
+            <label for="modelFilter" data-i="fc"></label>
+            <select id="modelFilter"></select>
+          </div>
+          <button type="submit" class="btn btn-red" id="searchBtn" data-i="go"></button>
+        </form>
+
+        <div class="range-box">
+          <div class="range-header">
+            <output class="range-label" id="rangeOut"></output>
+          </div>
+          <div class="month-nav">
+            <button type="button" id="prevMonth" aria-label="Previous">&lsaquo;</button>
+            <button type="button" id="nextMonth" aria-label="Next">&rsaquo;</button>
+          </div>
+          <div class="months-grid" id="rangeCal"></div>
+          <div class="legend">
+            <span style="--c: #ccead9"><i aria-hidden="true"></i><em data-i="lf" style="font-style: normal"></em></span>
+            <span style="--c: #f8d7da"><i aria-hidden="true"></i><em data-i="lx" style="font-style: normal"></em></span>
+            <span style="--c: #c81e1e"><i aria-hidden="true"></i><em data-i="lh" style="font-style: normal"></em></span>
+          </div>
+        </div>
+
+        <p class="alert-bar" id="searchMsg" role="alert"></p>
+      </div>
+    </section>
+
+    <section class="section" id="resultsSection" aria-live="polite" hidden>
+      <div class="wrap" id="resultsContainer"></div>
+    </section>
+
+    <section class="section reveal" id="flotte">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2><span class="sec-tag-mark" aria-hidden="true">FLOTTE</span><span data-i="fleetTitle"></span></h2>
+          <p data-i="fleetDesc"></p>
+        </div>
+
+        <div class="fleet-toolbar">
+          <div class="tier-tabs" id="tierTabs" role="tablist">
+            <button type="button" class="tier-tab is-active" data-tier="all" data-i="tabAll"></button>
+            <button type="button" class="tier-tab" data-tier="76" data-i="tab76"></button>
+            <button type="button" class="tier-tab" data-tier="84" data-i="tab84"></button>
+            <button type="button" class="tier-tab" data-tier="101" data-i="tab101"></button>
+          </div>
+          <span class="fleet-count-pill" id="fleetCountPill"></span>
+        </div>
+
+        <div class="fleet-cards-grid" id="normalFleet"></div>
+
+        <div class="vip-panel reveal" id="vip">
+          <div class="vip-head">
+            <h2><span class="sec-tag-mark" aria-hidden="true">VIP</span><span data-i="vipTitle"></span></h2>
+            <p data-i="vipDesc"></p>
+          </div>
+          <div class="vip-strip" id="vipFleet"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt reveal" id="serie-auto">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2><span class="sec-tag-mark" aria-hidden="true">LIVE</span><span data-i="serieSecTitle"></span></h2>
+          <p data-i="serieSecDesc"></p>
+        </div>
+
+        <div class="serie-modern-card">
+          <div class="serie-modern-top">
+            <div>
+              <h3><span class="sec-tag-mark" aria-hidden="true">TN</span><span data-i="finSerieTitle"></span></h3>
+              <p data-i="finSerieDesc"></p>
+            </div>
+
+            <div class="matricule-widget">
+              <div class="matricule-plate-ui" aria-label="Plaque série Tunisie">
+                <span class="mat-num" id="matNum">250</span>
+                <span class="mat-zone" id="matZone">تونس</span>
+                <span class="mat-tu">TU</span>
+              </div>
+              <div class="mat-meter" aria-hidden="true">
+                <div class="mat-meter-fill" id="matMeterFill"></div>
+              </div>
+              <div class="mat-meta-row">
+                <span id="matMeta">auto · 2026</span>
+                <button
+                  type="button"
+                  class="btn btn-gold"
+                  style="padding:4px 10px;font-size:11.5px;border-radius:6px"
+                  id="refreshSerieBtn"
+                  data-i="refreshSerie"
+                ></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="live-prod-grid">
+            <div class="prod-card accent-gold">
+              <div class="prod-brand">
+                <span data-i="prodGlobalLbl"></span>
+                <span style="color:#4ade80">● LIVE</span>
+              </div>
+              <div class="prod-num" id="liveGlobalCars">68,420,000</div>
+              <div class="prod-sub" data-i="prodGlobalSub"></div>
+            </div>
+            <div class="prod-card">
+              <div class="prod-brand">
+                <span>TOYOTA</span>
+                <span style="color:#4ade80">● LIVE</span>
+              </div>
+              <div class="prod-num" id="liveToyota">10,450,000</div>
+              <div class="prod-sub" data-i="prodBrandSub"></div>
+            </div>
+            <div class="prod-card">
+              <div class="prod-brand">
+                <span>VOLKSWAGEN</span>
+                <span style="color:#4ade80">● LIVE</span>
+              </div>
+              <div class="prod-num" id="liveVw">5,120,000</div>
+              <div class="prod-sub" data-i="prodBrandSub"></div>
+            </div>
+            <div class="prod-card">
+              <div class="prod-brand">
+                <span>HYUNDAI</span>
+                <span style="color:#4ade80">● LIVE</span>
+              </div>
+              <div class="prod-num" id="liveHyundai">7,280,000</div>
+              <div class="prod-sub" data-i="prodBrandSub"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-schema-card">
+          <h3><span class="sec-tag-mark" aria-hidden="true">4 STEPS</span><span data-i="flowTitle"></span></h3>
+          <p data-i="flowDesc"></p>
+          <div class="schema-steps">
+            <article class="schema-step">
+              <div class="schema-num">1</div>
+              <h4 data-i="sc1T"></h4>
+              <p data-i="sc1P"></p>
+            </article>
+            <article class="schema-step">
+              <div class="schema-num">2</div>
+              <h4 data-i="sc2T"></h4>
+              <p data-i="sc2P"></p>
+            </article>
+            <article class="schema-step">
+              <div class="schema-num">3</div>
+              <h4 data-i="sc3T"></h4>
+              <p data-i="sc3P"></p>
+            </article>
+            <article class="schema-step">
+              <div class="schema-num">4</div>
+              <h4 data-i="sc4T"></h4>
+              <p data-i="sc4P"></p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="politique">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2><span class="sec-tag-mark" aria-hidden="true">LOI 2026</span><span data-i="polTitle"></span></h2>
+          <p data-i="polDesc"></p>
+        </div>
+
+        <div class="legal-shell">
+          <div class="policy-grid">
+            <article class="policy-card">
+              <div class="policy-top">
+                <span class="policy-idx">01</span>
+                <span class="policy-src" data-i="srcFinance2026"></span>
+              </div>
+              <h3><span data-i="polFiscalT"></span></h3>
+              <p data-i="polFiscalP"></p>
+            </article>
+
+            <article class="policy-card">
+              <div class="policy-top">
+                <span class="policy-idx">02</span>
+                <span class="policy-src" data-i="srcCodeAssur"></span>
+              </div>
+              <h3><span data-i="polInsBrandT"></span></h3>
+              <p data-i="polInsBrandP"></p>
+            </article>
+
+            <article class="policy-card">
+              <div class="policy-top">
+                <span class="policy-idx">03</span>
+                <span class="policy-src" data-i="srcContratLoc"></span>
+              </div>
+              <h3><span data-i="polGpsTrackT"></span></h3>
+              <p data-i="polGpsTrackP"></p>
+            </article>
+
+            <article class="policy-card">
+              <div class="policy-top">
+                <span class="policy-idx">04</span>
+                <span class="policy-src" data-i="srcContratLoc"></span>
+              </div>
+              <h3><span data-i="polCautionT"></span></h3>
+              <p data-i="polCautionP"></p>
+            </article>
+
+            <article class="policy-card">
+              <div class="policy-top">
+                <span class="policy-idx">05</span>
+                <span class="policy-src" data-i="srcContratLoc"></span>
+              </div>
+              <h3><span data-i="polKmDelayT"></span></h3>
+              <p data-i="polKmDelayP"></p>
+            </article>
+
+            <article class="policy-card">
+              <div class="policy-top">
+                <span class="policy-idx">06</span>
+                <span class="policy-src" data-i="srcCodeRoute"></span>
+              </div>
+              <h3><span data-i="polAgeVideoT"></span></h3>
+              <p data-i="polAgeVideoP"></p>
+            </article>
+          </div>
+
+          <div class="payment-logos-bar">
+            <div class="payment-logos-title">
+              <span class="sec-tag-mark" style="margin-inline-end:4px">PAY</span>
+              <span data-i="payStripLbl"></span>
+            </div>
+            <div class="payment-logos-grid">
+              <div class="pay-logo-tile"><span class="pay-badge gold-b">RIA</span><span class="pay-name-txt">Ria</span></div>
+              <div class="pay-logo-tile"><span class="pay-badge">WU</span><span class="pay-name-txt">Western Union</span></div>
+              <div class="pay-logo-tile"><span class="pay-badge red-b">MG</span><span class="pay-name-txt">MoneyGram</span></div>
+              <div class="pay-logo-tile"><span class="pay-badge green-b">WFC</span><span class="pay-name-txt">Wafacash</span></div>
+              <div class="pay-logo-tile"><span class="pay-badge gold-b">D17</span><span class="pay-name-txt">D17</span></div>
+              <div class="pay-logo-tile"><span class="pay-badge red-b">FLC</span><span class="pay-name-txt">Flouci</span></div>
+              <div class="pay-logo-tile"><span class="pay-badge">MP</span><span class="pay-name-txt">Mandat Poste</span></div>
+              <div class="pay-logo-tile"><span class="pay-badge">STB</span><span class="pay-name-txt">Virement</span></div>
+              <div class="pay-logo-tile"><span class="pay-badge">UIB</span><span class="pay-name-txt">Virement</span></div>
+              <div class="pay-logo-tile"><span class="pay-badge">ATB</span><span class="pay-name-txt">Virement</span></div>
+              <div class="pay-logo-tile"><span class="pay-badge">BTL</span><span class="pay-name-txt">Virement</span></div>
+              <div class="pay-logo-tile"><span class="pay-badge">BIAT</span><span class="pay-name-txt">Virement</span></div>
+            </div>
+          </div>
+
+          <p class="security-note" data-i="paySecurity"></p>
+        </div>
+
+        <div class="maps-standalone-card" id="localisation">
+          <div>
+            <h3><span class="sec-tag-mark" aria-hidden="true">MAPS</span><span data-i="mapBoxTitle"></span></h3>
+            <p data-i="mapBoxDesc"></p>
+          </div>
+          <a
+            class="btn btn-red"
+            href="https://maps.app.goo.gl/pwhUuGSvdzpbf6JY7?g_st=ac"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i="openMapBtn"
+          ></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div class="footer-top-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="classic-logo-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 120 120" fill="none">
+                <g stroke="#f4f2ec" stroke-width="8" stroke-linecap="round">
+                  <line x1="35" y1="38" x2="35" y2="82"/>
+                  <line x1="60" y1="38" x2="60" y2="82"/>
+                  <line x1="85" y1="38" x2="85" y2="82"/>
+                  <line x1="35" y1="60" x2="85" y2="60"/>
+                </g>
+              </svg>
+            </span>
+            <h3>AMINE RENT A CAR</h3>
+          </div>
+          <p data-i="agenciesText"></p>
+          <p style="color:var(--gold-bright);font-weight:700;font-size:12.5px" data-i="brandEquivNote"></p>
+          <div class="social-row">
+            <a href="https://www.tiktok.com/@amine.rentacar" target="_blank" rel="noopener noreferrer">TikTok</a>
+            <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a id="footerWa" href="https://wa.me/21621289073" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </div>
+        </div>
+        <div>
+          <p data-i="resContact" style="color: #fff; font-weight: 700"></p>
+          <p class="gold-phone" id="footerPhone">+216 21 289 073</p>
+          <p><span data-i="assistLabel"></span> +216 29 855 924</p>
+        </div>
+      </div>
+
+      <div class="footer-story-box">
+        <h4 data-i="footerStoryTitle"></h4>
+        <p data-i="footerStoryText"></p>
+      </div>
+
+      <div class="legal-meta-grid">
+        <div class="legal-meta-box">
+          <span data-i="metaCompanyLbl"></span>
+          <strong data-i="metaCompanyVal"></strong>
+        </div>
+        <div class="legal-meta-box">
+          <span data-i="metaCapitalLbl"></span>
+          <strong data-i="metaCapitalVal"></strong>
+        </div>
+        <div class="legal-meta-box">
+          <span data-i="metaRneLbl"></span>
+          <strong data-i="metaRneVal"></strong>
+        </div>
+        <div class="legal-meta-box">
+          <span data-i="metaSiegeLbl"></span>
+          <strong data-i="metaSiegeVal"></strong>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i="polSiegeP"></span>
+        <a
+          class="btn btn-ghost"
+          style="padding:6px 12px;font-size:12px;color:#fff;border-color:rgba(255,255,255,0.25)"
+          href="https://maps.app.goo.gl/pwhUuGSvdzpbf6JY7?g_st=ac"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i="openMapBtn"
+        ></a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="reqModal" role="dialog" aria-modal="true" aria-labelledby="reqTitle">
+    <div class="modal-card">
+      <button class="modal-close" type="button" id="reqClose" aria-label="Close">&times;</button>
+      <h3 style="font-size: 26px">
+        <span data-i="reqTitle"></span> : <span id="reqCarName"></span>
+      </h3>
+
+      <form class="req-form" id="reqForm" novalidate>
+        <div>
+          <label for="reqName" data-i="nameLbl"></label>
+          <input id="reqName" autocomplete="name" required />
+          <div class="err-text" id="nameErr" data-i="nameErr"></div>
+        </div>
+
+        <div>
+          <label for="reqPhone" data-i="phoneLbl"></label>
+          <input id="reqPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="22123456" required />
+          <div class="err-text" id="phoneErr" data-i="phoneErr"></div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <label for="reqStart" data-i="fromLbl"></label>
+            <input id="reqStart" type="date" required />
+          </div>
+          <div>
+            <label for="reqEnd" data-i="toLbl"></label>
+            <input id="reqEnd" type="date" required />
+          </div>
+        </div>
+        <div class="err-text" id="dateErr" data-i="dateErr"></div>
+
+        <div>
+          <label for="reqLoc" data-i="pickLbl"></label>
+          <select id="reqLoc"></select>
+        </div>
+
+        <div class="quote-box" id="reqQuoteBox"></div>
+        <p class="small-muted" data-i="reqHint"></p>
+
+        <button class="btn btn-red" type="submit" id="reqSubmitBtn" data-i="sendBtn"></button>
       </form>
-      <div id="rOk" hidden>
-        <h3 data-i="okT"></h3>
-        <p class="hint" style="font-size:14px" id="okDesc" data-i="okP"></p>
-        <div style="display:flex;flex-wrap:wrap;gap:8px">
-          <a class="btn b-wa" id="rWa" target="_blank" rel="noopener noreferrer" data-i="sWa"></a>
-          <a class="btn b-ln" href="compte.html" data-i="acct"></a>
-          <button class="btn" type="button" data-x data-i="close"></button>
+
+      <div id="reqSuccessBox" hidden>
+        <h3 style="font-size: 24px; margin: 10px 0" data-i="okTitle"></h3>
+        <p data-i="okDesc" style="margin-bottom: 14px; font-size: 14px"></p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <a class="btn btn-red" id="payActionLink" data-i="payLink"></a>
+          <a class="btn btn-wa" id="waActionLink" target="_blank" rel="noopener noreferrer" data-i="openWa"></a>
+          <button class="btn btn-dark" type="button" id="doneCloseBtn" data-i="close"></button>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    const WA = "21621289073";
-    const SBU = "https://tadaqaqvtjcnanspcboj.supabase.co";
-    const SBK = "sb_publishable_fA2Est6rYrP6Sx1xfyhdOA_IA5TQ6MO";
-    const sb = (window.supabase && window.supabase.createClient) ? window.supabase.createClient(SBU, SBK) : null;
-    const IMGB = SBU + "/storage/v1/object/public/vehicle-images/";
-    const ph = (f) => IMGB + encodeURIComponent(f);
-    const FALL_IMG = "47670.png";
-    const LANGS = ["fr", "ar", "en", "it"];
-    const LOCS_MAP = { fr: "fr-FR", ar: "ar-TN", en: "en-GB", it: "it-IT" };
+    const WA_DEFAULT = "21621289073";
+    const SUPABASE_BUCKET_BASE =
+      "https://tadaqaqvtjcnanspcboj.supabase.co/storage/v1/object/public/vehicle-images";
+    const sbImg = (fileName) => `${SUPABASE_BUCKET_BASE}/${encodeURIComponent(fileName)}`;
 
-    const LOCS = [
-      ["Le Bardo", "باردو", "Le Bardo", "Le Bardo"],
-      ["Cité Ezzouhour", "حي الزهور", "Cité Ezzouhour", "Cité Ezzouhour"],
-      ["Aéroport Tunis-Carthage", "مطار تونس قرطاج", "Tunis-Carthage Airport", "Aeroporto Tunisi-Cartagine"]
-    ];
-
-    const TIER = {
-      eco: ["Économique", "اقتصادية", "Economy", "Economica"],
-      comf: ["Confort", "راحة", "Comfort", "Comfort"],
-      sup: ["Supérieure", "ممتازة", "Upper", "Superiore"],
-      vip: ["Prestige & SUV", "فخامة وSUV", "Prestige & SUV", "Prestige & SUV"]
-    };
-
-    const BRAND_FILES = {
-      dacia: "dacia", kia: "kia", suzuki: "suzuki", fiat: "fiat", renault: "renault",
-      seat: "seat", volkswagen: "volkswagen", "land rover": "landrover",
-      byd: "byd", citroen: "citroen", mercedes: "mercedes"
+    const DEFAULT_CAR_PHOTOS = {
+      "Dacia Logan": sbImg("47672.png"),
+      "Dacia Sandero Stepway": sbImg("47670.png"),
+      "Renault Clio 5": sbImg("images (1).jpeg"),
+      "Kia Picanto": sbImg("kia-picanto-my25-gtl-AdventurousGreen.png"),
+      "Suzuki Swift": sbImg("image51.png"),
+      "Fiat Panda": sbImg("images (6).jpeg"),
+      "Citroën C3": sbImg("C3_Max_trim-card.png"),
+      "Kia Stonic": sbImg("47738.jpg"),
+      "Seat Ibiza": sbImg("images (2).jpeg"),
+      "Volkswagen Virtus": sbImg("46905.jpg"),
+      "Volkswagen Golf 8": sbImg("images (5).jpeg"),
+      "Mercedes C200": sbImg("mercedes-benz-c200-01.png"),
+      "Land Rover Defender": sbImg("images (3).jpeg"),
+      "Kia Sportage": sbImg("kia-sportage-hev-gtl-my26-1920x1080 (1).png"),
+      "BYD": sbImg("images (4).jpeg")
     };
 
     const OFFICIAL_HOLIDAYS = {
-      "2026-01-01": ["Jour de l'an", "رأس السنة الإدارية", "New Year's Day", "Capodanno"],
-      "2026-01-14": ["Révolution et Jeunesse", "عيد الثورة والشباب", "Revolution Day", "Festa della Rivoluzione"],
-      "2026-03-20": ["Fête de l'Indépendance", "عيد الاستقلال", "Independence Day", "Festa dell'Indipendenza"],
-      "2026-04-09": ["Journée des Martyrs", "عيد الشهداء", "Martyrs' Day", "Giorno dei Martiri"],
-      "2026-05-01": ["Fête du Travail", "عيد الشغل", "Labor Day", "Festa del Lavoro"],
-      "2026-07-25": ["Fête de la République", "عيد الجمهورية", "Republic Day", "Festa della Repubblica"],
-      "2026-08-13": ["Fête de la Femme", "عيد المرأة", "Women's Day", "Festa della Donna"],
-      "2026-10-15": ["Fête de l'Évacuation", "عيد الجلاء", "Evacuation Day", "Festa dell'Evacuazione"],
-      "2027-01-01": ["Jour de l'an", "رأس السنة الإدارية", "New Year's Day", "Capodanno"],
-      "2027-01-14": ["Révolution et Jeunesse", "عيد الثورة والشباب", "Revolution Day", "Festa della Rivoluzione"],
-      "2027-03-20": ["Fête de l'Indépendance", "عيد الاستقلال", "Independence Day", "Festa dell'Indipendenza"],
-      "2027-04-09": ["Journée des Martyrs", "عيد الشهداء", "Martyrs' Day", "Giorno dei Martiri"],
-      "2027-05-01": ["Fête du Travail", "عيد الشغل", "Labor Day", "Festa del Lavoro"]
-    };
-    const SCHOOL_BREAKS = [["2026-12-14", "2026-12-27"]];
-
-    /* Catalogue de secours complet avec descriptions 4 langues (utilisé tant que Supabase est vide ou hors-ligne) */
-    const FALL = [
-      ["Dacia Logan", 76, "Dacia", "47672.png", ["Manuelle · Grand coffre · GPS", "يدوي · صندوق واسع · GPS", "Manual · Large boot · GPS", "Manuale · Ampio bagagliaio · GPS"]],
-      ["Dacia Sandero Stepway", 76, "Dacia", "47670.png", ["Robuste · Confort · GPS", "متينة · مريحة · GPS", "Sturdy · Comfort · GPS", "Robusta · Comfort · GPS"]],
-      ["Renault Clio 5", 76, "Renault", "images (1).jpeg", ["Manuelle · Essence · GPS", "يدوي · بنزين · GPS", "Manual · Petrol · GPS", "Manuale · Benzina · GPS"]],
-      ["Kia Picanto", 76, "Kia", "kia-picanto-my25-gtl-AdventurousGreen.png", ["Manuelle ou Auto · GPS", "يدوي أو أوتوماتيك · GPS", "Manual or Auto · GPS", "Manuale o Auto · GPS"]],
-      ["Suzuki Swift", 76, "Suzuki", "image51.png", ["Manuelle · Faible conso · GPS", "يدوي · استهلاك منخفض · GPS", "Manual · Low fuel · GPS", "Manuale · Bassi consumi · GPS"]],
-      ["Fiat Panda", 76, "Fiat", "images (6).jpeg", ["Citadine · Agile · GPS", "عملية للمدينة · GPS", "City car · Agile · GPS", "Citycar · Agile · GPS"]],
-      ["Citroën C3", 76, "Citroën", "C3_Max_trim-card.png", ["Manuelle · Conduite souple · GPS", "يدوي · قيادة سلسة · GPS", "Manual · Smooth drive · GPS", "Manuale · Guida fluida · GPS"]],
-      ["Kia Stonic", 84, "Kia", "47738.jpg", ["Automatique · Crossover · GPS", "أوتوماتيك · كروس أوفر · GPS", "Automatic · Crossover · GPS", "Automatica · Crossover · GPS"]],
-      ["Seat Ibiza", 84, "Seat", "images (2).jpeg", ["Manuelle · Essence · GPS", "يدوي · بنزين · GPS", "Manual · Petrol · GPS", "Manuale · Benzina · GPS"]],
-      ["Volkswagen Virtus", 84, "Volkswagen", "46905.jpg", ["Berline · Espace · GPS", "سيدان · رحابة · GPS", "Sedan · Spacious cabin · GPS", "Berlina · Spazio · GPS"]],
-      ["Volkswagen Golf 8", 101, "Volkswagen", "images (5).jpeg", ["Boîte DSG · GPS", "ناقل DSG · GPS", "DSG Gearbox · GPS", "Cambio DSG · GPS"]],
-      ["Mercedes C200", 126, "Mercedes", "mercedes-benz-c200-01.png", ["AMG · Auto · GPS", "AMG · أوتوماتيك · GPS", "AMG · Auto · GPS", "AMG · Auto · GPS"]],
-      ["Land Rover Defender", 126, "Land Rover", "images (3).jpeg", ["7 places · Prestige · GPS", "7 مقاعد · فخامة · GPS", "7 seats · Prestige · GPS", "7 posti · Prestige · GPS"]],
-      ["Kia Sportage", 126, "Kia", "kia-sportage-hev-gtl-my26-1920x1080 (1).png", ["SUV · Confort · GPS", "SUV · راحة · GPS", "SUV · High comfort · GPS", "SUV · Comfort · GPS"]],
-      ["BYD", 126, "BYD", "images (4).jpeg", ["Électrique / Hybride · GPS", "كهربائي / هجين · GPS", "Electric / Hybrid · GPS", "Elettrica / Ibrida · GPS"]]
-    ];
-
-    const tierOf = (p) => p <= 76 ? "eco" : p <= 84 ? "comf" : p <= 101 ? "sup" : "vip";
-
-    const PAYF = [
-      ["Ria", "RIA"], ["Western Union", "WU"], ["MoneyGram", "MG"], ["Wafacash", "WFC"],
-      ["D17", "D17"], ["Flouci", "FLC"], ["Mandat Poste", "MP"],
-      ["STB", "STB"], ["UIB", "UIB"], ["ATB", "ATB"], ["BTL", "BTL"], ["BIAT", "BIAT"]
-    ];
-
-    const SPEC_L = {
-      seats: ["Places", "مقاعد", "Seats", "Posti"],
-      doors: ["Portes", "أبواب", "Doors", "Porte"],
-      gearbox: ["Boîte", "ناقل الحركة", "Gearbox", "Cambio"],
-      fuel: ["Carburant", "الوقود", "Fuel", "Carburante"],
-      consumption: ["Conso.", "الاستهلاك", "Consumption", "Consumo"],
-      trunk: ["Coffre", "الصندوق", "Boot", "Bagagliaio"],
-      ac: ["Clim.", "التكييف", "A/C", "Clima"],
-      power: ["Puissance", "القوة", "Power", "Potenza"],
-      year: ["Année", "السنة", "Year", "Anno"],
-      gps: ["GPS", "GPS", "GPS", "GPS"]
-    };
-
-    const T = {
-      uTop: ["Réservation 7j/7 · Livraison possible", "حجز 7/7 · التسليم ممكن", "Booking 7 days a week · Delivery available", "Prenotazioni 7/7 · Consegna possibile"],
-      nBook: ["Réserver", "احجز", "Book", "Prenota"],
-      nFleet: ["Flotte", "الأسطول", "Fleet", "Flotta"],
-      nHow: ["Comment ça marche", "كيفاش تخدم", "How it works", "Come funziona"],
-      nTerms: ["Loi 2026 & Règles", "قانون 2026 والقواعد", "2026 Law & Rules", "Legge 2026 & Regole"],
-      nFaq: ["FAQ", "أسئلة", "FAQ", "FAQ"],
-      nBr: ["Agences", "الوكالات", "Branches", "Agenzie"],
-      acct: ["Mon compte", "حسابي", "My account", "Il mio account"],
-      book: ["Réserver", "احجز", "Book now", "Prenota"],
-      call: ["Appeler", "اتصل", "Call", "Chiama"],
-      h1: ["Louez, partez, simplement.", "اكتري وسافر بكل سهولة.", "Rent. Go. Simple.", "Noleggia. Parti."],
-      lede: ["Plus de 150 véhicules, 3 agences et un suivi GPS dans votre compte pendant toute la location.", "أكثر من 150 سيارة، 3 وكالات ومتابعة GPS في حسابك طوال الكراء.", "Over 150 vehicles, 3 branches and GPS tracking in your account for the whole rental.", "Oltre 150 veicoli, 3 agenzie e GPS nel tuo account."],
-      p1: ["GPS inclus", "GPS مضمّن", "GPS included", "GPS incluso"],
-      p2: ["Prix clairs, détail TTC", "سعر واضح وتفصيل TTC", "Clear prices, full breakdown", "Prezzi chiari"],
-      p3: ["Assistance 24/7", "مساعدة 24/7", "24/7 support", "Assistenza 24/7"],
-      pl: ["Prise en charge", "مكان الاستلام", "Pickup", "Ritiro"],
-      rl: ["Lieu de retour", "مكان الإرجاع", "Return", "Riconsegna"],
-      from: ["Début", "البداية", "Start", "Inizio"],
-      to: ["Fin", "النهاية", "End", "Fine"],
-      all: ["Toutes", "الكل", "All", "Tutte"],
-      go: ["Voir les disponibilités", "عرض المتوفر", "See cars", "Vedi auto"],
-      pick: ["Choisissez les dates de début et de fin.", "اختار تاريخ البداية والنهاية.", "Choose start and end dates.", "Scegli le date."],
-      days: ["jours", "أيام", "days", "giorni"],
-      min: ["Durée minimale : {n} jours.", "أدنى مدة: {n} أيام.", "Minimum rental: {n} days.", "Durata minima: {n} giorni."],
-      lf: ["Disponible", "متاح", "Available", "Libero"],
-      lh: ["Jour férié officiel", "عطلة رسمية", "Official holiday", "Festività ufficiale"],
-      lSchool: ["Vacances scolaires", "عطلة مدرسية", "School break", "Vacanze scolastiche"],
-      s1: ["véhicules", "سيارة", "vehicles", "veicoli"],
-      s2: ["clients", "حريف", "clients", "clienti"],
-      s3: ["agences", "وكالات", "branches", "agenzie"],
-      s4: ["depuis", "منذ", "since", "dal"],
-      fTitle: ["Notre flotte", "أسطول السيارات", "Our fleet", "La nostra flotta"],
-      fDesc: ["Prix marketing HTVA par jour. Choisissez vos dates pour voir le total TTC détaillé.", "الأسعار HTVA في اليوم. اختار التواريخ باش تشوف المجموع TTC بالتفصيل.", "Daily rates excl. VAT. Pick your dates to see the full total.", "Tariffe HTVA. Scegli le date per il totale."],
-      vdNote: ["Vous voulez voir la vraie voiture, à l'intérieur et à l'extérieur ? Écrivez-nous sur WhatsApp : nous vous envoyons une vidéo (VD) du véhicule.", "تحب تشوف السيارة الحقيقية من الداخل والخارج؟ اكتبلنا على واتساب ونبعثولك فيديو (VD) للسيارة.", "Want to see the real car, inside and out? Message us on WhatsApp and we will send you a video (VD).", "Vuoi vedere l'auto vera, dentro e fuori? Scrivici su WhatsApp e ti inviamo un video (VD)."],
-      sortA: ["Prix croissant", "السعر تصاعدي", "Price: low to high", "Prezzo crescente"],
-      sortD: ["Prix décroissant", "السعر تنازلي", "Price: high to low", "Prezzo decrescente"],
-      perDay: ["/ jour HTVA", "/ اليوم HTVA", "/ day excl. VAT", "/ giorno HTVA"],
-      fromL: ["Dès", "ابتداءً من", "From", "Da"],
-      totL: ["Total TTC · {d} j", "المجموع TTC · {d} أيام", "Total · {d} days", "Totale · {d} g"],
-      avTag: ["Disponible", "متوفرة", "Available", "Disponibile"],
-      unavTag: ["Indisponible", "غير متوفرة", "Unavailable", "Non disponibile"],
-      fiche: ["Fiche technique", "المواصفات", "Details", "Scheda"],
-      bk: ["Réserver", "احجز", "Book", "Prenota"],
-      noSpec: ["Fiche technique détaillée disponible auprès de l'agence.", "المواصفات المفصلة متوفرة لدى الوكالة.", "Detailed specs available at branch.", "Scheda dettagliata in agenzia."],
-      tHt: ["Location HTVA", "الكراء HTVA", "Rental excl. VAT", "Noleggio HTVA"],
-      tTva: ["TVA {v}%", "TVA {v}%", "VAT {v}%", "IVA {v}%"],
-      tLev: ["Contribution de location · {d} j × {l} DT", "مساهمة الكراء · {d} أيام × {l} د.ت", "Rental levy · {d} d × {l} DT", "Contributo · {d} g × {l} DT"],
-      tSt: ["Timbre fiscal", "الطابع الجبائي", "Stamp duty", "Bollo"],
-      tRd: ["Arrondi", "تقريب", "Rounding", "Arrotondamento"],
-      tTot: ["Total TTC", "المجموع TTC", "Total incl. taxes", "Totale"],
-      eurN: ["Montant en euro indicatif ; le règlement et la facture sont en dinars (TND).", "المبلغ بالأورو إرشادي، والخلاص والفاتورة بالدينار.", "Euro amount is indicative; payment and invoice are in TND.", "Importo in euro indicativo; pagamento in TND."],
-      payT: ["Moyens de paiement & transfert", "وسائل الدفع والتحويل", "Payment methods", "Metodi di pagamento"],
-      payD: ["Règlement via votre espace compte et les canaux confirmés par l'agence.", "الخلاص عبر فضاء حسابك والقنوات المؤكّدة من الوكالة.", "Pay through your account and the channels confirmed by the branch.", "Pagamento tramite account e canali confermati."],
-      hT: ["Réserver en 4 étapes", "الحجز في 4 خطوات", "Book in 4 steps", "Prenota in 4 passi"],
-      st1t: ["Choisissez", "اختار", "Choose", "Scegli"],
-      st1p: ["Dates, agence et voiture.", "التواريخ، الوكالة والسيارة.", "Dates, branch and car.", "Date, agenzia, auto."],
-      st2t: ["Envoyez", "ابعث الطلب", "Send", "Invia"],
-      st2p: ["Formulaire rapide, confirmation par WhatsApp.", "فورم سريع وتأكيد على واتساب.", "Quick form, confirmed on WhatsApp.", "Modulo rapido, conferma su WhatsApp."],
-      st3t: ["Recevez", "استلم", "Pick up", "Ritira"],
-      st3p: ["En agence ou à l'heure convenue.", "في الوكالة أو في الوقت المتفق.", "At the branch or agreed time.", "In agenzia."],
-      st4t: ["Restituez", "رجّع", "Return", "Riconsegna"],
-      st4p: ["Même heure, avec vidéo VD de l'état du véhicule.", "في نفس الوقت مع فيديو VD لحالة السيارة.", "Same time, with a condition video.", "Stessa ora, con video."],
-      cT: ["Conditions de location & loi de finances 2026", "شروط الكراء وقانون المالية 2026", "Rental terms & 2026 finance law", "Condizioni e legge di bilancio 2026"],
-      cD: ["Ce qu'il faut savoir avant de réserver, expliqué simplement.", "كل ما تحتاج تعرفو قبل الحجز، بكل وضوح.", "What to know before booking, explained simply.", "Da sapere prima di prenotare."],
-      tagLoi: ["Loi de Finances 2026", "قانون المالية 2026", "2026 Finance Law", "Legge 2026"],
-      tagRoute: ["Règles", "القواعد", "Rules", "Regole"],
-      tagAssur: ["Assurance", "التأمين", "Insurance", "Assicurazione"],
-      tagContrat: ["Contrat", "العقد", "Contract", "Contratto"],
-      tagGps: ["GPS & Compte", "GPS والحساب", "GPS & Account", "GPS & Account"],
-      c1t: ["Durée et caution", "المدة والضمان", "Duration and deposit", "Durata e cauzione"],
-      c1p: ["Caution de 1000 DT à la remise du véhicule. Location minimale de 3 jours. Prix HTVA + TVA 19% + 2 DT/jour + 1 DT timbre.", "ضمان 1000 د.ت عند تسليم السيارة. أدنى مدة كراء 3 أيام. السعر HTVA + TVA 19% + 2 د.ت/اليوم + 1 د.ت طابع.", "Minimum 3 days. 1000 DT deposit at pickup. HTVA + 19% VAT + 2 DT/day + 1 DT stamp.", "Minimo 3 giorni. Cauzione 1000 DT."],
-      c2t: ["Conducteur", "السائق", "Driver", "Conducente"],
-      c2p: ["Tunisiens : permis > 2 ans et plus de 23 ans. Non-Tunisiens : 18 ans minimum.", "للتونسي: رخصة > سنتين وعمر > 23 سنة. لغير التونسي: 18 سنة على الأقل.", "Tunisians: licence over 2 years, age over 23. Non-Tunisians: 18 minimum.", "Tunisini: patente > 2 anni, età > 23. Stranieri: 18 anni."],
-      c3t: ["Assurance", "التأمين", "Insurance", "Assicurazione"],
-      c3p: ["Assurance de base uniquement : pas de tous risques, vol ni bris de glace (dommages à la charge du client).", "تأمين أساسي فقط: لا يوجد كل الأخطار ولا سرقة ولا كسر البلور.", "Basic insurance only: no all-risk, theft or glass cover.", "Solo assicurazione base: niente kasko, furto o cristalli."],
-      c4t: ["Kilométrage et retard", "الكيلومتراج والتأخير", "Mileage and delay", "Chilometraggio e ritardo"],
-      c4p: ["Kilométrage limité. Tout retard de plus d'une heure est facturé.", "الكيلومتراج محدود. كل تأخير يفوق ساعة يتم خلاصه.", "Limited mileage. Fees apply after 1 hour late.", "Chilometraggio limitato. Penale dopo 1 ora."],
-      c5t: ["Vidéo d'état (VD)", "فيديو الحالة (VD)", "Condition video (VD)", "Video condizioni (VD)"],
-      c5p: ["Une vidéo VD est envoyée sur WhatsApp à la remise et au retour.", "فيديو VD يتبعث على واتساب عند التسليم والإرجاع.", "A VD video is sent on WhatsApp at pickup and return.", "Video VD inviato su WhatsApp alla consegna e al rientro."],
-      c6t: ["GPS et suivi en compte", "GPS والمتابعة في الحساب", "GPS and account tracking", "GPS e controllo in account"],
-      c6p: ["Le suivi GPS est accessible dans votre compte pendant toute la location.", "متابعة GPS تلقاها في حسابك طوال مدة الكراء.", "GPS tracking is available in your account throughout the rental.", "Tracciamento GPS nel tuo account."],
-      qT: ["Questions fréquentes", "أسئلة شائعة", "FAQ", "Domande frequenti"],
-      q1: ["Comment payer ?", "كيفاش نخلص؟", "How do I pay?", "Come posso pagare?"],
-      a1: ["Via votre espace compte et les canaux confirmés par l'agence (Virement, D17, Flouci, Mandat Poste, Ria, Western Union, MoneyGram, Wafacash).", "عبر فضاء حسابك والقنوات المؤكّدة من الوكالة (تحويل بنكي، D17، Flouci، حوالة بريدية، Ria، Western Union...).", "Through your account and channels confirmed by the branch.", "Tramite account e canali confermati."],
-      q2: ["Le prix inclut-il les taxes ?", "الثمن يشمل الضرائب؟", "Are taxes included?", "Le tasse sono incluse?"],
-      a2: ["Le prix affiché est HTVA. Le total TTC (TVA 19%, contribution 2 DT/j, timbre 1 DT) s'affiche dès que vous choisissez vos dates.", "الثمن المعروض HTVA. المجموع TTC (TVA 19% ومساهمة 2 د.ت/اليوم وطابع 1 د.ت) يظهر كي تختار التواريخ.", "Displayed rates exclude VAT. The full total appears once you pick your dates.", "Tariffe HTVA. Il totale TTC appare selezionando le date."],
-      q3: ["Retour dans une autre agence ?", "نرجع السيارة في وكالة أخرى؟", "Return to another branch?", "Riconsegna in un'altra agenzia?"],
-      a3: ["Oui, parmi nos 3 points de service (Le Bardo, Cité Ezzouhour, Aéroport Tunis-Carthage).", "إي، في وحدة من نقاطنا الـ3 (باردو، حي الزهور، مطار تونس قرطاج).", "Yes, at any of our 3 points.", "Sì, in una delle 3 agenzie."],
-      q4: ["Et en cas de retard ?", "وكان تأخرت؟", "What if I am late?", "E in caso di ritardo?"],
-      a4: ["Des frais s'appliquent après 1 heure de retard.", "فما رسوم بعد ساعة تأخير.", "Fees apply after 1 hour late.", "Penale dopo 1 ora di ritardo."],
-      lT: ["Nos agences", "وكالاتنا", "Our branches", "Le nostre agenzie"],
-      map: ["Ouvrir Google Maps", "فتح خرائط غوغل", "Open Google Maps", "Apri Google Maps"],
-      fAbout: ["Location de voitures à Tunis depuis 2007 (+150 véhicules, +12 000 clients).", "كراء السيارات في تونس منذ 2007 (+150 سيارة، +12 ألف حريف).", "Car rental in Tunis since 2007.", "Noleggio a Tunisi dal 2007."],
-      fCo: ["Société", "الشركة", "Company", "Azienda"],
-      fLg: ["Légal", "قانوني", "Legal", "Legale"],
-      fFo: ["Suivez-nous", "تابعنا", "Follow us", "Seguici"],
-      priv: ["Politique de confidentialité", "سياسة الخصوصية", "Privacy policy", "Privacy"],
-      cgv: ["Conditions générales", "الشروط العامة", "General terms", "Termini"],
-      cap: ["Capital 50 000 TND", "رأس المال 50 000 د.ت", "Capital 50,000 TND", "Capitale 50.000 TND"],
-      iaFab: ["Assistant IA", "مساعد IA", "AI Assistant", "Assistente IA"],
-      iaGreeting: ["Bonjour ! Posez-moi une question sur les tarifs HTVA/TTC, la caution 1000 DT, le GPS ou les paiements.", "أهلاً بك! اسألني على الأسوام HTVA/TTC، الضمان 1000 د.ت، الـ GPS أو الخلاص.", "Hello! Ask me about rates, 1000 DT deposit, GPS or payments.", "Ciao! Chiedimi tariffe, cauzione 1000 DT, GPS o pagamenti."],
-      iaPlaceholder: ["Écrivez votre question...", "اكتب سؤالك هنا...", "Write your question...", "Scrivi la tua domanda..."],
-      iaChip1: ["Caution & durée", "الضمان والمدة", "Deposit & min days", "Cauzione e durata"],
-      iaChip2: ["GPS & suivi", "GPS والمتابعة", "GPS & tracking", "GPS e controllo"],
-      iaChip3: ["Paiement", "الخلاص", "Payment", "Pagamenti"],
-      rT: ["Demande de réservation", "طلب حجز", "Booking request", "Richiesta"],
-      name: ["Nom et prénom", "الاسم واللقب", "Full name", "Nome"],
-      phone: ["Téléphone", "الهاتف", "Phone", "Telefono"],
-      nErr: ["Saisissez votre nom complet.", "أدخل الاسم واللقب.", "Enter your full name.", "Inserisci il nome."],
-      pErr: ["Numéro invalide (8 chiffres, ex. 22123456).", "رقم غير صالح (8 أرقام).", "Invalid number (8 digits).", "Numero non valido."],
-      dErr: ["Minimum {n} jours, à partir d'aujourd'hui.", "أدنى مدة {n} أيام ابتداءً من اليوم.", "Minimum {n} days, from today.", "Minimo {n} giorni."],
-      hint: ["Votre demande est enregistrée et préparée sur WhatsApp ; l'agence confirme la disponibilité.", "طلبك يتسجّل ويتحضّر على واتساب والوكالة تأكد التوفر.", "Your request is saved and prepared on WhatsApp; the branch confirms availability.", "Richiesta salvata e preparata su WhatsApp."],
-      send: ["Envoyer la demande", "إرسال الطلب", "Send request", "Invia"],
-      okT: ["Demande enregistrée", "تم تسجيل الطلب بنجاح", "Request saved", "Richiesta registrata"],
-      okP: ["Votre demande est arrivée à l'agence. Appuyez sur WhatsApp pour confirmer plus vite.", "طلبك وصل للوكالة. اضغط على واتساب باش تأكد أسرع.", "Your request reached the agency. Tap WhatsApp to confirm faster.", "Richiesta inviata. Conferma su WhatsApp."],
-      okFb: ["Demande prête : appuyez sur WhatsApp pour l'envoyer à l'agence.", "الطلب جاهز: اضغط على واتساب باش تبعثو للوكالة.", "Request ready: tap WhatsApp to send to the branch.", "Richiesta pronta: invia su WhatsApp."],
-      sWa: ["Envoyer sur WhatsApp", "ابعث على واتساب", "Send on WhatsApp", "Invia su WhatsApp"],
-      close: ["Fermer", "إغلاق", "Close", "Chiudi"]
+      "2026-01-01": ["Jour de l'an", "رأس السنة الإدارية", "Capodanno", "New Year's Day"],
+      "2026-01-14": ["Révolution et Jeunesse", "عيد الثورة والشباب", "Festa della Rivoluzione", "Revolution Day"],
+      "2026-03-20": ["Fête de l'Indépendance", "عيد الاستقلال", "Festa dell'Indipendenza", "Independence Day"],
+      "2026-04-09": ["Journée des Martyrs", "عيد الشهداء", "Giorno dei Martiri", "Martyrs' Day"],
+      "2026-05-01": ["Fête du Travail", "عيد الشغل", "Festa del Lavoro", "Labor Day"],
+      "2026-07-25": ["Fête de la République", "عيد الجمهورية", "Festa della Repubblica", "Republic Day"],
+      "2026-08-13": ["Fête de la Femme", "عيد المرأة", "Festa della Donna", "Women's Day"],
+      "2026-10-15": ["Fête de l'Évacuation", "عيد الجلاء", "Festa dell'Evacuazione", "Evacuation Day"],
+      "2027-01-01": ["Jour de l'an", "رأس السنة الإدارية", "Capodanno", "New Year's Day"],
+      "2027-01-14": ["Révolution et Jeunesse", "عيد الثورة والشباب", "Festa della Rivoluzione", "Revolution Day"],
+      "2027-03-20": ["Fête de l'Indépendance", "عيد الاستقلال", "Festa dell'Indipendenza", "Independence Day"],
+      "2027-04-09": ["Journée des Martyrs", "عيد الشهداء", "Giorno dei Martiri", "Martyrs' Day"],
+      "2027-05-01": ["Fête du Travail", "عيد الشغل", "Festa del Lavoro", "Labor Day"]
     };
 
     const $ = (id) => document.getElementById(id);
-    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const esc = (s) =>
+      String(s ?? "").replace(/[&<>"']/g, (ch) =>
+        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch])
+      );
 
-    let lang = "fr", cur = "TND";
-    try { lang = localStorage.getItem("lang") || "fr"; cur = localStorage.getItem("cur") || "TND"; } catch (e) {}
+    const LANGS = ["fr", "ar", "it", "en"];
+    const LOCALES = { fr: "fr-FR", ar: "ar-TN", it: "it-IT", en: "en-GB" };
+
+    const DEFAULT_LOCS = [
+      ["Le Bardo", "باردو"],
+      ["Cité Ezzouhour", "حي الزهور"],
+      ["Aéroport Tunis-Carthage", "مطار تونس قرطاج"]
+    ];
+
+    const CATALOG_GROUPS = [
+      {
+        price: 76,
+        badge: ["Économique", "اقتصادية", "Economica", "Economy"],
+        cars: [
+          ["Dacia Logan", 76, true, ["Manuelle · Grand coffre · GPS", "يدوي · صندوق واسع · GPS", "Manuale · Ampio bagagliaio · GPS", "Manual · Large boot · GPS"]],
+          ["Dacia Sandero Stepway", 76, true, ["Robuste · Confort · GPS", "متينة · مريحة · GPS", "Robusta · Comfort · GPS", "Sturdy · Comfort · GPS"]],
+          ["Renault Clio 5", 76, true, ["Manuelle · Essence · GPS", "يدوي · بنزين · GPS", "Manuale · Benzina · GPS", "Manual · Petrol · GPS"]],
+          ["Kia Picanto", 76, true, ["Manuelle ou Auto · GPS", "يدوي أو أوتوماتيك · GPS", "Manuale o Auto · GPS", "Manual or Auto · GPS"]],
+          ["Suzuki Swift", 76, true, ["Manuelle · Faible conso · GPS", "يدوي · استهلاك منخفض · GPS", "Manuale · Bassi consumi · GPS", "Manual · Low fuel · GPS"]],
+          ["Fiat Panda", 76, true, ["Citadine · Agile · GPS", "عملية للمدينة · GPS", "Citycar · Agile · GPS", "City car · Agile · GPS"]],
+          ["Citroën C3", 76, true, ["Manuelle · Conduite souple · GPS", "يدوي · قيادة سلسة · GPS", "Manuale · Guida fluida · GPS", "Manual · Smooth drive · GPS"]]
+        ]
+      },
+      {
+        price: 84,
+        badge: ["Confort", "راحة", "Comfort", "Comfort"],
+        cars: [
+          ["Kia Stonic", 84, true, ["Automatique · Crossover · GPS", "أوتوماتيك · كروس أوفر · GPS", "Automatica · Crossover · GPS", "Automatic · Crossover · GPS"]],
+          ["Seat Ibiza", 84, true, ["Manuelle · Essence · GPS", "يدوي · بنزين · GPS", "Manuale · Benzina · GPS", "Manual · Petrol · GPS"]],
+          ["Volkswagen Virtus", 84, true, ["Berline · Espace · GPS", "سيدان · رحابة · GPS", "Berlina · Spazio · GPS", "Sedan · Spacious cabin · GPS"]]
+        ]
+      },
+      {
+        price: 101,
+        badge: ["Supérieure", "ممتازة", "Superiore", "Upper"],
+        cars: [
+          ["Volkswagen Golf 8", 101, true, ["Boîte DSG · GPS", "ناقل DSG · GPS", "Cambio DSG · GPS", "DSG Gearbox · GPS"]]
+        ]
+      }
+    ];
+
+    const VIP_CATALOG = [
+      ["Mercedes C200", 126, ["AMG · Auto · GPS", "AMG · أوتوماتيك · GPS", "AMG · Auto · GPS", "AMG · Auto · GPS"]],
+      ["Land Rover Defender", 126, ["7 places · Prestige · GPS", "7 مقاعد · فخامة · GPS", "7 posti · Prestige · GPS", "7 seats · Prestige · GPS"]],
+      ["Kia Sportage", 126, ["SUV · Confort · GPS", "SUV · راحة · GPS", "SUV · Comfort · GPS", "SUV · High comfort · GPS"]],
+      ["BYD", 126, ["Électrique / Hybride · GPS", "كهربائي / هجين · GPS", "Elettrica / Ibrida · GPS", "Electric / Hybrid · GPS"]]
+    ];
+
+    const T = {
+      brandSub: ["Rent a Car · Tunis", "لتأجير السيارات · تونس", "Rent a Car · Tunisi", "Rent a Car · Tunis"],
+      nFleet: ["Flotte", "الأسطول", "Flotta", "Fleet"],
+      nSerie: ["Série & Live", "السلسلة ومباشر", "Serie & Live", "Series & Live"],
+      nPolicy: ["Loi 2026 & Règles", "قانون 2026 والقواعد", "Legge 2026 & Regole", "2026 Law & Rules"],
+      nMap: ["Google Maps", "خرائط غوغل", "Google Maps", "Google Maps"],
+      nAccount: ["Mon compte", "حسابي", "Il mio account", "My account"],
+      acct: ["Mon compte", "حسابي", "Il mio account", "My account"],
+      bookNow: ["Réserver", "احجز الآن", "Prenota", "Book now"],
+      kVehicles: ["véhicules actifs", "سيارة نشطة", "veicoli attivi", "active vehicles"],
+      kClients: ["clients servis", "حريف", "clienti serviti", "clients served"],
+      kGps: ["GPS & suivi en compte", "GPS ومتابعة في الحساب", "GPS & controllo in account", "GPS & account tracking"],
+      kOffices: ["points de service", "نقاط خدمة", "punti di servizio", "service points"],
+      kSince: ["Depuis 2007", "منذ 2007", "Dal 2007", "Since 2007"],
+      tickerBadge: ["Flotte & Infos", "الأسطول والجديد", "Flotta & Info", "Fleet & News"],
+      badge: ["Le Bardo · Cité Ezzouhour · Aéroport", "باردو · حي الزهور · المطار", "Le Bardo · Cité Ezzouhour · Aeroporto", "Le Bardo · Cité Ezzouhour · Airport"],
+      h1: ["Louez votre voiture en Tunisie.", "اكتري سيارتك في تونس بكل سهولة.", "Noleggia la tua auto in Tunisia.", "Rent your car in Tunisia."],
+      lede: ["Plus de 150 véhicules et 12 000 clients depuis 2007. GPS inclus et suivi en compte.", "أكثر من 150 سيارة و12 ألف حريف منذ 2007. GPS ومتابعة في حسابك طوال الكراء.", "Oltre 150 veicoli e 12.000 clienti dal 2007. GPS e controllo in account.", "Over 150 vehicles and 12,000 clients since 2007. GPS and account tracking."],
+      seeCars: ["Voir la flotte", "تصفح الأسطول", "Vedi flotta", "See fleet"],
+      seeSerie: ["Série & Live", "السلسلة ومباشر", "Serie & Live", "Series & Live"],
+      helpTitle: ["Ligne directe", "خط مباشر", "Linea diretta", "Direct line"],
+      helpDesc: ["Réservation, livraison et suivi en compte.", "حجز، تسليم ومتابعة في حسابك.", "Prenotazione, consegna e account.", "Booking, delivery and account."],
+      trNote1: ["Caution : 1000 DT", "الضمان : 1000 د.ت", "Cauzione: 1000 DT", "Deposit: 1000 DT"],
+      trNote2: ["GPS & suivi en compte", "GPS ومتابعة في الحساب", "GPS e controllo in account", "GPS & account tracking"],
+      trNote3: ["Le Bardo · Ezzouhour · Aéroport", "باردو · حي الزهور · المطار", "Le Bardo · Ezzouhour · Aeroporto", "Le Bardo · Ezzouhour · Airport"],
+      pl: ["Lieu de prise en charge", "مكان الاستلام", "Luogo di ritiro", "Pickup location"],
+      rl: ["Lieu de retour", "مكان الإرجاع", "Luogo di riconsegna", "Return location"],
+      fc: ["Modèle", "الموديل", "Modello", "Model"],
+      all: ["Tous les modèles", "كل الموديلات", "Tutti i modelli", "All models"],
+      go: ["Voir les disponibilités", "عرض المتوفر", "Vedi disponibilità", "Show availability"],
+      pick: ["Choisissez la date de début puis de fin", "اختر تاريخ البداية ثم النهاية", "Scegli data inizio e fine", "Pick start then end date"],
+      min: ["Durée minimale : {n} jours.", "أدنى مدة : {n} أيام.", "Durata minima: {n} giorni.", "Minimum rental: {n} days."],
+      days: ["jours", "أيام", "giorni", "days"],
+      pd: ["/ jour HTVA", "/ اليوم HTVA", "/ giorno HTVA", "/ day HTVA"],
+      tot: ["≈ {n} TND HTVA pour {d} jours", "≈ {n} د.ت HTVA لمدة {d} أيام", "≈ {n} TND HTVA per {d} giorni", "≈ {n} TND HTVA for {d} days"],
+      none: ["Aucun véhicule disponible sur ces dates.", "لا توجد سيارة متاحة في هذه التواريخ.", "Nessun veicolo disponibile in queste date.", "No vehicle available on these dates."],
+      rq: ["Prix sur demande", "السعر عند الطلب", "Prezzo su richiesta", "Price on request"],
+      bk: ["Réserver", "احجز", "Prenota", "Book"],
+      wa: ["WhatsApp", "واتساب", "WhatsApp", "WhatsApp"],
+      lf: ["Disponible", "متاح", "Libero", "Available"],
+      lx: ["Indisponible", "غير متاح", "Non disponibile", "Unavailable"],
+      lh: ["Jour férié officiel", "عطلة رسمية", "Festività ufficiale", "Official holiday"],
+      fleetTitle: ["Notre flotte", "أسطول السيارات", "La nostra flotta", "Our fleet"],
+      fleetDesc: ["Tarifs HTVA (hors 2 DT et TVA 19%) · Min. 3 jours · Caution 1000 DT · GPS en compte.", "أسعار HTVA (بعد طرح 2 د.ت وTVA 19%) · أدنى مدة 3 أيام · الضمان 1000 د.ت · GPS في الحساب.", "Tariffe HTVA · Min. 3 giorni · Cauzione 1000 DT · GPS in account.", "HTVA rates · Min. 3 days · 1000 DT deposit · GPS in account."],
+      tabAll: ["Tous (11)", "الكل (11)", "Tutti (11)", "All (11)"],
+      tab76: ["Économiques · 76 DT", "اقتصادية · 76 د.ت", "Economiche · 76 DT", "Economy · 76 DT"],
+      tab84: ["Confort · 84 DT", "راحة · 84 د.ت", "Comfort · 84 DT", "Comfort · 84 DT"],
+      tab101: ["Supérieures · 101 DT", "ممتازة · 101 د.ت", "Superiori · 101 DT", "Upper · 101 DT"],
+      vipTitle: ["Prestige & SUV · 126 DT HTVA", "فخامة وSUV · 126 د.ت HTVA", "Prestige & SUV · 126 DT HTVA", "Prestige & SUV · 126 DT HTVA"],
+      vipDesc: ["Mercedes C200, Land Rover Defender, Kia Sportage et BYD à 126 DT / jour HTVA.", "مرسيدس C200، لاند روفر ديفندر، كيا سبورتاج وBYD بـ 126 د.ت / اليوم HTVA.", "Mercedes C200, Land Rover Defender, Kia Sportage e BYD a 126 DT / giorno HTVA.", "Mercedes C200, Land Rover Defender, Kia Sportage and BYD at 126 DT / day HTVA."],
+      day: ["/ jour HTVA", "/ اليوم HTVA", "/ giorno HTVA", "/ day HTVA"],
+      avTag: ["Disponible", "متوفرة", "Disponibile", "Available"],
+      naTag: ["Indisponible", "غير متوفرة", "Non disponibile", "Unavailable"],
+      reserveBtn: ["Réserver", "احجز", "Prenota", "Book"],
+      waitBtn: ["Attente", "انتظار", "Attesa", "Waitlist"],
+      serieSecTitle: ["Série Tunisie & Fabrication live", "سلسلة تونس وإنتاج السيارات مباشر", "Serie Tunisia & Produzione live", "Tunisia Series & Live Output"],
+      serieSecDesc: ["Série d'immatriculation tunisienne et fabrication automobile en direct.", "سلسلة الترقيم التونسية وإنتاج السيارات المباشر."],
+      finSerieTitle: ["Fin de série en Tunisie (تونس / TU)", "سلسلة الترقيم التونسي (تونس / TU)", "Serie di immatricolazione in Tunisia", "Tunisia Registration Series (TU / تونس)"],
+      finSerieDesc: ["Plaque de référence et compteurs live.", "لوحة السلسلة وعدادات مباشرة.", "Targa di riferimento e contatori live.", "Reference plate and live counters."],
+      prodGlobalLbl: ["MONDE · VOITURES FABRIQUÉES", "عالمياً · سيارات مُصنّعة"],
+      prodGlobalSub: ["Estimation en direct", "تقدير مباشر"],
+      prodBrandSub: ["Estimation annuelle live", "تقدير سنوي مباشر"],
+      flowTitle: ["Étapes de location", "مراحل الكراء"],
+      flowDesc: ["Simple et rapide en 4 étapes.", "واضح وسريع في 4 خطوات.", "Semplice e veloce in 4 passaggi.", "Simple and fast in 4 steps."],
+      sc1T: ["1. Choix & dates", "1. المدة والمكان"],
+      sc1P: ["Choisissez vos dates et le lieu.", "حدّد التواريخ والمكان."],
+      sc2T: ["2. Compte & GPS", "2. الحساب وGPS"],
+      sc2P: ["Accédez au suivi dans votre compte.", "تابع سيارتك في حسابك."],
+      sc3T: ["3. Livraison", "3. التسليم"],
+      sc3P: ["Réception à l'heure convenue.", "استلام في الموعد."],
+      sc4T: ["4. Retour & VD", "4. الإرجاع وفيديو VD"],
+      sc4P: ["Retour à la même heure avec vidéo VD.", "إرجاع في نفس التوقيت مع فيديو VD."],
+      polTitle: ["Conditions & Loi de Finances 2026", "الشروط وقانون المالية 2026"],
+      polDesc: ["Règles essentielles applicables en Tunisie.", "القواعد الأساسية المعمول بها في تونس."],
+      polFiscalT: ["Fiscalité · Loi 2026", "الجباية · قانون 2026"],
+      polFiscalP: ["TVA 19% et 2 DT déduits pour calculer le tarif HTVA, timbre 1 TND et enregistrement du contrat.", "احتساب السعر HTVA بعد طرح 2 د.ت وTVA 19%، طابع 1 د.ت، وتسجيل العقد."],
+      srcFinance2026: ["Loi de Finances 2026", "قانون المالية 2026"],
+      polInsBrandT: ["Assurance & sociétés", "التأمين والشركات"],
+      polInsBrandP: ["Pas de tous risques, vol ou bris de glace. Même société que Cargo Rent A Car et Genial Rent A Car.", "لا يوجد كل الأخطار ولا سرقة وكسر البلور. نفس الشركة مع Cargo Rent A Car وGenial Rent A Car."],
+      srcCodeAssur: ["Assurance", "التأمين"],
+      polGpsTrackT: ["GPS & compte", "GPS والحساب"],
+      polGpsTrackP: ["Accès de suivi GPS dans votre compte pendant toute la location.", "وصول لمتابعة GPS في حسابك طوال مدة الكراء."],
+      srcContratLoc: ["Contrat", "العقد"],
+      polCautionT: ["Caution 1000 DT & min. 3j", "الضمان 1000 د.ت وأدنى مدة 3 أيام"],
+      polCautionP: ["Caution de 1000 DT et location minimale de 3 jours.", "ضمان 1000 د.ت وأدنى مدة للكراء 3 أيام."],
+      polKmDelayT: ["Kilométrage & retard (> 1h)", "الكيلومتراج والتأخير (> ساعة)"],
+      polKmDelayP: ["Kilométrage limité dans notre agence. Frais après 1h de retard selon la demande.", "الكيلومتراج محدود في وكالتنا. رسوم بعد ساعة تأخير حسب الطلب."],
+      polAgeVideoT: ["Âge, permis & vidéo VD", "السن، الرخصة وفيديو VD"],
+      polAgeVideoP: ["Tunisiens : permis > 2 ans et âge > 23 ans. Non-Tunisiens : ≥ 18 ans. Vidéo VD sur WhatsApp.", "للتونسي: رخصة > سنتين وعمر > 23 سنة. لغير التونسي: ≥ 18 سنة. فيديو VD على واتساب."],
+      srcCodeRoute: ["Règles", "القواعد"],
+      mapBoxTitle: ["Localisation Google Maps", "الموقع على خرائط غوغل"],
+      mapBoxDesc: ["Accès direct vers notre localisation sur Google Maps.", "وصول مباشر إلى موقعنا عبر خرائط غوغل."],
+      polSiegeP: ["Le Bardo · Cité Ezzouhour · Aéroport Tunis-Carthage.", "باردو · حي الزهور · مطار تونس قرطاج."],
+      openMapBtn: ["Ouvrir Google Maps", "فتح خرائط غوغل", "Apri Google Maps", "Open Google Maps"],
+      payStripLbl: ["Moyens de paiement & transfert :", "وسائل الدفع والتحويل :"],
+      paySecurity: ["Le suivi et le règlement s'effectuent via votre espace compte et les canaux confirmés par l'agence.", "المتابعة والخلاص يتمّان عبر فضاء حسابك والقنوات المؤكّدة من طرف الوكالة."],
+      agenciesText: ["Le Bardo · Cité Ezzouhour · Aéroport Tunis-Carthage", "باردو · حي الزهور · مطار تونس قرطاج"],
+      brandEquivNote: ["Amine Rent A Car = Cargo Rent A Car = Genial Rent A Car", "Amine Rent A Car = Cargo Rent A Car = Genial Rent A Car"],
+      resContact: ["Réservations :", "الحجوزات:"],
+      assistLabel: ["Assistance 24/7 :", "مساعدة 24/7:"],
+      footerStoryTitle: ["À propos d'Amine Rent A Car", "عن Amine Rent A Car"],
+      footerStoryText: ["Plus de 150 véhicules et plus de 12 000 clients depuis 2007, présents au Bardo, à Cité Ezzouhour et à l'Aéroport Tunis-Carthage.", "أكثر من 150 سيارة وأكثر من 12 ألف حريف منذ 2007 في باردو، حي الزهور ومطار تونس قرطاج."],
+      metaCompanyLbl: ["Société", "الشركة"],
+      metaCompanyVal: ["Amine Rent A Car", "Amine Rent A Car"],
+      metaCapitalLbl: ["Capital social", "رأس المال"],
+      metaCapitalVal: ["50 000 TND", "50 000 د.ت"],
+      metaRneLbl: ["Numéro RNE", "رقم RNE"],
+      metaRneVal: ["1170155X", "1170155X"],
+      metaSiegeLbl: ["Zones", "المناطق"],
+      metaSiegeVal: ["Le Bardo · Ezzouhour · Aéroport", "باردو · حي الزهور · المطار"],
+      refreshSerie: ["Actualiser", "تحديث"],
+      iaFab: ["Assistant IA", "مساعد IA"],
+      iaGreeting: ["Bonjour ! Posez-moi une question sur les tarifs HTVA, la caution, le GPS ou les paiements.", "أهلاً بك! اسألني على الأسوام HTVA، الضمان 1000 د.ت، الـ GPS أو الخلاص."],
+      iaPlaceholder: ["Écrivez votre question...", "اكتب سؤالك هنا..."],
+      iaChip1: ["Caution & durée", "الضمان والمدة"],
+      iaChip2: ["GPS & suivi", "GPS والمتابعة"],
+      iaChip3: ["Paiement", "الخلاص"],
+      reqTitle: ["Demande de réservation", "طلب حجز"],
+      nameLbl: ["Nom et prénom *", "الاسم واللقب *"],
+      nameErr: ["Veuillez saisir votre nom complet.", "يرجى إدخال الاسم واللقب."],
+      phoneLbl: ["Téléphone *", "رقم الهاتف *"],
+      phoneErr: ["Numéro invalide (8 chiffres, ex. 22123456).", "رقم غير صالح (8 أرقام، مثال: 22123456)."],
+      fromLbl: ["Date de début *", "تاريخ البداية *"],
+      toLbl: ["Date de fin *", "تاريخ النهاية *"],
+      dateErr: ["Durée minimale : 3 jours à partir d'aujourd'hui.", "أدنى مدة 3 أيام ابتداءً من اليوم."],
+      pickLbl: ["Lieu de prise en charge *", "مكان الاستلام *"],
+      reqHint: ["Le suivi et le règlement s'effectuent via votre espace compte et les canaux confirmés par l'agence.", "المتابعة والخلاص يتمّان عبر فضاء حسابك والقنوات المؤكّدة من طرف الوكالة."],
+      sendBtn: ["Envoyer la demande", "إرسال الطلب"],
+      okTitle: ["Demande enregistrée", "تم تسجيل الطلب بنجاح"],
+      okDesc: ["Le suivi et le règlement s'effectuent via votre espace compte et les canaux confirmés par l'agence.", "المتابعة والخلاص يتمّان عبر فضاء حسابك والقنوات المؤكّدة من طرف الوكالة."],
+      payLink: ["Ouvrir Mon compte", "افتح حسابي"],
+      openWa: ["Envoyer sur WhatsApp", "إرسال عبر واتساب"],
+      close: ["Fermer", "إغلاق"],
+      estBox: ["Estimation : {d} jours × {p} TND HTVA = {tot} TND HTVA", "تقدير: {d} أيام × {p} د.ت HTVA = {tot} د.ت HTVA"]
+    };
+
+    let lang = "fr";
+    try { lang = localStorage.getItem("lang") || "fr"; } catch (e) {}
     if (!LANGS.includes(lang)) lang = "fr";
-    if (cur !== "EUR") cur = "TND";
 
-    const L = () => LANGS.indexOf(lang);
-    const tr = (k) => { const a = T[k]; return a ? (a[L()] ?? a[2] ?? a[0]) : k; };
+    const langIdx = () => Math.max(0, LANGS.indexOf(lang));
+    const tr = (key) => (T[key] && (T[key][langIdx()] ?? T[key][0])) || key;
 
-    const S = { vat: 19, levy: 2, stamp: 1, eur: 3.4, min: 3, wa: WA };
-    let CARS = [], PAYM = [];
-    let st = { tier: "all", sort: "a", s: "", e: "", monthOffset: 0, car: null };
+    const state = {
+      settings: { min_days: "3", whatsapp: WA_DEFAULT, company_phone: "+216 21 289 073" },
+      imagesByName: { ...DEFAULT_CAR_PHOTOS },
+      activeTier: "all",
+      range: { s: "", e: "" },
+      monthOffset: 0,
+      resultsShown: false,
+      modalCar: "",
+      modalPrice: 0
+    };
 
     const pad2 = (n) => String(n).padStart(2, "0");
-    const parseIso = (i) => { const [a, b, c] = i.split("-").map(Number); return { y: a, m: b, d: c }; };
-    const utc = (i) => { const { y, m, d } = parseIso(i); return Date.UTC(y, m - 1, d); };
-    const diff = (a, b) => Math.round((utc(b) - utc(a)) / 864e5);
-    const addD = (i, n) => new Date(utc(i) + n * 864e5).toISOString().slice(0, 10);
-    const today = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Africa/Tunis" });
-    const fmtDate = (isoStr) => new Date(utc(isoStr)).toLocaleDateString(LOCS_MAP[lang], { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-
-    function brandLogoUrl(name) {
-      const n = String(name || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
-      const k = Object.keys(BRAND_FILES).find((x) => n.startsWith(x)) || "";
-      return k ? ph(`logo-${BRAND_FILES[k]}.png`) : "";
-    }
-
-    function quote(h, d) {
-      const ht = h * d;
-      const tva = ht * S.vat / 100;
-      const lev = S.levy * d;
-      const raw = ht + tva + lev + S.stamp;
-      const tot = Math.round(raw);
-      return { d, ht, tva, lev, stamp: S.stamp, rd: tot - raw, tot };
-    }
-
-    function money(n, approx) {
-      if (cur === "EUR") return (approx === false ? "" : "≈ ") + Math.round(n / S.eur).toLocaleString("fr-FR") + " €";
-      return (Math.round(n * 1000) / 1000).toLocaleString("fr-FR", { maximumFractionDigits: 3 }) + " DT";
-    }
-
-    function mapRow(v) {
-      const imgs = Array.isArray(v.images) ? v.images : [];
-      const p = Number(v.daily_price_htva || v.price || 0);
-      return {
-        id: v.id,
-        name: v.name,
-        brand: v.brand || String(v.name).split(" ")[0],
-        price: p,
-        tier: v.category && TIER[v.category] ? v.category : tierOf(p),
-        img: v.image_url || imgs[0] || null,
-        gal: imgs,
-        specs: v.specs && typeof v.specs === "object" ? v.specs : {},
-        descArr: null,
-        logo: v.brand_logo || brandLogoUrl(v.name),
-        ok: v.status !== "maintenance"
-      };
-    }
-
-    const imgOf = (c) => c.img || (c.file ? ph(c.file) : ph(FALL_IMG));
-
-    async function loadRemote() {
-      CARS = FALL.map((f) => ({
-        id: null,
-        name: f[0],
-        price: f[1],
-        brand: f[2],
-        tier: tierOf(f[1]),
-        img: null,
-        file: f[3],
-        gal: [],
-        specs: {},
-        descArr: f[4],
-        logo: brandLogoUrl(f[0]),
-        ok: true
-      }));
-      PAYM = PAYF.map((p) => ({ name: p[0], tag: p[1], logo: "" }));
-
-      if (!sb) return;
-      try {
-        const [v, s, p] = await Promise.all([
-          sb.from("vehicles").select("*").order("sort", { ascending: true }),
-          sb.from("settings").select("key,value"),
-          sb.from("payment_methods").select("*").order("sort", { ascending: true })
-        ]);
-        if (!v.error && Array.isArray(v.data) && v.data.length) {
-          const rows = v.data.filter((r) => r.status !== "hidden" && r.visible !== false).map(mapRow);
-          if (rows.length) CARS = rows;
-        }
-        if (!s.error && Array.isArray(s.data)) {
-          s.data.forEach((r) => {
-            const n = Number(r.value);
-            if (r.key === "vat_rate" && n >= 0) S.vat = n;
-            if (r.key === "rental_levy" && n >= 0) S.levy = n;
-            if (r.key === "stamp_fee" && n >= 0) S.stamp = n;
-            if (r.key === "eur_rate" && n > 0) S.eur = n;
-            if (r.key === "min_days" && n > 0) S.min = n;
-            if (r.key === "whatsapp") {
-              S.wa = String(r.value).replace(/\D/g, "") || WA;
-              ["topWa", "footWa", "dockWa"].forEach((id) => { if ($(id)) $(id).href = `https://wa.me/${S.wa}`; });
-            }
-          });
-        }
-        if (!p.error && Array.isArray(p.data) && p.data.length) {
-          const rows = p.data.filter((r) => r.active !== false).map((r) => ({
-            name: r.name,
-            tag: String(r.name).slice(0, 3).toUpperCase(),
-            logo: r.logo_url || ""
-          }));
-          if (rows.length) PAYM = rows;
-        }
-      } catch (e) {}
-    }
-
-    function fillSelects() {
-      const o = LOCS.map((l) => `<option value="${esc(l[0])}">${esc(l[L()] || l[2])}</option>`).join("");
-      ["pickLoc", "retLoc", "rLoc"].forEach((id) => {
-        const p = $(id).value;
-        $(id).innerHTML = o;
-        if (p) $(id).value = p;
+    const parseIsoParts = (isoStr) => {
+      const [y, m, d] = String(isoStr).split("-").map(Number);
+      return { y, m, d };
+    };
+    const toUtcMidnight = (isoStr) => {
+      const { y, m, d } = parseIsoParts(isoStr);
+      return Date.UTC(y, m - 1, d);
+    };
+    const diffDays = (a, b) => Math.round((toUtcMidnight(b) - toUtcMidnight(a)) / 86400000);
+    const addDaysIso = (isoStr, deltaDays) =>
+      new Date(toUtcMidnight(isoStr) + deltaDays * 86400000).toISOString().slice(0, 10);
+    const tunisDate = (d) => new Date(d).toLocaleDateString("sv-SE", { timeZone: "Africa/Tunis" });
+    const todayIso = () => tunisDate(new Date());
+    const minRentalDays = () => Math.max(1, Number(state.settings.min_days) || 3);
+    const fmtDate = (isoStr) =>
+      new Date(toUtcMidnight(isoStr)).toLocaleDateString(LOCALES[lang], {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC"
       });
-      const ps = $("sortSel").value || "a";
-      $("sortSel").innerHTML = `<option value="a">${esc(tr("sortA"))}</option><option value="d">${esc(tr("sortD"))}</option>`;
-      $("sortSel").value = ps;
+
+    function setSearchMessage(text) {
+      $("searchMsg").textContent = text || "";
     }
 
-    function renderTabs() {
-      $("tabs").innerHTML = [["all", tr("all")], ...Object.keys(TIER).map((k) => [k, TIER[k][L()]])]
-        .map(([k, n]) => `<button type="button" role="tab" class="tab ${st.tier === k ? "on" : ""}" data-t="${k}">${esc(n)}</button>`)
-        .join("");
+    function getVehicleImageSrc(carName) {
+      return state.imagesByName[carName] || DEFAULT_CAR_PHOTOS[carName] || sbImg("47670.png");
     }
 
-    function renderTick() {
-      const items = [...new Map(CARS.map((c) => [c.brand, c])).values()];
-      const h = items.map((c) => `<span>${c.logo ? `<img src="${esc(c.logo)}" alt="${esc(c.brand)}" loading="lazy" onerror="this.remove()">` : "<i></i>"}${esc(c.brand)}</span>`).join("");
-      $("tick").innerHTML = h + h;
+    function renderVehicleMedia(carName, altText, imgClass = "car-media") {
+      const src = getVehicleImageSrc(carName);
+      const fallback = sbImg("47670.png");
+      return `<img class="${imgClass}" loading="lazy" src="${esc(src)}" alt="${esc(altText)}" onerror="if(this.dataset.fb)return;this.dataset.fb='1';this.src='${esc(fallback)}';" />`;
     }
 
-    function renderPay() {
-      $("pay").innerHTML = PAYM.map((p) => `<div class="pt">${p.logo ? `<img src="${esc(p.logo)}" alt="${esc(p.name)}" loading="lazy">` : `<em>${esc(p.tag)}</em>`}<span>${esc(p.name)}</span></div>`).join("");
-    }
-
-    function renderHero() {
-      const best = [...CARS].sort((a, b) => b.price - a.price)[0];
-      if (!best) return;
-      $("heroImg").src = imgOf(best);
-      $("heroImg").alt = best.name;
-      $("heroTag").textContent = `${best.name} · ${tr("fromL")} ${money(best.price, false)}`;
-    }
-
-    function specLine(c) {
-      const s = c.specs, a = [];
-      if (s.seats) a.push(s.seats + " " + SPEC_L.seats[L()]);
-      if (s.gearbox) a.push(s.gearbox);
-      if (s.fuel) a.push(s.fuel);
-      if (a.length) return a.join(" · ");
-      if (Array.isArray(c.descArr)) return c.descArr[L()] || c.descArr[0];
-      return TIER[c.tier][L()];
-    }
-
-    function renderCars() {
-      const d = st.s && st.e ? diff(st.s, st.e) : 0;
-      const list = CARS.filter((c) => st.tier === "all" || c.tier === st.tier)
-        .sort((a, b) => st.sort === "a" ? a.price - b.price : b.price - a.price);
-
-      $("cars").innerHTML = list.map((c) => {
-        const k = CARS.indexOf(c);
-        const tt = d >= S.min ? `<p class="tt">${esc(tr("totL").replace("{d}", d))} : ${esc(money(quote(c.price, d).tot))}</p>` : "";
-        const pv = cur === "EUR" ? Math.round(c.price / S.eur) : c.price;
-        const logoHtml = c.logo ? `<img class="brand-logo" loading="lazy" src="${esc(c.logo)}" alt="" onerror="this.remove()">` : "";
-        return `<article class="car">
-          <div class="ci" data-f="${k}">
-            <img loading="lazy" src="${esc(imgOf(c))}" alt="${esc(c.name)}" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${esc(ph(FALL_IMG))}'}">
-            <span class="tg">${esc(TIER[c.tier][L()])}</span>
-            <span class="st-pill ${c.ok ? "" : "no"}">${esc(c.ok ? tr("avTag") : tr("unavTag"))}</span>
-            ${logoHtml}
-          </div>
-          <div class="cb">
-            <div><h3>${esc(c.name)}</h3><p class="sp">${esc(specLine(c))}</p></div>
-            <div class="pr"><small>${esc(tr("fromL"))}</small><b>${esc(pv)}</b><small>${cur === "EUR" ? "€" : "DT"} ${esc(tr("perDay"))}</small></div>
-            ${tt}
-            <div class="f2">
-              <button class="btn b-ln" type="button" data-f="${k}">${esc(tr("fiche"))}</button>
-              <button class="btn b-red" type="button" data-b="${k}">${esc(tr("bk"))}</button>
-            </div>
-          </div>
-        </article>`;
-      }).join("");
-    }
-
-    /* Calendrier 2 mois synchronisé avec sDate & eDate */
-    function updateRangeLabel() {
-      if (!st.s) { $("rangeOut").textContent = tr("pick"); return; }
-      if (!st.e) { $("rangeOut").textContent = `${fmtDate(st.s)} → ...`; return; }
-      const d = diff(st.s, st.e);
-      $("rangeOut").textContent = `${fmtDate(st.s)} → ${fmtDate(st.e)} (${d} ${tr("days")})`;
+    function getHolidayLabel(dStr) {
+      const arr = OFFICIAL_HOLIDAYS[dStr];
+      if (!arr) return "";
+      return arr[langIdx()] || arr[0];
     }
 
     function renderRangeCalendar() {
-      const t = today();
-      const { y: ty, m: tm } = parseIso(t);
+      const today = todayIso();
+      const { y: ty, m: tm } = parseIsoParts(today);
       let html = "";
 
       for (let k = 0; k < 2; k++) {
-        const mDate = new Date(Date.UTC(ty, tm - 1 + st.monthOffset + k, 1));
+        const mDate = new Date(Date.UTC(ty, tm - 1 + state.monthOffset + k, 1));
         const y = mDate.getUTCFullYear();
         const m = mDate.getUTCMonth();
         const daysInMonth = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
-        const monthTitle = mDate.toLocaleDateString(LOCS_MAP[lang], { month: "long", year: "numeric", timeZone: "UTC" });
+        const monthTitle = mDate.toLocaleDateString(LOCALES[lang], {
+          month: "long",
+          year: "numeric",
+          timeZone: "UTC"
+        });
 
         html += `<div class="month-card"><h3>${esc(monthTitle)}</h3><div class="days-grid">`;
         for (let w = 0; w < 7; w++) {
-          const wd = new Date(Date.UTC(2024, 0, 1 + w)).toLocaleDateString(LOCS_MAP[lang], { weekday: "narrow", timeZone: "UTC" });
+          const wd = new Date(Date.UTC(2024, 0, 1 + w)).toLocaleDateString(LOCALES[lang], {
+            weekday: "narrow",
+            timeZone: "UTC"
+          });
           html += `<b>${esc(wd)}</b>`;
         }
-        const blanks = (mDate.getUTCDay() + 6) % 7;
-        for (let b = 0; b < blanks; b++) html += `<i></i>`;
+
+        const leadingBlanks = (mDate.getUTCDay() + 6) % 7;
+        for (let b = 0; b < leadingBlanks; b++) html += `<i></i>`;
 
         for (let day = 1; day <= daysInMonth; day++) {
           const dStr = `${y}-${pad2(m + 1)}-${pad2(day)}`;
-          const past = dStr < t;
-          const holArr = OFFICIAL_HOLIDAYS[dStr];
-          const holLabel = holArr ? (holArr[L()] || holArr[0]) : "";
-          const isSchool = SCHOOL_BREAKS.some((r) => dStr >= r[0] && dStr <= r[1]);
+          const past = dStr < today;
+          const holLabel = getHolidayLabel(dStr);
 
           let cls = "";
           if (past) cls = "is-past";
-          else if (dStr === st.s || dStr === st.e) cls = "is-selected";
-          else if (st.s && st.e && dStr > st.s && dStr < st.e) cls = "is-between";
+          else if (dStr === state.range.s || dStr === state.range.e) cls = "is-selected";
+          else if (state.range.s && state.range.e && dStr > state.range.s && dStr < state.range.e) {
+            cls = "is-between";
+          }
 
-          html += `<button type="button" class="day-btn ${cls}${isSchool ? " is-school" : ""}" data-date="${dStr}"${past ? " disabled" : ""}${holLabel ? ` title="${esc(holLabel)}"` : ""}>${day}${holLabel ? "<u></u>" : ""}</button>`;
+          const titleAttr = holLabel ? ` title="${esc(holLabel)}"` : "";
+          const dotHtml = holLabel ? "<u></u>" : "";
+          const disabledAttr = past ? " disabled" : "";
+
+          html += `<button type="button" class="day-btn ${cls}" data-date="${dStr}"${disabledAttr}${titleAttr}>${day}${dotHtml}</button>`;
         }
+
         html += `</div></div>`;
       }
 
       $("rangeCal").innerHTML = html;
-      $("prevMonth").disabled = st.monthOffset <= 0;
-      $("nextMonth").disabled = st.monthOffset >= 5;
-      updateRangeLabel();
+      $("prevMonth").disabled = state.monthOffset <= 0;
+      $("nextMonth").disabled = state.monthOffset >= 5;
 
       $("rangeCal").querySelectorAll("[data-date]").forEach((btn) => {
-        btn.onclick = () => {
+        btn.addEventListener("click", () => {
           const picked = btn.dataset.date;
-          $("msg").textContent = "";
-          if (!st.s || st.e || picked <= st.s) {
-            st.s = picked;
-            st.e = "";
-            $("sDate").value = picked;
-            $("eDate").min = addD(picked, S.min);
-            $("eDate").value = "";
+          if (!state.range.s || state.range.e || picked <= state.range.s) {
+            state.range = { s: picked, e: "" };
           } else {
-            const span = diff(st.s, picked);
-            if (span < S.min) {
-              st.e = addD(st.s, S.min);
-              $("msg").textContent = tr("min").replace("{n}", S.min);
-            } else {
-              st.e = picked;
-            }
-            $("sDate").value = st.s;
-            $("eDate").value = st.e;
-            renderCars();
+            state.range.e = picked;
           }
+          setSearchMessage("");
           renderRangeCalendar();
-        };
+        });
+      });
+
+      $("rangeOut").textContent = state.range.s
+        ? `${fmtDate(state.range.s)} – ${state.range.e ? fmtDate(state.range.e) : "..."}`
+        : tr("pick");
+    }
+
+    function populateLocationSelects() {
+      const locIdx = lang === "ar" ? 1 : 0;
+      const opts = DEFAULT_LOCS
+        .map((l) => `<option value="${esc(l[0])}">${esc(l[locIdx])}</option>`)
+        .join("");
+
+      const prevPick = $("pickupLoc").value;
+      const prevRet = $("returnLoc").value;
+      const prevReq = $("reqLoc").value;
+
+      $("pickupLoc").innerHTML = opts;
+      $("returnLoc").innerHTML = opts;
+      $("reqLoc").innerHTML = opts;
+
+      if (prevPick) $("pickupLoc").value = prevPick;
+      if (prevRet) $("returnLoc").value = prevRet;
+      if (prevReq) $("reqLoc").value = prevReq;
+    }
+
+    function populateModelSelect() {
+      const prev = $("modelFilter").value;
+      const names = new Set(CATALOG_GROUPS.flatMap((g) => g.cars.map((c) => c[0])));
+      VIP_CATALOG.forEach((v) => names.add(v[0]));
+      const sorted = [...names].sort();
+
+      $("modelFilter").innerHTML =
+        `<option value="">${esc(tr("all"))}</option>` +
+        sorted.map((n) => `<option value="${esc(n)}">${esc(n)}</option>`).join("");
+      $("modelFilter").value = prev;
+    }
+
+    function renderSearchResults() {
+      state.resultsShown = true;
+      const filterModel = $("modelFilter").value;
+      const allCatalog = [
+        ...CATALOG_GROUPS.flatMap((g) => g.cars.map((c) => ({ name: c[0], price: c[1], avail: c[2], badge: g.badge }))),
+        ...VIP_CATALOG.map((v) => ({ name: v[0], price: v[1], avail: true, badge: ["VIP", "VIP", "VIP", "VIP"] }))
+      ];
+
+      const matched = allCatalog.filter((c) => c.avail && (!filterModel || c.name === filterModel));
+      const days = diffDays(state.range.s, state.range.e);
+      const idx = langIdx();
+
+      $("resultsSection").hidden = false;
+
+      if (!matched.length) {
+        $("resultsContainer").innerHTML = `
+          <div class="sec-head">
+            <h2>${esc(fmtDate(state.range.s))} – ${esc(fmtDate(state.range.e))}</h2>
+            <p>${esc(tr("none"))}</p>
+          </div>
+        `;
+        $("resultsSection").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+
+      const cardsHtml = matched.map((item) => {
+        const catTxt = item.badge[idx] || item.badge[0];
+        return `
+          <article class="car-card">
+            <div class="car-media-wrap">
+              ${renderVehicleMedia(item.name, item.name, "car-media")}
+              <span class="car-cat-badge">${esc(catTxt)}</span>
+              <span class="car-status-float ok">GPS · ${esc(tr("avTag"))}</span>
+            </div>
+            <div class="car-body">
+              <div class="car-title-row">
+                <h3>${esc(item.name)}</h3>
+              </div>
+              <div class="car-price-row">
+                <span class="tn-plate"><b>${esc(item.price)}</b><i>تونس</i><em>HTVA</em></span>
+                <span class="car-per-day">${esc(tr("pd"))}</span>
+              </div>
+              <p class="small-muted">${esc(
+                tr("tot").replace("{n}", (item.price * days).toFixed(0)).replace("{d}", days)
+              )}</p>
+              <button class="btn btn-red" type="button" data-res-name="${esc(item.name)}" data-res-price="${esc(item.price)}">${esc(tr("bk"))}</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      $("resultsContainer").innerHTML = `
+        <div class="sec-head">
+          <h2>${esc(fmtDate(state.range.s))} – ${esc(fmtDate(state.range.e))}</h2>
+          <p>${esc(`${days} ${tr("days")}`)}</p>
+        </div>
+        <div class="cars-grid">${cardsHtml}</div>
+      `;
+
+      $("resultsContainer").querySelectorAll("[data-res-name]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openQuickModal(btn.dataset.resName, Number(btn.dataset.resPrice) || 0, state.range.s, state.range.e);
+        });
+      });
+
+      $("resultsSection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function renderFleetCatalogue() {
+      const idx = langIdx();
+      const waDigits = (state.settings.whatsapp || WA_DEFAULT).replace(/\D/g, "");
+
+      const filteredGroups = CATALOG_GROUPS.filter(
+        (g) => state.activeTier === "all" || String(g.price) === state.activeTier
+      );
+
+      const flatCars = filteredGroups.flatMap((grp) =>
+        grp.cars.map((c) => ({
+          name: c[0],
+          rate: c[1],
+          isAvail: c[2],
+          desc: c[3][idx] || c[3][0],
+          badge: grp.badge[idx] || grp.badge[0]
+        }))
+      );
+
+      if ($("fleetCountPill")) {
+        $("fleetCountPill").textContent = `${flatCars.length} ${tr("kVehicles")}`;
+      }
+
+      $("normalFleet").innerHTML = flatCars.map((car) => {
+        const waText = encodeURIComponent(`Bonjour Amine Rent A Car, je souhaite réserver : ${car.name} (${car.rate} DT HTVA/jour).`);
+        return `
+          <article class="car-card">
+            <div class="car-media-wrap">
+              ${renderVehicleMedia(car.name, car.name, "car-media")}
+              <span class="car-cat-badge">${esc(car.badge)}</span>
+              <span class="car-status-float ${car.isAvail ? "ok" : "no"}">${esc(
+                car.isAvail ? tr("avTag") : tr("naTag")
+              )}</span>
+            </div>
+            <div class="car-body">
+              <div class="car-title-row">
+                <h3>${esc(car.name)}</h3>
+                <p class="car-specs-line">${esc(car.desc)}</p>
+              </div>
+              <div class="car-price-row">
+                <span class="tn-plate"><b>${esc(car.rate)}</b><i>تونس</i><em>HTVA</em></span>
+                <span class="car-per-day">${esc(tr("day"))}</span>
+              </div>
+              <div class="car-actions-row">
+                <button
+                  class="btn btn-dark"
+                  type="button"
+                  data-quick-car="${esc(car.name)}"
+                  data-quick-price="${esc(car.rate)}"
+                >${esc(car.isAvail ? tr("reserveBtn") : tr("waitBtn"))}</button>
+                <a
+                  class="btn btn-wa"
+                  href="https://wa.me/${waDigits}?text=${waText}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >WhatsApp</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      $("vipFleet").innerHTML = VIP_CATALOG.map(([vipName, rate, descArr]) => {
+        const descText = descArr[idx] || descArr[0];
+        const mediaHtml = renderVehicleMedia(vipName, vipName, "car-media");
+
+        return `
+          <article class="vip-tile">
+            <div class="car-media-wrap">
+              ${mediaHtml}
+              <span class="car-cat-badge">VIP · 126 DT</span>
+            </div>
+            <div class="vip-tile-body">
+              <strong>${esc(vipName)}</strong>
+              <small>${esc(descText)}</small>
+              <span class="vip-rate-tag">${esc(rate)} TND ${esc(tr("day"))}</span>
+              <button
+                class="btn btn-gold"
+                type="button"
+                data-quick-car="${esc(vipName)}"
+                data-quick-price="${esc(rate)}"
+              >${esc(tr("reserveBtn"))}</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      populateLocationSelects();
+
+      document.querySelectorAll("[data-quick-car]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openQuickModal(btn.dataset.quickCar, Number(btn.dataset.quickPrice) || 0);
+        });
       });
     }
 
-    function bdHtml(q) {
-      const r = (a, b) => `<div><span>${esc(a)}</span><span>${esc(b)}</span></div>`;
-      return `<div class="bd">${r(tr("tHt"), money(q.ht))}${r(tr("tTva").replace("{v}", S.vat), money(q.tva))}${r(tr("tLev").replace("{d}", q.d).replace("{l}", S.levy), money(q.lev))}${r(tr("tSt"), money(q.stamp))}${Math.abs(q.rd) > 0.0005 ? r(tr("tRd"), (q.rd > 0 ? "+" : "") + (Math.round(q.rd * 1000) / 1000) + (cur === "EUR" ? "" : " DT")) : ""}${r(tr("tTot"), money(q.tot))}</div>${cur === "EUR" ? `<p class="hint">${esc(tr("eurN"))}</p>` : ""}`;
-    }
+    function updateQuickQuote() {
+      const sVal = $("reqStart").value;
+      const eVal = $("reqEnd").value;
+      const box = $("reqQuoteBox");
+      const d = sVal && eVal ? diffDays(sVal, eVal) : 0;
 
-    function openFiche(k) {
-      const c = CARS[k];
-      st.car = c;
-      $("fN").textContent = c.name;
-      $("fImg").src = imgOf(c);
-      $("fImg").alt = c.name;
-      const s = c.specs, keys = Object.keys(SPEC_L).filter((x) => s[x] !== undefined && s[x] !== "" && s[x] !== null);
-      $("fSpecs").innerHTML = keys.length
-        ? keys.map((x) => `<div><b>${esc(SPEC_L[x][L()])}</b>${esc(typeof s[x] === "boolean" ? (s[x] ? "✓" : "–") : s[x])}</div>`).join("")
-        : `<p class="hint" style="grid-column:1/-1">${esc(Array.isArray(c.descArr) ? (c.descArr[L()] || c.descArr[0]) : tr("noSpec"))}</p>`;
-      const d = st.s && st.e ? diff(st.s, st.e) : 0;
-      $("fBd").innerHTML = d >= S.min
-        ? bdHtml(quote(c.price, d))
-        : `<div class="bd"><div><span>${esc(tr("fromL"))}</span><span>${esc(money(c.price, false))} ${esc(tr("perDay"))}</span></div></div>`;
-      $("fBook").onclick = () => { close(); openBook(k); };
-      $("fWa").href = `https://wa.me/${S.wa}?text=` + encodeURIComponent(`Bonjour Amine Rent A Car, je souhaite réserver : ${c.name} (${c.price} DT HTVA/jour).`);
-      $("mFiche").classList.add("open");
-    }
-
-    function bookQuote() {
-      const s = $("rS").value, e = $("rE").value, d = s && e ? diff(s, e) : 0;
-      $("rBd").innerHTML = d >= S.min && st.car ? bdHtml(quote(st.car.price, d)) : "";
-    }
-
-    function openBook(k) {
-      const c = CARS[k];
-      st.car = c;
-      $("bCar").textContent = c.name;
-      const t = today();
-      const s = st.s && st.s >= t ? st.s : t;
-      const e = st.e && diff(s, st.e) >= S.min ? st.e : addD(s, S.min);
-      $("rS").min = t;
-      $("rS").value = s;
-      $("rE").min = addD(s, S.min);
-      $("rE").value = e;
-      $("rLoc").value = $("pickLoc").value || LOCS[0][0];
-      ["nErr", "pErr", "dErr"].forEach((i) => $(i).style.display = "none");
-      $("rForm").hidden = false;
-      $("rOk").hidden = true;
-      $("mBook").classList.add("open");
-      bookQuote();
-      setTimeout(() => $("rName").focus(), 60);
-    }
-
-    function close() {
-      document.querySelectorAll(".modal.open").forEach((m) => m.classList.remove("open"));
-    }
-
-    /* Assistant IA */
-    function handleIaQuestion(qText) {
-      const clean = String(qText || "").trim();
-      if (!clean) return;
-      $("iaMessages").innerHTML += `<div class="ia-msg user">${esc(clean)}</div>`;
-      const low = clean.toLowerCase();
-
-      let reply = lang === "ar"
-        ? "الأسوام تبدأ من 76 د.ت HTVA لليوم (أدنى مدة 3 أيام والضمان 1000 د.ت). واتساب: +216 21 289 073."
-        : "Les tarifs démarrent à 76 DT HTVA/jour (min. 3 jours, caution 1000 DT). WhatsApp : +216 21 289 073.";
-
-      if (low.includes("gps") || low.includes("suivi") || low.includes("حساب")) {
-        reply = lang === "ar"
-          ? "متابعة الـ GPS متوفرة في فضاء حسابك طوال مدة الكراء."
-          : "Le suivi GPS est accessible dans votre compte pendant toute la location.";
-      } else if (low.includes("caution") || low.includes("durée") || low.includes("ضمان") || low.includes("مدة")) {
-        reply = lang === "ar"
-          ? "الضمان 1000 د.ت وأدنى مدة للكراء 3 أيام. للتونسي: رخصة > سنتين وعمر > 23 سنة."
-          : "Caution de 1000 DT et durée minimale de 3 jours. Tunisiens : permis > 2 ans et âge > 23 ans.";
-      } else if (low.includes("pai") || low.includes("خلاص") || low.includes("ria") || low.includes("d17")) {
-        reply = lang === "ar"
-          ? "نقبل التحويلات البنكية (STB, UIB, ATB, BTL, BIAT)، D17، Flouci، Mandat Poste، Ria، Western Union، MoneyGram وWafacash."
-          : "Règlement par virement (STB, UIB, ATB, BTL, BIAT), D17, Flouci, Mandat Poste, Ria, Western Union, MoneyGram et Wafacash.";
+      if (d < minRentalDays()) {
+        box.hidden = true;
+        return;
       }
-      $("iaMessages").innerHTML += `<div class="ia-msg bot">${esc(reply)}</div>`;
-      $("iaMessages").scrollTop = $("iaMessages").scrollHeight;
+
+      box.hidden = false;
+      if (state.modalPrice > 0) {
+        box.textContent = tr("estBox")
+          .replace("{d}", d)
+          .replace("{p}", state.modalPrice)
+          .replace("{tot}", d * state.modalPrice);
+      } else {
+        box.textContent = tr("rq");
+      }
     }
 
-    function applyLang() {
+    function openQuickModal(carTitle, dailyRate, presetStart = "", presetEnd = "") {
+      state.modalCar = carTitle;
+      state.modalPrice = dailyRate;
+      $("reqCarName").textContent = carTitle;
+
+      const todayStr = todayIso();
+      const startVal = presetStart && presetStart >= todayStr ? presetStart : todayStr;
+      const endMinForStart = addDaysIso(startVal, minRentalDays());
+      const endVal = presetEnd && diffDays(startVal, presetEnd) >= minRentalDays() ? presetEnd : endMinForStart;
+
+      $("reqStart").min = todayStr;
+      $("reqStart").value = startVal;
+      $("reqEnd").min = endMinForStart;
+      $("reqEnd").value = endVal;
+
+      $("nameErr").style.display = "none";
+      $("phoneErr").style.display = "none";
+      $("dateErr").style.display = "none";
+      $("reqForm").hidden = false;
+      $("reqSuccessBox").hidden = true;
+
+      $("reqModal").classList.add("is-open");
+      updateQuickQuote();
+      setTimeout(() => $("reqName").focus(), 60);
+    }
+
+    function closeQuickModal() {
+      $("reqModal").classList.remove("is-open");
+    }
+
+    const SERIE_CACHE_KEY = "amine_tn_serie_cache_v6";
+    function estimateTnSerie(dateObj = new Date()) {
+      const refDate = new Date("2025-11-01T00:00:00Z");
+      const months = (dateObj.getTime() - refDate.getTime()) / (1000 * 60 * 60 * 24 * 30.4375);
+      return Math.max(1, Math.round(248 + months * 1.15));
+    }
+
+    let serieState = {
+      serie: estimateTnSerie(),
+      source: "auto",
+      updatedAt: new Date().toISOString()
+    };
+
+    try {
+      const cached = JSON.parse(localStorage.getItem(SERIE_CACHE_KEY) || "null");
+      if (cached && cached.serie) serieState = cached;
+    } catch (e) {}
+
+    function renderTnSerie() {
+      if ($("matNum")) $("matNum").textContent = String(serieState.serie);
+      if ($("matZone")) $("matZone").textContent = lang === "ar" ? "تونس" : "TUNIS";
+      if ($("matMeterFill")) {
+        const pct = Math.min(96, Math.max(24, ((serieState.serie % 100) / 100) * 100 || 72));
+        $("matMeterFill").style.width = `${pct}%`;
+      }
+      const dt = new Date(serieState.updatedAt);
+      const dateTxt = isNaN(dt.getTime()) ? "" : dt.toLocaleDateString(LOCALES[lang]);
+      if ($("matMeta")) $("matMeta").textContent = `${serieState.source} · ${dateTxt}`;
+    }
+
+    function syncTnSerie() {
+      const d = new Date();
+      serieState = {
+        serie: estimateTnSerie(d),
+        source: "live sync",
+        updatedAt: d.toISOString()
+      };
+      try { localStorage.setItem(SERIE_CACHE_KEY, JSON.stringify(serieState)); } catch (e) {}
+      renderTnSerie();
+    }
+
+    const startEpoch = new Date("2026-01-01T00:00:00Z").getTime();
+    const prodRates = {
+      global: { base: 68420000, perSec: 2.45 },
+      toyota: { base: 10450000, perSec: 0.33 },
+      vw: { base: 5120000, perSec: 0.17 },
+      hyundai: { base: 7280000, perSec: 0.23 }
+    };
+
+    function tickGlobalProduction() {
+      const elapsedSec = Math.max(0, (Date.now() - startEpoch) / 1000);
+      const fmtInt = (n) => Math.floor(n).toLocaleString("en-US");
+      if ($("liveGlobalCars")) $("liveGlobalCars").textContent = fmtInt(prodRates.global.base + elapsedSec * prodRates.global.perSec);
+      if ($("liveToyota")) $("liveToyota").textContent = fmtInt(prodRates.toyota.base + elapsedSec * prodRates.toyota.perSec);
+      if ($("liveVw")) $("liveVw").textContent = fmtInt(prodRates.vw.base + elapsedSec * prodRates.vw.perSec);
+      if ($("liveHyundai")) $("liveHyundai").textContent = fmtInt(prodRates.hyundai.base + elapsedSec * prodRates.hyundai.perSec);
+    }
+
+    setInterval(tickGlobalProduction, 1000);
+
+    let iaInitialized = false;
+
+    function addIaMessage(text, sender = "bot") {
+      const box = $("iaMessages");
+      if (!box) return;
+      const div = document.createElement("div");
+      div.className = `ia-msg ${sender}`;
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function answerIaQuery(rawText) {
+      const q = (rawText || "").toLowerCase();
+      if (q.includes("gps") || q.includes("متابع") || q.includes("حساب") || q.includes("compte") || q.includes("suivi")) {
+        return lang === "ar"
+          ? "GPS ومتابعة في حسابك طوال مدة الكراء."
+          : "GPS inclus et suivi dans votre compte pendant toute la location.";
+      }
+      if (q.includes("caution") || q.includes("ضمان") || q.includes("3") || q.includes("jour") || q.includes("أيام") || q.includes("permis") || q.includes("رخصة")) {
+        return lang === "ar"
+          ? "أدنى مدة 3 أيام والضمان 1000 د.ت. للتونسي: رخصة > سنتين وعمر > 23 سنة؛ لغير التونسي: ≥ 18 سنة."
+          : "Min. 3 jours et caution 1000 DT. Tunisiens : permis > 2 ans et âge > 23 ans ; non-Tunisiens : ≥ 18 ans.";
+      }
+      if (q.includes("pai") || q.includes("خلاص") || q.includes("d17") || q.includes("flouci") || q.includes("ria") || q.includes("stb") || q.includes("biat")) {
+        return lang === "ar"
+          ? "المتابعة والخلاص يتمّان عبر فضاء حسابك والقنوات المؤكّدة من طرف الوكالة."
+          : "Le suivi et le règlement s'effectuent via votre espace compte et les canaux confirmés par l'agence.";
+      }
+      return lang === "ar"
+        ? "الأسعار تبدأ من 76 د.ت/اليوم HTVA (أدنى مدة 3 أيام، الضمان 1000 د.ت). الهاتف: +216 21 289 073."
+        : "Tarifs dès 76 TND/jour HTVA (min. 3 jours, caution 1000 DT). Tél : +216 21 289 073.";
+    }
+
+    function renderIaUI() {
+      if ($("iaInput")) $("iaInput").placeholder = tr("iaPlaceholder");
+      if ($("iaChip1")) $("iaChip1").textContent = tr("iaChip1");
+      if ($("iaChip2")) $("iaChip2").textContent = tr("iaChip2");
+      if ($("iaChip3")) $("iaChip3").textContent = tr("iaChip3");
+
+      const chips = $("iaChips");
+      if (chips && !chips.dataset.bound) {
+        chips.dataset.bound = "1";
+        chips.innerHTML = `
+          <button type="button" class="ia-chip" id="iaChip1"></button>
+          <button type="button" class="ia-chip" id="iaChip2"></button>
+          <button type="button" class="ia-chip" id="iaChip3"></button>
+        `;
+        renderIaUI();
+        $("iaChip1").addEventListener("click", () => {
+          const txt = tr("iaChip1");
+          addIaMessage(txt, "user");
+          addIaMessage(answerIaQuery(txt), "bot");
+        });
+        $("iaChip2").addEventListener("click", () => {
+          const txt = tr("iaChip2");
+          addIaMessage(txt, "user");
+          addIaMessage(answerIaQuery(txt), "bot");
+        });
+        $("iaChip3").addEventListener("click", () => {
+          const txt = tr("iaChip3");
+          addIaMessage(txt, "user");
+          addIaMessage(answerIaQuery(txt), "bot");
+        });
+      }
+
+      if (!iaInitialized && $("iaMessages")) {
+        iaInitialized = true;
+        addIaMessage(tr("iaGreeting"), "bot");
+      }
+    }
+
+    function applyLanguage() {
       document.documentElement.lang = lang;
       document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
       $("langSel").value = lang;
-      document.querySelectorAll("[data-i]").forEach((e) => e.textContent = tr(e.dataset.i));
-      document.querySelectorAll("[data-loc]").forEach((e) => e.textContent = LOCS[e.dataset.loc][L()] || LOCS[e.dataset.loc][2]);
-      document.querySelectorAll("#curs button").forEach((b) => b.classList.toggle("on", b.dataset.c === cur));
-      $("dErr").textContent = tr("dErr").replace("{n}", S.min);
 
-      $("iaInput").placeholder = tr("iaPlaceholder");
-      $("iaChips").innerHTML = [tr("iaChip1"), tr("iaChip2"), tr("iaChip3")]
-        .map((c) => `<button type="button" class="ia-chip" data-chip="${esc(c)}">${esc(c)}</button>`).join("");
-      $("iaChips").querySelectorAll("[data-chip]").forEach((b) => { b.onclick = () => handleIaQuestion(b.dataset.chip); });
-      if (!$("iaMessages").childElementCount) {
-        $("iaMessages").innerHTML = `<div class="ia-msg bot">${esc(tr("iaGreeting"))}</div>`;
-      }
+      document.querySelectorAll("[data-i]").forEach((el) => {
+        el.textContent = tr(el.dataset.i);
+      });
 
-      fillSelects();
-      renderTabs();
+      populateLocationSelects();
+      populateModelSelect();
       renderRangeCalendar();
-      renderCars();
-      renderTick();
-      renderPay();
-      renderHero();
-      bookQuote();
+      renderFleetCatalogue();
+      updateQuickQuote();
+      renderTnSerie();
+      tickGlobalProduction();
+      renderIaUI();
+
+      if (state.resultsShown && state.range.s && state.range.e) {
+        renderSearchResults();
+      }
     }
 
-    $("langSel").onchange = () => {
+    function syncContactLinks() {
+      const phoneRaw = state.settings.company_phone || "+216 21 289 073";
+      const waDigits = (state.settings.whatsapp || WA_DEFAULT).replace(/\D/g, "");
+      const waHref = `https://wa.me/${waDigits}`;
+
+      $("heroPhone").textContent = phoneRaw;
+      $("heroPhone").href = `tel:${phoneRaw.replace(/\s+/g, "")}`;
+      $("footerPhone").textContent = phoneRaw;
+
+      ["waFloat", "heroWa", "footerWa", "dockWa"].forEach((id) => {
+        if ($(id)) $(id).href = waHref;
+      });
+    }
+
+    function initMotionEffects() {
+      const bar = $("scrollBar");
+      const updateProgress = () => {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)) : 0;
+        if (bar) bar.style.width = `${pct}%`;
+      };
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      updateProgress();
+
+      const revealEls = document.querySelectorAll(".reveal");
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
+      );
+      revealEls.forEach((el) => observer.observe(el));
+    }
+
+    $("tierTabs").addEventListener("click", (e) => {
+      const tab = e.target.closest("[data-tier]");
+      if (!tab) return;
+      state.activeTier = tab.dataset.tier;
+      $("tierTabs").querySelectorAll(".tier-tab").forEach((b) => {
+        b.classList.toggle("is-active", b === tab);
+      });
+      renderFleetCatalogue();
+    });
+
+    $("langSel").addEventListener("change", () => {
       lang = $("langSel").value;
       try { localStorage.setItem("lang", lang); } catch (e) {}
-      applyLang();
-    };
+      applyLanguage();
+    });
 
-    $("curs").onclick = (e) => {
-      const b = e.target.closest("[data-c]");
-      if (!b) return;
-      cur = b.dataset.c;
-      try { localStorage.setItem("cur", cur); } catch (x) {}
-      applyLang();
-    };
-
-    $("tabs").onclick = (e) => {
-      const b = e.target.closest("[data-t]");
-      if (b) { st.tier = b.dataset.t; renderTabs(); renderCars(); }
-    };
-
-    $("sortSel").onchange = () => { st.sort = $("sortSel").value; renderCars(); };
-
-    $("cars").onclick = (e) => {
-      const f = e.target.closest("[data-f]"), b = e.target.closest("[data-b]");
-      if (b) openBook(+b.dataset.b);
-      else if (f) openFiche(+f.dataset.f);
-    };
-
-    $("prevMonth").onclick = () => { if (st.monthOffset > 0) { st.monthOffset -= 1; renderRangeCalendar(); } };
-    $("nextMonth").onclick = () => { if (st.monthOffset < 5) { st.monthOffset += 1; renderRangeCalendar(); } };
-
-    document.querySelectorAll("[data-x]").forEach((b) => b.onclick = close);
-    document.querySelectorAll(".modal").forEach((m) => m.onclick = (e) => { if (e.target === m) close(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
-
-    $("sDate").min = today();
-    $("sDate").onchange = () => {
-      const s = $("sDate").value;
-      if (!s) return;
-      const m = addD(s, S.min);
-      $("eDate").min = m;
-      if (!$("eDate").value || $("eDate").value < m) $("eDate").value = m;
-      st.s = s;
-      st.e = $("eDate").value;
+    $("prevMonth").addEventListener("click", () => {
+      state.monthOffset = Math.max(0, state.monthOffset - 1);
       renderRangeCalendar();
-      renderCars();
-    };
+    });
 
-    $("eDate").onchange = () => {
-      if ($("sDate").value && $("eDate").value && diff($("sDate").value, $("eDate").value) >= S.min) {
-        st.s = $("sDate").value;
-        st.e = $("eDate").value;
-        renderRangeCalendar();
-        renderCars();
-      }
-    };
-
-    $("reserver").onsubmit = (e) => {
-      e.preventDefault();
-      const s = $("sDate").value, en = $("eDate").value;
-      $("msg").textContent = "";
-      if (!s || !en) return $("msg").textContent = tr("pick");
-      if (s < today() || diff(s, en) < S.min) return $("msg").textContent = tr("min").replace("{n}", S.min);
-      st.s = s;
-      st.e = en;
+    $("nextMonth").addEventListener("click", () => {
+      state.monthOffset = Math.min(5, state.monthOffset + 1);
       renderRangeCalendar();
-      renderCars();
-      $("flotte").scrollIntoView({ behavior: "smooth" });
-    };
+    });
 
-    $("rS").onchange = () => {
-      const m = addD($("rS").value, S.min);
-      $("rE").min = m;
-      if ($("rE").value < m) $("rE").value = m;
-      bookQuote();
-    };
-    $("rE").onchange = bookQuote;
+    $("modelFilter").addEventListener("change", () => {
+      renderRangeCalendar();
+      if (state.resultsShown && state.range.s && state.range.e) renderSearchResults();
+    });
 
-    $("rForm").onsubmit = async (e) => {
+    $("searchForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const name = $("rName").value.trim();
-      const pn = $("rPhone").value.replace(/\s+/g, "");
-      const s = $("rS").value;
-      const en = $("rE").value;
-      const loc = $("rLoc").value;
-      const ret = $("retLoc").value;
-
-      const nOk = name.length >= 2;
-      const pOk = /^(\+216)?[0-9]{8}$/.test(pn);
-      const dOk = !!(s && en) && s >= today() && diff(s, en) >= S.min;
-      $("nErr").style.display = nOk ? "none" : "block";
-      $("pErr").style.display = pOk ? "none" : "block";
-      $("dErr").style.display = dOk ? "none" : "block";
-      if (!nOk || !pOk || !dOk) return;
-
-      const c = st.car, d = diff(s, en), q = quote(c.price, d);
-      const quotePayload = {
-        vehicle_name: c.name,
-        days: d,
-        daily_htva: c.price,
-        subtotal_htva: q.ht,
-        tva: q.tva,
-        levy: q.lev,
-        stamp: q.stamp,
-        total_ttc: q.tot,
-        deposit: +(q.tot * 0.2).toFixed(3)
-      };
-
-      $("rSubmit").disabled = true;
-      let savedInAdmin = false;
-      if (sb) {
-        try {
-          if (c.id) {
-            const { error } = await sb.rpc("create_public_booking", {
-              p_name: name,
-              p_phone: pn,
-              p_vehicle_id: c.id,
-              p_pickup_text: `${loc} -> ${ret}`,
-              p_start_at: new Date(s + "T10:00:00+01:00").toISOString(),
-              p_end_at: new Date(en + "T10:00:00+01:00").toISOString(),
-              p_quote: quotePayload
-            });
-            if (!error) savedInAdmin = true;
-          }
-          if (!savedInAdmin) {
-            const { data, error } = await sb.rpc("create_guest_booking", {
-              p_guest_name: name,
-              p_guest_phone: pn,
-              p_vehicle_name: c.name,
-              p_pickup_text: `${loc} -> ${ret}`,
-              p_start_at: new Date(s + "T10:00:00+01:00").toISOString(),
-              p_end_at: new Date(en + "T10:00:00+01:00").toISOString(),
-              p_quote: quotePayload
-            });
-            if (!error && data && data.ok) savedInAdmin = true;
-          }
-        } catch (x) {}
+      setSearchMessage("");
+      if (!state.range.s || !state.range.e) return setSearchMessage(tr("pick"));
+      if (diffDays(state.range.s, state.range.e) < minRentalDays()) {
+        return setSearchMessage(tr("min").replace("{n}", minRentalDays()));
       }
-      $("rSubmit").disabled = false;
+      renderSearchResults();
+    });
 
-      const txt = [
-        `Bonjour, demande de réservation - AMINE RENT A CAR`,
-        `Véhicule : ${c.name}`,
-        `Nom : ${name}`,
-        `Tél : ${pn}`,
-        `Du : ${s} Au : ${en} (${d} jours)`,
-        `Prise en charge : ${loc}`,
-        `Retour : ${ret}`,
-        `Total TTC estimé : ${q.tot} DT (≈ ${Math.round(q.tot / S.eur)} €)`
-      ].join("\n");
+    $("refreshSerieBtn").addEventListener("click", syncTnSerie);
 
-      $("okDesc").textContent = savedInAdmin ? tr("okP") : tr("okFb");
-      $("rWa").href = `https://wa.me/${S.wa}?text=` + encodeURIComponent(txt);
-      $("rForm").hidden = true;
-      $("rOk").hidden = false;
-    };
+    $("iaToggle").addEventListener("click", () => {
+      const open = $("iaDrawer").hidden;
+      $("iaDrawer").hidden = !open;
+      $("iaToggle").setAttribute("aria-expanded", String(open));
+      if (open) setTimeout(() => $("iaInput").focus(), 40);
+    });
 
-    $("iaToggle").onclick = () => {
-      const h = $("iaDrawer").hidden;
-      $("iaDrawer").hidden = !h;
-      $("iaToggle").setAttribute("aria-expanded", String(h));
-      if (h) $("iaInput").focus();
-    };
-    $("iaClose").onclick = () => { $("iaDrawer").hidden = true; $("iaToggle").setAttribute("aria-expanded", "false"); };
-    $("iaForm").onsubmit = (e) => { e.preventDefault(); handleIaQuestion($("iaInput").value); $("iaInput").value = ""; };
+    $("iaClose").addEventListener("click", () => {
+      $("iaDrawer").hidden = true;
+      $("iaToggle").setAttribute("aria-expanded", "false");
+    });
 
-    window.addEventListener("scroll", () => {
-      const h = document.documentElement.scrollHeight - window.innerHeight;
-      $("scrollBar").style.width = h > 0 ? `${Math.min(100, (window.scrollY / h) * 100)}%` : "0%";
-    }, { passive: true });
+    $("iaForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = $("iaInput").value.trim();
+      if (!val) return;
+      addIaMessage(val, "user");
+      addIaMessage(answerIaQuery(val), "bot");
+      $("iaInput").value = "";
+    });
 
-    (async () => {
-      await loadRemote();
-      applyLang();
-    })();
+    $("reqClose").addEventListener("click", closeQuickModal);
+    $("doneCloseBtn").addEventListener("click", closeQuickModal);
+    $("reqModal").addEventListener("click", (e) => {
+      if (e.target === $("reqModal")) closeQuickModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeQuickModal();
+        $("iaDrawer").hidden = true;
+        $("iaToggle").setAttribute("aria-expanded", "false");
+      }
+    });
+
+    $("reqStart").addEventListener("change", () => {
+      if (!$("reqStart").value) return;
+      const isoMin = addDaysIso($("reqStart").value, minRentalDays());
+      $("reqEnd").min = isoMin;
+      if ($("reqEnd").value < isoMin) $("reqEnd").value = isoMin;
+      updateQuickQuote();
+    });
+
+    $("reqEnd").addEventListener("change", updateQuickQuote);
+
+    $("reqForm").addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      const fullName = $("reqName").value.trim();
+      const phoneVal = $("reqPhone").value.replace(/\s+/g, "");
+      const startVal = $("reqStart").value;
+      const endVal = $("reqEnd").value;
+      const locVal = $("reqLoc").value;
+
+      const nameOk = fullName.length >= 2;
+      const phoneOk = /^(\+216)?[2459][0-9]{7}$/.test(phoneVal);
+      const datesOk =
+        Boolean(startVal && endVal) &&
+        startVal >= todayIso() &&
+        diffDays(startVal, endVal) >= minRentalDays();
+
+      $("nameErr").style.display = nameOk ? "none" : "block";
+      $("phoneErr").style.display = phoneOk ? "none" : "block";
+      $("dateErr").style.display = datesOk ? "none" : "block";
+
+      if (!nameOk || !phoneOk || !datesOk) {
+        if (!nameOk) $("reqName").focus();
+        else if (!phoneOk) $("reqPhone").focus();
+        return;
+      }
+
+      const waDigits = (state.settings.whatsapp || WA_DEFAULT).replace(/\D/g, "");
+      const daysCount = diffDays(startVal, endVal);
+      const summaryText =
+        `Bonjour, demande de réservation - AMINE RENT A CAR\n` +
+        `Véhicule : ${state.modalCar}\n` +
+        `Nom : ${fullName}\n` +
+        `Tél : ${phoneVal}\n` +
+        `Du : ${startVal} Au : ${endVal} (${daysCount} ${tr("days")})\n` +
+        `Prise en charge : ${locVal}`;
+
+      $("waActionLink").href = `https://wa.me/${waDigits}?text=${encodeURIComponent(summaryText)}`;
+      $("payActionLink").href = "compte.html";
+
+      $("reqForm").hidden = true;
+      $("reqSuccessBox").hidden = false;
+    });
+
+    syncContactLinks();
+    applyLanguage();
+    initMotionEffects();
+    syncTnSerie();
   </script>
 </body>
 </html>
