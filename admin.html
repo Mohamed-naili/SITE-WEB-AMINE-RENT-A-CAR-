@@ -3,194 +3,658 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Admin & Staff | Amine Rent A Car</title>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Administration | Amine Rent A Car</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
 <style>
-:root{--ink:#0b0f14;--red:#d3202a;--amb:#ffc629;--bg:#f1f4f8;--ln:#e2e8f0;--mu:#64748b;--ok:#12814a}
-*{box-sizing:border-box;margin:0;padding:0}body{font:14.5px/1.5 Archivo,Cairo,sans-serif;color:var(--ink);background:var(--bg)}
-[hidden]{display:none!important}button,input,select{font:inherit}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;padding:9px 14px;font-weight:800;font-size:13px;cursor:pointer;color:#fff;background:var(--ink)}
-.b-red{background:var(--red)}.b-ok{background:var(--ok)}.b-ln{background:#fff;color:var(--ink);border:1.5px solid var(--ln)}.b-sm{padding:6px 10px;font-size:12px}
-.login-shell{min-height:100vh;display:grid;place-items:center;background:var(--ink);padding:16px}
-.login-box{width:100%;max-width:400px;background:#fff;border-radius:18px;padding:26px}
-.fl{margin-bottom:12px}.fl label{display:block;font-size:12px;font-weight:800;color:var(--mu);margin-bottom:4px}.fl input,.fl select{width:100%;padding:10px;border:1.5px solid var(--ln);border-radius:10px}
-.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
-.side{background:var(--ink);color:#fff;padding:16px 12px;display:flex;flex-direction:column;gap:6px}
-.nav-btn{width:100%;text-align:start;background:none;border:0;color:#cbd5e1;padding:10px 12px;border-radius:10px;font-weight:700;cursor:pointer}.nav-btn.on{background:var(--red);color:#fff}
-.main{padding:20px 24px 60px}.card{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:18px;margin-bottom:16px}
-table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{padding:9px;text-align:start;border-bottom:1px solid var(--ln)}th{background:#f8fafc;color:var(--mu)}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-.toast{position:fixed;bottom:16px;inset-inline-end:16px;background:var(--ink);color:#fff;padding:11px 16px;border-radius:10px;font-weight:800;z-index:99}
-@media(max-width:900px){.app{grid-template-columns:1fr}.g2,.g3{grid-template-columns:1fr}}
+:root{
+  --ink:#0b0f14;--red:#d3202a;--red-d:#a6161e;--amb:#ffc629;
+  --cl:#f4f5f7;--ln:#e2e6ec;--mu:#5c6675;--ok:#12814a;--warn:#b45309;--r:16px
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.55 "Archivo","Cairo",system-ui,sans-serif;color:var(--ink);background:var(--cl);overflow-x:clip}
+[dir="rtl"] body,[dir="rtl"] button,[dir="rtl"] input,[dir="rtl"] select,[dir="rtl"] textarea{font-family:"Cairo","Archivo",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit}[hidden]{display:none!important}
+.wrap{max-width:1280px;margin:0 auto;padding:18px}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:900}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:11px;padding:10px 15px;font-weight:800;font-size:13.5px;cursor:pointer;color:#fff;background:var(--ink);white-space:nowrap}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.b-red{background:var(--red)}.b-red:hover:not(:disabled){background:var(--red-d)}
+.b-ok{background:var(--ok)}.b-ln{background:#fff;color:var(--ink);border:1.5px solid var(--ln)}
+.b-sm{padding:6px 11px;font-size:12px;border-radius:9px}
+
+.top-hd{background:var(--ink);color:#fff;position:sticky;top:0;z-index:50;border-bottom:3px solid var(--red)}
+.top-in{max-width:1280px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px}
+.logo{width:34px;height:34px;border-radius:9px;background:var(--red);display:grid;place-items:center}
+.top-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top-r select{background:rgba(255,255,255,.08);color:#fff;border:1px solid #394352;border-radius:8px;padding:6px 9px;font-weight:700}
+.top-r option{color:#0b0f14}
+
+.gate{min-height:76vh;display:grid;place-items:center;padding:24px}
+.gate-card{width:100%;max-width:430px;background:#fff;border:1px solid var(--ln);border-radius:20px;padding:26px}
+.fl{margin-bottom:12px}.fl label{display:block;font-size:12px;font-weight:800;color:var(--mu);margin-bottom:5px}
+.fl input,.fl select,.fl textarea{width:100%;padding:10px 12px;border:1.5px solid var(--ln);border-radius:10px;background:#fff;color:var(--ink);font-size:14px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.f3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+
+.alert{padding:11px 14px;border-radius:11px;font-weight:800;font-size:13px;margin-bottom:12px;white-space:pre-line}
+.alert-err{background:#fef2f2;color:var(--red-d);border:1px solid #fecaca}
+.alert-ok{background:#f0fdf4;color:var(--ok);border:1px solid #bbf7d0}
+.alert-warn{background:#fffbeb;color:var(--warn);border:1px solid #fde68a}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:15px}
+.kpi span{display:block;font-size:12px;color:var(--mu);font-weight:800}.kpi b{font-size:24px;font-weight:900;margin-top:4px;display:block}
+
+.nav-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px}
+.ntab{border:1.5px solid var(--ln);background:#fff;color:var(--ink);border-radius:11px;padding:9px 15px;font-weight:800;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.ntab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+
+.card{background:#fff;border:1px solid var(--ln);border-radius:var(--r);padding:18px;margin-bottom:16px}
+.card-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--cl)}
+.card-h h2{font-size:18px}
+
+.tbl-wrap{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:10px;text-align:start;border-bottom:1px solid var(--cl);vertical-align:middle}
+th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;background:#fafbfc}
+
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;text-transform:uppercase}
+.st-pending{background:#fef3c7;color:#92400e}.st-confirmed{background:#dcfce7;color:#166534}
+.st-cancelled,.st-rejected,.st-expired{background:#fee2e2;color:#991b1b}.st-completed{background:#e0e7ff;color:#1e40af}
+.st-active,.st-available{background:#dcfce7;color:#166534}.st-maintenance{background:#fef3c7;color:#92400e}.st-inactive,.st-hidden{background:#e5e7eb;color:#374151}
+.v-thumb{width:58px;height:40px;object-fit:cover;border-radius:7px;background:var(--cl)}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.live-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--ok);background:#f0fdf4;border:1px solid #bbf7d0;padding:4px 10px;border-radius:999px}
+
+@media(max-width:920px){.kpis,.f3{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.wrap{padding:12px}.kpis,.f2,.f3{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="login-shell" id="loginShell">
-<form class="login-box" id="admLoginForm">
-<h1 style="font-size:20px;font-weight:900;margin-bottom:12px">AMINE ADMIN & STAFF</h1>
-<div id="loginErr" style="color:var(--red);font-weight:800;margin-bottom:8px" hidden></div>
-<div class="fl"><label>Téléphone ou Email</label><input id="admUser" required /></div>
-<div class="fl"><label>Mot de passe</label><input id="admPass" type="password" required /></div>
-<button class="btn b-red" style="width:100%;padding:12px" type="submit">Connexion</button>
-</form>
-</div>
 
-<div class="app" id="appShell" hidden>
-<aside class="side">
-<div style="font-weight:900;font-size:17px;padding:6px 10px 14px;border-bottom:1px solid #26303d;margin-bottom:6px">AMINE ADMIN</div>
-<button class="nav-btn on" data-t="tBk">📅 Réservations</button>
-<button class="nav-btn" data-t="tFl">🚗 Flotte & Prix</button>
-<button class="nav-btn" data-t="tCmp">💰 Compta (iPad Local)</button>
-<button class="nav-btn" data-t="tSt">⚙️ Paramètres & Paiement</button>
-<button class="nav-btn" data-t="tSf">🛡️ Staff & Permissions</button>
-<button class="nav-btn" data-t="tAu">📋 Audit Log (Neuf)</button>
-<button class="btn b-red b-sm" style="margin-top:auto" id="admOut">Déconnexion</button>
-</aside>
+<header class="top-hd">
+  <div class="top-in">
+    <div class="brand">
+      <span class="logo">
+        <svg width="18" height="18" viewBox="0 0 120 120" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round">
+          <path d="M35 38v44M60 38v44M85 38v44M35 60h50"/>
+        </svg>
+      </span>
+      <span>Amine Admin</span>
+      <span class="live-pill" id="liveBadge" hidden>● LIVE DB</span>
+    </div>
+    <div class="top-r">
+      <a class="btn b-ln b-sm" href="index.html" data-i="siteLink"></a>
+      <select id="langSel" aria-label="Language">
+        <option value="fr">FR</option>
+        <option value="ar">العربية</option>
+        <option value="en">EN</option>
+      </select>
+      <button class="btn b-red b-sm" type="button" id="btnLogout" hidden data-i="logout"></button>
+    </div>
+  </div>
+</header>
 
-<main class="main">
-<section class="card" id="tBk">
-<h2 style="margin-bottom:12px">Réservations (Supabase)</h2>
-<table><thead><tr><th>Réf</th><th>Client</th><th>Voiture</th><th>Dates</th><th>Total</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="bkBody"></tbody></table>
-</section>
-
-<section class="card" id="tFl" hidden>
-<h2 style="margin-bottom:12px">Flotte & Tarifs (Mise à jour directe sur le site)</h2>
-<form id="carForm" class="g3" style="margin-bottom:16px">
-<input type="hidden" id="cId" />
-<div class="fl"><label>Nom</label><input id="cName" required /></div>
-<div class="fl"><label>Marque</label><input id="cBrand" required /></div>
-<div class="fl"><label>Catégorie</label><select id="cCat"><option value="eco">eco</option><option value="comf">comf</option><option value="vip">vip</option></select></div>
-<div class="fl"><label>Prix TTC / jour</label><input type="number" step="0.001" id="cTtc" required /></div>
-<div class="fl"><label>Statut</label><select id="cSt"><option value="active">active</option><option value="maintenance">maintenance</option><option value="hidden">hidden</option></select></div>
-<div class="fl"><label>Image URL</label><input id="cImg" /></div>
-<div class="fl" style="grid-column:span 3"><button class="btn b-red" type="submit">Enregistrer Véhicule & Prix</button></div>
-</form>
-<table><thead><tr><th>Véhicule</th><th>Catégorie</th><th>TTC/j</th><th>HTVA/j</th><th>Statut</th><th>Action</th></tr></thead><tbody id="flBody"></tbody></table>
-</section>
-
-<section class="card" id="tCmp" hidden>
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
-<h2>Comptabilité Locale (iPad) — Solde : <span id="cmpBal">0.000 DT</span></h2>
-<div style="display:flex;gap:6px">
-<button class="btn b-ln b-sm" id="expCsv">CSV</button>
-<button class="btn b-ln b-sm" id="expJson">JSON</button>
-<button class="btn b-ln b-sm" id="resTrash">Corbeille (<span id="trCnt">0</span>)</button>
-</div>
-</div>
-<form id="cmpForm" class="g3" style="margin-bottom:12px">
-<div class="fl"><label>Type</label><select id="mType"><option value="in">Recette (+)</option><option value="out">Dépense (-)</option></select></div>
-<div class="fl"><label>Montant DT</label><input type="number" step="0.001" id="mAmt" required /></div>
-<div class="fl"><label>Libellé</label><input id="mLbl" required /></div>
-<div class="fl" style="grid-column:span 3"><button class="btn b-ok" type="submit">+ Ajouter opération</button></div>
-</form>
-<table><thead><tr><th>Date</th><th>Type</th><th>Libellé</th><th>Montant</th><th>Action</th></tr></thead><tbody id="cmpBody"></tbody></table>
-</section>
-
-<section class="card" id="tSt" hidden>
-<h2 style="margin-bottom:12px">Paramètres Site & Moyens de Paiement</h2>
-<form id="stForm" class="g3" style="margin-bottom:16px">
-<div class="fl"><label>WhatsApp</label><input id="sWa" /></div>
-<div class="fl"><label>TVA %</label><input id="sVat" /></div>
-<div class="fl"><label>Contribution / j</label><input id="sLev" /></div>
-<div class="fl"><label>Timbre fiscal</label><input id="sStp" /></div>
-<div class="fl"><label>Durée min (j)</label><input id="sMin" /></div>
-<div class="fl"><label>Hold (min)</label><input id="sHld" /></div>
-<div class="fl" style="grid-column:span 3"><button class="btn b-red" type="submit">Publier Paramètres</button></div>
-</form>
-<table><thead><tr><th>Moyen</th><th>Statut</th><th>Action</th></tr></thead><tbody id="payBody"></tbody></table>
-</section>
-
-<section class="card" id="tSf" hidden>
-<h2 style="margin-bottom:12px">Équipe & Permissions Staff</h2>
-<table><thead><tr><th>Nom</th><th>Rôle</th><th>Permissions</th></tr></thead><tbody id="sfBody"></tbody></table>
-</section>
-
-<section class="card" id="tAu" hidden>
-<h2 style="margin-bottom:12px">Journal d'Audit (Neuf)</h2>
-<table><thead><tr><th>Date</th><th>Acteur</th><th>Action</th><th>Cible</th><th>Détails</th></tr></thead><tbody id="auBody"></tbody></table>
-</section>
+<main class="gate" id="loginView">
+  <div class="gate-card">
+    <h1 style="font-size:22px;margin-bottom:6px" data-i="loginTitle"></h1>
+    <p style="color:var(--mu);font-size:13px;margin-bottom:16px" data-i="loginSub"></p>
+    <div class="alert alert-err" id="loginErr" hidden></div>
+    <form id="loginForm" novalidate>
+      <div class="fl">
+        <label for="admEmail" data-i="emailLbl"></label>
+        <input id="admEmail" type="email" autocomplete="username" required />
+      </div>
+      <div class="fl">
+        <label for="admPass" data-i="passLbl"></label>
+        <input id="admPass" type="password" autocomplete="current-password" required />
+      </div>
+      <button class="btn b-red" style="width:100%" type="submit" id="btnLogin" data-i="loginBtn"></button>
+    </form>
+  </div>
 </main>
-</div>
-<div class="toast" id="toast" hidden></div>
+
+<main class="wrap" id="adminView" hidden>
+  <div class="alert alert-warn" id="diagBox" hidden></div>
+
+  <div class="kpis">
+    <div class="kpi"><span data-i="kpiBookings"></span><b id="kBks">0</b></div>
+    <div class="kpi"><span data-i="kpiPending"></span><b id="kPend">0</b></div>
+    <div class="kpi"><span data-i="kpiVehicles"></span><b id="kCars">0</b></div>
+    <div class="kpi"><span data-i="kpiRevenue"></span><b id="kRev">0 DT</b></div>
+  </div>
+
+  <div class="nav-tabs" role="tablist">
+    <button type="button" class="ntab on" data-tab="bookings" data-i="tabBookings"></button>
+    <button type="button" class="ntab" data-tab="fleet" data-i="tabFleet"></button>
+    <button type="button" class="ntab" data-tab="settings" data-i="tabSettings"></button>
+  </div>
+
+  <div id="globalNotice" hidden></div>
+
+  <!-- BOOKINGS -->
+  <section class="card" id="sec-bookings">
+    <div class="card-h">
+      <h2 data-i="tabBookings"></h2>
+      <div class="acts">
+        <select id="filterStatus" style="padding:7px 10px;border:1.5px solid var(--ln);border-radius:9px;font-weight:700">
+          <option value="all" data-i="allStatuses"></option>
+          <option value="pending">pending</option>
+          <option value="confirmed">confirmed</option>
+          <option value="completed">completed</option>
+          <option value="cancelled">cancelled</option>
+        </select>
+        <button class="btn b-ln b-sm" type="button" id="btnReloadBks" data-i="refresh"></button>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-i="thRef"></th>
+            <th data-i="thClient"></th>
+            <th data-i="thCar"></th>
+            <th data-i="thDates"></th>
+            <th data-i="thLoc"></th>
+            <th data-i="thTotal"></th>
+            <th data-i="thStatus"></th>
+            <th data-i="thActions"></th>
+          </tr>
+        </thead>
+        <tbody id="bksBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FLEET -->
+  <section class="card" id="sec-fleet" hidden>
+    <div class="card-h">
+      <h2 id="vFormTitle" data-i="addVehicle"></h2>
+      <button class="btn b-ln b-sm" type="button" id="btnResetVForm" data-i="newVehicleBtn"></button>
+    </div>
+
+    <form id="vForm" novalidate>
+      <input type="hidden" id="vId" />
+      <div class="f3">
+        <div class="fl"><label for="vName" data-i="lblName"></label><input id="vName" required placeholder="Dacia Logan" /></div>
+        <div class="fl"><label for="vBrand" data-i="lblBrand"></label><input id="vBrand" required placeholder="Dacia" /></div>
+        <div class="fl">
+          <label for="vCat" data-i="lblCat"></label>
+          <select id="vCat">
+            <option value="eco">eco</option>
+            <option value="comf">comf</option>
+            <option value="vip">vip</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="f3">
+        <div class="fl"><label for="vTtc" data-i="lblTtc"></label><input id="vTtc" type="number" step="0.001" min="1" required placeholder="92" /></div>
+        <div class="fl">
+          <label for="vStatus" data-i="lblStatus"></label>
+          <select id="vStatus">
+            <option value="active">active</option>
+            <option value="maintenance">maintenance</option>
+          </select>
+        </div>
+        <div class="fl"><label for="vSort" data-i="lblSort"></label><input id="vSort" type="number" value="10" /></div>
+      </div>
+
+      <div class="fl"><label for="vImg" data-i="lblImg"></label><input id="vImg" placeholder="https://..." /></div>
+      <div class="fl"><label for="vGallery" data-i="lblGallery"></label><textarea id="vGallery" rows="2" placeholder="https://.../img1.jpg, https://.../img2.jpg"></textarea></div>
+
+      <button class="btn b-red" type="submit" id="btnSaveV" data-i="saveVehicle"></button>
+    </form>
+
+    <hr style="border:0;border-top:1px solid var(--cl);margin:18px 0" />
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-i="thPhoto"></th>
+            <th data-i="thCar"></th>
+            <th data-i="thCat"></th>
+            <th data-i="thTtc"></th>
+            <th data-i="thStatus"></th>
+            <th data-i="thActions"></th>
+          </tr>
+        </thead>
+        <tbody id="carsBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="card" id="sec-settings" hidden>
+    <div class="card-h"><h2 data-i="tabSettings"></h2></div>
+    <form id="setForm" novalidate>
+      <div class="f3">
+        <div class="fl"><label for="sVat">TVA (%)</label><input id="sVat" type="number" step="0.1" /></div>
+        <div class="fl"><label for="sLevy">Contribution / jour (DT)</label><input id="sLevy" type="number" step="0.01" /></div>
+        <div class="fl"><label for="sStamp">Timbre fiscal (DT)</label><input id="sStamp" type="number" step="0.01" /></div>
+      </div>
+      <div class="f3">
+        <div class="fl"><label for="sEur">Taux EUR (1 EUR = ? TND)</label><input id="sEur" type="number" step="0.01" /></div>
+        <div class="fl"><label for="sMin">Durée min (jours)</label><input id="sMin" type="number" min="1" /></div>
+        <div class="fl"><label for="sWa">WhatsApp</label><input id="sWa" placeholder="21621289073" /></div>
+      </div>
+      <button class="btn b-ok" type="submit" id="btnSaveSet" data-i="saveSettings"></button>
+    </form>
+  </section>
+</main>
 
 <script>
-const SBU="https://tadaqaqvtjcnanspcboj.supabase.co",SBK="sb_publishable_fA2Est6rYrP6Sx1xfyhdOA_IA5TQ6MO";
-const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SBU,SBK):null;
-const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const fmt3=n=>(Math.round(Number(n)*1000)/1000).toLocaleString("fr-FR",{minimumFractionDigits:3,maximumFractionDigits:3});
-function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;setTimeout(()=>t.hidden=true,2800)}
+(function () {
+  "use strict";
 
-let me=null,CARS=[];
-document.querySelectorAll(".nav-btn").forEach(b=>b.onclick=()=>{document.querySelectorAll(".nav-btn").forEach(x=>x.classList.remove("on"));b.classList.add("on");["tBk","tFl","tCmp","tSt","tSf","tAu"].forEach(id=>$(id).hidden=id!==b.dataset.t)});
+  const SBU = "https://tadaqaqvtjcnanspcboj.supabase.co";
+  const SBK = "sb_publishable_fA2Est6rYrP6Sx1xfyhdOA_IA5TQ6MO";
+  const sb = (window.supabase && typeof window.supabase.createClient === "function")
+    ? window.supabase.createClient(SBU, SBK)
+    : null;
 
-$("admLoginForm").onsubmit=async e=>{
-  e.preventDefault();$("loginErr").hidden=true;
-  let u=$("admUser").value.trim();if(/^[2459][0-9]{7}$/.test(u.replace(/\D/g,"")))u=`tn${u.replace(/\D/g,"")}@client.aminerentarcar.tn`;
-  const{data,error}=await sb.auth.signInWithPassword({email:u,password:$("admPass").value});
-  if(error){$("loginErr").textContent="Identifiants invalides";$("loginErr").hidden=false;return}
-  await checkRole(data.user);
-};
-$("admOut").onclick=async()=>{await sb.auth.signOut();location.reload()};
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
 
-async function checkRole(u){
-  const{data:p}=await sb.from("profiles").select("*").eq("id",u.id).single();
-  if(!p||!["admin","staff"].includes(p.role)||p.blocked){await sb.auth.signOut();$("loginErr").textContent="Accès refusé";$("loginErr").hidden=false;return}
-  me=p;$("loginShell").hidden=true;$("appShell").hidden=false;
-  await refreshAll();
-}
+  function safeUrl(u) {
+    const str = String(u || "").trim();
+    if (!str) return "";
+    if (/^https:\/\//i.test(str) || /^\.\//.test(str) || /^[a-zA-Z0-9_./-]+\.(png|jpe?g|webp|gif|svg)(\?.*)?$/i.test(str)) {
+      return str;
+    }
+    return "";
+  }
 
-async function refreshAll(){
-  await sb.rpc("expire_stale_holds");
-  const{data:bks}=await sb.from("bookings").select("*,vehicles(name)").order("created_at",{ascending:false});
-  $("bkBody").innerHTML=(bks||[]).map(b=>`<tr><td>#${esc(b.ref_code)}</td><td>${esc(b.guest_name)}<br><small>${esc(b.guest_phone)}</small></td><td>${esc(b.vehicles?.name||"")}</td><td>${esc(b.start_at.slice(0,10))} → ${esc(b.end_at.slice(0,10))}</td><td><strong>${esc(b.quote?.total_ttc||0)} DT</strong></td><td>${esc(b.status)}</td><td>${b.status==="pending"?`<button class="btn b-ok b-sm" onclick="setBk('${b.id}','confirmed')">Valider</button> <button class="btn b-red b-sm" onclick="setBk('${b.id}','rejected')">Refuser</button>`:""}</td></tr>`).join("");
+  const T = {
+    siteLink: ["Voir le site", "عرض الموقع", "View site"],
+    logout: ["Déconnexion", "تسجيل الخروج", "Log out"],
+    loginTitle: ["Connexion Administrateur", "دخول الإدارة", "Admin Sign In"],
+    loginSub: ["Accès réservé aux comptes administrateurs.", "مخصص لحسابات الإدارة المخوّلة.", "Authorized admin accounts only."],
+    emailLbl: ["Adresse e-mail", "البريد الإلكتروني", "Email address"],
+    passLbl: ["Mot de passe", "كلمة المرور", "Password"],
+    loginBtn: ["Se connecter", "دخول", "Sign in"],
+    notAdmin: [
+      "Compte non administrateur : vérifiez que profiles.role est bien 'admin'.",
+      "الحساب ليس مديراً: تأكد أن قيمة role في جدول profiles هي 'admin'.",
+      "Account is not admin: verify profiles.role = 'admin'."
+    ],
+    kpiBookings: ["Réservations", "الحجوزات", "Bookings"],
+    kpiPending: ["En attente", "قيد الانتظار", "Pending"],
+    kpiVehicles: ["Véhicules", "المركبات", "Vehicles"],
+    kpiRevenue: ["Revenu confirmé (TTC)", "الإيراد المؤكد (TTC)", "Confirmed revenue"],
+    tabBookings: ["Réservations", "الحجوزات", "Bookings"],
+    tabFleet: ["Flotte & Véhicules", "الأسطول والمركبات", "Fleet & Vehicles"],
+    tabSettings: ["Paramètres & Tarifs", "الإعدادات والرسوم", "Settings & Rates"],
+    allStatuses: ["Tous les statuts", "كل الحالات", "All statuses"],
+    refresh: ["Actualiser", "تحديث", "Refresh"],
+    thRef: ["Réf", "المرجع", "Ref"],
+    thClient: ["Client", "الحريف", "Client"],
+    thCar: ["Véhicule", "المركبة", "Vehicle"],
+    thDates: ["Dates", "الفترة", "Dates"],
+    thLoc: ["Lieu", "الموقع", "Location"],
+    thTotal: ["Total", "المجموع", "Total"],
+    thStatus: ["Statut", "الحالة", "Status"],
+    thActions: ["Actions", "الإجراءات", "Actions"],
+    thPhoto: ["Photo", "الصورة", "Photo"],
+    thCat: ["Catégorie", "الفئة", "Category"],
+    thTtc: ["Prix TTC/j", "السعر TTC/ي", "TTC/day"],
+    addVehicle: ["Ajouter / Modifier un véhicule", "إضافة / تعديل مركبة", "Add / Edit vehicle"],
+    newVehicleBtn: ["Nouveau véhicule", "مركبة جديدة", "New vehicle"],
+    lblName: ["Nom du véhicule", "اسم المركبة", "Vehicle name"],
+    lblBrand: ["Marque", "العلامة", "Brand"],
+    lblCat: ["Catégorie", "الفئة", "Category"],
+    lblTtc: ["Prix TTC / jour (DT)", "السعر شامل الضرائب / اليوم (د.ت)", "Daily TTC price (TND)"],
+    lblStatus: ["Statut", "الحالة", "Status"],
+    lblSort: ["Ordre d'affichage", "ترتيب العرض", "Display order"],
+    lblImg: ["Image principale (URL)", "الصورة الرئيسية (رابط)", "Main image (URL)"],
+    lblGallery: ["Images supplémentaires (virgule)", "صور إضافية (مفصولة بفاصلة)", "Extra images (comma-separated)"],
+    saveVehicle: ["Enregistrer le véhicule", "حفظ المركبة", "Save vehicle"],
+    saveSettings: ["Enregistrer les paramètres", "حفظ الإعدادات", "Save settings"],
+    savedOk: ["✓ Enregistré et synchronisé avec Supabase.", "✓ تم الحفظ والمزامنة مع قاعدة البيانات.", "✓ Saved and synced with Supabase."],
+    confirmDel: ["Supprimer ce véhicule ?", "حذف هذه المركبة؟", "Delete this vehicle?"]
+  };
 
-  const{data:cars}=await sb.from("vehicles").select("*").order("sort");
-  CARS=(cars||[]).filter(c=>!/mazda/i.test(c.name||""));
-  $("flBody").innerHTML=CARS.map(c=>`<tr><td><strong>${esc(c.name)}</strong></td><td>${esc(c.category)}</td><td><strong>${esc(c.daily_price_ttc)} DT</strong></td><td>${fmt3(c.daily_price_htva)} DT</td><td>${esc(c.status)}</td><td><button class="btn b-ln b-sm" onclick="pickCar('${c.id}')">Éditer</button></td></tr>`).join("");
+  let lang = localStorage.getItem("admin_lang") || localStorage.getItem("lang") || "fr";
+  if (!["fr", "ar", "en"].includes(lang)) lang = "fr";
+  const L = () => ["fr", "ar", "en"].indexOf(lang);
+  const tr = (k) => (T[k] || [])[L()] || k;
 
-  const{data:st}=await sb.from("settings").select("*");const sm={};(st||[]).forEach(r=>sm[r.key]=r.value);
-  $("sWa").value=sm.whatsapp||"21621289073";$("sVat").value=sm.vat_rate||"19";$("sLev").value=sm.rental_levy||"2";$("sStp").value=sm.stamp_fee||"1";$("sMin").value=sm.min_days||"3";$("sHld").value=sm.hold_minutes||"60";
+  let currentUser = null;
+  let isAdmin = false;
+  let bookingsCache = [];
+  let carsCache = [];
+  let rtChannel = null;
 
-  const{data:pm}=await sb.from("payment_methods").select("*").order("sort");
-  $("payBody").innerHTML=(pm||[]).filter(x=>!/flouci/i.test(x.name)).map(p=>`<tr><td><strong>${esc(p.name)}</strong></td><td>${p.active?"Actif":"Masqué"}</td><td><button class="btn b-ln b-sm" onclick="togPay('${p.id}',${!p.active})">Basculer</button></td></tr>`).join("");
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    $("langSel").value = lang;
+    document.querySelectorAll("[data-i]").forEach((el) => { el.textContent = tr(el.dataset.i); });
+    renderBookingsTable();
+    renderCarsTable();
+  }
 
-  const{data:profs}=await sb.from("profiles").select("*").in("role",["admin","staff"]);
-  const{data:perms}=await sb.from("staff_permissions").select("*");
-  $("sfBody").innerHTML=(profs||[]).map(u=>{
-    if(u.role==="admin")return`<tr><td>${esc(u.full_name)}</td><td>ADMIN</td><td>Complet</td></tr>`;
-    const up=(perms||[]).filter(x=>x.user_id===u.id).map(x=>x.permission);
-    return`<tr><td>${esc(u.full_name)}</td><td>STAFF</td><td><label><input type="checkbox" ${up.includes("manage_bookings")?"checked":""} onchange="setPerm('${u.id}','manage_bookings',this.checked)"> Réservations</label> <label><input type="checkbox" ${up.includes("manage_vehicles")?"checked":""} onchange="setPerm('${u.id}','manage_vehicles',this.checked)"> Prix & Flotte</label></td></tr>`;
-  }).join("");
+  function showNotice(type, text) {
+    const box = $("globalNotice");
+    if (!text) { box.hidden = true; return; }
+    box.className = "alert " + (type === "ok" ? "alert-ok" : "alert-err");
+    box.textContent = text;
+    box.hidden = false;
+  }
 
-  const{data:au}=await sb.from("audit_log").select("*").order("created_at",{ascending:false}).limit(50);
-  $("auBody").innerHTML=(au||[]).length?au.map(a=>`<tr><td>${new Date(a.created_at).toLocaleString("fr-FR")}</td><td>${esc(a.actor_name)}</td><td>${esc(a.action)}</td><td>${esc(a.entity_id)}</td><td><code>${esc(JSON.stringify(a.details))}</code></td></tr>`).join(""):`<tr><td colspan="5" style="text-align:center;color:var(--mu)">Audit log vierge (0 entrée).</td></tr>`;
-  drawCompta();
-}
+  async function verifyAdminRole(user) {
+    if (!sb || !user) return false;
+    try {
+      const { data: prof } = await sb.from("profiles").select("role").eq("id", user.id).maybeSingle();
+      if (prof && String(prof.role || "").toLowerCase() === "admin") return true;
+      if (user.app_metadata && String(user.app_metadata.role || "").toLowerCase() === "admin") return true;
+      return false;
+    } catch (_) {
+      return false;
+    }
+  }
 
-window.setBk=async(id,st)=>{const r=await sb.rpc("transition_booking",{p_booking_id:id,p_new_status:st});if(r.data?.ok){toast("✓ Mis à jour");await refreshAll()}else toast("⚠️ Refusé")};
-window.pickCar=id=>{const c=CARS.find(x=>x.id===id);if(!c)return;$("cId").value=c.id;$("cName").value=c.name;$("cBrand").value=c.brand;$("cCat").value=c.category;$("cTtc").value=c.daily_price_ttc;$("cSt").value=c.status;$("cImg").value=c.image_url||""};
-$("carForm").onsubmit=async e=>{e.preventDefault();const r=await sb.rpc("admin_update_vehicle",{p_vehicle_id:$("cId").value||null,p_name:$("cName").value,p_brand:$("cBrand").value,p_category:$("cCat").value,p_daily_price_ttc:Number($("cTtc").value),p_status:$("cSt").value,p_image_url:$("cImg").value||null});if(r.data?.ok){$("cId").value="";toast("✓ Publié sur le site");await refreshAll()}else toast("⚠️ Refusé")};
-$("stForm").onsubmit=async e=>{e.preventDefault();for(const[k,v]of[["whatsapp",$("sWa").value],["vat_rate",$("sVat").value],["rental_levy",$("sLev").value],["stamp_fee",$("sStp").value],["min_days",$("sMin").value],["hold_minutes",$("sHld").value]])await sb.from("settings").upsert({key:k,value:String(v),is_public:true});toast("✓ Paramètres enregistrés")};
-window.togPay=async(id,act)=>{await sb.from("payment_methods").update({active:act}).eq("id",id);await refreshAll()};
-window.setPerm=async(uid,perm,g)=>{if(g)await sb.from("staff_permissions").upsert({user_id:uid,permission:perm,granted_by:me.id});else await sb.from("staff_permissions").delete().eq("user_id",uid).eq("permission",perm);toast("✓ Permission mise à jour")};
+  function computeKpis() {
+    $("kBks").textContent = String(bookingsCache.length);
+    $("kPend").textContent = String(bookingsCache.filter((b) => b.status === "pending").length);
+    $("kCars").textContent = String(carsCache.length);
+    const rev = bookingsCache
+      .filter((b) => b.status === "confirmed" || b.status === "completed")
+      .reduce((sum, b) => sum + Number(b.quote?.total_ttc || 0), 0);
+    $("kRev").textContent = Math.round(rev).toLocaleString("fr-FR") + " DT";
+  }
 
-const CK="amine_cmp_local",TK="amine_cmp_trash";
-const gC=()=>JSON.parse(localStorage.getItem(CK)||"[]"),sC=a=>localStorage.setItem(CK,JSON.stringify(a));
-const gT=()=>JSON.parse(localStorage.getItem(TK)||"[]"),sT=a=>localStorage.setItem(TK,JSON.stringify(a));
-function drawCompta(){
-  const rows=gC(),tr=gT();$("trCnt").textContent=tr.length;
-  let bal=0;rows.forEach(r=>bal+=(r.type==="in"?1:-1)*Number(r.amount||0));
-  $("cmpBal").textContent=fmt3(bal)+" DT";
-  $("cmpBody").innerHTML=rows.map((r,i)=>`<tr><td>${esc(r.date)}</td><td>${r.type==="in"?"Recette":"Dépense"}</td><td>${esc(r.label)}</td><td>${fmt3(r.amount)} DT</td><td><button class="btn b-ln b-sm" onclick="delCmp(${i})">Suppr</button></td></tr>`).join("");
-}
-$("cmpForm").onsubmit=e=>{e.preventDefault();const rows=gC();rows.unshift({date:new Date().toISOString().slice(0,10),type:$("mType").value,amount:Number($("mAmt").value),label:$("mLbl").value.trim()});sC(rows);$("mAmt").value="";$("mLbl").value="";drawCompta()};
-window.delCmp=i=>{const rows=gC(),tr=gT();const[x]=rows.splice(i,1);if(x)tr.unshift(x);sC(rows);sT(tr);drawCompta()};
-$("resTrash").onclick=()=>{const tr=gT();if(!tr.length)return;const rows=gC();rows.unshift(tr.shift());sC(rows);sT(tr);drawCompta()};
-$("expCsv").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["Date,Type,Libelle,Montant\n"+gC().map(r=>`${r.date},${r.type},"${r.label}",${r.amount}`).join("\n")],{type:"text/csv"}));a.download="compta.csv";a.click()};
-$("expJson").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(gC(),null,2)],{type:"application/json"}));a.download="compta.json";a.click()};
+  async function loadBookings() {
+    if (!sb) return;
+    const { data, error } = await sb
+      .from("bookings")
+      .select("id,ref_code,guest_name,guest_phone,start_at,end_at,pickup_text,status,quote,vehicles(name)")
+      .order("created_at", { ascending: false });
+    if (error) { showNotice("err", "Bookings read error: " + error.message); return; }
+    bookingsCache = Array.isArray(data) ? data : [];
+    computeKpis();
+    renderBookingsTable();
+  }
 
-(async()=>{if(sb){const{data}=await sb.auth.getSession();if(data?.session?.user)await checkRole(data.session.user)}})();
+  function renderBookingsTable() {
+    const f = $("filterStatus").value || "all";
+    const rows = bookingsCache.filter((b) => f === "all" || b.status === f);
+    if (!rows.length) {
+      $("bksBody").innerHTML = `<tr><td colspan="8" style="color:var(--mu);text-align:center;padding:18px">—</td></tr>`;
+      return;
+    }
+    $("bksBody").innerHTML = rows.map((b) => {
+      const tot = b.quote?.total_ttc != null ? Number(b.quote.total_ttc).toLocaleString("fr-FR") + " DT" : "—";
+      const d1 = String(b.start_at || "").slice(0, 10);
+      const d2 = String(b.end_at || "").slice(0, 10);
+      return `<tr>
+        <td><strong>#${esc(b.ref_code || "")}</strong></td>
+        <td><div>${esc(b.guest_name || "")}</div><small style="color:var(--mu)" dir="ltr">${esc(b.guest_phone || "")}</small></td>
+        <td>${esc(b.vehicles?.name || "")}</td>
+        <td dir="ltr">${esc(d1)} → ${esc(d2)}</td>
+        <td>${esc(b.pickup_text || "")}</td>
+        <td><strong>${esc(tot)}</strong></td>
+        <td><span class="badge st-${esc(b.status || "pending")}">${esc(b.status || "pending")}</span></td>
+        <td>
+          <div class="acts">
+            <button type="button" class="btn b-ok b-sm" data-bk-act="confirmed" data-id="${esc(b.id)}">Confirm</button>
+            <button type="button" class="btn b-red b-sm" data-bk-act="cancelled" data-id="${esc(b.id)}">Cancel</button>
+            <button type="button" class="btn b-ln b-sm" data-bk-act="completed" data-id="${esc(b.id)}">Done</button>
+          </div>
+        </td>
+      </tr>`;
+    }).join("");
+  }
+
+  async function setBookingStatus(id, status) {
+    if (!sb || !id) return;
+    showNotice("", "");
+    const { data, error } = await sb
+      .from("bookings")
+      .update({ status })
+      .eq("id", id)
+      .select("id")
+      .maybeSingle();
+    if (error) { showNotice("err", "Booking update error: " + error.message); return; }
+    if (!data) { showNotice("err", "0 rows updated on bookings (check admin RLS policy)."); return; }
+    showNotice("ok", tr("savedOk"));
+    await loadBookings();
+  }
+
+  async function loadVehicles() {
+    if (!sb) return;
+    const { data, error } = await sb.from("vehicles").select("*").order("sort", { ascending: true });
+    if (error) { showNotice("err", "Vehicles read error: " + error.message); return; }
+    carsCache = Array.isArray(data) ? data : [];
+    computeKpis();
+    renderCarsTable();
+  }
+
+  function renderCarsTable() {
+    if (!carsCache.length) {
+      $("carsBody").innerHTML = `<tr><td colspan="6" style="color:var(--mu);text-align:center;padding:18px">—</td></tr>`;
+      return;
+    }
+    $("carsBody").innerHTML = carsCache.map((c) => {
+      const img = safeUrl(c.image_url || (Array.isArray(c.images) ? c.images[0] : ""));
+      return `<tr>
+        <td>${img ? `<img class="v-thumb" src="${esc(img)}" alt="${esc(c.name)}" />` : "—"}</td>
+        <td><strong>${esc(c.name || "")}</strong><br><small style="color:var(--mu)">${esc(c.brand || "")}</small></td>
+        <td>${esc(c.category || "")}</td>
+        <td><strong>${esc(c.daily_price_ttc ?? "")} DT</strong></td>
+        <td><span class="badge st-${esc(c.status || "active")}">${esc(c.status || "active")}</span></td>
+        <td>
+          <div class="acts">
+            <button type="button" class="btn b-ln b-sm" data-edit-car="${esc(c.id)}">Edit</button>
+            <button type="button" class="btn b-red b-sm" data-del-car="${esc(c.id)}">Delete</button>
+          </div>
+        </td>
+      </tr>`;
+    }).join("");
+  }
+
+  function resetVehicleForm() {
+    $("vId").value = ""; $("vName").value = ""; $("vBrand").value = "";
+    $("vCat").value = "eco"; $("vTtc").value = ""; $("vStatus").value = "active";
+    $("vSort").value = "10"; $("vImg").value = ""; $("vGallery").value = "";
+    $("vFormTitle").textContent = tr("addVehicle");
+  }
+
+  function fillVehicleForm(id) {
+    const car = carsCache.find((x) => String(x.id) === String(id));
+    if (!car) return;
+    $("vId").value = car.id;
+    $("vName").value = car.name || "";
+    $("vBrand").value = car.brand || "";
+    $("vCat").value = car.category || "eco";
+    $("vTtc").value = car.daily_price_ttc ?? "";
+    $("vStatus").value = car.status || "active";
+    $("vSort").value = car.sort ?? 10;
+    $("vImg").value = car.image_url || "";
+    $("vGallery").value = Array.isArray(car.images) ? car.images.join(", ") : "";
+    $("vFormTitle").textContent = tr("addVehicle") + " — " + (car.name || "");
+    $("vForm").scrollIntoView({ behavior: "smooth" });
+  }
+
+  async function saveVehicle(e) {
+    e.preventDefault();
+    if (!sb) return;
+    showNotice("", "");
+
+    const idVal = $("vId").value.trim();
+    const nameVal = $("vName").value.trim();
+    const brandVal = $("vBrand").value.trim() || nameVal.split(" ")[0] || "Car";
+    const catVal = $("vCat").value;
+    const ttcVal = Number($("vTtc").value);
+    const statusVal = $("vStatus").value;
+    const sortVal = Number($("vSort").value || 10);
+    const imgVal = safeUrl($("vImg").value);
+    const galleryArr = $("vGallery").value.split(",").map((s) => safeUrl(s)).filter(Boolean);
+
+    if (!nameVal || !(ttcVal > 0)) {
+      showNotice("err", "Nom et prix TTC valide requis.");
+      return;
+    }
+
+    const payload = {
+      name: nameVal,
+      brand: brandVal,
+      category: catVal,
+      daily_price_ttc: ttcVal,
+      status: statusVal,
+      sort: sortVal,
+      image_url: imgVal || galleryArr[0] || null,
+      images: galleryArr
+    };
+
+    const res = idVal
+      ? await sb.from("vehicles").update(payload).eq("id", idVal).select("id").maybeSingle()
+      : await sb.from("vehicles").insert(payload).select("id").maybeSingle();
+
+    if (res.error) { showNotice("err", "Vehicle save error: " + res.error.message); return; }
+    if (!res.data) { showNotice("err", "0 rows saved on vehicles (check admin RLS policy)."); return; }
+
+    showNotice("ok", tr("savedOk"));
+    resetVehicleForm();
+    await loadVehicles();
+  }
+
+  async function deleteVehicle(id) {
+    if (!sb || !id || !window.confirm(tr("confirmDel"))) return;
+    showNotice("", "");
+    const { data, error } = await sb.from("vehicles").delete().eq("id", id).select("id").maybeSingle();
+    if (error) { showNotice("err", "Vehicle delete error: " + error.message); return; }
+    if (!data) { showNotice("err", "0 rows deleted on vehicles (check admin RLS policy)."); return; }
+    showNotice("ok", tr("savedOk"));
+    await loadVehicles();
+  }
+
+  async function loadSettings() {
+    if (!sb) return;
+    const { data, error } = await sb.from("settings").select("key,value");
+    if (error || !Array.isArray(data)) return;
+    const map = {};
+    data.forEach((r) => { map[r.key] = r.value; });
+    if (map.vat_rate != null) $("sVat").value = map.vat_rate;
+    if (map.rental_levy != null) $("sLevy").value = map.rental_levy;
+    if (map.stamp_fee != null) $("sStamp").value = map.stamp_fee;
+    if (map.eur_rate != null) $("sEur").value = map.eur_rate;
+    if (map.min_days != null) $("sMin").value = map.min_days;
+    if (map.whatsapp != null) $("sWa").value = map.whatsapp;
+  }
+
+  async function saveSettings(e) {
+    e.preventDefault();
+    if (!sb) return;
+    showNotice("", "");
+    const entries = [
+      ["vat_rate", String($("sVat").value || "19")],
+      ["rental_levy", String($("sLevy").value || "2")],
+      ["stamp_fee", String($("sStamp").value || "1")],
+      ["eur_rate", String($("sEur").value || "3.4")],
+      ["min_days", String($("sMin").value || "3")],
+      ["whatsapp", String($("sWa").value || "21621289073").trim()]
+    ];
+    for (const [key, value] of entries) {
+      const { error } = await sb.from("settings").upsert({ key, value }, { onConflict: "key" });
+      if (error) { showNotice("err", "Settings save error: " + error.message); return; }
+    }
+    showNotice("ok", tr("savedOk"));
+  }
+
+  function subscribeRealtime() {
+    if (!sb || rtChannel) return;
+    rtChannel = sb
+      .channel("amine-admin-live")
+      .on("postgres_changes", { event: "*", schema: "public", table: "bookings" }, () => { loadBookings(); })
+      .on("postgres_changes", { event: "*", schema: "public", table: "vehicles" }, () => { loadVehicles(); })
+      .subscribe((status) => {
+        if (status === "SUBSCRIBED") $("liveBadge").hidden = false;
+      });
+  }
+
+  async function enterAdminDashboard(user) {
+    currentUser = user;
+    isAdmin = await verifyAdminRole(user);
+    $("loginView").hidden = true;
+    $("adminView").hidden = false;
+    $("btnLogout").hidden = false;
+    if (!isAdmin) {
+      $("diagBox").textContent = tr("notAdmin");
+      $("diagBox").hidden = false;
+      return;
+    }
+    $("diagBox").hidden = true;
+    subscribeRealtime();
+    await Promise.all([loadBookings(), loadVehicles(), loadSettings()]);
+  }
+
+  $("langSel").addEventListener("change", () => {
+    lang = $("langSel").value;
+    localStorage.setItem("admin_lang", lang);
+    applyLang();
+  });
+
+  $("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    $("loginErr").hidden = true;
+    if (!sb) return;
+    const { data, error } = await sb.auth.signInWithPassword({
+      email: $("admEmail").value.trim(),
+      password: $("admPass").value
+    });
+    if (error) { $("loginErr").textContent = error.message; $("loginErr").hidden = false; return; }
+    if (data?.user) await enterAdminDashboard(data.user);
+  });
+
+  $("btnLogout").addEventListener("click", async () => {
+    if (sb) await sb.auth.signOut();
+    location.reload();
+  });
+
+  document.querySelectorAll(".ntab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const target = tab.dataset.tab;
+      document.querySelectorAll(".ntab").forEach((t) => t.classList.toggle("on", t === tab));
+      $("sec-bookings").hidden = target !== "bookings";
+      $("sec-fleet").hidden = target !== "fleet";
+      $("sec-settings").hidden = target !== "settings";
+    });
+  });
+
+  $("filterStatus").addEventListener("change", renderBookingsTable);
+  $("btnReloadBks").addEventListener("click", loadBookings);
+  $("bksBody").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-bk-act]");
+    if (btn) setBookingStatus(btn.dataset.id, btn.dataset.bkAct);
+  });
+
+  $("vForm").addEventListener("submit", saveVehicle);
+  $("btnResetVForm").addEventListener("click", resetVehicleForm);
+  $("carsBody").addEventListener("click", (e) => {
+    const editBtn = e.target.closest("[data-edit-car]");
+    if (editBtn) { fillVehicleForm(editBtn.dataset.editCar); return; }
+    const delBtn = e.target.closest("[data-del-car]");
+    if (delBtn) deleteVehicle(delBtn.dataset.delCar);
+  });
+
+  $("setForm").addEventListener("submit", saveSettings);
+
+  applyLang();
+  if (sb) {
+    sb.auth.getSession().then(({ data }) => {
+      if (data?.session?.user) enterAdminDashboard(data.session.user);
+    }).catch(() => {});
+  }
+})();
 </script>
 </body>
 </html>
