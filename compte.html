@@ -4,158 +4,580 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Mon Compte | Amine Rent A Car</title>
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
 <style>
-:root{--ink:#0b0f14;--ink2:#141a22;--red:#d3202a;--amb:#ffc629;--cl:#f3f4f6;--ln:#e2e5ea;--mu:#5d6672;--ok:#12814a}
+:root{--ink:#0b0f14;--ink2:#141a22;--red:#d3202a;--red-d:#a8171f;--amb:#ffc629;--cl:#f3f4f6;--ln:#e2e5ea;--mu:#5d6672;--ok:#12814a;--warn:#b45309;--r:16px}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font:15.5px/1.55 Archivo,Cairo,system-ui,sans-serif;color:var(--ink);background:#f6f7f9}
-a{color:inherit;text-decoration:none}button,input,select{font:inherit}[hidden]{display:none!important}
-.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:11px;padding:11px 16px;font-weight:800;cursor:pointer;color:#fff;background:var(--ink)}
-.b-red{background:var(--red)}.b-ln{background:#fff;color:var(--ink);border:1.5px solid var(--ln)}
-header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--ln)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px}.logo{width:36px;height:36px;border-radius:10px;background:var(--red);display:grid;place-items:center}
+body{font:15.5px/1.55 Archivo,Cairo,system-ui,sans-serif;color:var(--ink);background:#f5f6f8;overflow-x:clip}
+[dir=rtl] body,[dir=rtl] button,[dir=rtl] input,[dir=rtl] select{font-family:Cairo,Archivo,sans-serif}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button,input,select{font:inherit}[hidden]{display:none!important}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:900}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:11px;padding:11px 16px;font-weight:800;font-size:14px;cursor:pointer;color:#fff;background:var(--ink);transition:transform .15s,background .2s}
+.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.b-amb{background:var(--amb);color:var(--ink)}.b-red{background:var(--red)}.b-red:hover{background:var(--red-d)}.b-wa{background:var(--ok)}.b-ln{background:#fff;color:var(--ink);border:1.5px solid var(--ln)}
+
+.util{background:var(--ink);color:#cfd4db;font-size:13px}.util .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:7px;padding-bottom:7px;flex-wrap:wrap}
+.util-r{display:flex;gap:10px;align-items:center}.util select{background:transparent;color:#fff;border:1px solid #38414d;border-radius:6px;padding:2px 6px}.util option{color:#000}
+.curs{display:inline-flex;border:1px solid #38414d;border-radius:7px;overflow:hidden}.curs button{border:0;background:transparent;color:#fff;padding:2px 10px;font-weight:800;cursor:pointer}.curs button.on{background:var(--amb);color:var(--ink)}
+
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--red);display:grid;place-items:center}
+.nav-c{display:flex;gap:8px;align-items:center}
+
 .tick{background:var(--ink2);color:#e8ebef;overflow:hidden;border-bottom:3px solid var(--red);direction:ltr}
 .tick-t{display:flex;gap:18px;width:max-content;padding:9px 0;animation:mq 34s linear infinite;font-weight:800;font-size:13px}
+.tick:hover .tick-t{animation-play-state:paused}
 .tick-item{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);padding:5px 14px;border-radius:999px;white-space:nowrap}
-.tick-logo-box{width:26px;height:26px;border-radius:50%;background:#fff;display:inline-grid;place-items:center;padding:4px}
+.tick-logo-box{width:26px;height:26px;border-radius:50%;background:#fff;display:inline-grid;place-items:center;padding:4px;flex-shrink:0}
 .tick-logo-box img{width:100%;height:100%;object-fit:contain}
 @keyframes mq{to{transform:translateX(-50%)}}
-.auth-wrap{min-height:70vh;display:grid;place-items:center;padding:30px 14px}
-.auth-card{width:100%;max-width:420px;background:#fff;border:1px solid var(--ln);border-radius:20px;padding:26px}
-.fl{margin-bottom:12px}.fl label{display:block;font-size:12px;font-weight:800;color:var(--mu);margin-bottom:4px}
-.fl input,.fl select{width:100%;padding:11px 12px;border:1.5px solid var(--ln);border-radius:10px}
-.card{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:20px;margin:20px 0}
-.bk-item{border:1px solid var(--ln);border-radius:12px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-.bd{border:1.5px dashed #aab0b9;border-radius:12px;padding:12px;margin:10px 0;background:#fafbfc}.bd div{display:flex;justify-content:space-between;padding:3px 0}.bd div.promo-line{color:var(--ok);font-weight:800}.bd div:last-child{border-top:1px solid var(--ln);font-weight:900}
-.pay-strip{background:#fff;border-top:1px solid var(--ln);padding:22px 0}.pay{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:10px;margin-top:10px}
-.pt{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:10px;display:flex;align-items:center;justify-content:center;min-height:56px}.pt img{max-height:36px;max-width:98px;object-fit:contain}
-.tpe-badge{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:#fff;border-radius:8px;padding:6px 12px;font-weight:900;font-size:13.5px}.tpe-badge svg{width:17px;height:17px;stroke:var(--amb)}
+
+.auth-wrap{min-height:68vh;display:grid;place-items:center;padding:34px 14px}
+.auth-card{width:100%;max-width:440px;background:#fff;border:1px solid var(--ln);border-radius:20px;padding:28px;box-shadow:0 16px 40px rgba(11,15,20,.08)}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--cl);padding:4px;border-radius:12px;margin-bottom:16px}
+.auth-tab{border:0;background:transparent;padding:9px;border-radius:9px;font-weight:800;cursor:pointer;color:var(--mu)}.auth-tab.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+
+.hero-acc{background:linear-gradient(125deg,var(--ink) 50%,#1c2533);color:#fff;padding:28px 0;margin-top:18px;border-radius:20px}
+.hero-acc-in{padding:0 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.hero-acc p{color:#c9d0da;font-size:14px;margin-top:4px}
+
+.grid-main{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin:22px 0 40px;align-items:start}
+.card{background:#fff;border:1px solid var(--ln);border-radius:var(--r);padding:20px;margin-bottom:18px}
+.card-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--cl)}
+.card-h h2{font-size:19px}
+
+.fl{margin-bottom:12px}.fl label{display:block;font-size:12px;font-weight:800;color:var(--mu);margin-bottom:5px}
+.fl input,.fl select{width:100%;padding:10px 12px;border:1.5px solid var(--ln);border-radius:10px;background:#fff;color:var(--ink);font-size:14.5px}
+.fl input:focus,.fl select:focus{outline:none;border-color:var(--ink)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.bk-item{border:1px solid var(--ln);border-radius:14px;padding:14px;margin-bottom:12px;background:#fcfcfd}
+.bk-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.bk-ref{font-weight:900;font-size:15px}
+.badge{padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;text-transform:uppercase}
+.st-pending{background:#fef3c7;color:#92400e}.st-confirmed{background:#dcfce7;color:#166534}.st-rejected,.st-cancelled,.st-expired{background:#fee2e2;color:#991b1b}.st-completed{background:#e0e7ff;color:#1e40af}
+.bk-meta{font-size:13.5px;color:var(--mu);display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.bk-price{font-weight:900;font-size:16px;color:var(--ink)}
+
+.bd{border:1.5px dashed #aab0b9;border-radius:12px;padding:12px 14px;margin:10px 0;background:#fafbfc;font-size:13.5px}
+.bd div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.bd div.promo-line{color:var(--ok);font-weight:800}
+.bd div:last-child{border-top:1.5px solid var(--ln);margin-top:6px;padding-top:8px;font-weight:900;font-size:15.5px}
+
+.alert{padding:11px 14px;border-radius:11px;font-weight:800;font-size:13.5px;margin-bottom:12px}
+.alert-err{background:#fef2f2;color:var(--red-d);border:1px solid #fecaca}
+.alert-ok{background:#f0fdf4;color:var(--ok);border:1px solid #bbf7d0}
+
+.pay-strip{background:#fff;border-top:1px solid var(--ln);padding:24px 0;margin-top:24px}
+.pay{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:12px}
+.pt{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:12px;display:flex;align-items:center;justify-content:center;min-height:60px}
+.pt img{max-height:38px;max-width:100px;object-fit:contain}
+.tpe-badge{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:#fff;border-radius:8px;padding:7px 14px;font-weight:900;font-size:14px}.tpe-badge svg{width:18px;height:18px;stroke:var(--amb)}
+
+@media(max-width:920px){.grid-main{grid-template-columns:1fr}.f2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav">
-<a class="brand" href="index.html"><span class="logo"><svg width="20" height="20" viewBox="0 0 120 120" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"><path d="M35 38v44M60 38v44M85 38v44M35 60h50"/></svg></span>Amine</a>
-<div style="display:flex;gap:8px"><a class="btn b-ln" href="index.html">Site</a><button class="btn b-red" id="btnLogout" hidden>Déconnexion</button></div>
-</div></header>
-<div class="tick"><div class="tick-t" id="tick"></div></div>
+
+<div class="util">
+  <div class="wrap">
+    <span data-i="uTop"></span>
+    <div class="util-r">
+      <div class="curs" id="curs"><button type="button" data-c="TND">TND</button><button type="button" data-c="EUR">EUR</button></div>
+      <a href="tel:+21621289073" dir="ltr">+216 21 289 073</a>
+      <select id="langSel" aria-label="Language">
+        <option value="fr">FR</option>
+        <option value="ar">AR</option>
+        <option value="en">EN</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <span class="logo"><svg width="20" height="20" viewBox="0 0 120 120" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"><path d="M35 38v44M60 38v44M85 38v44M35 60h50"/></svg></span>
+      Amine
+    </a>
+    <div class="nav-c">
+      <a class="btn b-ln" href="index.html" data-i="backSite"></a>
+      <button class="btn b-red" type="button" id="btnLogout" hidden data-i="logout"></button>
+    </div>
+  </div>
+</header>
+
+<div class="tick" aria-label="Brands"><div class="tick-t" id="tick"></div></div>
 
 <main class="auth-wrap" id="authView">
-<div class="auth-card">
-<h1 style="font-size:24px;font-weight:900">Espace Client</h1>
-<p style="color:var(--mu);font-size:13.5px;margin:4px 0 14px">Connexion ou création de compte par numéro de téléphone et mot de passe.</p>
-<div id="authErr" style="color:var(--red);font-weight:800;font-size:13px;margin-bottom:10px" hidden></div>
-<form id="authForm">
-<div class="fl"><label>Nom et prénom (si nouveau compte)</label><input id="aName" placeholder="Ex: Mohamed Ali" /></div>
-<div class="fl"><label>Numéro de téléphone</label><input id="aPhone" type="tel" placeholder="22123456" required /></div>
-<div class="fl"><label>Mot de passe</label><input id="aPass" type="password" placeholder="••••••" required /></div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-<button class="btn b-red" type="submit" id="btnLogin">Connexion</button>
-<button class="btn b-ln" type="button" id="btnReg">Créer compte</button>
-</div>
-</form>
-</div>
+  <div class="auth-card">
+    <h1 style="font-size:24px" data-i="authTitle"></h1>
+    <p style="color:var(--mu);font-size:13.5px;margin:6px 0 16px" data-i="authSub"></p>
+
+    <div class="auth-tabs" role="tablist">
+      <button type="button" class="auth-tab on" id="tabLogin" data-i="loginTab"></button>
+      <button type="button" class="auth-tab" id="tabReg" data-i="regTab"></button>
+    </div>
+
+    <div class="alert alert-err" id="authErr" hidden></div>
+
+    <form id="authForm" novalidate>
+      <div class="fl" id="nameGroup" hidden>
+        <label for="aName" data-i="fullName"></label>
+        <input id="aName" type="text" autocomplete="name" />
+      </div>
+      <div class="fl">
+        <label for="aPhone" data-i="phone"></label>
+        <input id="aPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="21289073" required />
+      </div>
+      <div class="fl">
+        <label for="aPass" data-i="password"></label>
+        <input id="aPass" type="password" autocomplete="current-password" minlength="6" required />
+      </div>
+      <button class="btn b-red" style="width:100%;padding:12px" type="submit" id="authSubmit" data-i="loginBtn"></button>
+    </form>
+  </div>
 </main>
 
 <main class="wrap" id="dashView" hidden>
-<div class="card">
-<h2>Bonjour, <span id="uName">Client</span> (<span id="uPhone"></span>)</h2>
-<div id="bookingsBox" style="margin-top:12px"></div>
-</div>
-<div class="card">
-<h2>Nouvelle réservation</h2>
-<form id="bookForm" style="display:grid;gap:12px;margin-top:12px">
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-<div class="fl"><label>Véhicule</label><select id="cCar"></select></div>
-<div class="fl"><label>Agence</label><select id="cLoc"><option>Cité Ezzouhour 4</option><option>Le Bardo</option><option>Aéroport Tunis-Carthage</option></select></div>
-<div class="fl"><label>Début</label><input type="date" id="cS" /></div>
-<div class="fl"><label>Fin</label><input type="date" id="cE" /></div>
-</div>
-<div id="qBox"></div>
-<button class="btn b-red" type="submit">Confirmer la réservation</button>
-</form>
-<div id="bkMsg" style="margin-top:10px;font-weight:800"></div>
-</div>
+  <section class="hero-acc">
+    <div class="hero-acc-in">
+      <div>
+        <h2><span data-i="hello"></span>, <span id="uName"></span></h2>
+        <p><span data-i="phoneLabel"></span>: <strong dir="ltr" id="uPhone"></strong> · <span data-i="secNote"></span></p>
+      </div>
+      <a class="btn b-amb" href="index.html#flotte" data-i="browseFleet"></a>
+    </div>
+  </section>
+
+  <div class="grid-main">
+    <div>
+      <section class="card">
+        <div class="card-h">
+          <h2 data-i="myBookings"></h2>
+          <button class="btn b-ln" style="padding:7px 12px;font-size:12.5px" type="button" id="btnRefreshBks" data-i="refresh"></button>
+        </div>
+        <div id="bookingsBox"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-h">
+          <h2 data-i="profileDocs"></h2>
+        </div>
+        <div id="profMsg" hidden></div>
+        <form id="profForm" novalidate>
+          <div class="f2">
+            <div class="fl"><label for="pName" data-i="fullName"></label><input id="pName" required /></div>
+            <div class="fl"><label for="pIdNum" data-i="idNum"></label><input id="pIdNum" /></div>
+            <div class="fl"><label for="pLicNum" data-i="licNum"></label><input id="pLicNum" /></div>
+            <div class="fl"><label for="pFlight" data-i="flight"></label><input id="pFlight" /></div>
+          </div>
+          <div class="f2">
+            <div class="fl"><label for="fIdDoc" data-i="uploadId"></label><input id="fIdDoc" type="file" accept="image/*,.pdf" /></div>
+            <div class="fl"><label for="fLicDoc" data-i="uploadLic"></label><input id="fLicDoc" type="file" accept="image/*,.pdf" /></div>
+          </div>
+          <button class="btn b-red" type="submit" id="btnSaveProf" data-i="saveProfile"></button>
+        </form>
+      </section>
+    </div>
+
+    <div>
+      <section class="card">
+        <div class="card-h">
+          <h2 data-i="newBooking"></h2>
+        </div>
+        <div id="bkMsg" hidden></div>
+        <form id="bookForm" novalidate>
+          <div class="fl">
+            <label for="cCar" data-i="vehicle"></label>
+            <select id="cCar"></select>
+          </div>
+          <div class="fl">
+            <label for="cLoc" data-i="pickup"></label>
+            <select id="cLoc"></select>
+          </div>
+          <div class="f2">
+            <div class="fl"><label for="cS" data-i="startDate"></label><input type="date" id="cS" required /></div>
+            <div class="fl"><label for="cE" data-i="endDate"></label><input type="date" id="cE" required /></div>
+          </div>
+          <div class="fl">
+            <label for="cPromo" data-i="promoCode"></label>
+            <div style="display:flex;gap:8px">
+              <input id="cPromo" placeholder="AMINE10" style="text-transform:uppercase" />
+              <button class="btn b-ln" type="button" id="btnPromo" data-i="applyPromo"></button>
+            </div>
+          </div>
+          <div id="qBox"></div>
+          <button class="btn b-red" style="width:100%" type="submit" id="btnCreateBk" data-i="confirmBooking"></button>
+        </form>
+      </section>
+    </div>
+  </div>
 </main>
 
-<div class="pay-strip"><div class="wrap"><div class="pay" id="pay"></div></div></div>
+<div class="pay-strip">
+  <div class="wrap">
+    <h3 style="font-size:16px" data-i="payTitle"></h3>
+    <div class="pay" id="pay"></div>
+  </div>
+</div>
 
 <script>
 const SBU="https://tadaqaqvtjcnanspcboj.supabase.co",SBK="sb_publishable_fA2Est6rYrP6Sx1xfyhdOA_IA5TQ6MO";
 const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SBU,SBK):null;
 const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const BRAND_LOGOS={dacia:"https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/dacia.png",suzuki:"https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/suzuki.png",kia:"https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/kia.png",renault:"https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/renault.png",seat:"https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/seat.png",mercedes:"https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/mercedes-benz.png",byd:"https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/byd.png"};
-const PAY_LOGOS=[{name:"TPE",type:"tpe"},{name:"Visa",logo:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/330px-Visa_Inc._logo.svg.png"},{name:"Mastercard",logo:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/330px-Mastercard-logo.svg.png"},{name:"MoneyGram",logo:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/MoneyGram_Logo.svg/330px-MoneyGram_Logo.svg.png"},{name:"D17",logo:"https://play-lh.googleusercontent.com/eKwfMMr86vhBxUG6cGGVwXYR_fZqzLIJCTFXTI_JDD6VsBfYvvUHSuz-M9BC8Oy1cU5AXq4PkLre0bre3rmY"},{name:"STB",logo:"https://upload.wikimedia.org/wikipedia/commons/0/06/Logo_STB.png"},{name:"BIAT",logo:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Logo_BIAT.svg/320px-Logo_BIAT.svg.png"},{name:"UIB",logo:"https://b2b.tn/files/2022/06/UIB.jpg"}];
-const OFFICIAL=[{name:"Dacia Logan",brand:"Dacia",ttc:92},{name:"Suzuki Swift",brand:"Suzuki",ttc:92},{name:"Kia Picanto",brand:"Kia",ttc:92},{name:"Dacia Stepway",brand:"Dacia",ttc:102},{name:"Renault Clio 5",brand:"Renault",ttc:102},{name:"Seat Ibiza",brand:"Seat",ttc:102},{name:"Kia Stonic",brand:"Kia",ttc:102},{name:"Mercedes C200",brand:"Mercedes",ttc:250},{name:"BYD",brand:"BYD",ttc:250},{name:"Kia Sportage",brand:"Kia",ttc:250}];
 
-let CARS=[],user=null;
+const BRAND_LOGOS={
+  dacia:"https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/dacia.png",
+  suzuki:"https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/suzuki.png",
+  kia:"https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/kia.png",
+  renault:"https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/renault.png",
+  seat:"https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/seat.png",
+  mercedes:"https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/mercedes-benz.png",
+  byd:"https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/byd.png"
+};
+const PAY_LOGOS=[
+  {name:"TPE",type:"tpe"},
+  {name:"Visa",logo:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/330px-Visa_Inc._logo.svg.png"},
+  {name:"Mastercard",logo:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/330px-Mastercard-logo.svg.png"},
+  {name:"MoneyGram",logo:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/MoneyGram_Logo.svg/330px-MoneyGram_Logo.svg.png"},
+  {name:"D17",logo:"https://play-lh.googleusercontent.com/eKwfMMr86vhBxUG6cGGVwXYR_fZqzLIJCTFXTI_JDD6VsBfYvvUHSuz-M9BC8Oy1cU5AXq4PkLre0bre3rmY"},
+  {name:"STB",logo:"https://upload.wikimedia.org/wikipedia/commons/0/06/Logo_STB.png"},
+  {name:"BIAT",logo:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Logo_BIAT.svg/320px-Logo_BIAT.svg.png"},
+  {name:"UIB",logo:"https://b2b.tn/files/2022/06/UIB.jpg"}
+];
+const LOCS=[
+  ["Cité Ezzouhour 4","حي الزهور 4","Cité Ezzouhour 4"],
+  ["Le Bardo","باردو","Le Bardo"],
+  ["Aéroport Tunis-Carthage","مطار تونس قرطاج","Tunis-Carthage Airport"]
+];
+const OFFICIAL=[
+  {name:"Dacia Logan",brand:"Dacia",ttc:92},{name:"Suzuki Swift",brand:"Suzuki",ttc:92},{name:"Kia Picanto",brand:"Kia",ttc:92},
+  {name:"Dacia Stepway",brand:"Dacia",ttc:102},{name:"Renault Clio 5",brand:"Renault",ttc:102},{name:"Seat Ibiza",brand:"Seat",ttc:102},{name:"Kia Stonic",brand:"Kia",ttc:102},
+  {name:"Mercedes C200",brand:"Mercedes",ttc:250},{name:"BYD",brand:"BYD",ttc:250},{name:"Kia Sportage",brand:"Kia",ttc:250}
+];
+
+const T={
+  uTop:["Espace Client Sécurisé","فضاء الحريف المؤمّن","Secure Client Area"],
+  backSite:["Retour au site","العودة للموقع","Back to site"],
+  logout:["Déconnexion","تسجيل الخروج","Log out"],
+  authTitle:["Espace Client","فضاء الحريف","Client Account"],
+  authSub:["Connectez-vous ou créez votre compte avec votre numéro de téléphone.","سجّل الدخول أو أنشئ حسابك باستعمال رقم الهاتف وكلمة المرور.","Sign in or create your account using your phone number and password."],
+  loginTab:["Connexion","تسجيل الدخول","Sign in"],
+  regTab:["Créer un compte","حساب جديد","Sign up"],
+  fullName:["Nom et prénom","الاسم واللقب","Full name"],
+  phone:["Numéro de téléphone","رقم الهاتف","Phone number"],
+  password:["Mot de passe (min. 6 caractères)","كلمة المرور (6 أحرف على الأقل)","Password (min. 6 chars)"],
+  loginBtn:["Se connecter","دخول","Sign in"],
+  regBtn:["Créer le compte","إنشاء الحساب","Create account"],
+  hello:["Bonjour","مرحباً","Hello"],
+  phoneLabel:["Téléphone","الهاتف","Phone"],
+  secNote:["Calcul & validation côté serveur","الحساب والتأكيد مؤمّنان من الخادم","Server-verified pricing & booking"],
+  browseFleet:["Voir la flotte","تصفح الأسطول","Browse fleet"],
+  myBookings:["Mes réservations","حجوزاتي","My bookings"],
+  refresh:["Actualiser","تحديث","Refresh"],
+  noBookings:["Aucune réservation enregistrée pour le moment.","لا توجد حجوزات مسجّلة حالياً.","No bookings found yet."],
+  profileDocs:["Profil & Documents","الملف الشخصي والوثائق","Profile & Documents"],
+  idNum:["N° CIN / Passeport","رقم البطاقة / الجواز","ID / Passport No."],
+  licNum:["N° Permis de conduire","رقم رخصة السياقة","Driver License No."],
+  flight:["N° Vol (optionnel)","رقم الرحلة (اختياري)","Flight No. (optional)"],
+  uploadId:["CIN / Passeport (max 5 MB)","البطاقة / الجواز (أقصى 5 MB)","ID / Passport (max 5 MB)"],
+  uploadLic:["Permis de conduire (max 5 MB)","رخصة السياقة (أقصى 5 MB)","Driver License (max 5 MB)"],
+  saveProfile:["Enregistrer le profil","حفظ المعطيات","Save profile"],
+  profSaved:["✓ Profil et documents enregistrés.","✓ تم حفظ الملف والوثائق.","✓ Profile and documents saved."],
+  newBooking:["Nouvelle réservation","حجز جديد","New booking"],
+  vehicle:["Véhicule","السيارة","Vehicle"],
+  pickup:["Agence / Lieu","الوكالة / المكان","Pickup location"],
+  startDate:["Date début","تاريخ البداية","Start date"],
+  endDate:["Date fin","تاريخ النهاية","End date"],
+  promoCode:["Code promo","رمز التخفيض","Promo code"],
+  applyPromo:["Appliquer","تطبيق","Apply"],
+  confirmBooking:["Confirmer la réservation","تأكيد الحجز","Confirm booking"],
+  payTitle:["Moyens de paiement acceptés","وسائل الدفع المعتمدة","Accepted payment methods"],
+  errPhone:["Numéro tunisien invalide (8 chiffres).","رقم الهاتف غير صالح (8 أرقام).","Invalid phone number (8 digits)."],
+  errPass:["Mot de passe : 6 caractères minimum.","كلمة المرور يجب أن تكون 6 أحرف على الأقل.","Password must be at least 6 characters."],
+  errName:["Veuillez saisir votre nom complet.","يرجى إدخال الاسم واللقب.","Please enter your full name."],
+  errDates:["Durée minimum : 3 jours.","أدنى مدة للكراء هي 3 أيام.","Minimum rental duration is 3 days."],
+  errFile:["Fichier trop volumineux (max 5 MB) ou format non autorisé.","الملف كبير جداً (أقصى 5 MB) أو صيغته غير مسموحة.","File too large (max 5 MB) or unsupported format."],
+  errOverlap:["Ce véhicule est déjà réservé ou indisponible sur ces dates.","هذه السيارة محجوزة أو غير متاحة في هذه التواريخ.","Vehicle already booked or unavailable for these dates."],
+  bkCreated:["✓ Réservation enregistrée avec succès","✓ تم تسجيل الحجز بنجاح","✓ Booking confirmed"],
+  tHt:["Location HTVA ({d} j)","الكراء HTVA ({d} أيام)","Rental HTVA ({d} d)"],
+  tTva:["TVA 19%","TVA 19%","VAT 19%"],
+  tLev:["Contribution ({d} j × 2 DT)","مساهمة ({d} أيام × 2 د.ت)","Levy ({d} d × 2 DT)"],
+  tSt:["Timbre fiscal (1 fois)","الطابع الجبائي (مرة واحدة)","Stamp (once)"],
+  tPromo:["Remise code {code} (-{pct}%)","تخفيض الرمز {code} (-{pct}%)","Promo {code} (-{pct}%)"],
+  tWebDisc:["Remise réservation en ligne","تخفيض الحجز عبر الموقع","Online booking discount"],
+  tTot:["Total TTC","المجموع TTC","Total TTC"]
+};
+
+let lang=localStorage.getItem("lang")||"fr",cur=localStorage.getItem("cur")||"TND";
+if(!["fr","ar","en"].includes(lang))lang="fr";
+if(cur!=="EUR")cur="TND";
+const L=()=>["fr","ar","en"].indexOf(lang);
+const tr=k=>(T[k]||[])[L()]||k;
+
+const S={vat:19,levy:2,stamp:1,eur:3.4,min:3};
+let CARS=[],user=null,isRegMode=false,activePromo=null;
+
 const fmt3=n=>(Math.round(Number(n)*1000)/1000).toLocaleString("fr-FR",{minimumFractionDigits:3,maximumFractionDigits:3});
-const htva=ttc=>(Number(ttc)-2)/1.19;
+const htvaFromTtc=ttc=>(Number(ttc)-S.levy)/(1+S.vat/100);
 const utc=i=>{const[a,b,c]=i.split("-").map(Number);return Date.UTC(a,b-1,c)};
-const diff=(a,b)=>Math.round((utc(b)-utc(a))/864e5),addD=(i,n)=>new Date(utc(i)+n*864e5).toISOString().slice(0,10);
+const diff=(a,b)=>Math.round((utc(b)-utc(a))/864e5);
+const addD=(i,n)=>new Date(utc(i)+n*864e5).toISOString().slice(0,10);
 const today=()=>new Date().toLocaleDateString("sv-SE",{timeZone:"Africa/Tunis"});
+const toEmail=p=>`tn${String(p||"").replace(/\D/g,"").replace(/^216/,"")}@client.aminerentarcar.tn`;
+const validPhone=p=>/^[2459][0-9]{7}$/.test(String(p||"").replace(/\D/g,"").replace(/^216/,""));
 
-function quote(ttc,d){
-  const ht0=Math.round(htva(ttc)*d*1000)/1000,tva=Math.round(ht0*0.19*1000)/1000,lev=d*2,stamp=1;
-  const target=ttc*d+stamp,calc=Math.round((ht0+tva+lev+stamp)*1000)/1000;
-  return{d,ht0,tva,lev,stamp,webDisc:Math.round((calc-target)*1000)/1000,tot:target};
+function money(n,exact3){
+  if(cur==="EUR")return"≈ "+Math.round(Number(n)/S.eur).toLocaleString("fr-FR")+" €";
+  if(exact3)return fmt3(n)+" DT";
+  const r=Math.round(Number(n)*1000)/1000;
+  return(Number.isInteger(r)?r.toLocaleString("fr-FR"):fmt3(r))+" DT";
+}
+
+function localQuote(ttc,d,promoPct=0){
+  const ht0=Math.round(htvaFromTtc(ttc)*d*1000)/1000;
+  const promoDisc=Math.round(ht0*(promoPct/100)*1000)/1000;
+  const htNet=Math.round((ht0-promoDisc)*1000)/1000;
+  const tva=Math.round(htNet*(S.vat/100)*1000)/1000;
+  const lev=Math.round(S.levy*d*1000)/1000;
+  const target=Math.round((ttc*(1-promoPct/100)*d+S.stamp)*1000)/1000;
+  const calc=Math.round((htNet+tva+lev+S.stamp)*1000)/1000;
+  return{d,ht0,promoDisc,tva,lev,stamp:S.stamp,webDisc:Math.round((calc-target)*1000)/1000,tot:target};
 }
 
 function renderTickPay(){
   const seen=new Set(),items=[];
-  CARS.forEach(c=>{const k=c.brand.toLowerCase();if(!seen.has(k)){seen.add(k);items.push({brand:c.brand,logo:BRAND_LOGOS[k]||""})}});
-  const h=items.map(it=>`<span class="tick-item"><span class="tick-logo-box"><img src="${esc(it.logo)}" alt="${esc(it.brand)}"></span><span>${esc(it.brand)}</span></span>`).join("");
+  CARS.forEach(c=>{const k=(c.brand||"").toLowerCase();if(!seen.has(k)){seen.add(k);items.push({brand:c.brand,logo:BRAND_LOGOS[k]||""})}});
+  const h=items.map(it=>`<span class="tick-item"><span class="tick-logo-box">${it.logo?`<img src="${esc(it.logo)}" alt="${esc(it.brand)}">`:`<span>${esc((it.brand||"").slice(0,3).toUpperCase())}</span>`}</span><span>${esc(it.brand)}</span></span>`).join("");
   $("tick").innerHTML=h+h;
-  $("pay").innerHTML=PAY_LOGOS.map(p=>p.type==="tpe"?`<div class="pt"><span class="tpe-badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>TPE</span></div>`:`<div class="pt"><img src="${esc(p.logo)}" alt="${esc(p.name)}" onerror="this.closest('.pt').remove()"></div>`).join("");
+  $("pay").innerHTML=PAY_LOGOS.map(p=>p.type==="tpe"
+    ?`<div class="pt"><span class="tpe-badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>TPE</span></div>`
+    :`<div class="pt"><img src="${esc(p.logo)}" alt="${esc(p.name)}" loading="lazy" onerror="this.closest('.pt').remove()"></div>`
+  ).join("");
 }
 
 function drawQuote(){
-  const c=CARS[+$("cCar").value||0],d=diff($("cS").value,$("cE").value);
-  if(!c||d<3){$("qBox").innerHTML="";return}
-  const q=quote(c.ttc,d);
-  $("qBox").innerHTML=`<div class="bd"><div><span>Location HTVA (${d} j)</span><span>${fmt3(q.ht0)} DT</span></div><div><span>TVA 19%</span><span>${fmt3(q.tva)} DT</span></div><div><span>Contribution (${d} j × 2 DT)</span><span>${fmt3(q.lev)} DT</span></div><div><span>Timbre fiscal (1 fois)</span><span>1.000 DT</span></div>${Math.abs(q.webDisc)>=0.001?`<div class="promo-line"><span>Remise réservation en ligne</span><span>${q.webDisc>0?"− ":"+ "}${fmt3(Math.abs(q.webDisc))} DT</span></div>`:""}<div><span>Total TTC</span><span>${q.tot} DT</span></div></div>`;
+  const c=CARS[+$("cCar").value||0];
+  const d=diff($("cS").value,$("cE").value);
+  if(!c||!d||d<S.min){$("qBox").innerHTML="";return}
+  const pct=activePromo?.percent||0;
+  const q=localQuote(c.ttc,d,pct);
+  const promoRow=pct>0?`<div class="promo-line"><span>${esc(tr("tPromo").replace("{code}",activePromo.code).replace("{pct}",pct))}</span><span>− ${esc(money(q.promoDisc,true))}</span></div>`:"";
+  const wdRow=Math.abs(q.webDisc)>=0.001?`<div class="promo-line"><span>${esc(tr("tWebDisc"))}</span><span>${q.webDisc>0?"− ":"+ "}${esc(money(Math.abs(q.webDisc),true))}</span></div>`:"";
+  $("qBox").innerHTML=`<div class="bd">
+    <div><span>${esc(tr("tHt").replace("{d}",d))}</span><span>${esc(money(q.ht0,true))}</span></div>
+    ${promoRow}
+    <div><span>${esc(tr("tTva"))}</span><span>${esc(money(q.tva,true))}</span></div>
+    <div><span>${esc(tr("tLev").replace("{d}",d))}</span><span>${esc(money(q.lev,true))}</span></div>
+    <div><span>${esc(tr("tSt"))}</span><span>${esc(money(q.stamp,true))}</span></div>
+    ${wdRow}
+    <div><span>${esc(tr("tTot"))}</span><span>${esc(money(q.tot))}</span></div>
+  </div>`;
 }
 
-const toEmail=p=>`tn${String(p||"").replace(/\D/g,"").replace(/^216/,"")}@client.aminerentarcar.tn`;
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  $("langSel").value=lang;
+  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=tr(e.dataset.i));
+  $("authSubmit").textContent=tr(isRegMode?"regBtn":"loginBtn");
+  $("cLoc").innerHTML=LOCS.map(l=>`<option value="${esc(l[0])}">${esc(l[L()]||l[0])}</option>`).join("");
+  if(CARS.length){
+    const prev=+$("cCar").value||0;
+    $("cCar").innerHTML=CARS.map((c,i)=>`<option value="${i}">${esc(c.name)} — ${fmt3(htvaFromTtc(c.ttc))} DT HTVA (${c.ttc} DT TTC)</option>`).join("");
+    $("cCar").value=Math.min(prev,CARS.length-1);
+  }
+  renderTickPay();
+  drawQuote();
+  if(user)loadBookings();
+}
 
-async function authAction(reg){
+function setAuthMode(reg){
+  isRegMode=reg;
+  $("tabLogin").classList.toggle("on",!reg);
+  $("tabReg").classList.toggle("on",reg);
+  $("nameGroup").hidden=!reg;
+  $("authSubmit").textContent=tr(reg?"regBtn":"loginBtn");
   $("authErr").hidden=true;
-  const digits=$("aPhone").value.replace(/\D/g,"").replace(/^216/,""),pass=$("aPass").value;
-  if(!/^[2459][0-9]{7}$/.test(digits)){$("authErr").textContent="Numéro invalide (8 chiffres)";$("authErr").hidden=false;return}
-  const res=reg?await sb.auth.signUp({email:toEmail(digits),password:pass,options:{data:{full_name:$("aName").value.trim()||("Client "+digits),phone:digits}}}):await sb.auth.signInWithPassword({email:toEmail(digits),password:pass});
+}
+
+$("tabLogin").onclick=()=>setAuthMode(false);
+$("tabReg").onclick=()=>setAuthMode(true);
+$("langSel").onchange=()=>{lang=$("langSel").value;localStorage.setItem("lang",lang);applyLang()};
+$("curs").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;cur=b.dataset.c;localStorage.setItem("cur",cur);applyLang()};
+
+$("authForm").onsubmit=async e=>{
+  e.preventDefault();
+  $("authErr").hidden=true;
+  const digits=$("aPhone").value.replace(/\D/g,"").replace(/^216/,"");
+  const pass=$("aPass").value;
+  const nm=$("aName").value.trim();
+  if(isRegMode&&nm.length<2){$("authErr").textContent=tr("errName");$("authErr").hidden=false;return}
+  if(!validPhone(digits)){$("authErr").textContent=tr("errPhone");$("authErr").hidden=false;return}
+  if(pass.length<6){$("authErr").textContent=tr("errPass");$("authErr").hidden=false;return}
+  if(!sb)return;
+  const res=isRegMode
+    ?await sb.auth.signUp({email:toEmail(digits),password:pass,options:{data:{full_name:nm,phone:digits}}})
+    :await sb.auth.signInWithPassword({email:toEmail(digits),password:pass});
   if(res.error){$("authErr").textContent=res.error.message;$("authErr").hidden=false;return}
   if(res.data.user)await openDash(res.data.user);
-}
+};
 
-$("authForm").onsubmit=e=>{e.preventDefault();authAction(false)};
-$("btnReg").onclick=()=>authAction(true);
-$("btnLogout").onclick=async()=>{await sb.auth.signOut();location.reload()};
+$("btnLogout").onclick=async()=>{if(sb)await sb.auth.signOut();location.reload()};
+
+async function loadBookings(){
+  if(!sb||!user)return;
+  const{data:bks}=await sb.from("bookings").select("id,ref_code,start_at,end_at,pickup_text,status,quote,vehicles(name)").eq("customer_id",user.id).order("created_at",{ascending:false});
+  if(!bks||!bks.length){$("bookingsBox").innerHTML=`<p style="color:var(--mu)">${esc(tr("noBookings"))}</p>`;return}
+  $("bookingsBox").innerHTML=bks.map(b=>{
+    const stClass="st-"+esc(b.status||"pending");
+    const tot=b.quote?.total_ttc!=null?money(b.quote.total_ttc):"";
+    return`<div class="bk-item">
+      <div class="bk-top">
+        <span class="bk-ref">#${esc(b.ref_code)} · ${esc(b.vehicles?.name||"")}</span>
+        <span class="badge ${stClass}">${esc(b.status||"")}</span>
+      </div>
+      <div class="bk-price">${esc(tot)}</div>
+      <div class="bk-meta">
+        <span>📅 ${esc((b.start_at||"").slice(0,10))} → ${esc((b.end_at||"").slice(0,10))}</span>
+        <span>📍 ${esc(b.pickup_text||"")}</span>
+      </div>
+    </div>`;
+  }).join("");
+}
 
 async function openDash(u){
-  user=u;$("authView").hidden=true;$("dashView").hidden=false;$("btnLogout").hidden=false;
-  const{data:p}=await sb.from("profiles").select("*").eq("id",u.id).single();
-  $("uName").textContent=p?.full_name||"Client";$("uPhone").textContent=p?.phone||"";
-  const{data:bks}=await sb.from("bookings").select("*,vehicles(name)").order("created_at",{ascending:false});
-  $("bookingsBox").innerHTML=(bks||[]).length?bks.map(b=>`<div class="bk-item"><div><strong>#${esc(b.ref_code)} · ${esc(b.vehicles?.name||"")}</strong><br><small>${esc(b.start_at.slice(0,10))} → ${esc(b.end_at.slice(0,10))}</small></div><div><strong>${esc(b.status.toUpperCase())} · ${esc(b.quote?.total_ttc||"")} DT</strong></div></div>`).join(""):"<p>Aucune réservation.</p>";
+  user=u;
+  $("authView").hidden=true;
+  $("dashView").hidden=false;
+  $("btnLogout").hidden=false;
+
+  const[{data:p},{data:cp}]=await Promise.all([
+    sb.from("profiles").select("full_name,phone").eq("id",u.id).single(),
+    sb.from("client_profiles").select("full_name,id_doc_number,license_number,flight_ticket").eq("id",u.id).single()
+  ]);
+  const displayName=cp?.full_name||p?.full_name||u.user_metadata?.full_name||"Client";
+  $("uName").textContent=displayName;
+  $("uPhone").textContent=p?.phone||u.user_metadata?.phone||"";
+  $("pName").value=displayName;
+  $("pIdNum").value=cp?.id_doc_number||"";
+  $("pLicNum").value=cp?.license_number||"";
+  $("pFlight").value=cp?.flight_ticket||"";
+  await loadBookings();
 }
 
-$("cS").min=today();$("cS").value=today();$("cE").min=addD(today(),3);$("cE").value=addD(today(),3);
-$("cCar").onchange=$("cS").onchange=$("cE").onchange=drawQuote;
+async function uploadDoc(file,prefix){
+  if(!file||!file.size)return null;
+  const allowed=["image/jpeg","image/png","image/webp","application/pdf"];
+  if(file.size>5*1024*1024||!allowed.includes(file.type))throw new Error(tr("errFile"));
+  const ext=(file.name.split(".").pop()||"bin").replace(/[^a-zA-Z0-9]/g,"");
+  const path=`${user.id}/${prefix}_${Date.now()}.${ext}`;
+  const{error}=await sb.storage.from("client-documents").upload(path,file,{upsert:false});
+  if(error)throw error;
+  return path;
+}
+
+$("profForm").onsubmit=async e=>{
+  e.preventDefault();
+  if(!sb||!user)return;
+  $("profMsg").hidden=true;
+  try{
+    const idPath=await uploadDoc($("fIdDoc").files[0],"id");
+    const licPath=await uploadDoc($("fLicDoc").files[0],"license");
+    const payload={
+      full_name:$("pName").value.trim(),
+      id_doc_number:$("pIdNum").value.trim(),
+      license_number:$("pLicNum").value.trim(),
+      flight_ticket:$("pFlight").value.trim(),
+      updated_at:new Date().toISOString()
+    };
+    if(idPath)payload.id_doc_path=idPath;
+    if(licPath)payload.license_path=licPath;
+    const{error}=await sb.from("client_profiles").update(payload).eq("id",user.id);
+    if(error)throw error;
+    await sb.from("profiles").update({full_name:payload.full_name}).eq("id",user.id);
+    $("uName").textContent=payload.full_name;
+    $("fIdDoc").value="";$("fLicDoc").value="";
+    $("profMsg").className="alert alert-ok";
+    $("profMsg").textContent=tr("profSaved");
+    $("profMsg").hidden=false;
+  }catch(err){
+    $("profMsg").className="alert alert-err";
+    $("profMsg").textContent=err.message||"Erreur";
+    $("profMsg").hidden=false;
+  }
+};
+
+$("btnPromo").onclick=async()=>{
+  const code=$("cPromo").value.trim();
+  if(!code||!sb){activePromo=null;drawQuote();return}
+  const{data}=await sb.rpc("check_promo",{p_code:code});
+  activePromo=data?.ok?{code:data.code,percent:Number(data.percent||0)}:null;
+  drawQuote();
+};
+
+$("cS").min=today();
+$("cS").value=today();
+$("cE").min=addD(today(),S.min);
+$("cE").value=addD(today(),S.min);
+$("cS").onchange=()=>{$("cE").min=addD($("cS").value,S.min);if(diff($("cS").value,$("cE").value)<S.min)$("cE").value=addD($("cS").value,S.min);drawQuote()};
+$("cCar").onchange=$("cE").onchange=drawQuote;
+$("btnRefreshBks").onclick=loadBookings;
 
 $("bookForm").onsubmit=async e=>{
-  e.preventDefault();const c=CARS[+$("cCar").value||0];if(!c?.id||!user)return;
-  const r=await sb.rpc("create_booking",{p_vehicle_id:c.id,p_guest_name:$("uName").textContent,p_guest_phone:$("uPhone").textContent,p_pickup_text:$("cLoc").value,p_dropoff_text:$("cLoc").value,p_start_at:new Date($("cS").value+"T10:00:00").toISOString(),p_end_at:new Date($("cE").value+"T10:00:00").toISOString()});
-  if(r.data?.ok){$("bkMsg").textContent="✓ Réservation enregistrée #"+r.data.ref_code;await openDash(user)}
+  e.preventDefault();
+  if(!sb||!user)return;
+  $("bkMsg").hidden=true;
+  const c=CARS[+$("cCar").value||0];
+  const s=$("cS").value,en=$("cE").value,loc=$("cLoc").value;
+  if(!c?.id||!s||!en||diff(s,en)<S.min){
+    $("bkMsg").className="alert alert-err";$("bkMsg").textContent=tr("errDates");$("bkMsg").hidden=false;return;
+  }
+  const{data,error}=await sb.rpc("create_booking",{
+    p_vehicle_id:c.id,
+    p_guest_name:$("uName").textContent||"Client",
+    p_guest_phone:$("uPhone").textContent||"",
+    p_pickup_text:loc,
+    p_dropoff_text:loc,
+    p_start_at:new Date(s+"T10:00:00").toISOString(),
+    p_end_at:new Date(en+"T10:00:00").toISOString(),
+    p_promo_code:activePromo?.code||null
+  });
+  if(error||!data?.ok){
+    const msg=(data?.error==="ALREADY_BOOKED_FOR_DATES"||data?.error==="VEHICLE_BLOCKED")?tr("errOverlap"):(error?.message||data?.error||"Erreur");
+    $("bkMsg").className="alert alert-err";$("bkMsg").textContent=msg;$("bkMsg").hidden=false;return;
+  }
+  $("bkMsg").className="alert alert-ok";
+  $("bkMsg").textContent=`${tr("bkCreated")} #${data.ref_code}`;
+  $("bkMsg").hidden=false;
+  await loadBookings();
 };
 
 (async()=>{
   CARS=[...OFFICIAL];
-  if(sb){const{data}=await sb.from("vehicles").select("*").eq("status","active").order("sort");if(data?.length){const f=data.filter(x=>!/mazda/i.test(x.name||""));if(f.length)CARS=f.map(x=>({id:x.id,name:x.name,brand:x.brand,ttc:Number(x.daily_price_ttc)}))}}
-  $("cCar").innerHTML=CARS.map((c,i)=>`<option value="${i}">${esc(c.name)} — ${fmt3(htva(c.ttc))} DT HTVA (${c.ttc} DT TTC)</option>`).join("");
-  renderTickPay();drawQuote();
-  if(sb){const{data}=await sb.auth.getSession();if(data?.session?.user)await openDash(data.session.user)}
+  if(sb){
+    const[v,st]=await Promise.all([
+      sb.from("vehicles").select("*").neq("status","hidden").order("sort"),
+      sb.from("settings").select("key,value")
+    ]);
+    if(st.data)st.data.forEach(r=>{const n=Number(r.value);if(r.key==="vat_rate"&&n>=0)S.vat=n;if(r.key==="rental_levy"&&n>=0)S.levy=n;if(r.key==="stamp_fee"&&n>=0)S.stamp=n;if(r.key==="eur_rate"&&n>0)S.eur=n;if(r.key==="min_days"&&n>0)S.min=n});
+    if(v.data&&v.data.length){
+      const f=v.data.filter(x=>!/mazda/i.test(x.name||""));
+      if(f.length)CARS=f.map(x=>({id:x.id,name:x.name,brand:x.brand||x.name.split(" ")[0],ttc:Number(x.daily_price_ttc)}));
+    }
+  }
+  applyLang();
+  if(sb){
+    const{data}=await sb.auth.getSession();
+    if(data?.session?.user)await openDash(data.session.user);
+  }
 })();
 </script>
 </body>
