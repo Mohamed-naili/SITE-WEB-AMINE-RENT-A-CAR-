@@ -435,7 +435,8 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
       .maybeSingle();
     if (error) { showNotice("err", "Booking update error: " + error.message); return; }
     if (!data) { showNotice("err", "0 rows updated on bookings (check admin RLS policy)."); return; }
-    showNotice("ok", tr("savedOk"));
+    const actionWord = idVal ? "تم تحديث المركبة" : "تمت إضافة المركبة";
+    showNotice("ok", actionWord + " في Supabase بنجاح (" + nameVal + ").\nتنبيه: إذا لم تظهر في index.html فذلك لأن index.html يقرأ من قائمة ثابتة أو يشرط عموداً/حالة معينة (مثل status أو sort).");
     await loadBookings();
   }
 
@@ -489,6 +490,16 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
   }
 
   const IMG_CANDIDATES = ["image_name", "img_name", "image_key", "photo_name", "image_file", "file_name", "image_url", "image"];
+  const VEHICLE_IMG_FOLDER = "vehicle-images";
+
+  function normalizeVehicleImagePath(raw) {
+    const val = String(raw || "").trim();
+    if (!val) return "";
+    if (/^https?:\/\//i.test(val)) return val;
+    const clean = val.replace(/^\/+/, "");
+    if (clean.startsWith(VEHICLE_IMG_FOLDER + "/")) return clean;
+    return VEHICLE_IMG_FOLDER + "/" + clean;
+  }
 
   function getVehicleImageName(car) {
     if (!car || typeof car !== "object") return "";
@@ -513,9 +524,9 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
     const col = detectVehicleImageColumn();
     if (!$("imgHint")) return;
     if (col) {
-      $("imgHint").textContent = "Colonne détectée في vehicles: " + col;
+      $("imgHint").textContent = "المسار يُحفظ داخل مجلد " + VEHICLE_IMG_FOLDER + "/ (العمود: " + col + ")";
     } else {
-      $("imgHint").textContent = "ملاحظة: جدول vehicles الحالي لا يحتوي على عمود اسم صورة؛ إذا أضفت عموداً مثل image_name أو image_key في Supabase سيظهر هنا تلقائياً.";
+      $("imgHint").textContent = "يُحفظ المسار داخل مجلد " + VEHICLE_IMG_FOLDER + "/ (إذا أضفت عمود مثل image_url أو image_name في vehicles سيُخزّن تلقائياً).";
     }
   }
 
@@ -558,7 +569,7 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
     const transVal = $("vTrans").value.trim() || null;
     const fuelVal = $("vFuel").value.trim() || null;
     const seatsVal = $("vSeats").value ? Number($("vSeats").value) : null;
-    const imgNameVal = $("vImgName").value.trim() || null;
+    const imgNameVal = normalizeVehicleImagePath($("vImgName").value) || null;
 
     const payload = {
       name: nameVal,
@@ -610,7 +621,8 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
     if (res.error) { showNotice("err", "Vehicle save error: " + res.error.message + "\nPayload sent: " + JSON.stringify(payload)); return; }
     if (!res.data) { showNotice("err", "0 rows saved on vehicles (check admin RLS policy)."); return; }
 
-    showNotice("ok", tr("savedOk"));
+    const actionWord = idVal ? "تم تحديث المركبة" : "تمت إضافة المركبة";
+    showNotice("ok", actionWord + " في Supabase بنجاح (" + nameVal + ").\nتنبيه: إذا لم تظهر في index.html فذلك لأن index.html يقرأ من قائمة ثابتة أو يشرط عموداً/حالة معينة (مثل status أو sort).");
     resetVehicleForm();
     await loadVehicles();
   }
@@ -621,7 +633,8 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
     const { data, error } = await sb.from("vehicles").delete().eq("id", id).select("id").maybeSingle();
     if (error) { showNotice("err", "Vehicle delete error: " + error.message); return; }
     if (!data) { showNotice("err", "0 rows deleted on vehicles (check admin RLS policy)."); return; }
-    showNotice("ok", tr("savedOk"));
+    const actionWord = idVal ? "تم تحديث المركبة" : "تمت إضافة المركبة";
+    showNotice("ok", actionWord + " في Supabase بنجاح (" + nameVal + ").\nتنبيه: إذا لم تظهر في index.html فذلك لأن index.html يقرأ من قائمة ثابتة أو يشرط عموداً/حالة معينة (مثل status أو sort).");
     await loadVehicles();
   }
 
@@ -655,7 +668,8 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
       const { error } = await sb.from("settings").upsert({ key, value }, { onConflict: "key" });
       if (error) { showNotice("err", "Settings save error: " + error.message); return; }
     }
-    showNotice("ok", tr("savedOk"));
+    const actionWord = idVal ? "تم تحديث المركبة" : "تمت إضافة المركبة";
+    showNotice("ok", actionWord + " في Supabase بنجاح (" + nameVal + ").\nتنبيه: إذا لم تظهر في index.html فذلك لأن index.html يقرأ من قائمة ثابتة أو يشرط عموداً/حالة معينة (مثل status أو sort).");
   }
 
   function subscribeRealtime() {
@@ -688,6 +702,10 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
       const cols = Object.keys(carsCache[0]);
       if (!("daily_price_htva" in carsCache[0]) && !("daily_price_ttc" in carsCache[0])) {
         warnings.push("vehicles: missing price column (found: " + cols.join(", ") + ")");
+      }
+      const hasImgCol = IMG_CANDIDATES.some((k) => k in carsCache[0]);
+      if (!hasImgCol) {
+        warnings.push("vehicles: لا يوجد عمود صور في جدول vehicles حالياً (الأعمدة: " + cols.join(", ") + "). الصور تُحفظ بمسار " + VEHICLE_IMG_FOLDER + "/.");
       }
     }
     if (warnings.length) {
