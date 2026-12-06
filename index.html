@@ -4,167 +4,539 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Amine Rent A Car | Location de voitures en Tunisie</title>
+<meta name="description" content="Location de voitures en Tunisie — Cité Ezzouhour 4, Le Bardo et Aéroport Tunis-Carthage. Tarifs transparents et service 24/7." />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
-<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; img-src 'self' https: data:; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https:;" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
-<style>
-:root{--ink:#0b0f14;--ink2:#141a22;--red:#d3202a;--red-d:#a8171f;--amb:#ffc629;--cl:#f3f4f6;--ln:#e2e5ea;--mu:#5d6672;--ok:#12814a;--r:16px}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{font:16px/1.55 Archivo,Cairo,system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
-[dir=rtl] body,[dir=rtl] button,[dir=rtl] input,[dir=rtl] select{font-family:Cairo,Archivo,sans-serif}
-a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button,input,select{font:inherit}
-[hidden]{display:none!important}
-.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
-h1,h2,h3{line-height:1.08;letter-spacing:-.02em;font-weight:900}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:11px;padding:12px 18px;font-weight:800;font-size:15px;cursor:pointer;color:#fff;background:var(--ink);transition:transform .15s,background .2s}
-.btn:hover{transform:translateY(-1px)}.b-amb{background:var(--amb);color:var(--ink)}.b-red{background:var(--red)}.b-red:hover{background:var(--red-d)}.b-wa{background:var(--ok)}.b-ln{background:#fff;color:var(--ink);border:1.5px solid var(--ln)}
-.util{background:var(--ink);color:#cfd4db;font-size:13px}.util .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:7px;padding-bottom:7px}
-.util-r{display:flex;gap:10px;align-items:center}.util select{background:transparent;color:#fff;border:1px solid #38414d;border-radius:6px;padding:2px 6px}.util option{color:#000}
-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:70px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:21px}
-.logo{width:38px;height:38px;border-radius:10px;background:var(--red);display:grid;place-items:center}
-.nav-l{display:flex;gap:24px;font-weight:700;font-size:15px}.nav-l a{border-bottom:2px solid transparent;padding:6px 0}.nav-l a:hover{border-color:var(--red)}
-.nav-c{display:flex;gap:8px}.nav-c .btn{padding:9px 15px;font-size:14px}
 
+<style>
+:root{
+  --ink:#0b0f14;--ink2:#141a22;--red:#d3202a;--red-d:#a8171f;
+  --amb:#ffc629;--cl:#f4f5f7;--ln:#e2e6ec;--mu:#5c6675;--ok:#12814a;
+  --r:16px;--sh:0 18px 46px rgba(11,15,20,.12)
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:78px;-webkit-text-size-adjust:100%}
+body{
+  font:15.5px/1.6 Archivo,Cairo,system-ui,-apple-system,sans-serif;
+  color:var(--ink);background:#fff;overflow-x:clip;text-rendering:optimizeLegibility
+}
+[dir="rtl"] body,[dir="rtl"] button,[dir="rtl"] input,[dir="rtl"] select,[dir="rtl"] textarea{
+  font-family:Cairo,Archivo,sans-serif
+}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto;decoding:async}
+button,input,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
+
+.wrap{max-width:1200px;margin:0 auto;padding:0 18px}
+h1,h2,h3,h4{line-height:1.12;letter-spacing:-.02em;font-weight:900}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:0;border-radius:11px;padding:11px 16px;font-weight:800;font-size:14.5px;
+  cursor:pointer;color:#fff;background:var(--ink);transition:transform .16s ease,background .2s ease,opacity .2s ease;
+  white-space:nowrap
+}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.b-amb{background:var(--amb);color:var(--ink)}
+.b-red{background:var(--red)}.b-red:hover:not(:disabled){background:var(--red-d)}
+.b-wa{background:var(--ok)}
+.b-ln{background:#fff;color:var(--ink);border:1.5px solid var(--ln)}
+
+/* Top Utility Bar */
+.util{background:var(--ink);color:#d0d6df;font-size:12.5px}
+.util .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:7px;padding-bottom:7px;flex-wrap:wrap}
+.util-r{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.util select{background:#151c26;color:#fff;border:1px solid #38414d;border-radius:7px;padding:3px 8px;font-size:12.5px;cursor:pointer}
+.curs{display:inline-flex;border:1px solid #38414d;border-radius:7px;overflow:hidden}
+.curs button{border:0;background:transparent;color:#fff;padding:3px 9px;font-weight:800;font-size:12px;cursor:pointer}
+.curs button.on{background:var(--amb);color:var(--ink)}
+
+/* Header & Mobile Drawer */
+header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;flex-shrink:0}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--red);display:grid;place-items:center;flex-shrink:0}
+.nav-l{display:flex;gap:20px;font-weight:700;font-size:14.5px}
+.nav-l a{border-bottom:2px solid transparent;padding:6px 0}
+.nav-l a:hover{border-color:var(--red)}
+.nav-c{display:flex;gap:8px;align-items:center;flex-shrink:0}
+.burger{display:none;width:40px;height:40px;border-radius:10px;border:1.5px solid var(--ln);background:#fff;align-items:center;justify-content:center;cursor:pointer;font-size:19px;font-weight:900}
+
+.mobile-drawer{
+  display:none;position:fixed;inset:68px 0 0 0;z-index:55;background:#fff;
+  padding:20px;overflow-y:auto;border-top:1px solid var(--ln)
+}
+.mobile-drawer.open{display:flex;flex-direction:column;gap:12px}
+.mobile-drawer a{padding:12px 14px;border-radius:12px;background:var(--cl);font-weight:800;font-size:15px}
+
+/* Brand Ticker */
 .tick{background:var(--ink2);color:#e8ebef;overflow:hidden;border-bottom:3px solid var(--red);direction:ltr}
-.tick-t{display:flex;gap:18px;width:max-content;padding:10px 0;animation:mq 34s linear infinite;font-weight:800;font-size:13px}
+.tick-t{display:flex;gap:14px;width:max-content;padding:9px 0;animation:mq 36s linear infinite;font-weight:800;font-size:12.5px;will-change:transform}
 .tick:hover .tick-t{animation-play-state:paused}
-.tick-item{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);padding:5px 14px;border-radius:999px;white-space:nowrap}
-.tick-logo-box{width:28px;height:28px;border-radius:50%;background:#fff;display:inline-grid;place-items:center;padding:4px;flex-shrink:0}
+.tick-item{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);padding:4px 13px;border-radius:999px;white-space:nowrap}
+.tick-logo-box{width:24px;height:24px;border-radius:50%;background:#fff;display:inline-grid;place-items:center;padding:3px;flex-shrink:0}
 .tick-logo-box img{width:100%;height:100%;object-fit:contain}
-.tick-fb{font-size:11px;font-weight:900;color:var(--ink)}
+.tick-fb{font-size:10.5px;font-weight:900;color:var(--ink)}
 @keyframes mq{to{transform:translateX(-50%)}}
 
-.hero{background:radial-gradient(circle at 78% 30%,#2c1217,transparent 58%),linear-gradient(125deg,var(--ink) 48%,#18202c);color:#fff;padding:56px 0 92px;overflow:hidden}
-.hg{display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:center}
-.hero h1{font-size:clamp(38px,5.8vw,68px);max-width:11ch}.hero .lead{margin:16px 0 22px;color:#c7cdd6;max-width:45ch;font-size:16.5px}
-.pts{display:flex;flex-wrap:wrap;gap:10px 20px;font-size:14px;font-weight:700}.pts span::before{content:"✓";color:var(--amb);margin-inline-end:7px}
-.hcar{position:relative}.hcar img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:24px 24px 24px 88px;box-shadow:0 30px 70px rgba(0,0,0,.55)}
-.htag{position:absolute;bottom:14px;inset-inline-start:14px;background:var(--amb);color:var(--ink);border-radius:12px;padding:9px 15px;font-weight:900;font-size:14.5px}
+/* Hero */
+.hero{
+  background:radial-gradient(circle at 78% 28%,rgba(211,32,42,.28),transparent 55%),linear-gradient(125deg,var(--ink) 50%,#18212e);
+  color:#fff;padding:44px 0 84px;overflow:hidden
+}
+.hg{display:grid;grid-template-columns:1fr 1.08fr;gap:28px;align-items:center}
+.hero h1{font-size:clamp(32px,5vw,58px);max-width:13ch}
+.hero .lead{margin:14px 0 18px;color:#cbd2dc;max-width:46ch;font-size:15.5px}
+.pts{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px;font-weight:700}
+.pts span::before{content:"✓";color:var(--amb);margin-inline-end:7px}
+.hcar{position:relative;min-width:0}
+.hcar img{
+  width:100%;aspect-ratio:16/10;object-fit:cover;
+  border-radius:22px 22px 22px 72px;box-shadow:0 26px 60px rgba(0,0,0,.5);
+  background:#18202c
+}
+[dir="rtl"] .hcar img{border-radius:22px 22px 72px 22px}
+.htag{
+  position:absolute;bottom:12px;inset-inline-start:12px;
+  background:var(--amb);color:var(--ink);border-radius:11px;
+  padding:8px 14px;font-weight:900;font-size:13.5px;box-shadow:0 8px 20px rgba(0,0,0,.25)
+}
 
-.bar{margin-top:-48px;position:relative;z-index:5;background:#fff;border-radius:18px;box-shadow:0 22px 60px rgba(11,15,20,.2);border:1px solid var(--ln);padding:18px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr auto;gap:12px;align-items:end;max-width:1160px;margin-inline:auto}
+/* Search / Booking Bar */
+.bar{
+  margin-top:-44px;position:relative;z-index:10;background:#fff;
+  border-radius:18px;box-shadow:var(--sh);border:1px solid var(--ln);
+  padding:16px;display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr auto;
+  gap:12px;align-items:end;max-width:1160px;margin-inline:auto
+}
+.fl{min-width:0}
 .fl label{display:block;font-size:12px;font-weight:800;color:var(--mu);margin-bottom:5px}
-.fl input,.fl select{width:100%;padding:11px 12px;border:1.5px solid var(--ln);border-radius:10px;background:#fff;color:var(--ink);font-size:15px}
-.bar .btn{padding:13px 22px}.msg{grid-column:1/-1;color:var(--red);font-weight:800;font-size:13.5px}
+.fl input,.fl select{
+  width:100%;min-width:0;padding:10px 12px;border:1.5px solid var(--ln);
+  border-radius:10px;background:#fff;color:var(--ink);font-size:14.5px
+}
+.fl input:focus,.fl select:focus{outline:none;border-color:var(--ink)}
+.bar .btn{padding:12px 20px}
+.msg{grid-column:1/-1;color:var(--red);font-weight:800;font-size:13px;min-height:18px}
 
-.stats{padding:36px 0 10px}.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.stat{background:var(--cl);border:1px solid var(--ln);border-radius:14px;padding:14px 16px}.stat b{display:block;font-size:28px;font-weight:900}.stat span{font-size:13.5px;color:var(--mu);font-weight:600}
+/* Compact Stats Strip */
+.stats{padding:26px 0 8px}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{
+  background:var(--cl);border:1px solid var(--ln);border-radius:13px;
+  padding:11px 14px;display:flex;align-items:baseline;justify-content:space-between;gap:8px
+}
+.stat b{font-size:19px;font-weight:900;color:var(--ink)}
+.stat span{font-size:12.5px;color:var(--mu);font-weight:700}
 
-section{padding:58px 0}.alt{background:var(--cl)}
-.sh{margin-bottom:22px}.sh h2{font-size:clamp(28px,3.6vw,42px)}.sh p{color:var(--mu);margin-top:8px;max-width:62ch}
-.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-.tabs{display:flex;gap:8px;overflow-x:auto}.tab{flex-shrink:0;border:1.5px solid var(--ln);background:#fff;border-radius:999px;padding:8px 16px;font-weight:800;font-size:14px;cursor:pointer}.tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.tools select{padding:9px 12px;border:1.5px solid var(--ln);border-radius:10px;background:#fff;font-weight:700}
+/* Sections & Performance */
+section{padding:52px 0;content-visibility:auto;contain-intrinsic-size:1px 650px}
+.alt{background:var(--cl)}
+.sh{margin-bottom:20px}
+.sh h2{font-size:clamp(25px,3.3vw,38px)}
+.sh p{color:var(--mu);margin-top:8px;max-width:68ch;font-size:15px}
+.htva-note{
+  display:inline-flex;align-items:center;gap:6px;margin-top:10px;
+  background:#fff;border:1px solid var(--ln);border-radius:9px;
+  padding:6px 12px;font-size:12.5px;font-weight:800;color:var(--ink)
+}
 
-.cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
-.car{background:#fff;border:1px solid var(--ln);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
-.ci{aspect-ratio:16/10;background:var(--cl);position:relative;cursor:pointer;overflow:hidden}.ci img{width:100%;height:100%;object-fit:cover}
-.tg{position:absolute;top:10px;inset-inline-start:10px;background:rgba(255,255,255,.95);border-radius:7px;padding:4px 10px;font-size:12px;font-weight:800}
-.st-chip{position:absolute;top:10px;inset-inline-end:10px;border-radius:7px;padding:4px 9px;font-size:11px;font-weight:800;color:#fff;background:var(--ok)}.st-chip.mt{background:var(--red)}
-.cb{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}.cb h3{font-size:21px}.sp{font-size:13.5px;color:var(--mu)}
-.pr{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px;border-top:1px solid var(--cl)}.pr b{font-size:28px;font-weight:900}.pr small{color:var(--mu);font-size:12.5px;font-weight:700}
-.ttc-sub{font-size:12.5px;color:var(--mu);font-weight:700}
-.tt{font-size:13.5px;font-weight:900;color:var(--ok);background:rgba(18,129,74,.08);padding:5px 10px;border-radius:8px;display:inline-block}
-.curs{display:inline-flex;border:1px solid #38414d;border-radius:7px;overflow:hidden}.curs button{border:0;background:transparent;color:#fff;padding:2px 10px;font-weight:800;cursor:pointer}.curs button.on{background:var(--amb);color:var(--ink)}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;max-width:100%;-webkit-overflow-scrolling:touch}
+.tab{flex-shrink:0;border:1.5px solid var(--ln);background:#fff;border-radius:999px;padding:8px 15px;font-weight:800;font-size:13.5px;cursor:pointer}
+.tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tools select{padding:9px 12px;border:1.5px solid var(--ln);border-radius:10px;background:#fff;font-weight:700;font-size:13.5px}
 
-/* Logos ONLY + TPE */
-.pay{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
-.pt{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:12px;display:flex;align-items:center;justify-content:center;min-height:64px}
-.pt img{max-height:40px;max-width:105px;width:auto;height:auto;object-fit:contain}
-.tpe-badge{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:#fff;border-radius:8px;padding:7px 14px;font-weight:900;font-size:14px}
-.tpe-badge svg{width:18px;height:18px;stroke:var(--amb)}
+/* Fleet Cards */
+.cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:20px}
+.car{background:#fff;border:1px solid var(--ln);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;contain:layout style}
+.ci{aspect-ratio:16/10;background:#eef1f5;position:relative;overflow:hidden}
+.ci img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.car:hover .ci img{transform:scale(1.03)}
+.tg{position:absolute;top:10px;inset-inline-start:10px;background:rgba(255,255,255,.95);border-radius:7px;padding:4px 10px;font-size:11.5px;font-weight:800}
+.st-chip{position:absolute;top:10px;inset-inline-end:10px;border-radius:7px;padding:4px 9px;font-size:11px;font-weight:800;color:#fff;background:var(--ok)}
+.st-chip.mt{background:var(--red)}
+.cb{padding:16px;display:flex;flex-direction:column;gap:9px;flex:1}
+.cb h3{font-size:19.5px}
+.pr{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px;border-top:1px solid var(--cl)}
+.pr b{font-size:25px;font-weight:900}
+.pr small{color:var(--mu);font-size:12px;font-weight:700}
+.ttc-sub{font-size:12px;color:var(--mu);font-weight:700}
+.tt{font-size:13px;font-weight:900;color:var(--ok);background:rgba(18,129,74,.08);padding:5px 10px;border-radius:8px}
+.car-acts{display:grid;grid-template-columns:1fr auto;gap:8px}
 
-.steps,.pol{display:grid;gap:16px}.steps{grid-template-columns:repeat(4,1fr);counter-reset:s}.pol{grid-template-columns:repeat(3,1fr)}
-.st,.pc{background:#fff;border:1px solid var(--ln);border-radius:var(--r);padding:20px}
-.st::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--amb);font-weight:900;margin-bottom:12px}
-.locs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.loc{background:#fff;border:1px solid var(--ln);border-radius:var(--r);padding:20px}
-footer{background:var(--ink);color:#c3c9d1;padding:44px 0 30px;font-size:14px}.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}footer h4{color:#fff;margin-bottom:10px}footer li{list-style:none;margin-bottom:7px}
-.modal{display:none;position:fixed;inset:0;z-index:90;background:rgba(10,12,16,.74);align-items:center;justify-content:center;padding:14px}.modal.open{display:flex}
-.mc{position:relative;background:#fff;border-radius:18px;padding:22px;width:100%;max-width:560px;max-height:92vh;overflow:auto}
-.mx{position:absolute;top:12px;inset-inline-end:12px;width:34px;height:34px;border:0;border-radius:50%;background:var(--cl);font-size:22px;cursor:pointer}
-.mc img.big{border-radius:12px;margin-bottom:14px;aspect-ratio:16/10;object-fit:cover;width:100%}
-.bd{border:1.5px dashed #aab0b9;border-radius:12px;padding:13px 15px;margin:10px 0;font-size:14px;background:#fafbfc}.bd div{display:flex;justify-content:space-between;gap:10px;padding:4px 0}.bd div.promo-line{color:var(--ok);font-weight:800}.bd div:last-child{border-top:1.5px solid var(--ln);margin-top:6px;padding-top:9px;font-weight:900;font-size:16.5px}
-.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mc .fl{margin-bottom:10px}.err{display:none;color:var(--red);font-size:12.5px;font-weight:800;margin:-4px 0 8px}.hint{font-size:12.5px;color:var(--mu);margin:6px 0 12px}
-@media(max-width:980px){.hg,.fg,.locs{grid-template-columns:1fr}.bar{grid-template-columns:1fr 1fr}.steps,.stats .wrap{grid-template-columns:1fr 1fr}.nav-l{display:none}}
+/* Payment Logos + TPE */
+.pay{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:12px}
+.pt{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:12px;display:flex;align-items:center;justify-content:center;min-height:62px}
+.pt img{max-height:38px;max-width:100px;object-fit:contain}
+.tpe-badge{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:#fff;border-radius:8px;padding:7px 14px;font-weight:900;font-size:13.5px}
+.tpe-badge svg{width:17px;height:17px;stroke:var(--amb)}
+
+/* Steps, Conditions, Locations */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+.st{background:#fff;border:1px solid var(--ln);border-radius:var(--r);padding:18px}
+.st::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--amb);font-weight:900;margin-bottom:10px;font-size:14px}
+.st h3{font-size:17px;margin-bottom:6px}
+.st p{font-size:13.5px;color:var(--mu)}
+
+.cond-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cond-card{background:#fff;border:1px solid var(--ln);border-radius:var(--r);padding:18px}
+.cond-card h3{font-size:17px;margin-bottom:8px}
+.cond-card ul{padding-inline-start:18px;font-size:13.5px;color:var(--mu);display:grid;gap:6px}
+.cond-ext{
+  margin-top:16px;background:#fff;border:1.5px dashed var(--ln);border-radius:14px;
+  padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap
+}
+
+.locs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.loc{background:#fff;border:1px solid var(--ln);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:8px}
+.loc h3{font-size:17.5px}
+.loc p{font-size:13.5px;color:var(--mu)}
+.loc-coords{font-size:12px;font-weight:700;color:var(--ink);background:var(--cl);padding:6px 10px;border-radius:8px;direction:ltr;text-align:start}
+
+/* Footer */
+footer{background:var(--ink);color:#c3c9d1;padding:40px 0 28px;font-size:13.5px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px}
+footer h4{color:#fff;margin-bottom:10px;font-size:15px}
+footer li{list-style:none;margin-bottom:6px}
+footer a:hover{color:#fff;text-decoration:underline}
+
+/* Modals */
+.modal{display:none;position:fixed;inset:0;z-index:90;background:rgba(10,12,16,.76);align-items:center;justify-content:center;padding:12px}
+.modal.open{display:flex}
+.mc{position:relative;background:#fff;border-radius:18px;padding:20px;width:100%;max-width:580px;max-height:92vh;overflow-y:auto;box-shadow:0 24px 64px rgba(0,0,0,.4)}
+.mx{position:absolute;top:12px;inset-inline-end:12px;width:34px;height:34px;border:0;border-radius:50%;background:var(--cl);font-size:21px;cursor:pointer;font-weight:800}
+.mc img.big{border-radius:12px;margin-bottom:10px;aspect-ratio:16/10;object-fit:cover;width:100%;background:#eef1f5}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.thumbs img{width:76px;height:52px;object-fit:cover;border-radius:8px;border:2px solid transparent;cursor:pointer;flex-shrink:0}
+.thumbs img.on{border-color:var(--red)}
+.bd{border:1.5px dashed #aab0b9;border-radius:12px;padding:12px 14px;margin:10px 0;font-size:13.5px;background:#fafbfc}
+.bd div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.bd div.promo-line{color:var(--ok);font-weight:800}
+.bd div:last-child{border-top:1.5px solid var(--ln);margin-top:6px;padding-top:8px;font-weight:900;font-size:16px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mc .fl{margin-bottom:10px}
+.err{display:none;color:var(--red);font-size:12px;font-weight:800;margin:-4px 0 8px}
+.hint{font-size:12.5px;color:var(--mu);margin:6px 0 12px}
+
+/* Mobile Breakpoints — Zero Overlap */
+@media(max-width:980px){
+  .hg,.fg,.locs,.cond-grid{grid-template-columns:1fr}
+  .bar{grid-template-columns:1fr 1fr;margin-top:-32px;padding:14px;gap:10px}
+  .bar .btn{grid-column:1/-1;width:100%}
+  .steps,.stats .wrap{grid-template-columns:1fr 1fr}
+  .nav-l{display:none}
+  .burger{display:inline-flex}
+}
+@media(max-width:560px){
+  .bar{grid-template-columns:1fr}
+  .steps,.stats .wrap,.f2{grid-template-columns:1fr}
+  .nav-c .btn.hide-xs{display:none}
+  .hero{padding:32px 0 66px}
+  .hcar img{border-radius:16px}
+  .htag{font-size:12px;padding:6px 11px}
+  .car-acts{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
-<div class="util"><div class="wrap"><span data-i="uTop"></span><div class="util-r">
-<div class="curs" id="curs"><button type="button" data-c="TND">TND</button><button type="button" data-c="EUR">EUR</button></div>
-<a href="tel:+21621289073" dir="ltr">+216 21 289 073</a>
-<select id="langSel" aria-label="Language"><option value="fr">FR</option><option value="ar">AR</option><option value="en">EN</option></select>
-</div></div></div>
-<header><div class="wrap nav">
-<a class="brand" href="#top"><span class="logo"><svg width="20" height="20" viewBox="0 0 120 120" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"><path d="M35 38v44M60 38v44M85 38v44M35 60h50"/></svg></span>Amine</a>
-<nav class="nav-l"><a href="#reserver" data-i="nBook"></a><a href="#flotte" data-i="nFleet"></a><a href="#how" data-i="nHow"></a><a href="#agences" data-i="nBr"></a></nav>
-<div class="nav-c"><a class="btn b-ln" href="compte.html" data-i="acct"></a><a class="btn b-red" href="#reserver" data-i="book"></a></div>
-</div></header>
 
+<!-- Top Utility -->
+<div class="util">
+  <div class="wrap">
+    <span data-i="uTop"></span>
+    <div class="util-r">
+      <div class="curs" id="curs">
+        <button type="button" data-c="TND">TND</button>
+        <button type="button" data-c="EUR">EUR</button>
+      </div>
+      <a href="tel:+21621289073" dir="ltr">+216 21 289 073</a>
+      <select id="langSel" aria-label="Language">
+        <option value="fr">FR</option>
+        <option value="ar">العربية</option>
+        <option value="en">EN</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <span class="logo"><svg width="20" height="20" viewBox="0 0 120 120" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"><path d="M35 38v44M60 38v44M85 38v44M35 60h50"/></svg></span>
+      <span>Amine</span>
+    </a>
+    <nav class="nav-l" aria-label="Primary">
+      <a href="#reserver" data-i="nBook"></a>
+      <a href="#flotte" data-i="nFleet"></a>
+      <a href="#how" data-i="nHow"></a>
+      <a href="#conditions" data-i="nCond"></a>
+      <a href="#agences" data-i="nBr"></a>
+    </nav>
+    <div class="nav-c">
+      <a class="btn b-ln hide-xs" href="compte.html" data-i="acct"></a>
+      <a class="btn b-red" href="#reserver" data-i="book"></a>
+      <button class="burger" type="button" id="burgerBtn" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Drawer -->
+<div class="mobile-drawer" id="mobileDrawer">
+  <a href="#reserver" data-m-nav data-i="nBook"></a>
+  <a href="#flotte" data-m-nav data-i="nFleet"></a>
+  <a href="#how" data-m-nav data-i="nHow"></a>
+  <a href="#conditions" data-m-nav data-i="nCond"></a>
+  <a href="#agences" data-m-nav data-i="nBr"></a>
+  <a href="compte.html" data-i="acct"></a>
+</div>
+
+<!-- Brand Ticker -->
 <div class="tick" aria-label="Brands"><div class="tick-t" id="tick"></div></div>
 
 <main id="top">
-<div class="hero"><div class="wrap hg">
-<div><h1 data-i="h1"></h1><p class="lead" data-i="lede"></p><div class="pts"><span data-i="p1"></span><span data-i="p2"></span><span data-i="p3"></span></div></div>
-<div class="hcar"><img id="heroImg" alt="" /><span class="htag" id="heroTag"></span></div>
-</div></div>
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap hg">
+      <div>
+        <h1 data-i="h1"></h1>
+        <p class="lead" data-i="lede"></p>
+        <div class="pts">
+          <span data-i="p1"></span>
+          <span data-i="p2"></span>
+          <span data-i="p3"></span>
+        </div>
+      </div>
+      <div class="hcar">
+        <img id="heroImg" alt="" loading="eager" />
+        <span class="htag" id="heroTag"></span>
+      </div>
+    </div>
+  </div>
 
-<form class="bar" id="reserver" novalidate>
-<div class="fl"><label for="pickLoc" data-i="pl"></label><select id="pickLoc"></select></div>
-<div class="fl"><label for="sDate" data-i="from"></label><input type="date" id="sDate" /></div>
-<div class="fl"><label for="eDate" data-i="to"></label><input type="date" id="eDate" /></div>
-<div class="fl"><label for="catSel" data-i="cat"></label><select id="catSel"></select></div>
-<button class="btn b-amb" type="submit" data-i="go"></button><p class="msg" id="msg" role="alert"></p>
-</form>
+  <!-- Booking Filter Bar -->
+  <form class="bar" id="reserver" novalidate>
+    <div class="fl"><label for="pickLoc" data-i="pl"></label><select id="pickLoc"></select></div>
+    <div class="fl"><label for="sDate" data-i="from"></label><input type="date" id="sDate" /></div>
+    <div class="fl"><label for="eDate" data-i="to"></label><input type="date" id="eDate" /></div>
+    <div class="fl"><label for="catSel" data-i="cat"></label><select id="catSel"></select></div>
+    <button class="btn b-amb" type="submit" data-i="go"></button>
+    <p class="msg" id="msg" role="alert"></p>
+  </form>
 
-<div class="stats"><div class="wrap"><div class="stat"><b>150+</b><span data-i="s1"></span></div><div class="stat"><b>12 000+</b><span data-i="s2"></span></div><div class="stat"><b>3</b><span data-i="s3"></span></div><div class="stat"><b>2007</b><span data-i="s4"></span></div></div></div>
+  <!-- Compact Stats -->
+  <div class="stats">
+    <div class="wrap">
+      <div class="stat"><b>150+</b><span data-i="s1"></span></div>
+      <div class="stat"><b>15K+</b><span data-i="s2"></span></div>
+      <div class="stat"><b>3</b><span data-i="s3"></span></div>
+      <div class="stat"><b>2007</b><span data-i="s4"></span></div>
+    </div>
+  </div>
 
-<section id="flotte"><div class="wrap">
-<div class="sh"><h2 data-i="fTitle"></h2><p data-i="fDesc"></p></div>
-<div class="tools"><div class="tabs" id="tabs"></div><select id="sortSel"></select></div>
-<div class="cars" id="cars"></div>
-</div></section>
+  <!-- Fleet -->
+  <section id="flotte">
+    <div class="wrap">
+      <div class="sh">
+        <h2 data-i="fTitle"></h2>
+        <p data-i="fDesc"></p>
+        <div class="htva-note" data-i="htvaExplain"></div>
+      </div>
+      <div class="tools">
+        <div class="tabs" id="tabs"></div>
+        <select id="sortSel" aria-label="Sort"></select>
+      </div>
+      <div class="cars" id="cars"></div>
+    </div>
+  </section>
 
-<section class="alt"><div class="wrap"><div class="sh"><h2 data-i="payT"></h2><p data-i="payD"></p></div><div class="pay" id="pay"></div></div></section>
+  <!-- Payment Methods -->
+  <section class="alt">
+    <div class="wrap">
+      <div class="sh">
+        <h2 data-i="payT"></h2>
+        <p data-i="payD"></p>
+      </div>
+      <div class="pay" id="pay"></div>
+    </div>
+  </section>
 
-<section id="how"><div class="wrap"><div class="sh"><h2 data-i="hT"></h2></div><div class="steps">
-<div class="st"><h3 data-i="st1t"></h3><p data-i="st1p"></p></div><div class="st"><h3 data-i="st2t"></h3><p data-i="st2p"></p></div>
-<div class="st"><h3 data-i="st3t"></h3><p data-i="st3p"></p></div><div class="st"><h3 data-i="st4t"></h3><p data-i="st4p"></p></div>
-</div></div></section>
+  <!-- 4 Steps -->
+  <section id="how">
+    <div class="wrap">
+      <div class="sh"><h2 data-i="hT"></h2></div>
+      <div class="steps">
+        <div class="st"><h3 data-i="st1t"></h3><p data-i="st1p"></p></div>
+        <div class="st"><h3 data-i="st2t"></h3><p data-i="st2p"></p></div>
+        <div class="st"><h3 data-i="st3t"></h3><p data-i="st3p"></p></div>
+        <div class="st"><h3 data-i="st4t"></h3><p data-i="st4p"></p></div>
+      </div>
+    </div>
+  </section>
 
-<section id="agences" class="alt"><div class="wrap"><div class="sh"><h2 data-i="lT"></h2></div><div class="locs">
-<div class="loc"><h3 data-loc="0"></h3></div><div class="loc"><h3 data-loc="1"></h3></div><div class="loc"><h3 data-loc="2"></h3></div>
-</div></div></section>
+  <!-- Rental Rules & Conditions (Dedicated Place + Ready for Separate HTML Page) -->
+  <section id="conditions" class="alt" data-conditions-module="v1">
+    <div class="wrap">
+      <div class="sh">
+        <h2 data-i="condT"></h2>
+        <p data-i="condD"></p>
+      </div>
+      <div class="cond-grid">
+        <div class="cond-card">
+          <h3 data-i="c1t"></h3>
+          <ul>
+            <li data-i="c1a"></li>
+            <li data-i="c1b"></li>
+            <li data-i="c1c"></li>
+          </ul>
+        </div>
+        <div class="cond-card">
+          <h3 data-i="c2t"></h3>
+          <ul>
+            <li data-i="c2a"></li>
+            <li data-i="c2b"></li>
+            <li data-i="c2c"></li>
+          </ul>
+        </div>
+        <div class="cond-card">
+          <h3 data-i="c3t"></h3>
+          <ul>
+            <li data-i="c3a"></li>
+            <li data-i="c3b"></li>
+            <li data-i="c3c"></li>
+          </ul>
+        </div>
+      </div>
+      <div class="cond-ext" id="conditionsExtraSlot">
+        <span style="font-size:13.5px;font-weight:700" data-i="condFullNote"></span>
+        <a class="btn b-ln" href="conditions.html" id="conditionsPageLink" data-i="condFullBtn"></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Locations / Localisation -->
+  <section id="agences">
+    <div class="wrap">
+      <div class="sh">
+        <h2 data-i="lT"></h2>
+        <p data-i="lD"></p>
+      </div>
+      <div class="locs" id="locsGrid"></div>
+    </div>
+  </section>
 </main>
 
-<footer><div class="wrap"><div class="fg">
-<div><h4>Amine Rent A Car</h4><p>+216 21 289 073 · +216 29 855 924</p></div>
-<div><h4 data-i="nFleet"></h4><ul><li><a href="#flotte" data-i="nFleet"></a></li><li><a href="compte.html" data-i="acct"></a></li></ul></div>
-<div><h4>RNE</h4><ul><li>1170155X</li></ul></div>
-<div><h4>Contact</h4><ul><li>Cité Ezzouhour 4, Tunis</li></ul></div>
-</div></div></footer>
+<!-- Footer -->
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <h4>Amine Rent A Car</h4>
+        <p dir="ltr">+216 21 289 073 · +216 29 855 924</p>
+      </div>
+      <div>
+        <h4 data-i="nFleet"></h4>
+        <ul>
+          <li><a href="#flotte" data-i="nFleet"></a></li>
+          <li><a href="#conditions" data-i="nCond"></a></li>
+          <li><a href="compte.html" data-i="acct"></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>RNE</h4>
+        <ul><li>1170155X</li></ul>
+      </div>
+      <div>
+        <h4 data-i="nBr"></h4>
+        <ul>
+          <li>Cité Ezzouhour 4, Tunis</li>
+          <li>Le Bardo, Tunis</li>
+          <li>Aéroport Tunis-Carthage</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
 
-<div class="modal" id="mBook"><div class="mc"><button class="mx" type="button" data-x>&times;</button>
-<h3><span data-i="rT"></span> : <span id="bCar"></span></h3>
-<form id="rForm" novalidate>
-<div class="fl"><label for="rName" data-i="name"></label><input id="rName" /></div><div class="err" id="nErr" data-i="nErr"></div>
-<div class="fl"><label for="rPhone" data-i="phone"></label><input id="rPhone" type="tel" /></div><div class="err" id="pErr" data-i="pErr"></div>
-<div class="f2"><div class="fl"><label for="rS" data-i="from"></label><input type="date" id="rS" /></div><div class="fl"><label for="rE" data-i="to"></label><input type="date" id="rE" /></div></div><div class="err" id="dErr"></div>
-<div class="fl"><label for="rLoc" data-i="pl"></label><select id="rLoc"></select></div>
-<div id="rBd"></div>
-<button class="btn b-red" style="width:100%" type="submit" data-i="send"></button>
-</form>
-<div id="rOk" hidden><h3 data-i="okT"></h3><p class="hint" id="okRefBox" style="font-weight:900;color:var(--ink)"></p><a class="btn b-wa" id="rWa" target="_blank" rel="noopener noreferrer" data-i="sWa"></a></div>
-</div></div>
+<!-- Vehicle Gallery & Details Modal (Exterior + Interior Photos from Supabase) -->
+<div class="modal" id="mGallery" role="dialog" aria-modal="true">
+  <div class="mc">
+    <button class="mx" type="button" data-x="mGallery" aria-label="Close">&times;</button>
+    <h3 id="gTitle" style="margin-bottom:10px"></h3>
+    <img class="big" id="gMainImg" alt="" />
+    <div class="thumbs" id="gThumbs"></div>
+    <p class="hint" id="gSpecs"></p>
+    <button class="btn b-red" style="width:100%" type="button" id="gBookBtn" data-i="bk"></button>
+  </div>
+</div>
+
+<!-- Booking Modal -->
+<div class="modal" id="mBook" role="dialog" aria-modal="true">
+  <div class="mc">
+    <button class="mx" type="button" data-x="mBook" aria-label="Close">&times;</button>
+    <h3><span data-i="rT"></span> : <span id="bCar"></span></h3>
+    <form id="rForm" novalidate>
+      <div class="fl">
+        <label for="rName" data-i="name"></label>
+        <input id="rName" autocomplete="name" />
+      </div>
+      <div class="err" id="nErr" data-i="nErr"></div>
+
+      <div class="fl">
+        <label for="rPhone" data-i="phone"></label>
+        <input id="rPhone" type="tel" inputmode="tel" autocomplete="tel" />
+      </div>
+      <div class="err" id="pErr" data-i="pErr"></div>
+
+      <div class="f2">
+        <div class="fl"><label for="rS" data-i="from"></label><input type="date" id="rS" /></div>
+        <div class="fl"><label for="rE" data-i="to"></label><input type="date" id="rE" /></div>
+      </div>
+      <div class="err" id="dErr"></div>
+
+      <div class="fl"><label for="rLoc" data-i="pl"></label><select id="rLoc"></select></div>
+      <div id="rBd"></div>
+      <button class="btn b-red" style="width:100%" type="submit" data-i="send"></button>
+    </form>
+
+    <div id="rOk" hidden>
+      <h3 data-i="okT"></h3>
+      <p class="hint" id="okRefBox" style="font-weight:900;color:var(--ink)"></p>
+      <a class="btn b-wa" id="rWa" target="_blank" rel="noopener noreferrer" data-i="sWa"></a>
+    </div>
+  </div>
+</div>
 
 <script>
-const WA="21621289073",SBU="https://tadaqaqvtjcnanspcboj.supabase.co",SBK="sb_publishable_fA2Est6rYrP6Sx1xfyhdOA_IA5TQ6MO";
-const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SBU,SBK):null;
-const IMGB=SBU+"/storage/v1/object/public/vehicle-images/",ph=f=>IMGB+encodeURIComponent(f);
+const WA = "21621289073";
+const SBU = "https://tadaqaqvtjcnanspcboj.supabase.co";
+const SBK = "sb_publishable_fA2Est6rYrP6Sx1xfyhdOA_IA5TQ6MO";
+const sb = (window.supabase && window.supabase.createClient) ? window.supabase.createClient(SBU, SBK) : null;
+const IMGB = SBU + "/storage/v1/object/public/vehicle-images/";
+const ph = f => IMGB + encodeURIComponent(f);
 
-const OFFICIAL_CATALOG=[
+/* Safe Helpers */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+function safeUrl(u){
+  if(!u || typeof u !== "string") return "";
+  try{
+    const parsed = new URL(u, location.origin);
+    return (parsed.protocol === "https:" || parsed.protocol === "http:") ? parsed.href : "";
+  }catch(_){ return ""; }
+}
+
+const OFFICIAL_CATALOG = [
   {name:"Dacia Logan",brand:"Dacia",category:"eco",ttc:92,file:"47672.png"},
   {name:"Suzuki Swift",brand:"Suzuki",category:"eco",ttc:92,file:"image51.png"},
   {name:"Kia Picanto",brand:"Kia",category:"eco",ttc:92,file:"kia-picanto-my25-gtl-AdventurousGreen.png"},
@@ -177,7 +549,7 @@ const OFFICIAL_CATALOG=[
   {name:"Kia Sportage",brand:"Kia",category:"vip",ttc:250,file:"kia-sportage-hev-gtl-my26-1920x1080 (1).png"}
 ];
 
-const BRAND_LOGOS={
+const BRAND_LOGOS = {
   dacia:"https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/dacia.png",
   suzuki:"https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/suzuki.png",
   kia:"https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/kia.png",
@@ -187,7 +559,7 @@ const BRAND_LOGOS={
   byd:"https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/byd.png"
 };
 
-const PAY_LOGOS=[
+const PAY_LOGOS = [
   {name:"TPE",type:"tpe"},
   {name:"Visa",logo:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/330px-Visa_Inc._logo.svg.png"},
   {name:"Mastercard",logo:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/330px-Mastercard-logo.svg.png"},
@@ -198,149 +570,531 @@ const PAY_LOGOS=[
   {name:"UIB",logo:"https://b2b.tn/files/2022/06/UIB.jpg"}
 ];
 
-const LOCS=[["Cité Ezzouhour 4","حي الزهور 4","Cité Ezzouhour 4"],["Le Bardo","باردو","Le Bardo"],["Aéroport Tunis-Carthage","مطار تونس قرطاج","Tunis-Carthage Airport"]];
-const TIER={eco:["Economy","اقتصادية","Economy"],comf:["Intermediate","متوسطة","Intermediate"],vip:["Premium","فخامة","Premium"]};
-const T={
-  uTop:["Réservation 7j/7","حجز 7/7","Booking 7j/7"],nBook:["Réserver","احجز","Book"],nFleet:["Flotte","الأسطول","Fleet"],
-  nHow:["Comment ça marche","كيفاش تخدم","How it works"],nBr:["Agences","الوكالات","Branches"],acct:["Mon compte","حسابي","My account"],
-  book:["Réserver","احجز","Book"],h1:["Louez, partez, simplement.","اكتري وسافر بكل سهولة.","Rent. Go. Simple."],
-  lede:["Plus de 150 véhicules et 3 agences en Tunisie.","أكثر من 150 سيارة و3 وكالات في تونس.","Over 150 vehicles and 3 branches in Tunisia."],
-  p1:["GPS inclus","GPS مضمّن","GPS included"],p2:["Tarifs HTVA clairs","أسعار HTVA واضحة","Clear HTVA rates"],p3:["Assistance 24/7","مساعدة 24/7","24/7 support"],
-  pl:["Lieu","المكان","Pickup"],from:["Début","البداية","Start"],to:["Fin","النهاية","End"],cat:["Catégorie","الصنف","Category"],all:["Toutes","الكل","All"],
-  go:["Voir les voitures","شوف السيارات","See cars"],s1:["véhicules","سيارة","vehicles"],s2:["clients","حريف","clients"],
-  s3:["agences","وكالات","branches"],s4:["depuis","منذ","since"],fTitle:["Notre flotte","أسطول السيارات","Our fleet"],
-  fDesc:["Prix affichés en HTVA par jour. Choisissez vos dates pour le total TTC.","الأسعار باليوم HTVA. اختر التواريخ لمشاهدة المجموع TTC.","Daily HTVA prices. Pick dates for TTC total."],
-  sortA:["Prix croissant","السعر تصاعدي","Price low-high"],sortD:["Prix décroissant","السعر تنازلي","Price high-low"],
-  perDay:["/ jour HTVA","/ اليوم HTVA","/ day HTVA"],fromL:["À partir de","ابتداءً من","From"],totL:["Total TTC · {d} j","المجموع TTC · {d} أيام","Total TTC · {d} d"],
-  ttcDay:["DT TTC / jour","د.ت TTC / اليوم","DT TTC / day"],bk:["Réserver","احجز","Book"],payT:["Moyens de paiement & TPE","وسائل الدفع وجهاز TPE","Payment & TPE"],
-  payD:["TPE, cartes bancaires et virements.","TPE، بطاقات بنكية وتحويلات.","TPE, bank cards and transfers."],
-  hT:["Réserver en 4 étapes","الحجز في 4 خطوات","4 steps"],st1t:["Choisissez","اختار","Choose"],st1p:["Dates et voiture.","التواريخ والسيارة.","Dates & car."],
-  st2t:["Envoyez","ابعث","Send"],st2p:["Blocage 60 min.","حجز 60 دقيقة.","60-min hold."],st3t:["Recevez","استلم","Pick up"],st3p:["En agence ou aéroport.","في الوكالة أو المطار.","Branch or airport."],
-  st4t:["Restituez","رجّع","Return"],st4p:["À l'heure convenue.","في الوقت.","On time."],lT:["Nos agences","وكالاتنا","Branches"],
-  rT:["Réservation","حجز","Booking"],name:["Nom complet","الاسم واللقب","Full name"],phone:["Téléphone","الهاتف","Phone"],
-  nErr:["Nom requis","الاسم مطلوب","Name required"],pErr:["Téléphone invalide (8 chiffres)","رقم غير صالح","Invalid phone"],
-  dErr:["Minimum 3 jours","أدنى مدة 3 أيام","Min 3 days"],send:["Envoyer","إرسال","Send"],okT:["Demande enregistrée","تم تسجيل الطلب","Saved"],
-  sWa:["Envoyer sur WhatsApp","ابعث على واتساب","Send on WhatsApp"],tHt:["Location HTVA ({d} j)","الكراء HTVA ({d} أيام)","Rental HTVA ({d} d)"],
-  tTva:["TVA 19%","TVA 19%","VAT 19%"],tLev:["Contribution ({d} j × 2 DT)","مساهمة ({d} أيام × 2 د.ت)","Levy ({d} d × 2 DT)"],
-  tSt:["Timbre fiscal (1 fois)","الطابع الجبائي (مرة واحدة)","Stamp (once)"],tWebDisc:["Remise réservation en ligne","تخفيض الحجز عبر الموقع","Online booking discount"],
-  tTot:["Total TTC","المجموع TTC","Total TTC"]
+const LOCS_DATA = [
+  {
+    key:"ezzouhour",
+    names:["Cité Ezzouhour 4","حي الزهور 4","Cité Ezzouhour 4"],
+    addr:["Siège social · Cité Ezzouhour 4, Tunis","المقر الرئيسي · حي الزهور 4، تونس","Headquarters · Cité Ezzouhour 4, Tunis"],
+    coords:"36.8142° N, 10.1258° E",
+    mapUrl:"https://www.google.com/maps/search/?api=1&query=Cite+Ezzouhour+4+Tunis"
+  },
+  {
+    key:"bardo",
+    names:["Le Bardo","باردو","Le Bardo"],
+    addr:["Agence Le Bardo, Tunis","وكالة باردو، تونس","Le Bardo Branch, Tunis"],
+    coords:"36.8092° N, 10.1406° E",
+    mapUrl:"https://www.google.com/maps/search/?api=1&query=Le+Bardo+Tunis"
+  },
+  {
+    key:"airport",
+    names:["Aéroport Tunis-Carthage","مطار تونس قرطاج","Tunis-Carthage Airport"],
+    addr:["Accueil & livraison · Aéroport Tunis-Carthage","الاستقبال والتسليم · مطار تونس قرطاج","Pickup & drop-off · Tunis-Carthage Airport"],
+    coords:"36.8510° N, 10.2272° E",
+    mapUrl:"https://www.google.com/maps/search/?api=1&query=Aeroport+Tunis+Carthage"
+  }
+];
+
+const TIER = {
+  eco:["Économique","اقتصادية","Economy"],
+  comf:["Intermédiaire","متوسطة","Intermediate"],
+  vip:["Premium","فخامة","Premium"]
 };
 
-const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let lang=localStorage.getItem("lang")||"fr",cur=localStorage.getItem("cur")||"TND";
-if(!["fr","ar","en"].includes(lang))lang="fr";if(cur!=="EUR")cur="TND";
-const L=()=>["fr","ar","en"].indexOf(lang),tr=k=>(T[k]||[])[L()]||k;
-const S={vat:19,levy:2,stamp:1,eur:3.4,min:3,wa:WA};
-let CARS=[],PAYM=[],st={tier:"all",sort:"a",s:"",e:"",car:null};
-const utc=i=>{const[a,b,c]=i.split("-").map(Number);return Date.UTC(a,b-1,c)};
-const diff=(a,b)=>Math.round((utc(b)-utc(a))/864e5),addD=(i,n)=>new Date(utc(i)+n*864e5).toISOString().slice(0,10);
-const today=()=>new Date().toLocaleDateString("sv-SE",{timeZone:"Africa/Tunis"});
-const htvaFromTtc=ttc=>(Number(ttc)-S.levy)/(1+S.vat/100);
-const fmt3=n=>(Math.round(Number(n)*1000)/1000).toLocaleString("fr-FR",{minimumFractionDigits:3,maximumFractionDigits:3});
+/* Translations — Classical Arabic (Fosha) + FR + EN */
+const T = {
+  uTop:["Réservation disponible 7j/7","الحجز متاح طوال الأسبوع 7/7","Booking available 7 days a week"],
+  nBook:["Réserver","احجز الآن","Book"],
+  nFleet:["Flotte","الأسطول","Fleet"],
+  nHow:["Étapes","خطوات الحجز","How it works"],
+  nCond:["Conditions","الشروط والأحكام","Conditions"],
+  nBr:["Agences","فروعنا","Branches"],
+  acct:["Mon compte","حسابي","My account"],
+  book:["Réserver","احجز","Book"],
+  h1:["Louez votre voiture en toute sérénité.","استأجر سيارتك بكل ثقة وراحة.","Rent your car with complete peace of mind."],
+  lede:["Flotte variée, livraison rapide et service client continu en Tunisie.","أسطول متنوع، تسليم سريع، وخدمة متواصلة في تونس.","Diverse fleet, fast handover, and continuous support across Tunisia."],
+  p1:["GPS inclus","نظام GPS مشمول","GPS included"],
+  p2:["Tarification transparente","تسعير واضح وشفاف","Transparent pricing"],
+  p3:["Assistance 24/7","مساعدة على مدار الساعة","24/7 assistance"],
+  pl:["Lieu de prise en charge","موقع الاستلام","Pickup location"],
+  from:["Date de début","تاريخ البداية","Start date"],
+  to:["Date de fin","تاريخ النهاية","End date"],
+  cat:["Catégorie","الفئة","Category"],
+  all:["Toutes","الكل","All"],
+  go:["Rechercher","بحث","Search"],
+  s1:["véhicules","مركبة","vehicles"],
+  s2:["clients","حريف","clients"],
+  s3:["agences","فروع","branches"],
+  s4:["depuis","تأسست","since"],
+  fTitle:["Notre flotte","أسطول المركبات","Our fleet"],
+  fDesc:["Consultez nos véhicules disponibles et choisissez vos dates pour calculer le montant total.","اطلع على المركبات المتاحة وحدد التواريخ لحساب المبلغ الإجمالي.","Browse available vehicles and choose your dates to calculate the total amount."],
+  htvaExplain:["الأسعار المعروضة هي دون اعتبار الأداء على القيمة المضافة HTVA (الأسعار المعلنة هي HTVA).","Les tarifs affichés sont HTVA. Total TTC calculé selon la durée.","Displayed rates are HTVA. Final total calculated by duration."],
+  sortA:["Prix : croissant","السعر: من الأدنى إلى الأعلى","Price: low to high"],
+  sortD:["Prix : décroissant","السعر: من الأعلى إلى الأدنى","Price: high to low"],
+  perDay:["/ jour HTVA","/ اليوم HTVA","/ day HTVA"],
+  fromL:["À partir de","ابتداءً من","From"],
+  totL:["Total estimé ({d} j)","المجموع التقديري ({d} أيام)","Estimated total ({d} d)"],
+  ttcDay:["DT TTC / jour","د.ت TTC / اليوم","DT TTC / day"],
+  bk:["Réserver","احجز","Book"],
+  photos:["Photos","الصور","Photos"],
+  payT:["Moyens de paiement & TPE","وسائل الدفع وجهاز TPE","Payment methods & TPE"],
+  payD:["Paiement sur place via TPE, cartes bancaires et virements.","الدفع عبر جهاز TPE والبطاقات البنكية والتحويلات المعتمدة.","Payment via TPE terminal, bank cards, and supported transfers."],
+  hT:["Comment réserver en 4 étapes","خطوات الحجز في أربع مراحل","How to book in 4 steps"],
+  st1t:["Choisissez","اختر المركبة","Choose"],
+  st1p:["Sélectionnez vos dates et le véhicule souhaité.","حدد تواريخ الكراء والمركبة المناسبة.","Select your rental dates and vehicle."],
+  st2t:["Confirmez","أكّد الطلب","Confirm"],
+  st2p:["Réservation temporaire d'une durée de 60 minutes.","حجز مؤقت لمدة ستين دقيقة.","Temporary hold for 60 minutes."],
+  st3t:["Récupérez","استلم السيارة","Pick up"],
+  st3p:["Remise du véhicule en agence ou à l'aéroport.","تسليم المركبة في الفرع أو المطار.","Handover at branch or airport."],
+  st4t:["Restituez","أعد المركبة","Return"],
+  st4p:["Restitution à la date et à l'heure convenues.","إعادة المركبة في الموعد المحدد.","Return at the agreed date and time."],
+  condT:["Règles et conditions de location","قواعد وشروط الكراء","Rental rules and conditions"],
+  condD:["Aperçu essentiel des règles de location. Un espace dédié est prévu pour intégrer le document complet.","ملخص أساسي لشروط الكراء، مع تخصيص مساحة لربط صفحة الشروط الكاملة بشكل مستقل.","Essential rental terms overview, with a dedicated slot for a standalone conditions page."],
+  c1t:["Documents et conducteur","الوثائق والسائق","Documents and driver"],
+  c1a:["Permis de conduire valide et pièce d'identité en cours de validité.","رخصة سياقة سارية المفعول وبطاقة تعريف أو جواز سفر.","Valid driving license and valid ID or passport."],
+  c1b:["Respect de l'âge minimal requis selon la catégorie du véhicule.","الالتزام بالسن القانونية المطلوبة حسب فئة المركبة.","Compliance with minimum age required per vehicle category."],
+  c1c:["Tout conducteur additionnel doit être déclaré au contrat.","يجب تسجيل أي سائق إضافي ضمن عقد الكراء.","Any additional driver must be registered on the contract."],
+  c2t:["Durée, caution et restitution","المدة والضمان والإرجاع","Duration, deposit and return"],
+  c2a:["Durée minimale de location fixée selon les paramètres en vigueur.","المدة الدنيا للكراء محددة وفق الضوابط المعتمدة.","Minimum rental period set according to active rules."],
+  c2b:["Dépôt de garantie demandé lors de la prise en charge.","يُشترط تقديم ضمان مالي عند استلام المركبة.","Security deposit required at vehicle handover."],
+  c2c:["Restitution avec le même niveau de carburant et d'état.","إعادة المركبة بنفس مستوى الوقود والحالة العامة.","Return with matching fuel level and condition."],
+  c3t:["Utilisation et assistance","الاستعمال والمساعدة","Usage and assistance"],
+  c3a:["Utilisation conforme au code de la route et aux clauses du contrat.","الالتزام بقانون الطرقات وبنود عقد الكراء.","Compliance with traffic laws and contract terms."],
+  c3b:["Interdiction de sous-location ou d'usage non autorisé.","يُمنع كراء المركبة من الباطن أو استعمالها في أغراض غير مرخصة.","No sub-rental or unauthorized commercial use."],
+  c3c:["Assistance technique disponible 24/7 en cas d'urgence.","خدمة المساعدة متوفرة على مدار الساعة عند الحاجة.","24/7 roadside assistance available when needed."],
+  condFullNote:["Texte complet et mises à jour des conditions générales de location.","النص الكامل والمفصل للشروط العامة للكراء.","Full and detailed general rental terms and conditions."],
+  condFullBtn:["Page dédiée (conditions.html)","صفحة الشروط الكاملة","Dedicated page (conditions.html)"],
+  lT:["Nos agences et localisation","فروعنا ومواقعنا الجغرافية","Our branches and locations"],
+  lD:["Retrouvez-nous à Cité Ezzouhour 4, au Bardo et à l'Aéroport Tunis-Carthage.","تجدوننا في حي الزهور 4، باردو، ومطار تونس قرطاج.","Find us in Cité Ezzouhour 4, Le Bardo, and Tunis-Carthage Airport."],
+  openMap:["Ouvrir sur Google Maps","فتح في خرائط Google","Open in Google Maps"],
+  rT:["Demande de réservation","طلب حجز مركبة","Booking request"],
+  name:["Nom complet","الاسم الكامل","Full name"],
+  phone:["Numéro de téléphone","رقم الهاتف","Phone number"],
+  nErr:["Veuillez saisir le nom complet.","يرجى إدخال الاسم الكامل.","Full name is required."],
+  pErr:["Numéro de téléphone invalide (8 chiffres).","رقم الهاتف غير صالح (8 أرقام).","Invalid phone number (8 digits)."],
+  dErr:["La durée minimale est de {min} jours.","المدة الدنيا للكراء هي {min} أيام.","Minimum rental duration is {min} days."],
+  send:["Envoyer la demande","إرسال الطلب","Submit request"],
+  okT:["Demande enregistrée","تم تسجيل الطلب بنجاح","Request recorded"],
+  sWa:["Continuer sur WhatsApp","متابعة عبر واتساب","Continue on WhatsApp"],
+  tHt:["Location HTVA ({d} j)","الكراء HTVA ({d} أيام)","Rental HTVA ({d} d)"],
+  tTva:["TVA 19%","الأداء على القيمة المضافة 19%","VAT 19%"],
+  tLev:["Contribution ({d} j × 2 DT)","مساهمة ({d} أيام × 2 د.ت)","Levy ({d} d × 2 DT)"],
+  tSt:["Timbre fiscal","الطابع الجبائي","Fiscal stamp"],
+  tWebDisc:["Ajustement tarifaire","تعديل التسعيرة","Rate adjustment"],
+  tTot:["Total TTC","المجموع الكلي TTC","Total TTC"]
+};
 
-function quote(c,d){
-  const dailyTtc=Number(c.ttc),dailyHt=htvaFromTtc(dailyTtc);
-  const ht0=Math.round(dailyHt*d*1000)/1000,ht=ht0,tva=Math.round(ht*(S.vat/100)*1000)/1000,lev=Math.round(S.levy*d*1000)/1000;
-  const targetTtc=Math.round((dailyTtc*d+S.stamp)*1000)/1000,calcTtc=Math.round((ht+tva+lev+S.stamp)*1000)/1000;
-  return{d,dailyTtc,dailyHt,ht0,ht,tva,lev,stamp:S.stamp,webDisc:Math.round((calcTtc-targetTtc)*1000)/1000,tot:targetTtc};
+let lang = localStorage.getItem("lang") || "fr";
+let cur = localStorage.getItem("cur") || "TND";
+if(!["fr","ar","en"].includes(lang)) lang = "fr";
+if(cur !== "EUR") cur = "TND";
+
+const L = () => ["fr","ar","en"].indexOf(lang);
+const tr = k => (T[k] || [])[L()] || k;
+const S = {vat:19,levy:2,stamp:1,eur:3.4,min:3,wa:WA};
+let CARS = [], PAYM = [];
+let st = {tier:"all",sort:"a",s:"",e:"",car:null,galleryCar:null};
+let renderScheduled = false;
+
+const utc = i => {const[a,b,c]=i.split("-").map(Number);return Date.UTC(a,b-1,c)};
+const diff = (a,b) => Math.round((utc(b)-utc(a))/864e5);
+const addD = (i,n) => new Date(utc(i)+n*864e5).toISOString().slice(0,10);
+const today = () => new Date().toLocaleDateString("sv-SE",{timeZone:"Africa/Tunis"});
+const htvaFromTtc = ttc => (Number(ttc)-S.levy)/(1+S.vat/100);
+const fmt3 = n => (Math.round(Number(n)*1000)/1000).toLocaleString("fr-FR",{minimumFractionDigits:3,maximumFractionDigits:3});
+const validPhone = p => /^(\+216)?[2459][0-9]{7}$/.test(String(p||"").replace(/\s+/g,""));
+
+function quote(c, d){
+  const dailyTtc = Number(c.ttc), dailyHt = htvaFromTtc(dailyTtc);
+  const ht0 = Math.round(dailyHt*d*1000)/1000;
+  const tva = Math.round(ht0*(S.vat/100)*1000)/1000;
+  const lev = Math.round(S.levy*d*1000)/1000;
+  const targetTtc = Math.round((dailyTtc*d+S.stamp)*1000)/1000;
+  const calcTtc = Math.round((ht0+tva+lev+S.stamp)*1000)/1000;
+  return {d,dailyTtc,dailyHt,ht0,tva,lev,stamp:S.stamp,webDisc:Math.round((calcTtc-targetTtc)*1000)/1000,tot:targetTtc};
 }
 
-function money(n,exact3){
-  if(cur==="EUR")return"≈ "+Math.round(n/S.eur).toLocaleString("fr-FR")+" €";
-  if(exact3)return fmt3(n)+" DT";
-  const r=Math.round(n*1000)/1000;
-  return(Number.isInteger(r)?r.toLocaleString("fr-FR"):fmt3(r))+" DT";
+function money(n, exact3){
+  if(cur === "EUR") return "≈ " + Math.round(Number(n)/S.eur).toLocaleString("fr-FR") + " €";
+  if(exact3) return fmt3(n) + " DT";
+  const r = Math.round(Number(n)*1000)/1000;
+  return (Number.isInteger(r) ? r.toLocaleString("fr-FR") : fmt3(r)) + " DT";
+}
+
+function extractCarGallery(row, mainImg){
+  const list = [];
+  if(mainImg) list.push(mainImg);
+  // Support any extra photos stored in Supabase `images` array (interior/exterior)
+  if(Array.isArray(row?.images)){
+    row.images.forEach(item => {
+      const raw = typeof item === "string" ? item : (item?.url || "");
+      const u = safeUrl(raw);
+      if(u && !list.includes(u)) list.push(u);
+    });
+  }
+  return list;
 }
 
 async function loadRemote(){
-  CARS=OFFICIAL_CATALOG.map(x=>({id:null,name:x.name,brand:x.brand,tier:x.category,ttc:x.ttc,price:htvaFromTtc(x.ttc),img:ph(x.file),logo:BRAND_LOGOS[x.brand.toLowerCase()]||"",ok:true}));
-  PAYM=[...PAY_LOGOS];
-  if(!sb)return;
-  const[v,s,p]=await Promise.all([sb.from("vehicles").select("*").neq("status","hidden").order("sort"),sb.from("settings").select("key,value"),sb.from("payment_methods").select("*").eq("active",true).order("sort")]);
-  if(v.data&&v.data.length){
-    const clean=v.data.filter(r=>!/mazda/i.test(r.name||""));
-    if(clean.length)CARS=clean.map(r=>({id:r.id,name:r.name,brand:r.brand||r.name.split(" ")[0],tier:TIER[r.category]?r.category:"eco",ttc:Number(r.daily_price_ttc),price:htvaFromTtc(Number(r.daily_price_ttc)),img:r.image_url||ph("47672.png"),logo:r.brand_logo||BRAND_LOGOS[(r.brand||"").toLowerCase()]||"",ok:r.status!=="maintenance"}));
-  }
-  if(s.data)s.data.forEach(r=>{const n=Number(r.value);if(r.key==="vat_rate"&&n>=0)S.vat=n;if(r.key==="rental_levy"&&n>=0)S.levy=n;if(r.key==="stamp_fee"&&n>=0)S.stamp=n;if(r.key==="eur_rate"&&n>0)S.eur=n;if(r.key==="min_days"&&n>0)S.min=n;if(r.key==="whatsapp")S.wa=String(r.value).replace(/\D/g,"")||WA});
-  if(p.data&&p.data.length){
-    const fp=p.data.filter(r=>!/flouci/i.test(r.name||"")).map(r=>({name:r.name,type:/tpe/i.test(r.name||"")?"tpe":"logo",logo:r.logo_url||(PAY_LOGOS.find(x=>x.name.toLowerCase()===String(r.name||"").toLowerCase())?.logo||"")}));
-    if(fp.length)PAYM=fp;
-  }
+  CARS = OFFICIAL_CATALOG.map(x => {
+    const img = ph(x.file);
+    return {
+      id:null, name:x.name, brand:x.brand, tier:x.category,
+      ttc:x.ttc, price:htvaFromTtc(x.ttc), img, gallery:[img],
+      logo:BRAND_LOGOS[x.brand.toLowerCase()] || "", ok:true, specs:{}
+    };
+  });
+  PAYM = [...PAY_LOGOS];
+
+  if(!sb) return;
+  try{
+    const [v, s, p] = await Promise.all([
+      sb.from("vehicles").select("*").neq("status","hidden").order("sort"),
+      sb.from("settings").select("key,value"),
+      sb.from("payment_methods").select("*").eq("active",true).order("sort")
+    ]);
+
+    if(v.data && v.data.length){
+      const clean = v.data.filter(r => !/mazda/i.test(r.name||""));
+      if(clean.length){
+        CARS = clean.map(r => {
+          const ttc = Number(r.daily_price_ttc) || 92;
+          const img = safeUrl(r.image_url) || ph("47672.png");
+          return {
+            id:r.id,
+            name:r.name || "Véhicule",
+            brand:r.brand || (r.name||"").split(" ")[0] || "Auto",
+            tier:TIER[r.category] ? r.category : "eco",
+            ttc, price:htvaFromTtc(ttc),
+            img, gallery:extractCarGallery(r, img),
+            logo:safeUrl(r.brand_logo) || BRAND_LOGOS[(r.brand||"").toLowerCase()] || "",
+            ok:r.status !== "maintenance",
+            specs:r.specs && typeof r.specs === "object" ? r.specs : {}
+          };
+        });
+      }
+    }
+
+    if(s.data){
+      s.data.forEach(r => {
+        const n = Number(r.value);
+        if(r.key==="vat_rate" && n>=0) S.vat=n;
+        if(r.key==="rental_levy" && n>=0) S.levy=n;
+        if(r.key==="stamp_fee" && n>=0) S.stamp=n;
+        if(r.key==="eur_rate" && n>0) S.eur=n;
+        if(r.key==="min_days" && n>0) S.min=n;
+        if(r.key==="whatsapp"){
+          const cleanWa = String(r.value||"").replace(/\D/g,"");
+          if(cleanWa.length>=8) S.wa = cleanWa;
+        }
+      });
+    }
+
+    if(p.data && p.data.length){
+      const fp = p.data.filter(r => !/flouci/i.test(r.name||"")).map(r => ({
+        name:r.name,
+        type:/tpe/i.test(r.name||"") ? "tpe" : "logo",
+        logo:safeUrl(r.logo_url) || (PAY_LOGOS.find(x => x.name.toLowerCase()===String(r.name||"").toLowerCase())?.logo || "")
+      }));
+      if(fp.length) PAYM = fp;
+    }
+  }catch(_){ /* Keep safe fallback data */ }
 }
 
 function renderTick(){
-  const seen=new Set(),items=[];
-  CARS.forEach(c=>{const k=c.brand.toLowerCase();if(!seen.has(k)){seen.add(k);items.push({brand:c.brand,logo:c.logo})}});
-  const h=items.map(it=>`<span class="tick-item"><span class="tick-logo-box">${it.logo?`<img src="${esc(it.logo)}" alt="${esc(it.brand)}">`:`<span class="tick-fb">${esc(it.brand.slice(0,3).toUpperCase())}</span>`}</span><span>${esc(it.brand)}</span></span>`).join("");
-  $("tick").innerHTML=h+h;
+  const seen = new Set(), items = [];
+  CARS.forEach(c => {
+    const k = (c.brand||"").toLowerCase();
+    if(!seen.has(k)){seen.add(k);items.push({brand:c.brand,logo:c.logo});}
+  });
+  const h = items.map(it => `<span class="tick-item"><span class="tick-logo-box">${
+    it.logo ? `<img src="${esc(it.logo)}" alt="${esc(it.brand)}" loading="eager">` : `<span class="tick-fb">${esc((it.brand||"").slice(0,3).toUpperCase())}</span>`
+  }</span><span>${esc(it.brand)}</span></span>`).join("");
+  $("tick").innerHTML = h + h;
 }
 
 function renderPay(){
-  $("pay").innerHTML=PAYM.map(p=>p.type==="tpe"
-    ?`<div class="pt"><span class="tpe-badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>TPE</span></div>`
-    :`<div class="pt"><img src="${esc(p.logo)}" alt="${esc(p.name)}" loading="lazy" onerror="this.closest('.pt').remove()"></div>`
+  $("pay").innerHTML = PAYM.map(p => p.type==="tpe"
+    ? `<div class="pt"><span class="tpe-badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>TPE</span></div>`
+    : `<div class="pt"><img src="${esc(p.logo)}" alt="${esc(p.name)}" loading="lazy" onerror="this.closest('.pt').remove()"></div>`
   ).join("");
 }
 
+function renderLocs(){
+  const idx = L();
+  $("locsGrid").innerHTML = LOCS_DATA.map(loc => `
+    <div class="loc">
+      <h3>${esc(loc.names[idx] || loc.names[0])}</h3>
+      <p>${esc(loc.addr[idx] || loc.addr[0])}</p>
+      <div class="loc-coords">${esc(loc.coords)}</div>
+      <a class="btn b-ln" href="${esc(loc.mapUrl)}" target="_blank" rel="noopener noreferrer">${esc(tr("openMap"))}</a>
+    </div>
+  `).join("");
+}
+
 function renderCars(){
-  const d=st.s&&st.e?diff(st.s,st.e):0;
-  const list=CARS.filter(c=>st.tier==="all"||c.tier===st.tier).sort((a,b)=>st.sort==="a"?a.ttc-b.ttc:b.ttc-a.ttc);
-  $("cars").innerHTML=list.map(c=>{
-    const k=CARS.indexOf(c),tt=d>=S.min?`<p class="tt">${esc(tr("totL").replace("{d}",d))} : ${esc(money(quote(c,d).tot))}</p>`:"";
-    return`<article class="car"><div class="ci"><img loading="lazy" src="${esc(c.img)}" alt="${esc(c.name)}"><span class="tg">${esc(TIER[c.tier][L()])}</span><span class="st-chip${c.ok?"":" mt"}">${c.ok?"OK":"MAINT"}</span></div>
-<div class="cb"><h3>${esc(c.name)}</h3><div class="pr"><small>${esc(tr("fromL"))}</small><b>${esc(cur==="EUR"?Math.round(c.price/S.eur):fmt3(c.price))}</b><small>${cur==="EUR"?"€":"DT"} ${esc(tr("perDay"))}</small></div>
-<p class="ttc-sub">${esc(money(c.ttc))} ${esc(tr("ttcDay"))}</p>${tt}
-<button class="btn b-red" type="button" data-b="${k}">${esc(tr("bk"))}</button></div></article>`;
+  const d = (st.s && st.e) ? diff(st.s, st.e) : 0;
+  const list = CARS
+    .filter(c => st.tier==="all" || c.tier===st.tier)
+    .sort((a,b) => st.sort==="a" ? a.ttc-b.ttc : b.ttc-a.ttc);
+
+  $("cars").innerHTML = list.map((c, idx) => {
+    const k = CARS.indexOf(c);
+    const tt = d >= S.min
+      ? `<p class="tt">${esc(tr("totL").replace("{d}", d))} : ${esc(money(quote(c, d).tot))}</p>`
+      : "";
+    const photoCount = (c.gallery && c.gallery.length > 1) ? ` (${c.gallery.length})` : "";
+    return `<article class="car">
+      <div class="ci">
+        <img loading="${idx < 3 ? "eager" : "lazy"}" src="${esc(c.img)}" alt="${esc(c.name)}">
+        <span class="tg">${esc(TIER[c.tier][L()])}</span>
+        <span class="st-chip${c.ok ? "" : " mt"}">${c.ok ? "OK" : "MAINT"}</span>
+      </div>
+      <div class="cb">
+        <h3>${esc(c.name)}</h3>
+        <div class="pr">
+          <small>${esc(tr("fromL"))}</small>
+          <b>${esc(cur==="EUR" ? Math.round(c.price/S.eur) : fmt3(c.price))}</b>
+          <small>${cur==="EUR" ? "€" : "DT"} ${esc(tr("perDay"))}</small>
+        </div>
+        <p class="ttc-sub">${esc(money(c.ttc))} ${esc(tr("ttcDay"))}</p>
+        ${tt}
+        <div class="car-acts">
+          <button class="btn b-red" type="button" data-b="${k}">${esc(tr("bk"))}</button>
+          <button class="btn b-ln" type="button" data-g="${k}">${esc(tr("photos"))}${esc(photoCount)}</button>
+        </div>
+      </div>
+    </article>`;
   }).join("");
 }
 
+function openGallery(k){
+  const c = CARS[k];
+  if(!c) return;
+  st.galleryCar = c;
+  const imgs = (c.gallery && c.gallery.length) ? c.gallery : [c.img];
+  $("gTitle").textContent = c.name;
+  $("gMainImg").src = imgs[0];
+  $("gMainImg").alt = c.name;
+  $("gThumbs").innerHTML = imgs.map((u, i) =>
+    `<img src="${esc(u)}" alt="${esc(c.name)} ${i+1}" class="${i===0 ? "on" : ""}" data-thumb="${i}">`
+  ).join("");
+  const sp = c.specs || {};
+  const spTxt = Object.keys(sp).length
+    ? Object.entries(sp).map(([key,val]) => `${key}: ${val}`).join(" · ")
+    : `${c.brand} · ${TIER[c.tier][L()]}`;
+  $("gSpecs").textContent = spTxt;
+  $("mGallery").classList.add("open");
+}
+
+$("gThumbs").onclick = e => {
+  const th = e.target.closest("[data-thumb]");
+  if(!th || !st.galleryCar) return;
+  const imgs = (st.galleryCar.gallery && st.galleryCar.gallery.length) ? st.galleryCar.gallery : [st.galleryCar.img];
+  const u = imgs[+th.dataset.thumb];
+  if(!u) return;
+  $("gMainImg").src = u;
+  $("gThumbs").querySelectorAll("img").forEach(x => x.classList.remove("on"));
+  th.classList.add("on");
+};
+$("gBookBtn").onclick = () => {
+  const k = CARS.indexOf(st.galleryCar);
+  $("mGallery").classList.remove("open");
+  if(k >= 0) openBook(k);
+};
+
 function bdHtml(q){
-  const r=(a,b,cls="")=>`<div class="${cls}"><span>${esc(a)}</span><span>${esc(b)}</span></div>`;
-  const wd=Math.abs(q.webDisc)>=0.001?r(tr("tWebDisc"),(q.webDisc>0?"− ":"+ ")+money(Math.abs(q.webDisc),true),"promo-line"):"";
-  return`<div class="bd">${r(tr("tHt").replace("{d}",q.d),money(q.ht0,true))}${r(tr("tTva"),money(q.tva,true))}${r(tr("tLev").replace("{d}",q.d),money(q.lev,true))}${r(tr("tSt"),money(q.stamp,true))}${wd}${r(tr("tTot"),money(q.tot))}</div>`;
+  const r = (a, b, cls="") => `<div class="${cls}"><span>${esc(a)}</span><span>${esc(b)}</span></div>`;
+  const wd = Math.abs(q.webDisc) >= 0.001
+    ? r(tr("tWebDisc"), (q.webDisc>0 ? "− " : "+ ") + money(Math.abs(q.webDisc), true), "promo-line")
+    : "";
+  return `<div class="bd">
+    ${r(tr("tHt").replace("{d}", q.d), money(q.ht0, true))}
+    ${r(tr("tTva"), money(q.tva, true))}
+    ${r(tr("tLev").replace("{d}", q.d), money(q.lev, true))}
+    ${r(tr("tSt"), money(q.stamp, true))}
+    ${wd}
+    ${r(tr("tTot"), money(q.tot))}
+  </div>`;
 }
 
 function openBook(k){
-  const c=CARS[k];st.car=c;$("bCar").textContent=c.name;
-  const t=today(),s=st.s&&st.s>=t?st.s:t,e=st.e&&diff(s,st.e)>=S.min?st.e:addD(s,S.min);
-  $("rS").min=t;$("rS").value=s;$("rE").min=addD(s,S.min);$("rE").value=e;
-  $("rLoc").innerHTML=LOCS.map(l=>`<option value="${esc(l[0])}">${esc(l[L()]||l[0])}</option>`).join("");
-  $("rBd").innerHTML=bdHtml(quote(c,diff(s,e)));
-  $("rForm").hidden=false;$("rOk").hidden=true;$("mBook").classList.add("open");
+  const c = CARS[k];
+  if(!c) return;
+  st.car = c;
+  $("bCar").textContent = c.name;
+  $("nErr").style.display = "none";
+  $("pErr").style.display = "none";
+  $("dErr").style.display = "none";
+
+  const t = today();
+  const s = (st.s && st.s >= t) ? st.s : t;
+  const e = (st.e && diff(s, st.e) >= S.min) ? st.e : addD(s, S.min);
+  $("rS").min = t;
+  $("rS").value = s;
+  $("rE").min = addD(s, S.min);
+  $("rE").value = e;
+  $("rLoc").innerHTML = LOCS_DATA.map(l => `<option value="${esc(l.names[0])}">${esc(l.names[L()] || l.names[0])}</option>`).join("");
+  $("rBd").innerHTML = bdHtml(quote(c, Math.max(S.min, diff(s, e))));
+  $("rForm").hidden = false;
+  $("rOk").hidden = true;
+  $("mBook").classList.add("open");
 }
 
 function applyLang(){
-  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";$("langSel").value=lang;
-  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=tr(e.dataset.i));
-  document.querySelectorAll("[data-loc]").forEach(e=>e.textContent=LOCS[e.dataset.loc][L()]||LOCS[e.dataset.loc][0]);
-  $("pickLoc").innerHTML=LOCS.map(l=>`<option value="${esc(l[0])}">${esc(l[L()]||l[0])}</option>`).join("");
-  $("catSel").innerHTML=`<option value="all">${esc(tr("all"))}</option>`+Object.keys(TIER).map(k=>`<option value="${k}">${esc(TIER[k][L()])}</option>`).join("");
-  $("sortSel").innerHTML=`<option value="a">${esc(tr("sortA"))}</option><option value="d">${esc(tr("sortD"))}</option>`;
-  $("tabs").innerHTML=[["all",tr("all")],...Object.keys(TIER).map(k=>[k,TIER[k][L()]])].map(([k,n])=>`<button type="button" class="tab ${st.tier===k?"on":""}" data-t="${k}">${esc(n)}</button>`).join("");
-  const best=[...CARS].sort((a,b)=>b.ttc-a.ttc)[0];
-  if(best){$("heroImg").src=best.img;$("heroTag").textContent=`${best.name} · ${fmt3(best.price)} DT HTVA`}
-  renderTick();renderPay();renderCars();
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  $("langSel").value = lang;
+  $("curs").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.c === cur));
+  document.querySelectorAll("[data-i]").forEach(e => { e.textContent = tr(e.dataset.i); });
+
+  const prevLoc = $("pickLoc").value;
+  $("pickLoc").innerHTML = LOCS_DATA.map(l => `<option value="${esc(l.names[0])}">${esc(l.names[L()] || l.names[0])}</option>`).join("");
+  if(prevLoc) $("pickLoc").value = prevLoc;
+
+  $("catSel").innerHTML = `<option value="all">${esc(tr("all"))}</option>` +
+    Object.keys(TIER).map(k => `<option value="${k}">${esc(TIER[k][L()])}</option>`).join("");
+  $("catSel").value = st.tier;
+
+  $("sortSel").innerHTML = `<option value="a">${esc(tr("sortA"))}</option><option value="d">${esc(tr("sortD"))}</option>`;
+  $("sortSel").value = st.sort;
+
+  $("tabs").innerHTML = [["all", tr("all")], ...Object.keys(TIER).map(k => [k, TIER[k][L()]])]
+    .map(([k, n]) => `<button type="button" class="tab ${st.tier===k ? "on" : ""}" data-t="${k}">${esc(n)}</button>`).join("");
+
+  const best = [...CARS].sort((a,b) => b.ttc - a.ttc)[0];
+  if(best){
+    $("heroImg").src = best.img;
+    $("heroImg").alt = best.name;
+    $("heroTag").textContent = `${best.name} · ${fmt3(best.price)} DT HTVA`;
+  }
+
+  renderTick();
+  renderPay();
+  renderLocs();
+  renderCars();
 }
 
-$("langSel").onchange=()=>{lang=$("langSel").value;localStorage.setItem("lang",lang);applyLang()};
-$("curs").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;cur=b.dataset.c;localStorage.setItem("cur",cur);applyLang()};
-$("tabs").onclick=e=>{const b=e.target.closest("[data-t]");if(b){st.tier=b.dataset.t;applyLang()}};
-$("sortSel").onchange=()=>{st.sort=$("sortSel").value;renderCars()};
-$("cars").onclick=e=>{const b=e.target.closest("[data-b]");if(b)openBook(+b.dataset.b)};
-document.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>$("mBook").classList.remove("open"));
-$("rS").onchange=$("rE").onchange=()=>{const d=diff($("rS").value,$("rE").value);if(d>=S.min&&st.car)$("rBd").innerHTML=bdHtml(quote(st.car,d))};
-$("reserver").onsubmit=e=>{e.preventDefault();st.s=$("sDate").value;st.e=$("eDate").value;st.tier=$("catSel").value;applyLang();$("flotte").scrollIntoView({behavior:"smooth"})};
-$("rForm").onsubmit=async e=>{
-  e.preventDefault();const name=$("rName").value.trim(),pn=$("rPhone").value.replace(/\s+/g,""),s=$("rS").value,en=$("rE").value,loc=$("rLoc").value;
-  if(name.length<2||!/^(\+216)?[2459][0-9]{7}$/.test(pn)||!s||!en||diff(s,en)<S.min)return;
-  const c=st.car,q=quote(c,diff(s,en));let ref="";
-  if(sb&&c.id){const r=await sb.rpc("create_booking",{p_vehicle_id:c.id,p_guest_name:name,p_guest_phone:pn,p_pickup_text:loc,p_dropoff_text:loc,p_start_at:new Date(s+"T10:00:00").toISOString(),p_end_at:new Date(en+"T10:00:00").toISOString()});if(r.data?.ok)ref=r.data.ref_code||""}
-  $("okRefBox").textContent=ref?`#${ref}`:"";
-  $("rWa").href=`https://wa.me/${S.wa}?text=`+encodeURIComponent(`Réservation AMINE RENT A CAR ${ref?"#"+ref:""} - ${c.name} - ${name} (${pn}) - ${s} au ${en} - Total: ${q.tot} DT`);
-  $("rForm").hidden=true;$("rOk").hidden=false;
+function scheduleRender(){
+  if(renderScheduled) return;
+  renderScheduled = true;
+  requestAnimationFrame(() => {
+    renderScheduled = false;
+    applyLang();
+  });
+}
+
+/* Events */
+$("langSel").onchange = () => { lang = $("langSel").value; localStorage.setItem("lang", lang); scheduleRender(); };
+$("curs").onclick = e => {
+  const b = e.target.closest("[data-c]");
+  if(!b) return;
+  cur = b.dataset.c;
+  localStorage.setItem("cur", cur);
+  scheduleRender();
+};
+$("burgerBtn").onclick = () => {
+  const open = !$("mobileDrawer").classList.contains("open");
+  $("mobileDrawer").classList.toggle("open", open);
+  $("burgerBtn").setAttribute("aria-expanded", String(open));
+};
+document.querySelectorAll("[data-m-nav]").forEach(a => a.onclick = () => {
+  $("mobileDrawer").classList.remove("open");
+  $("burgerBtn").setAttribute("aria-expanded", "false");
+});
+
+$("tabs").onclick = e => {
+  const b = e.target.closest("[data-t]");
+  if(b){ st.tier = b.dataset.t; scheduleRender(); }
+};
+$("sortSel").onchange = () => { st.sort = $("sortSel").value; renderCars(); };
+$("cars").onclick = e => {
+  const b = e.target.closest("[data-b]");
+  if(b) return openBook(+b.dataset.b);
+  const g = e.target.closest("[data-g]");
+  if(g) return openGallery(+g.dataset.g);
 };
 
-(async()=>{await loadRemote();applyLang();if(sb){sb.channel("idx-live").on("postgres_changes",{event:"*",schema:"public",table:"vehicles"},async()=>{await loadRemote();applyLang()}).subscribe()}})();
+document.querySelectorAll("[data-x]").forEach(b => b.onclick = () => {
+  const target = b.dataset.x;
+  if(target && $(target)) $(target).classList.remove("open");
+});
+document.querySelectorAll(".modal").forEach(m => m.onclick = e => {
+  if(e.target === m) m.classList.remove("open");
+});
+
+$("rS").onchange = $("rE").onchange = () => {
+  const d = diff($("rS").value, $("rE").value);
+  if(d >= S.min && st.car){
+    $("dErr").style.display = "none";
+    $("rBd").innerHTML = bdHtml(quote(st.car, d));
+  }
+};
+
+$("reserver").onsubmit = e => {
+  e.preventDefault();
+  $("msg").textContent = "";
+  const s = $("sDate").value, en = $("eDate").value;
+  if(s && en && diff(s, en) < S.min){
+    $("msg").textContent = tr("dErr").replace("{min}", S.min);
+    return;
+  }
+  st.s = s; st.e = en; st.tier = $("catSel").value;
+  scheduleRender();
+  $("flotte").scrollIntoView({behavior:"smooth"});
+};
+
+$("rForm").onsubmit = async e => {
+  e.preventDefault();
+  const name = $("rName").value.trim();
+  const pn = $("rPhone").value.replace(/\s+/g,"");
+  const s = $("rS").value, en = $("rE").value, loc = $("rLoc").value;
+
+  $("nErr").style.display = name.length < 2 ? "block" : "none";
+  $("pErr").style.display = !validPhone(pn) ? "block" : "none";
+  const d = (s && en) ? diff(s, en) : 0;
+  const badDates = d < S.min;
+  $("dErr").textContent = tr("dErr").replace("{min}", S.min);
+  $("dErr").style.display = badDates ? "block" : "none";
+  if(name.length < 2 || !validPhone(pn) || badDates || !st.car) return;
+
+  const btn = $("rForm").querySelector('button[type="submit"]');
+  btn.disabled = true;
+  let ref = "";
+  try{
+    const c = st.car;
+    if(sb && c.id){
+      const r = await sb.rpc("create_booking", {
+        p_vehicle_id:c.id, p_guest_name:name, p_guest_phone:pn,
+        p_pickup_text:loc, p_dropoff_text:loc,
+        p_start_at:new Date(s+"T10:00:00").toISOString(),
+        p_end_at:new Date(en+"T10:00:00").toISOString()
+      });
+      if(r.data && r.data.ok) ref = r.data.ref_code || "";
+    }
+    const q = quote(c, d);
+    $("okRefBox").textContent = ref ? `#${ref}` : "";
+    $("rWa").href = `https://wa.me/${encodeURIComponent(S.wa)}?text=` + encodeURIComponent(
+      `AMINE RENT A CAR ${ref ? "#"+ref : ""} | ${c.name} | ${name} (${pn}) | ${s} -> ${en} | ${q.tot} DT`
+    );
+    $("rForm").hidden = true;
+    $("rOk").hidden = false;
+  }finally{
+    btn.disabled = false;
+  }
+};
+
+(async () => {
+  await loadRemote();
+  applyLang();
+  if(sb){
+    sb.channel("idx-live")
+      .on("postgres_changes", {event:"*", schema:"public", table:"vehicles"}, async () => {
+        await loadRemote();
+        scheduleRender();
+      })
+      .subscribe();
+  }
+})();
 </script>
 </body>
 </html>
