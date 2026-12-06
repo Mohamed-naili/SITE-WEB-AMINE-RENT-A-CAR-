@@ -368,7 +368,7 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
     $("kCars").textContent = String(carsCache.length);
     const rev = bookingsCache
       .filter((b) => b.status === "confirmed" || b.status === "completed")
-      .reduce((sum, b) => sum + Number(b.quote?.total_ttc || 0), 0);
+      .reduce((sum, b) => sum + Number(b.quote?.total_ttc ?? b.total_ttc ?? b.total_price ?? b.amount ?? 0), 0);
     $("kRev").textContent = Math.round(rev).toLocaleString("fr-FR") + " DT";
   }
 
@@ -376,7 +376,7 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
     if (!sb) return;
     const { data, error } = await sb
       .from("bookings")
-      .select("id,ref_code,guest_name,guest_phone,start_at,end_at,pickup_text,status,quote,vehicles(name)")
+      .select("*")
       .order("created_at", { ascending: false });
     if (error) { showNotice("err", "Bookings read error: " + error.message); return; }
     bookingsCache = Array.isArray(data) ? data : [];
@@ -392,15 +392,16 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
       return;
     }
     $("bksBody").innerHTML = rows.map((b) => {
-      const tot = b.quote?.total_ttc != null ? Number(b.quote.total_ttc).toLocaleString("fr-FR") + " DT" : "—";
+      const rawTot = b.quote?.total_ttc ?? b.total_ttc ?? b.total_price ?? b.amount ?? null;
+      const tot = rawTot != null ? Number(rawTot).toLocaleString("fr-FR") + " DT" : "—";
       const d1 = String(b.start_at || "").slice(0, 10);
       const d2 = String(b.end_at || "").slice(0, 10);
       return `<tr>
-        <td><strong>#${esc(b.ref_code || "")}</strong></td>
-        <td><div>${esc(b.guest_name || "")}</div><small style="color:var(--mu)" dir="ltr">${esc(b.guest_phone || "")}</small></td>
-        <td>${esc(b.vehicles?.name || "")}</td>
-        <td dir="ltr">${esc(d1)} → ${esc(d2)}</td>
-        <td>${esc(b.pickup_text || "")}</td>
+        <td><strong>#${esc(b.ref_code || b.reference || b.code || String(b.id || "").slice(0, 8))}</strong></td>
+        <td><div>${esc(b.guest_name || b.client_name || b.customer_name || b.full_name || "—")}</div><small style="color:var(--mu)" dir="ltr">${esc(b.guest_phone || b.client_phone || b.phone || "")}</small></td>
+        <td>${esc(b.vehicles?.name || b.vehicle_name || b.car_name || b.vehicle_id || "—")}</td>
+        <td dir="ltr">${esc(String(b.start_at || b.start_date || b.pickup_date || "").slice(0, 10))} → ${esc(String(b.end_at || b.end_date || b.dropoff_date || b.return_date || "").slice(0, 10))}</td>
+        <td>${esc(b.pickup_text || b.pickup_location || b.location || "—")}</td>
         <td><strong>${esc(tot)}</strong></td>
         <td><span class="badge st-${esc(b.status || "pending")}">${esc(b.status || "pending")}</span></td>
         <td>
