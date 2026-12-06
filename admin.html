@@ -146,7 +146,6 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
           <option value="all" data-i="allStatuses"></option>
           <option value="pending">pending</option>
           <option value="confirmed">confirmed</option>
-          <option value="completed">completed</option>
           <option value="cancelled">cancelled</option>
         </select>
         <button class="btn b-ln b-sm" type="button" id="btnReloadBks" data-i="refresh"></button>
@@ -367,7 +366,7 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
     $("kPend").textContent = String(bookingsCache.filter((b) => b.status === "pending").length);
     $("kCars").textContent = String(carsCache.length);
     const rev = bookingsCache
-      .filter((b) => b.status === "confirmed" || b.status === "completed")
+      .filter((b) => b.status === "confirmed")
       .reduce((sum, b) => sum + Number(b.quote?.total_ttc ?? b.total_ttc ?? b.total_price ?? b.amount ?? 0), 0);
     $("kRev").textContent = Math.round(rev).toLocaleString("fr-FR") + " DT";
   }
@@ -408,7 +407,6 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
           <div class="acts">
             <button type="button" class="btn b-ok b-sm" data-bk-act="confirmed" data-id="${esc(b.id)}">Confirm</button>
             <button type="button" class="btn b-red b-sm" data-bk-act="cancelled" data-id="${esc(b.id)}">Cancel</button>
-            <button type="button" class="btn b-ln b-sm" data-bk-act="completed" data-id="${esc(b.id)}">Done</button>
           </div>
         </td>
       </tr>`;
@@ -485,12 +483,7 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
     $("vForm").scrollIntoView({ behavior: "smooth" });
   }
 
-  async function saveVehicle(e) {
-    e.preventDefault();
-    if (!sb) return;
-    showNotice("", "");
-
-    const idVal = $("vId").value.trim();
+  function buildVehiclePayload() {
     const nameVal = $("vName").value.trim();
     const brandVal = $("vBrand").value.trim() || nameVal.split(" ")[0] || "Car";
     const catVal = $("vCat").value;
@@ -499,11 +492,6 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
     const sortVal = Number($("vSort").value || 10);
     const imgVal = safeUrl($("vImg").value);
     const galleryArr = $("vGallery").value.split(",").map((s) => safeUrl(s)).filter(Boolean);
-
-    if (!nameVal || !(ttcVal > 0)) {
-      showNotice("err", "Nom et prix TTC valide requis.");
-      return;
-    }
 
     const payload = {
       name: nameVal,
@@ -516,11 +504,41 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
       images: galleryArr
     };
 
+    // If a sample vehicle exists, keep only columns that exist on vehicles table
+    if (carsCache.length > 0 && typeof carsCache[0] === "object") {
+      const sample = carsCache[0];
+      const filtered = {};
+      Object.keys(payload).forEach((k) => {
+        if (k in sample) filtered[k] = payload[k];
+      });
+      if ("name" in sample && filtered.name === undefined) filtered.name = nameVal;
+      if ("daily_price_ttc" in sample && filtered.daily_price_ttc === undefined) filtered.daily_price_ttc = ttcVal;
+      if ("status" in sample && filtered.status === undefined) filtered.status = statusVal;
+      return filtered;
+    }
+    return payload;
+  }
+
+  async function saveVehicle(e) {
+    e.preventDefault();
+    if (!sb) return;
+    showNotice("", "");
+
+    const idVal = $("vId").value.trim();
+    const nameVal = $("vName").value.trim();
+    const ttcVal = Number($("vTtc").value);
+
+    if (!nameVal || !(ttcVal > 0)) {
+      showNotice("err", "Nom et prix TTC valide requis.");
+      return;
+    }
+
+    const payload = buildVehiclePayload();
     const res = idVal
       ? await sb.from("vehicles").update(payload).eq("id", idVal).select("id").maybeSingle()
       : await sb.from("vehicles").insert(payload).select("id").maybeSingle();
 
-    if (res.error) { showNotice("err", "Vehicle save error: " + res.error.message); return; }
+    if (res.error) { showNotice("err", "Vehicle save error: " + res.error.message + "\nPayload sent: " + JSON.stringify(payload)); return; }
     if (!res.data) { showNotice("err", "0 rows saved on vehicles (check admin RLS policy)."); return; }
 
     showNotice("ok", tr("savedOk"));
@@ -596,6 +614,16 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
     $("diagBox").hidden = true;
     subscribeRealtime();
     await Promise.all([loadBookings(), loadVehicles(), loadSettings()]);
+    const warnings = [];
+    if (carsCache.length > 0) {
+      const cols = Object.keys(carsCache[0]);
+      if (!("daily_price_ttc" in carsCache[0])) warnings.push("vehicles: missing 'daily_price_ttc' (found: " + cols.join(", ") + ")");
+      if (!("image_url" in carsCache[0]) && !("images" in carsCache[0])) warnings.push("vehicles: no image_url/images column found");
+    }
+    if (warnings.length) {
+      $("diagBox").textContent = "Diagnostic:\n" + warnings.join("\n");
+      $("diagBox").hidden = false;
+    }
   }
 
   $("langSel").addEventListener("change", () => {
