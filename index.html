@@ -1721,10 +1721,37 @@ footer a:hover {
     return list;
   }
 
+  const MODEL_FILE_MAP = {
+    "dacia logan": "47672.png",
+    "suzuki swift": "image51.png",
+    "kia picanto": "kia-picanto-my25-gtl-AdventurousGreen.png",
+    "dacia stepway": "47670.png",
+    "renault clio 5": "images (1).jpeg",
+    "renault clio": "images (1).jpeg",
+    "seat ibiza": "images (2).jpeg",
+    "kia stonic": "47738.jpg",
+    "mercedes c200": "mercedes-benz-c200-01.png",
+    "mercedes-benz c200": "mercedes-benz-c200-01.png",
+    "byd": "images (4).jpeg",
+    "kia sportage": "kia-sportage-hev-gtl-my26-1920x1080 (1).png"
+  };
+
+  function guessImageFile(row, fallbackMeta) {
+    const explicit = row.image_name ?? row.img_name ?? row.image_key ?? row.photo_name ?? row.image_file ?? row.image_url ?? row.image ?? "";
+    if (String(explicit || "").trim()) return String(explicit).trim();
+    if (fallbackMeta && fallbackMeta.file) return fallbackMeta.file;
+    const key = String(row.name || "").trim().toLowerCase();
+    if (MODEL_FILE_MAP[key]) return MODEL_FILE_MAP[key];
+    for (const k of Object.keys(MODEL_FILE_MAP)) {
+      if (key.includes(k)) return MODEL_FILE_MAP[k];
+    }
+    return "47672.png";
+  }
+
   function normalizeVehicle(row, fallbackMeta) {
     const brandName = row.brand || (row.name || "").split(" ")[0] || "Vehicle";
-    const rawImgVal = row.image_name ?? row.img_name ?? row.image_key ?? row.photo_name ?? row.image_file ?? row.image_url ?? row.image ?? "";
-    const mainImg = resolveVehicleImage(rawImgVal, fallbackMeta?.file || "47672.png");
+    const chosenFile = guessImageFile(row, fallbackMeta);
+    const mainImg = resolveVehicleImage(chosenFile, fallbackMeta?.file || "47672.png");
     const gallery = buildGallery(mainImg, row.images, fallbackMeta?.file || "47672.png");
 
     let ttc = Number(row.daily_price_ttc || 0);
