@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta http-equiv="X-Content-Type-Options" content="nosniff" />
 <meta name="theme-color" content="#0b0f14" />
-<title>Amine Rent A Car | Administration</title>
+<title>Amine Rent A Car | Location de voitures en Tunisie</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -15,6 +15,7 @@
 :root {
   --ink: #0b0f14;
   --ink2: #141b24;
+  --ink3: #1f2937;
   --red: #d3202a;
   --red-d: #a6161e;
   --amb: #ffc629;
@@ -24,9 +25,10 @@
   --mu: #5c6675;
   --ok: #12814a;
   --warn: #b45309;
-  --r: 16px;
+  --r: 18px;
   --shadow-sm: 0 4px 16px rgba(11, 15, 20, 0.06);
   --shadow-md: 0 14px 36px rgba(11, 15, 20, 0.12);
+  --shadow-lg: 0 24px 64px rgba(11, 15, 20, 0.22);
 }
 
 *, *::before, *::after {
@@ -35,11 +37,18 @@
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  font: 15px/1.55 "Archivo", "Cairo", system-ui, -apple-system, sans-serif;
+  font: 16px/1.6 "Archivo", "Cairo", system-ui, -apple-system, sans-serif;
   color: var(--ink);
-  background: var(--cl);
-  min-height: 100vh;
+  background: #ffffff;
+  overflow-x: clip;
+  text-rendering: optimizeSpeed;
 }
 
 [dir="rtl"] body,
@@ -55,79 +64,60 @@ a {
   text-decoration: none;
 }
 
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button, input, select {
+  font: inherit;
+}
+
 [hidden] {
   display: none !important;
 }
 
 .wrap {
   width: 100%;
-  max-width: 1240px;
+  max-width: 1220px;
   margin: 0 auto;
-  padding: 20px;
+  padding-inline: 20px;
 }
 
-header.adm-hd {
-  background: var(--ink);
-  color: #ffffff;
-  border-bottom: 3px solid var(--red);
-  position: sticky;
-  top: 0;
-  z-index: 40;
-}
-
-.hd-in {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 12px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
+h1, h2, h3, h4 {
+  line-height: 1.12;
+  letter-spacing: -0.02em;
   font-weight: 900;
-  font-size: 18px;
 }
 
-.logo-box {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background: var(--red);
-  display: grid;
-  place-items: center;
-}
-
-.hd-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
+/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 8px;
   border: 0;
-  border-radius: 11px;
-  padding: 10px 15px;
+  border-radius: 12px;
+  padding: 12px 18px;
   font-weight: 800;
-  font-size: 13.5px;
+  font-size: 14.5px;
+  line-height: 1.2;
   cursor: pointer;
-  background: var(--ink);
   color: #ffffff;
-  transition: transform 0.15s ease, background-color 0.2s ease;
+  background: var(--ink);
+  transition: transform 0.16s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  touch-action: manipulation;
+  white-space: nowrap;
 }
 
 .btn:hover:not(:disabled) {
   transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0);
 }
 
 .btn:disabled {
@@ -135,44 +125,355 @@ header.adm-hd {
   cursor: not-allowed;
 }
 
-.b-red { background: var(--red); }
-.b-red:hover:not(:disabled) { background: var(--red-d); }
-.b-amb { background: var(--amb); color: var(--ink); }
-.b-ok { background: var(--ok); }
+.b-amb {
+  background: var(--amb);
+  color: var(--ink);
+}
+
+.b-amb:hover:not(:disabled) {
+  background: var(--amb-d);
+}
+
+.b-red {
+  background: var(--red);
+}
+
+.b-red:hover:not(:disabled) {
+  background: var(--red-d);
+}
+
+.b-wa {
+  background: var(--ok);
+}
+
 .b-ln {
   background: #ffffff;
   color: var(--ink);
   border: 1.5px solid var(--ln);
 }
-.b-sm { padding: 7px 11px; font-size: 12.5px; border-radius: 9px; }
 
-.card {
-  background: #ffffff;
-  border: 1px solid var(--ln);
-  border-radius: var(--r);
-  padding: 20px;
-  box-shadow: var(--shadow-sm);
-  margin-bottom: 18px;
+.b-ln:hover:not(:disabled) {
+  background: var(--cl);
 }
 
-.login-box {
-  max-width: 430px;
-  margin: 48px auto;
+/* Top Utility Bar */
+.util {
+  background: var(--ink);
+  color: #d4dae2;
+  font-size: 13px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.login-box h1 {
-  font-size: 24px;
+.util .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-block: 8px;
+  flex-wrap: wrap;
+}
+
+.util-l {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.util-r {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.util select {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  border: 1px solid #3c4654;
+  border-radius: 7px;
+  padding: 3px 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.util option {
+  color: #0b0f14;
+}
+
+.curs {
+  display: inline-flex;
+  border: 1px solid #3c4654;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.curs button {
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  padding: 3px 10px;
+  font-weight: 800;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.curs button.on {
+  background: var(--amb);
+  color: var(--ink);
+}
+
+/* Sticky Header */
+header.site-hd {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--ln);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 70px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-weight: 900;
-  margin-bottom: 6px;
+  font-size: 20px;
+  flex-shrink: 0;
 }
 
-.muted {
-  color: var(--mu);
+.logo-box {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--red);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 16px rgba(211, 32, 42, 0.25);
+}
+
+.nav-l {
+  display: flex;
+  gap: 22px;
+  font-weight: 700;
+  font-size: 14.5px;
+}
+
+.nav-l a {
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-l a:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.nav-c {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.nav-c .btn {
+  padding: 9px 14px;
   font-size: 13.5px;
 }
 
-.fl {
-  margin-bottom: 12px;
+.burger {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1.5px solid var(--ln);
+  background: #ffffff;
+  color: var(--ink);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Mobile Drawer */
+.mob-drawer {
+  display: none;
+  background: #ffffff;
+  border-bottom: 1px solid var(--ln);
+  padding: 14px 20px 18px;
+}
+
+.mob-drawer.open {
+  display: grid;
+  gap: 10px;
+}
+
+.mob-drawer a {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--cl);
+  font-weight: 800;
+  font-size: 14.5px;
+}
+
+/* Brand Ticker */
+.tick {
+  background: var(--ink2);
+  color: #eef1f5;
+  overflow: hidden;
+  border-bottom: 3px solid var(--red);
+  direction: ltr;
+}
+
+.tick-t {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  padding: 10px 0;
+  animation: mq 38s linear infinite;
+  font-weight: 800;
+  font-size: 13px;
+  will-change: transform;
+}
+
+.tick-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 5px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.tick-logo-box {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: inline-grid;
+  place-items: center;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.tick-logo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tick-fb {
+  font-size: 10.5px;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+@keyframes mq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Hero */
+.hero {
+  background:
+    radial-gradient(circle at 80% 25%, rgba(211, 32, 42, 0.24), transparent 55%),
+    linear-gradient(125deg, var(--ink) 50%, #17202b 100%);
+  color: #ffffff;
+  padding: 52px 0 92px;
+  overflow: hidden;
+}
+
+.hg {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 5.2vw, 62px);
+  max-width: 13ch;
+}
+
+.hero .lead {
+  margin: 16px 0 22px;
+  color: #cbd2dc;
+  max-width: 48ch;
+  font-size: 16px;
+}
+
+.pts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.pts span::before {
+  content: "✓";
+  color: var(--amb);
+  margin-inline-end: 7px;
+  font-weight: 900;
+}
+
+.hcar {
+  position: relative;
+  border-radius: 22px;
+  background: var(--ink2);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.hcar img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.htag {
+  position: absolute;
+  bottom: 14px;
+  inset-inline-start: 14px;
+  background: var(--amb);
+  color: var(--ink);
+  border-radius: 11px;
+  padding: 8px 14px;
+  font-weight: 900;
+  font-size: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Search & Filter Bar */
+.bar-wrap {
+  padding-inline: 20px;
+}
+
+.bar {
+  margin-top: -46px;
+  position: relative;
+  z-index: 10;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--ln);
+  padding: 18px;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr 1fr auto;
+  gap: 12px;
+  align-items: end;
+  max-width: 1180px;
+  margin-inline: auto;
 }
 
 .fl label {
@@ -186,63 +487,108 @@ header.adm-hd {
 .fl input,
 .fl select {
   width: 100%;
-  padding: 10px 12px;
+  padding: 11px 12px;
   border: 1.5px solid var(--ln);
-  border-radius: 10px;
+  border-radius: 11px;
   background: #ffffff;
   color: var(--ink);
-  font-size: 14px;
-  min-height: 42px;
+  font-size: 14.5px;
+  min-height: 44px;
 }
 
-.err-msg {
+.fl input:focus,
+.fl select:focus {
+  outline: none;
+  border-color: var(--ink);
+}
+
+.bar .btn {
+  min-height: 44px;
+  padding: 12px 20px;
+}
+
+.msg {
+  grid-column: 1 / -1;
   color: var(--red-d);
-  font-size: 13px;
   font-weight: 800;
-  margin: 8px 0;
+  font-size: 13.5px;
 }
 
-.ok-msg {
-  color: var(--ok);
-  font-size: 13px;
-  font-weight: 800;
-  margin: 8px 0;
+/* Compact Stats Strip */
+.stats {
+  padding: 24px 0 8px;
 }
 
-.kpis {
+.stats .wrap {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-bottom: 18px;
+  gap: 10px;
 }
 
-.kpi {
-  background: #ffffff;
+.stat {
+  background: var(--cl);
   border: 1px solid var(--ln);
-  border-radius: 14px;
-  padding: 14px 16px;
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
-.kpi b {
-  display: block;
-  font-size: 22px;
+.stat b {
+  font-size: 18px;
   font-weight: 900;
+  color: var(--ink);
 }
 
-.kpi span {
+.stat span {
   font-size: 12px;
   color: var(--mu);
   font-weight: 700;
 }
 
-.nav-tabs {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 16px;
+/* Sections */
+section.page-sec {
+  padding: 52px 0;
 }
 
-.ntab {
+section.alt {
+  background: var(--cl);
+}
+
+.sh {
+  margin-bottom: 22px;
+}
+
+.sh h2 {
+  font-size: clamp(26px, 3.4vw, 40px);
+}
+
+.sh p {
+  color: var(--mu);
+  margin-top: 8px;
+  max-width: 64ch;
+}
+
+.tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tab {
+  flex-shrink: 0;
   border: 1.5px solid var(--ln);
   background: #ffffff;
   color: var(--ink);
@@ -251,306 +597,903 @@ header.adm-hd {
   font-weight: 800;
   font-size: 13.5px;
   cursor: pointer;
+  min-height: 38px;
 }
 
-.ntab.on {
+.tab.on {
   background: var(--ink);
   border-color: var(--ink);
   color: #ffffff;
 }
 
-.grid-form {
+.tools select {
+  padding: 9px 12px;
+  border: 1.5px solid var(--ln);
+  border-radius: 11px;
+  background: #ffffff;
+  font-weight: 700;
+  min-height: 40px;
+}
+
+/* Fleet Grid & Cards */
+.cars {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-  align-items: end;
+  grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+  gap: 20px;
 }
 
-.tbl-wrap {
+.car {
+  background: #ffffff;
+  border: 1px solid var(--ln);
+  border-radius: var(--r);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.car:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.ci {
+  aspect-ratio: 16 / 10;
+  background: var(--cl);
+  position: relative;
+  overflow: hidden;
+}
+
+.ci img {
   width: 100%;
-  overflow-x: auto;
+  height: 100%;
+  object-fit: cover;
 }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13.5px;
-}
-
-th, td {
-  padding: 10px 10px;
-  border-bottom: 1px solid var(--ln);
-  text-align: start;
-  vertical-align: middle;
-}
-
-th {
+.tg {
+  position: absolute;
+  top: 10px;
+  inset-inline-start: 10px;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 4px 10px;
   font-size: 12px;
   font-weight: 800;
-  color: var(--mu);
-  background: #fafbfc;
-  white-space: nowrap;
 }
 
-.v-thumb {
-  width: 68px;
-  height: 44px;
-  object-fit: cover;
+.st-chip {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 10px;
   border-radius: 8px;
-  background: var(--cl);
-  border: 1px solid var(--ln);
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #ffffff;
+  background: var(--ok);
 }
 
-.badge {
+.st-chip.mt {
+  background: var(--red);
+}
+
+.cb {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.cb h3 {
+  font-size: 20px;
+}
+
+.meta-line {
+  font-size: 12.5px;
+  color: var(--mu);
+  font-weight: 700;
+}
+
+.pr {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--cl);
+}
+
+.pr b {
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.pr small {
+  color: var(--mu);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ttc-sub {
+  font-size: 12.5px;
+  color: var(--mu);
+  font-weight: 700;
+}
+
+.tt {
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--ok);
+  background: rgba(18, 129, 74, 0.09);
+  padding: 6px 10px;
+  border-radius: 9px;
+}
+
+.car-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* Payment Strip */
+.pay {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+}
+
+.pt {
+  background: #ffffff;
+  border: 1px solid var(--ln);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 64px;
+}
+
+.pt img {
+  max-height: 38px;
+  max-width: 102px;
+  object-fit: contain;
+}
+
+.tpe-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--ink);
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-weight: 900;
+  font-size: 14px;
+}
+
+.tpe-badge svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--amb);
+}
+
+/* Steps & Branches */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  counter-reset: step;
+}
+
+.st {
+  background: #ffffff;
+  border: 1px solid var(--ln);
+  border-radius: var(--r);
+  padding: 20px;
+}
+
+.st::before {
+  counter-increment: step;
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--amb);
+  color: var(--ink);
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+
+.st p {
+  color: var(--mu);
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+.locs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.loc {
+  background: #ffffff;
+  border: 1px solid var(--ln);
+  border-radius: var(--r);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.loc-badge {
   display: inline-block;
-  padding: 3px 9px;
-  border-radius: 999px;
+  align-self: flex-start;
+  background: var(--cl);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 4px 10px;
   font-size: 11.5px;
   font-weight: 800;
 }
 
-.b-active { background: rgba(18, 129, 74, 0.12); color: var(--ok); }
-.b-maint { background: rgba(211, 32, 42, 0.12); color: var(--red-d); }
-.b-pend { background: rgba(180, 83, 9, 0.13); color: var(--warn); }
-
-.act-row {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
+.loc p {
+  color: var(--mu);
+  font-size: 13.5px;
 }
 
-@media (max-width: 900px) {
-  .kpis,
-  .grid-form {
+.loc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--red-d);
+  text-decoration: underline;
+}
+
+.loc-link:hover {
+  color: var(--red);
+}
+
+/* Footer */
+footer.site-ft {
+  background: var(--ink);
+  color: #c8cfd8;
+  padding: 46px 0 32px;
+  font-size: 14px;
+}
+
+.fg {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 28px;
+}
+
+footer h4 {
+  color: #ffffff;
+  margin-bottom: 12px;
+  font-size: 15px;
+}
+
+footer li {
+  list-style: none;
+  margin-bottom: 8px;
+}
+
+footer a:hover {
+  color: var(--amb);
+}
+
+.ft-note {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: #9aa4b2;
+}
+
+/* Modals */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(11, 15, 20, 0.76);
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  overflow-y: auto;
+}
+
+.modal.open {
+  display: flex;
+}
+
+.mc {
+  position: relative;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 24px;
+  width: 100%;
+  max-width: 580px;
+  max-height: 92vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+}
+
+.mx {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 12px;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cl);
+  color: var(--ink);
+  font-size: 21px;
+  line-height: 1;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.gal-main {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 14px;
+  background: var(--cl);
+  margin-bottom: 10px;
+}
+
+.gal-thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.gal-thumb {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 9px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  opacity: 0.72;
+}
+
+.gal-thumb.on {
+  border-color: var(--red);
+  opacity: 1;
+}
+
+.specs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.spec-box {
+  background: var(--cl);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 12.5px;
+}
+
+.spec-box span {
+  display: block;
+  color: var(--mu);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.spec-box strong {
+  font-weight: 800;
+}
+
+.bd {
+  border: 1.5px dashed #aab1bc;
+  border-radius: 12px;
+  padding: 13px 15px;
+  margin: 12px 0;
+  font-size: 13.5px;
+  background: #fafbfc;
+}
+
+.bd div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 0;
+}
+
+.bd div.promo-line {
+  color: var(--ok);
+  font-weight: 800;
+}
+
+.bd div:last-child {
+  border-top: 1.5px solid var(--ln);
+  margin-top: 6px;
+  padding-top: 9px;
+  font-weight: 900;
+  font-size: 16px;
+}
+
+.rules-box {
+  background: var(--cl);
+  border: 1px solid var(--ln);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 12px 0;
+  font-size: 13px;
+}
+
+.rules-chk {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  cursor: pointer;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.rules-chk input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--red);
+  flex-shrink: 0;
+}
+
+.rules-link {
+  color: var(--red-d);
+  text-decoration: underline;
+  font-weight: 800;
+}
+
+.f2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.mc .fl {
+  margin-bottom: 10px;
+}
+
+.err {
+  display: none;
+  color: var(--red-d);
+  font-size: 12.5px;
+  font-weight: 800;
+  margin: -4px 0 8px;
+}
+
+.err.show {
+  display: block;
+}
+
+.hint {
+  font-size: 13px;
+  color: var(--mu);
+  margin: 8px 0 14px;
+  line-height: 1.55;
+}
+
+.acct-notice {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  border-radius: 11px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 10px 0 14px;
+}
+
+/* Mobile & Tablet Tuning */
+@media (max-width: 980px) {
+  .hg,
+  .fg,
+  .locs {
+    grid-template-columns: 1fr;
+  }
+
+  .bar {
     grid-template-columns: 1fr 1fr;
+    margin-top: -34px;
+  }
+
+  .steps,
+  .stats .wrap {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .nav-l {
+    display: none;
+  }
+
+  .burger {
+    display: inline-flex;
   }
 }
 
-@media (max-width: 560px) {
-  .kpis,
-  .grid-form {
+@media (max-width: 600px) {
+  .wrap {
+    padding-inline: 15px;
+  }
+
+  .hero {
+    padding: 36px 0 74px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .bar {
     grid-template-columns: 1fr;
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .f2,
+  .specs-grid,
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-c .btn {
+    padding: 8px 11px;
+    font-size: 12.5px;
+  }
+
+  .brand {
+    font-size: 18px;
   }
 }
 </style>
 </head>
 <body>
 
-<header class="adm-hd">
-  <div class="hd-in">
-    <a class="brand" href="index.html">
+<div class="util">
+  <div class="wrap">
+    <div class="util-l">
+      <span data-i="uTop"></span>
+      <span id="locIndicator" style="color:#ffc629;font-weight:800"></span>
+    </div>
+    <div class="util-r">
+      <div class="curs" id="curs" role="group" aria-label="Currency">
+        <button type="button" data-c="TND">TND</button>
+        <button type="button" data-c="EUR">EUR</button>
+      </div>
+      <a href="tel:+21621289073" dir="ltr">+216 21 289 073</a>
+      <select id="langSel" aria-label="Language">
+        <option value="fr">FR</option>
+        <option value="ar">العربية</option>
+        <option value="en">EN</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<header class="site-hd">
+  <div class="wrap nav">
+    <a class="brand" href="#top">
       <span class="logo-box" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 120 120" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round">
+        <svg width="20" height="20" viewBox="0 0 120 120" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round">
           <path d="M35 38v44M60 38v44M85 38v44M35 60h50" />
         </svg>
       </span>
-      <span>Amine Admin</span>
+      <span>Amine</span>
     </a>
-    <div class="hd-actions">
-      <a class="btn b-ln b-sm" href="index.html">Voir le site</a>
-      <button class="btn b-red b-sm" type="button" id="logoutBtn" hidden>Déconnexion</button>
+
+    <nav class="nav-l" aria-label="Primary">
+      <a href="#reserver" data-i="nBook"></a>
+      <a href="#flotte" data-i="nFleet"></a>
+      <a href="#how" data-i="nHow"></a>
+      <a href="#agences" data-i="nBr"></a>
+      <a href="regles-conditions.html" data-i="nRules"></a>
+    </nav>
+
+    <div class="nav-c">
+      <a class="btn b-ln" href="compte.html" data-i="acct"></a>
+      <a class="btn b-red" href="#reserver" data-i="book"></a>
+      <button type="button" class="burger" id="burgerBtn" aria-label="Menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
     </div>
+  </div>
+
+  <div class="mob-drawer" id="mobDrawer">
+    <a href="#reserver" data-i="nBook"></a>
+    <a href="#flotte" data-i="nFleet"></a>
+    <a href="#how" data-i="nHow"></a>
+    <a href="#agences" data-i="nBr"></a>
+    <a href="regles-conditions.html" data-i="nRules"></a>
   </div>
 </header>
 
-<main class="wrap">
-  <!-- Login Card -->
-  <section class="card login-box" id="loginSec">
-    <h1>Connexion Admin</h1>
-    <p class="muted" style="margin-bottom:16px">Accès réservé à la gestion de la flotte et des réservations.</p>
-    <form id="loginForm" novalidate>
+<div class="tick" aria-label="Marques automobiles">
+  <div class="tick-t" id="tick"></div>
+</div>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap hg">
+      <div>
+        <h1 data-i="h1"></h1>
+        <p class="lead" data-i="lede"></p>
+        <div class="pts">
+          <span data-i="p1"></span>
+          <span data-i="p2"></span>
+          <span data-i="p3"></span>
+        </div>
+      </div>
+      <div class="hcar">
+        <img id="heroImg" alt="" />
+        <span class="htag" id="heroTag"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="bar-wrap">
+    <form class="bar" id="reserver" novalidate>
       <div class="fl">
-        <label for="admEmail">Email</label>
-        <input type="email" id="admEmail" required autocomplete="username" placeholder="admin@exemple.com" />
+        <label for="pickLoc" data-i="pl"></label>
+        <select id="pickLoc"></select>
       </div>
       <div class="fl">
-        <label for="admPass">Mot de passe</label>
-        <input type="password" id="admPass" required autocomplete="current-password" />
+        <label for="sDate" data-i="from"></label>
+        <input type="date" id="sDate" />
       </div>
-      <p class="err-msg" id="loginErr"></p>
-      <button class="btn b-red" style="width:100%" type="submit" id="loginBtn">Se connecter</button>
+      <div class="fl">
+        <label for="eDate" data-i="to"></label>
+        <input type="date" id="eDate" />
+      </div>
+      <div class="fl">
+        <label for="catSel" data-i="cat"></label>
+        <select id="catSel"></select>
+      </div>
+      <button class="btn b-amb" type="submit" data-i="go"></button>
+      <p class="msg" id="msg" role="alert"></p>
     </form>
+  </div>
+
+  <div class="stats">
+    <div class="wrap">
+      <div class="stat"><b>150+</b><span data-i="s1"></span></div>
+      <div class="stat"><b>15 000+</b><span data-i="s2"></span></div>
+      <div class="stat"><b>3</b><span data-i="s3"></span></div>
+      <div class="stat"><b>2007</b><span data-i="s4"></span></div>
+    </div>
+  </div>
+
+  <section class="page-sec" id="flotte">
+    <div class="wrap">
+      <div class="sh">
+        <h2 data-i="fTitle"></h2>
+        <p data-i="fDesc"></p>
+      </div>
+      <div class="tools">
+        <div class="tabs" id="tabs"></div>
+        <select id="sortSel" aria-label="Tri"></select>
+      </div>
+      <div class="cars" id="cars"></div>
+    </div>
   </section>
 
-  <!-- Dashboard -->
-  <section id="dashSec" hidden>
-    <div class="kpis">
-      <div class="kpi"><b id="kTotalCars">0</b><span>Véhicules</span></div>
-      <div class="kpi"><b id="kActiveCars">0</b><span>Actifs</span></div>
-      <div class="kpi"><b id="kMaintCars">0</b><span>Maintenance</span></div>
-      <div class="kpi"><b id="kBookings">0</b><span>Réservations</span></div>
-    </div>
-
-    <div class="nav-tabs" role="tablist">
-      <button type="button" class="ntab on" data-tab="fleetTab">Flotte (vehicles)</button>
-      <button type="button" class="ntab" data-tab="bookingsTab">Réservations (bookings)</button>
-      <button type="button" class="ntab" data-tab="settingsTab">Paramètres (settings)</button>
-    </div>
-
-    <!-- Fleet Tab -->
-    <div id="fleetTab">
-      <div class="card">
-        <h2 style="font-size:18px;font-weight:900;margin-bottom:12px">Ajouter un véhicule</h2>
-        <form id="addCarForm" class="grid-form" novalidate>
-          <div class="fl">
-            <label for="vName">Nom du véhicule *</label>
-            <input id="vName" placeholder="Ex: Volkswagen Virtus" required />
-          </div>
-          <div class="fl">
-            <label for="vCat">Catégorie</label>
-            <select id="vCat">
-              <option value="eco">Économique (eco)</option>
-              <option value="comf">Intermédiaire (comf)</option>
-              <option value="vip">Privilège (vip)</option>
-            </select>
-          </div>
-          <div class="fl">
-            <label for="vPriceHt">Tarif journalier HT (DT)</label>
-            <input type="number" step="0.001" min="0" id="vPriceHt" placeholder="Ex: 85.000" />
-          </div>
-          <div class="fl">
-            <label for="vPlate">Immatriculation</label>
-            <input id="vPlate" placeholder="Ex: 234 TN 1234" />
-          </div>
-          <div class="fl">
-            <label for="vGear">Boîte</label>
-            <select id="vGear">
-              <option value="Manuelle">Manuelle</option>
-              <option value="Automatique">Automatique</option>
-            </select>
-          </div>
-          <div class="fl">
-            <label for="vFuel">Carburant</label>
-            <select id="vFuel">
-              <option value="Essence">Essence</option>
-              <option value="Diesel">Diesel</option>
-              <option value="Hybride">Hybride</option>
-              <option value="Électrique">Électrique</option>
-            </select>
-          </div>
-          <div class="fl">
-            <label for="vSeats">Places</label>
-            <input type="number" min="2" max="9" id="vSeats" value="5" />
-          </div>
-          <div class="fl">
-            <label for="vStatus">Statut</label>
-            <select id="vStatus">
-              <option value="active">active</option>
-              <option value="maintenance">maintenance</option>
-            </select>
-          </div>
-          <div class="fl" style="grid-column: 1 / -1;">
-            <label for="vImgFile">Photo du véhicule (enregistrée dans vehicle-images/)</label>
-            <input type="file" id="vImgFile" accept="image/*" />
-            <p class="muted" id="vImgHint" style="margin-top:4px">
-              Les photos sont envoyées directement vers le dossier <strong>vehicle-images/</strong> sans modifier le schéma de la table <code>vehicles</code>.
-            </p>
-          </div>
-          <div style="grid-column: 1 / -1; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-            <button class="btn b-red" type="submit" id="addCarBtn">Enregistrer le véhicule</button>
-            <span class="err-msg" id="addCarErr"></span>
-            <span class="ok-msg" id="addCarOk"></span>
-          </div>
-        </form>
+  <section class="page-sec alt">
+    <div class="wrap">
+      <div class="sh">
+        <h2 data-i="payT"></h2>
+        <p data-i="payD"></p>
       </div>
+      <div class="pay" id="pay"></div>
+    </div>
+  </section>
 
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
-          <h2 style="font-size:18px;font-weight:900">Liste des véhicules</h2>
-          <button class="btn b-ln b-sm" type="button" id="refreshBtn">Actualiser</button>
-        </div>
-        <div class="tbl-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Photo</th>
-                <th>Nom</th>
-                <th>Catégorie</th>
-                <th>Tarif HT</th>
-                <th>Boîte / Carburant</th>
-                <th>Places</th>
-                <th>Statut</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="carsTbody"></tbody>
-          </table>
-        </div>
+  <section class="page-sec" id="how">
+    <div class="wrap">
+      <div class="sh">
+        <h2 data-i="hT"></h2>
+      </div>
+      <div class="steps">
+        <div class="st"><h3 data-i="st1t"></h3><p data-i="st1p"></p></div>
+        <div class="st"><h3 data-i="st2t"></h3><p data-i="st2p"></p></div>
+        <div class="st"><h3 data-i="st3t"></h3><p data-i="st3p"></p></div>
+        <div class="st"><h3 data-i="st4t"></h3><p data-i="st4p"></p></div>
       </div>
     </div>
+  </section>
 
-    <!-- Bookings Tab -->
-    <div id="bookingsTab" hidden>
-      <div class="card">
-        <h2 style="font-size:18px;font-weight:900;margin-bottom:12px">Réservations récentes</h2>
-        <div class="tbl-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Réf</th>
-                <th>Client</th>
-                <th>Téléphone</th>
-                <th>Véhicule</th>
-                <th>Lieu</th>
-                <th>Période</th>
-                <th>Statut</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody id="bookingsTbody"></tbody>
-          </table>
-        </div>
+  <section class="page-sec alt" id="agences">
+    <div class="wrap">
+      <div class="sh">
+        <h2 data-i="lT"></h2>
       </div>
-    </div>
-
-    <!-- Settings Tab -->
-    <div id="settingsTab" hidden>
-      <div class="card">
-        <h2 style="font-size:18px;font-weight:900;margin-bottom:12px">Paramètres généraux</h2>
-        <form id="settingsForm" class="grid-form" novalidate>
-          <div class="fl">
-            <label for="sVat">TVA (%)</label>
-            <input type="number" step="0.1" id="sVat" />
-          </div>
-          <div class="fl">
-            <label for="sLevy">Taxe / jour (DT)</label>
-            <input type="number" step="0.001" id="sLevy" />
-          </div>
-          <div class="fl">
-            <label for="sStamp">Timbre fiscal (DT)</label>
-            <input type="number" step="0.001" id="sStamp" />
-          </div>
-          <div class="fl">
-            <label for="sEur">Taux EUR (DT)</label>
-            <input type="number" step="0.01" id="sEur" />
-          </div>
-          <div class="fl">
-            <label for="sMin">Durée min (jours)</label>
-            <input type="number" min="1" id="sMin" />
-          </div>
-          <div class="fl">
-            <label for="sWa">WhatsApp (avec indicatif)</label>
-            <input id="sWa" placeholder="21621289073" />
-          </div>
-          <div style="grid-column: 1 / -1; display:flex; align-items:center; gap:12px;">
-            <button class="btn b-ok" type="submit" id="saveSettingsBtn">Enregistrer les paramètres</button>
-            <span class="ok-msg" id="setOk"></span>
-            <span class="err-msg" id="setErr"></span>
-          </div>
-        </form>
+      <div class="locs">
+        <div class="loc">
+          <span class="loc-badge" data-i="hqBadge"></span>
+          <h3 data-loc="0"></h3>
+          <p data-i="loc0d"></p>
+          <a class="loc-link" href="https://www.google.com/maps/search/?api=1&query=Cit%C3%A9+Ezzouhour+4+Tunis" target="_blank" rel="noopener noreferrer" data-i="mapLink"></a>
+        </div>
+        <div class="loc">
+          <span class="loc-badge" data-i="brBadge"></span>
+          <h3 data-loc="1"></h3>
+          <p data-i="loc1d"></p>
+          <a class="loc-link" href="https://www.google.com/maps/search/?api=1&query=Le+Bardo+Tunis" target="_blank" rel="noopener noreferrer" data-i="mapLink"></a>
+        </div>
+        <div class="loc">
+          <span class="loc-badge" data-i="apBadge"></span>
+          <h3 data-loc="2"></h3>
+          <p data-i="loc2d"></p>
+          <a class="loc-link" href="https://www.google.com/maps/search/?api=1&query=A%C3%A9roport+International+Tunis+Carthage" target="_blank" rel="noopener noreferrer" data-i="mapLink"></a>
+        </div>
       </div>
     </div>
   </section>
 </main>
 
+<footer class="site-ft">
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <h4>Amine Rent A Car</h4>
+        <p dir="ltr">+216 21 289 073 · +216 29 855 924</p>
+      </div>
+      <div>
+        <h4 data-i="nFleet"></h4>
+        <ul>
+          <li><a href="#flotte" data-i="nFleet"></a></li>
+          <li><a href="compte.html" data-i="acct"></a></li>
+          <li><a href="regles-conditions.html" data-i="nRules"></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>RNE</h4>
+        <ul><li>1170155X</li></ul>
+      </div>
+      <div>
+        <h4 data-i="nBr"></h4>
+        <ul>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Cit%C3%A9+Ezzouhour+4+Tunis" target="_blank" rel="noopener noreferrer" data-loc="0"></a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Le+Bardo+Tunis" target="_blank" rel="noopener noreferrer" data-loc="1"></a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=A%C3%A9roport+International+Tunis+Carthage" target="_blank" rel="noopener noreferrer" data-loc="2"></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-note">
+      <span>© <span id="yr"></span> Amine Rent A Car</span>
+      <span data-i="ftSec"></span>
+    </div>
+  </div>
+</footer>
+
+<!-- Vehicle Gallery & Details Modal -->
+<div class="modal" id="mCar" role="dialog" aria-modal="true" aria-labelledby="gTitle">
+  <div class="mc">
+    <button class="mx" type="button" data-close="mCar" aria-label="Close">&times;</button>
+    <h3 id="gTitle" style="margin-bottom:12px"></h3>
+    <img class="gal-main" id="gMain" alt="" />
+    <div class="gal-thumbs" id="gThumbs"></div>
+    <div class="specs-grid" id="gSpecs"></div>
+    <button class="btn b-red" style="width:100%" type="button" id="gBookBtn" data-i="bk"></button>
+  </div>
+</div>
+
+<!-- Booking Modal -->
+<div class="modal" id="mBook" role="dialog" aria-modal="true" aria-labelledby="bModalTitle">
+  <div class="mc">
+    <button class="mx" type="button" data-close="mBook" aria-label="Close">&times;</button>
+    <h3 id="bModalTitle"><span data-i="rT"></span> : <span id="bCar"></span></h3>
+
+    <form id="rForm" novalidate>
+      <div class="fl">
+        <label for="rName" data-i="name"></label>
+        <input id="rName" autocomplete="name" />
+      </div>
+      <div class="err" id="nErr" data-i="nErr"></div>
+
+      <div class="fl">
+        <label for="rPhone" data-i="phone"></label>
+        <input id="rPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="21289073" />
+      </div>
+      <div class="err" id="pErr" data-i="pErr"></div>
+
+      <div class="f2">
+        <div class="fl">
+          <label for="rS" data-i="from"></label>
+          <input type="date" id="rS" />
+        </div>
+        <div class="fl">
+          <label for="rE" data-i="to"></label>
+          <input type="date" id="rE" />
+        </div>
+      </div>
+      <div class="err" id="dErr"></div>
+
+      <div class="fl">
+        <label for="rLoc" data-i="pl"></label>
+        <select id="rLoc"></select>
+      </div>
+
+      <div id="rBd"></div>
+
+      <div class="rules-box">
+        <label class="rules-chk">
+          <input type="checkbox" id="rAcceptRules" />
+          <span>
+            <span data-i="acceptPrefix"></span>
+            <a class="rules-link" href="regles-conditions.html" target="_blank" rel="noopener noreferrer" data-i="nRules"></a>.
+          </span>
+        </label>
+      </div>
+      <div class="err" id="rulesErr" data-i="rulesErr"></div>
+
+      <button class="btn b-red" style="width:100%" type="submit" id="rSubmit" data-i="send"></button>
+    </form>
+
+    <div id="rOk" hidden>
+      <h3 data-i="okT"></h3>
+      <p class="hint" id="okRefBox" style="font-weight:900;color:var(--ink)"></p>
+      <div class="acct-notice" id="acctFollowNotice" hidden data-i="acctFollowNotice"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn b-wa" id="rWa" target="_blank" rel="noopener noreferrer" data-i="sWa"></a>
+        <a class="btn b-ln" href="compte.html" id="rAcctLink" hidden data-i="openAcct"></a>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
   "use strict";
 
+  const WA_DEFAULT = "21621289073";
   const SBU = "https://tadaqaqvtjcnanspcboj.supabase.co";
   const SBK = "sb_publishable_fA2Est6rYrP6Sx1xfyhdOA_IA5TQ6MO";
-  const BUCKET = "vehicle-images";
-  const sb = window.supabase ? window.supabase.createClient(SBU, SBK) : null;
+  const sb = (window.supabase && typeof window.supabase.createClient === "function")
+    ? window.supabase.createClient(SBU, SBK)
+    : null;
+
+  const VEHICLE_IMG_FOLDER = "vehicle-images";
+  const IMGB = SBU + "/storage/v1/object/public/" + VEHICLE_IMG_FOLDER + "/";
+  const ph = (f) => IMGB + encodeURIComponent(String(f || "").replace(/^vehicle-images\//i, ""));
+
+  const OFFICIAL_CATALOG = [
+    { name: "Dacia Logan", brand: "Dacia", category: "eco", ttc: 92, file: "47672.png", specs: { seats: 5, doors: 4, gearbox: "Manuelle", fuel: "Essence", trunk: "510 L", power: "73 ch" } },
+    { name: "Suzuki Swift", brand: "Suzuki", category: "eco", ttc: 92, file: "image51.png", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "265 L", power: "83 ch" } },
+    { name: "Kia Picanto", brand: "Kia", category: "eco", ttc: 92, file: "kia-picanto-my25-gtl-AdventurousGreen.png", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "255 L", power: "67 ch" } },
+    { name: "Dacia Stepway", brand: "Dacia", category: "comf", ttc: 102, file: "47670.png", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "328 L", power: "91 ch" } },
+    { name: "Renault Clio 5", brand: "Renault", category: "comf", ttc: 102, file: "images (1).jpeg", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "391 L", power: "90 ch" } },
+    { name: "Seat Ibiza", brand: "Seat", category: "comf", ttc: 102, file: "images (2).jpeg", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "355 L", power: "95 ch" } },
+    { name: "Kia Stonic", brand: "Kia", category: "comf", ttc: 102, file: "47738.jpg", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "352 L", power: "100 ch" } },
+    { name: "Mercedes C200", brand: "Mercedes", category: "vip", ttc: 250, file: "mercedes-benz-c200-01.png", specs: { seats: 5, doors: 4, gearbox: "Automatique", fuel: "Essence", trunk: "455 L", power: "204 ch" } },
+    { name: "BYD", brand: "BYD", category: "vip", ttc: 250, file: "images (4).jpeg", specs: { seats: 5, doors: 5, gearbox: "Automatique", fuel: "Électrique", trunk: "440 L", power: "204 ch" } },
+    { name: "Kia Sportage", brand: "Kia", category: "vip", ttc: 250, file: "kia-sportage-hev-gtl-my26-1920x1080 (1).png", specs: { seats: 5, doors: 5, gearbox: "Automatique", fuel: "Hybride", trunk: "587 L", power: "180 ch" } }
+  ];
 
   const MODEL_FILE_MAP = {
     "dacia logan": "47672.png",
@@ -567,248 +1510,831 @@ th {
     "kia sportage": "kia-sportage-hev-gtl-my26-1920x1080 (1).png"
   };
 
-  let vehicles = [];
-  let bookings = [];
+  const BRAND_LOGOS = {
+    dacia: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/dacia.png",
+    suzuki: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/suzuki.png",
+    kia: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/kia.png",
+    renault: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/renault.png",
+    seat: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/seat.png",
+    mercedes: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/mercedes-benz.png",
+    byd: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/byd.png",
+    volkswagen: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/volkswagen.png"
+  };
+
+  const PAY_LOGOS = [
+    { name: "TPE", type: "tpe" },
+    { name: "Visa", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/330px-Visa_Inc._logo.svg.png" },
+    { name: "Mastercard", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/330px-Mastercard-logo.svg.png" },
+    { name: "MoneyGram", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/MoneyGram_Logo.svg/330px-MoneyGram_Logo.svg.png" },
+    { name: "D17", logo: "https://play-lh.googleusercontent.com/eKwfMMr86vhBxUG6cGGVwXYR_fZqzLIJCTFXTI_JDD6VsBfYvvUHSuz-M9BC8Oy1cU5AXq4PkLre0bre3rmY" },
+    { name: "STB", logo: "https://upload.wikimedia.org/wikipedia/commons/0/06/Logo_STB.png" },
+    { name: "BIAT", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Logo_BIAT.svg/320px-Logo_BIAT.svg.png" },
+    { name: "UIB", logo: "https://b2b.tn/files/2022/06/UIB.jpg" }
+  ];
+
+  const LOCS = [
+    ["Cité Ezzouhour 4", "حي الزهور 4، تونس", "Cité Ezzouhour 4"],
+    ["Le Bardo", "باردو، تونس", "Le Bardo"],
+    ["Aéroport Tunis-Carthage", "مطار تونس قرطاج الدولي", "Tunis-Carthage Airport"]
+  ];
+
+  const TIER = {
+    eco: ["Économique", "اقتصادية", "Economy"],
+    comf: ["Intermédiaire", "متوسطة", "Intermediate"],
+    vip: ["Privilège", "فخامة", "Premium"]
+  };
+
+  const T = {
+    uTop: ["Réservation 7j/7 en Tunisie", "حجز متاح طوال الأسبوع في تونس", "7/7 Car Rental in Tunisia"],
+    nBook: ["Réserver", "احجز الآن", "Book"],
+    nFleet: ["Flotte", "الأسطول", "Fleet"],
+    nHow: ["Procédure", "آلية الحجز", "How it works"],
+    nBr: ["Agences", "الفروع", "Branches"],
+    nRules: ["Règles & Conditions", "القواعد والشروط", "Rules & Conditions"],
+    acct: ["Mon compte", "حسابي", "My account"],
+    book: ["Réserver", "احجز", "Book"],
+    h1: ["Location automobile fiable en Tunisie.", "تأجير سيارات موثوق في تونس.", "Reliable car rental in Tunisia."],
+    lede: ["Plus de 150 véhicules entretenus et 3 points de service à Tunis et à l'aéroport.", "أكثر من 150 مركبة مُصانة و3 نقاط خدمة في تونس العاصمة والمطار.", "Over 150 well-maintained vehicles and 3 service points in Tunis and the airport."],
+    p1: ["GPS inclus", "نظام GPS متاح", "GPS included"],
+    p2: ["Tarification transparente", "تسعير واضح ومفصّل", "Transparent pricing"],
+    p3: ["Assistance continue", "دعم ومساعدة متواصلة", "24/7 assistance"],
+    pl: ["Lieu de prise en charge", "موقع الاستلام", "Pickup location"],
+    from: ["Date de début", "تاريخ البداية", "Start date"],
+    to: ["Date de fin", "تاريخ النهاية", "End date"],
+    cat: ["Catégorie", "الفئة", "Category"],
+    all: ["Toutes les catégories", "جميع الفئات", "All categories"],
+    go: ["Rechercher", "بحث عن المركبات", "Search vehicles"],
+    s1: ["véhicules", "مركبة في الأسطول", "vehicles"],
+    s2: ["clients", "عميل استفاد من خدماتنا", "clients"],
+    s3: ["agences", "فروع ونقاط خدمة", "locations"],
+    s4: ["expérience", "سنة خبرة في القطاع", "established"],
+    fTitle: ["Notre flotte disponible", "أسطول المركبات المتاحة", "Available fleet"],
+    fDesc: ["Tarif journalier net hors taxe (HT) affiché à titre indicatif ; sélectionnez vos dates pour calculer le montant total toutes taxes comprises (TTC).", "يُعرض السعر اليومي الصافي قبل الضريبة (HT)؛ حدّد التواريخ لاحتساب الإجمالي شامل الضرائب والرسوم (TTC).", "Net daily rate before tax (HT) shown; select dates to calculate the total including taxes and fees (TTC)."],
+    sortA: ["Tarif : croissant", "السعر: من الأقل إلى الأعلى", "Price: low to high"],
+    sortD: ["Tarif : décroissant", "السعر: من الأعلى إلى الأقل", "Price: high to low"],
+    perDay: ["/ jour (HT)", "/ اليوم (قبل الضريبة)", "/ day (HT)"],
+    fromL: ["À partir de", "ابتداءً من", "From"],
+    totL: ["Total TTC ({d} j)", "الإجمالي شامل الضرائب ({d} أيام)", "Total TTC ({d} d)"],
+    ttcDay: ["DT TTC / jour", "د.ت شامل الضرائب / اليوم", "DT TTC / day"],
+    bk: ["Réserver", "حجز المركبة", "Book"],
+    details: ["Aperçu & photos", "صور وتفاصيل", "Photos & specs"],
+    availOk: ["Disponible", "متاحة", "Available"],
+    availMt: ["Maintenance", "صيانة", "Maintenance"],
+    payT: ["Moyens de paiement & TPE", "وسائل الدفع وجهاز TPE", "Payment methods & TPE"],
+    payD: ["Paiement sur terminal TPE, cartes bancaires et virements.", "الدفع عبر جهاز TPE والبطاقات البنكية والتحويلات المعتمدة.", "Payment via TPE terminal, bank cards, and transfers."],
+    hT: ["Étapes de réservation", "خطوات إتمام الحجز", "Booking steps"],
+    st1t: ["Sélection", "اختيار المركبة", "Selection"],
+    st1p: ["Choisissez la catégorie, la période et le lieu.", "حدّد الفئة والمدة الزمنية وموقع الاستلام.", "Choose category, dates, and location."],
+    st2t: ["Demande", "إرسال الطلب", "Request"],
+    st2p: ["Enregistrement immédiat avec blocage temporaire.", "تسجيل فوري للطلب مع حجز مؤقت للمركبة.", "Immediate submission with temporary hold."],
+    st3t: ["Prise en charge", "استلام المركبة", "Pickup"],
+    st3p: ["Remise en agence ou à l'aéroport selon votre choix.", "التسليم في الفرع أو المطار حسب رغبتك.", "Handover at branch or airport."],
+    st4t: ["Restitution", "إعادة المركبة", "Return"],
+    st4p: ["Retour de la voiture au terme convenu.", "إعادة المركبة في الموعد المحدد في العقد.", "Return on the agreed schedule."],
+    lT: ["Nos points de service", "فروعنا ونقاط الخدمة", "Our locations"],
+    hqBadge: ["Siège principal", "المقر الرئيسي", "Headquarters"],
+    brBadge: ["Agence", "فرع", "Branch"],
+    apBadge: ["Aéroport", "المطار", "Airport"],
+    mapLink: ["Ouvrir la localisation", "فتح الموقع على الخريطة", "Open location"],
+    loc0d: ["Accueil administratif et préparation de la flotte à Tunis.", "الاستقبال الإداري وتجهيز المركبات في تونس العاصمة.", "Administrative desk and fleet preparation in Tunis."],
+    loc1d: ["Service de proximité et livraison rapide dans le Grand Tunis.", "خدمة قريبة وتسليم سريع في تونس الكبرى.", "Local service and quick delivery in Greater Tunis."],
+    loc2d: ["Accueil des voyageurs à l'arrivée et au départ.", "استقبال المسافرين عند الوصول والمغادرة.", "Arrivals and departures service for travelers."],
+    nRulesShort: ["Règles & Conditions", "القواعد والشروط", "Rules & Conditions"],
+    rT: ["Demande de réservation", "طلب حجز مركبة", "Booking request"],
+    name: ["Nom complet", "الاسم الكامل", "Full name"],
+    phone: ["Numéro de téléphone", "رقم الهاتف", "Phone number"],
+    nErr: ["Veuillez saisir le nom complet.", "يرجى إدخال الاسم الكامل.", "Please enter full name."],
+    pErr: ["Numéro de téléphone invalide (8 chiffres).", "رقم الهاتف غير صالح (8 أرقام).", "Invalid phone number (8 digits)."],
+    dErr: ["La durée minimale de location est de 3 jours.", "الحد الأدنى لمدة التأجير هو 3 أيام.", "Minimum rental duration is 3 days."],
+    rulesErr: ["Vous devez accepter les règles et conditions de location.", "يجب الموافقة على قواعد وشروط التأجير للمتابعة.", "You must accept the rental rules and conditions."],
+    acceptPrefix: ["J'ai lu et j'accepte les", "لقد قرأت وأوافق على", "I have read and agree to the"],
+    send: ["Valider la demande", "تأكيد إرسال الطلب", "Submit request"],
+    okT: ["Demande enregistrée avec succès", "تم تسجيل طلب الحجز بنجاح", "Booking request recorded"],
+    acctFollowNotice: ["Votre demande est enregistrée dans le système. Pour suivre les détails et l'évolution de votre dossier, veuillez créer ou ouvrir votre compte client.", "تم تسجيل طلبك في النظام. لمتابعة تفاصيل الحجز وتطوراته، يُرجى فتح حساب عميل أو تسجيل الدخول إليه.", "Your request is recorded in the system. To track booking details and updates, please open or create your client account."],
+    openAcct: ["Accéder à mon compte", "الانتقال إلى حسابي", "Go to my account"],
+    sWa: ["Confirmer via WhatsApp", "إرسال عبر واتساب", "Send on WhatsApp"],
+    tHt: ["Base location HT ({d} j)", "قيمة التأجير قبل الضريبة ({d} أيام)", "Base rental HT ({d} d)"],
+    tTva: ["TVA 19%", "ضريبة القيمة المضافة 19%", "VAT 19%"],
+    tLev: ["Taxe de séjour / location ({d} j × 2 DT)", "رسم التأجير ({d} أيام × 2 د.ت)", "Rental levy ({d} d × 2 DT)"],
+    tSt: ["Droit de timbre (1 fois)", "معلوم الطابع الجبائي (مرة واحدة)", "Stamp duty (once)"],
+    tWebDisc: ["Ajustement tarifaire en ligne", "تسوية تسعير الحجز الإلكتروني", "Online rate adjustment"],
+    tTot: ["Montant total TTC", "المبلغ الإجمالي شامل الضرائب (TTC)", "Total amount TTC"],
+    spSeats: ["Places", "المقاعد", "Seats"],
+    spDoors: ["Portes", "الأبواب", "Doors"],
+    spGear: ["Boîte", "ناقل الحركة", "Gearbox"],
+    spFuel: ["Énergie", "نوع الوقود", "Fuel"],
+    spTrunk: ["Coffre", "سعة الصندوق", "Trunk"],
+    spPower: ["Puissance", "القدرة", "Power"],
+    ftSec: ["Connexion sécurisée et tarification vérifiée", "اتصال مؤمّن وتسعير موثّق", "Secured connection & verified pricing"]
+  };
 
   const $ = (id) => document.getElementById(id);
 
   function esc(s) {
     return String(s ?? "").replace(/[&<>"']/g, (c) => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
     }[c]));
   }
 
-  function guessImageUrl(name) {
-    const k = String(name || "").trim().toLowerCase();
-    let file = MODEL_FILE_MAP[k] || "";
-    if (!file) {
-      for (const mk of Object.keys(MODEL_FILE_MAP)) {
-        if (k.includes(mk)) {
-          file = MODEL_FILE_MAP[mk];
-          break;
-        }
-      }
+  function safeUrl(u) {
+    const str = String(u || "").trim();
+    if (!str) return "";
+    if (/^https:\/\//i.test(str) || /^\.\//.test(str) || /^[a-zA-Z0-9_./-]+\.(png|jpe?g|webp|gif|svg)(\?.*)?$/i.test(str)) {
+      return str;
     }
-    if (!file) file = "47672.png";
-    return `${SBU}/storage/v1/object/public/${BUCKET}/${encodeURIComponent(file)}`;
+    return "";
   }
 
-  async function uploadToVehicleImages(file) {
-    if (!file || !sb) return;
-    const cleanName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
-    await sb.storage.from(BUCKET).upload(cleanName, file, { upsert: false });
+  function resolveVehicleImage(rawVal, fallbackFile) {
+    const str = String(rawVal || "").trim();
+    if (!str) return ph(fallbackFile || "47672.png");
+    if (/^https?:\/\//i.test(str)) return str;
+    const stripped = str.replace(/^\/+/, "").replace(/^vehicle-images\//i, "");
+    return ph(stripped);
   }
 
-  async function loadAll() {
-    if (!sb) return;
-    const [vRes, bRes, sRes] = await Promise.all([
-      sb.from("vehicles").select("id,name,category,plate,transmission,fuel,seats,daily_price_htva,status,sort,created_at").order("sort", { ascending: true }),
-      sb.from("bookings").select("*").order("created_at", { ascending: false }).limit(100),
-      sb.from("settings").select("key,value")
-    ]);
+  let lang = localStorage.getItem("lang") || "fr";
+  let cur = localStorage.getItem("cur") || "TND";
+  if (!["fr", "ar", "en"].includes(lang)) lang = "fr";
+  if (cur !== "EUR") cur = "TND";
 
-    if (vRes.data) {
-      vehicles = vRes.data.filter((r) => String(r.status || "").toLowerCase() !== "hidden");
-      renderVehicles();
-    }
-    if (bRes.data) {
-      bookings = bRes.data;
-      renderBookings();
-    }
-    if (sRes.data) {
-      const map = Object.fromEntries(sRes.data.map((x) => [x.key, x.value]));
-      if (map.vat_rate != null) $("sVat").value = map.vat_rate;
-      if (map.rental_levy != null) $("sLevy").value = map.rental_levy;
-      if (map.stamp_fee != null) $("sStamp").value = map.stamp_fee;
-      if (map.eur_rate != null) $("sEur").value = map.eur_rate;
-      if (map.min_days != null) $("sMin").value = map.min_days;
-      if (map.whatsapp != null) $("sWa").value = map.whatsapp;
-    }
+  const L = () => ["fr", "ar", "en"].indexOf(lang);
+  const tr = (k) => (T[k] || [])[L()] || k;
 
-    $("kTotalCars").textContent = String(vehicles.length);
-    $("kActiveCars").textContent = String(vehicles.filter((v) => v.status === "active").length);
-    $("kMaintCars").textContent = String(vehicles.filter((v) => v.status === "maintenance").length);
-    $("kBookings").textContent = String(bookings.length);
+  const S = { vat: 19, levy: 2, stamp: 1, eur: 3.4, min: 3, wa: WA_DEFAULT };
+  let CARS = [];
+  let PAYM = [];
+  let currentUser = null;
+  const st = { tier: "all", sort: "a", s: "", e: "", carIdx: null };
+
+  function utcDay(iso) {
+    const p = String(iso || "").split("-").map(Number);
+    if (p.length !== 3 || p.some(Number.isNaN)) return NaN;
+    return Date.UTC(p[0], p[1] - 1, p[2]);
   }
 
-  function renderVehicles() {
-    $("carsTbody").innerHTML = vehicles.map((v) => {
-      const isMaint = v.status === "maintenance";
-      const badgeCls = isMaint ? "b-maint" : "b-active";
-      const nextStatus = isMaint ? "active" : "maintenance";
-      const nextLabel = isMaint ? "Activer" : "Maintenance";
-      return `<tr>
-        <td><img class="v-thumb" src="${esc(guessImageUrl(v.name))}" alt="${esc(v.name)}" /></td>
-        <td><strong>${esc(v.name)}</strong><br><span class="muted">${esc(v.plate || "")}</span></td>
-        <td>${esc(v.category || "eco")}</td>
-        <td>${v.daily_price_htva != null ? esc(Number(v.daily_price_htva).toFixed(3)) + " DT" : "—"}</td>
-        <td>${esc(v.transmission || "Manuelle")} · ${esc(v.fuel || "Essence")}</td>
-        <td>${esc(v.seats ?? 5)}</td>
-        <td><span class="badge ${badgeCls}">${esc(v.status || "active")}</span></td>
-        <td>
-          <div class="act-row">
-            <button class="btn b-ln b-sm" type="button" data-toggle="${esc(v.id)}" data-next="${nextStatus}">${nextLabel}</button>
-            <button class="btn b-red b-sm" type="button" data-del="${esc(v.id)}">Masquer</button>
-          </div>
-        </td>
-      </tr>`;
-    }).join("");
+  function diffDays(a, b) {
+    const ua = utcDay(a), ub = utcDay(b);
+    if (Number.isNaN(ua) || Number.isNaN(ub)) return 0;
+    return Math.round((ub - ua) / 86400000);
   }
 
-  function renderBookings() {
-    $("bookingsTbody").innerHTML = bookings.map((b) => {
-      const d1 = b.start_at ? String(b.start_at).slice(0, 10) : "";
-      const d2 = b.end_at ? String(b.end_at).slice(0, 10) : "";
-      const stVal = b.status || "pending";
-      return `<tr>
-        <td><strong>#${esc(b.ref_code || String(b.id || "").slice(0, 6))}</strong></td>
-        <td>${esc(b.guest_name || "")}</td>
-        <td dir="ltr">${esc(b.guest_phone || "")}</td>
-        <td>${esc(b.vehicle_name || b.vehicle_id || "")}</td>
-        <td>${esc(b.pickup_text || "")}</td>
-        <td>${esc(d1)} → ${esc(d2)}</td>
-        <td><span class="badge b-pend">${esc(stVal)}</span></td>
-        <td>
-          <div class="act-row">
-            <button class="btn b-ok b-sm" type="button" data-bstat="${esc(b.id)}" data-val="confirmed">Confirmer</button>
-            <button class="btn b-ln b-sm" type="button" data-bstat="${esc(b.id)}" data-val="cancelled">Annuler</button>
-          </div>
-        </td>
-      </tr>`;
-    }).join("");
+  function addDays(iso, n) {
+    const u = utcDay(iso);
+    if (Number.isNaN(u)) return "";
+    return new Date(u + n * 86400000).toISOString().slice(0, 10);
   }
 
-  $("loginForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    $("loginErr").textContent = "";
-    if (!sb) {
-      $("loginErr").textContent = "Supabase indisponible.";
-      return;
-    }
-    const { error } = await sb.auth.signInWithPassword({
-      email: $("admEmail").value.trim(),
-      password: $("admPass").value
+  function todayTunis() {
+    return new Date().toLocaleDateString("sv-SE", { timeZone: "Africa/Tunis" });
+  }
+
+  function htvaFromTtc(ttc) {
+    return (Number(ttc) - S.levy) / (1 + S.vat / 100);
+  }
+
+  function ttcFromHtva(htva) {
+    return Number(htva) * (1 + S.vat / 100) + S.levy;
+  }
+
+  function fmt3(n) {
+    return (Math.round(Number(n) * 1000) / 1000).toLocaleString("fr-FR", {
+      minimumFractionDigits: 3,
+      maximumFractionDigits: 3
     });
-    if (error) {
-      $("loginErr").textContent = error.message || "Échec de connexion.";
+  }
+
+  function computeQuote(car, days) {
+    const dailyTtc = Number(car.ttc);
+    const dailyHt = htvaFromTtc(dailyTtc);
+    const ht0 = Math.round(dailyHt * days * 1000) / 1000;
+    const tva = Math.round(ht0 * (S.vat / 100) * 1000) / 1000;
+    const lev = Math.round(S.levy * days * 1000) / 1000;
+    const targetTtc = Math.round((dailyTtc * days + S.stamp) * 1000) / 1000;
+    const calcTtc = Math.round((ht0 + tva + lev + S.stamp) * 1000) / 1000;
+    const webDisc = Math.round((calcTtc - targetTtc) * 1000) / 1000;
+    return { d: days, ht0, tva, lev, stamp: S.stamp, webDisc, tot: targetTtc };
+  }
+
+  function money(n, exact3) {
+    if (cur === "EUR") {
+      return "≈ " + Math.round(Number(n) / S.eur).toLocaleString("fr-FR") + " €";
     }
-  });
+    if (exact3) return fmt3(n) + " DT";
+    const r = Math.round(Number(n) * 1000) / 1000;
+    return (Number.isInteger(r) ? r.toLocaleString("fr-FR") : fmt3(r)) + " DT";
+  }
 
-  $("logoutBtn").addEventListener("click", async () => {
-    if (sb) await sb.auth.signOut();
-  });
+  function normalizeCategory(rawCat, fallbackCat) {
+    const v = String(rawCat || fallbackCat || "eco").trim().toLowerCase();
+    if (TIER[v]) return v;
+    if (["economique", "économie", "economy", "eco"].includes(v)) return "eco";
+    if (["intermediaire", "intermédiaire", "confort", "comfort", "comf", "moyenne"].includes(v)) return "comf";
+    if (["privilege", "privilège", "luxe", "luxury", "vip"].includes(v)) return "vip";
+    return fallbackCat || "eco";
+  }
 
-  document.querySelectorAll(".ntab").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".ntab").forEach((b) => b.classList.toggle("on", b === btn));
-      ["fleetTab", "bookingsTab", "settingsTab"].forEach((id) => {
-        $(id).hidden = (id !== btn.dataset.tab);
+  function buildGallery(mainImg, rawImages, fbFile) {
+    const list = [];
+    const pushIfValid = (u) => {
+      const clean = safeUrl(u);
+      if (clean && !list.includes(clean)) list.push(clean);
+    };
+    pushIfValid(mainImg);
+    if (Array.isArray(rawImages)) {
+      rawImages.forEach((item) => {
+        if (typeof item === "string") pushIfValid(resolveVehicleImage(item, fbFile));
+        else if (item && typeof item.url === "string") pushIfValid(resolveVehicleImage(item.url, fbFile));
       });
-    });
-  });
+    }
+    return list;
+  }
 
-  $("addCarForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    $("addCarErr").textContent = "";
-    $("addCarOk").textContent = "";
-    const name = $("vName").value.trim();
-    if (!name) {
-      $("addCarErr").textContent = "Le nom du véhicule est obligatoire.";
-      return;
+  function guessImageFile(row, fallbackMeta) {
+    const explicit = row.image_name ?? row.img_name ?? row.image_key ?? row.photo_name ?? row.image_file ?? row.image_url ?? row.image ?? "";
+    if (String(explicit || "").trim()) return String(explicit).trim();
+    if (fallbackMeta && fallbackMeta.file) return fallbackMeta.file;
+    const key = String(row.name || "").trim().toLowerCase();
+    if (MODEL_FILE_MAP[key]) return MODEL_FILE_MAP[key];
+    for (const k of Object.keys(MODEL_FILE_MAP)) {
+      if (key.includes(k)) return MODEL_FILE_MAP[k];
+    }
+    return "47672.png";
+  }
+
+  function normalizeVehicle(row, fallbackMeta) {
+    const brandName = row.brand || (row.name || "").split(" ")[0] || "Vehicle";
+    const chosenFile = guessImageFile(row, fallbackMeta);
+    const mainImg = resolveVehicleImage(chosenFile, fallbackMeta?.file || "47672.png");
+    const gallery = buildGallery(mainImg, row.images, fallbackMeta?.file || "47672.png");
+
+    let ttc = Number(row.daily_price_ttc || 0);
+    if (!(ttc > 0) && row.daily_price_htva != null && Number(row.daily_price_htva) > 0) {
+      ttc = Math.round(ttcFromHtva(Number(row.daily_price_htva)) * 1000) / 1000;
+    }
+    if (!(ttc > 0)) {
+      ttc = Number(fallbackMeta?.ttc || 92);
     }
 
-    const fileInput = $("vImgFile");
-    if (fileInput && fileInput.files && fileInput.files[0]) {
-      await uploadToVehicleImages(fileInput.files[0]);
-    }
-
-    const rawPrice = $("vPriceHt").value.trim();
-    const payload = {
-      name,
-      category: $("vCat").value,
-      plate: $("vPlate").value.trim() || null,
-      transmission: $("vGear").value,
-      fuel: $("vFuel").value,
-      seats: Number($("vSeats").value) || 5,
-      daily_price_htva: rawPrice !== "" ? Number(rawPrice) : null,
-      status: $("vStatus").value,
-      sort: vehicles.length + 1
+    const specs = {
+      ...(fallbackMeta?.specs || {}),
+      ...(row.specs && typeof row.specs === "object" ? row.specs : {}),
+      ...(row.transmission ? { gearbox: row.transmission } : {}),
+      ...(row.fuel ? { fuel: row.fuel } : {}),
+      ...(row.seats ? { seats: row.seats } : {})
     };
 
-    const { error } = await sb.from("vehicles").insert([payload]);
-    if (error) {
-      $("addCarErr").textContent = error.message;
-      return;
+    return {
+      id: row.id || null,
+      name: String(row.name || fallbackMeta?.name || "Véhicule"),
+      brand: String(brandName),
+      tier: normalizeCategory(row.category, fallbackMeta?.category || "eco"),
+      ttc,
+      price: htvaFromTtc(ttc),
+      img: mainImg,
+      gallery: gallery.length ? gallery : [mainImg],
+      logo: safeUrl(row.brand_logo) || BRAND_LOGOS[String(brandName).toLowerCase()] || "",
+      specs,
+      ok: row.status !== "maintenance"
+    };
+  }
+
+  function loadDefaultCatalog() {
+    CARS = OFFICIAL_CATALOG.map((x) => normalizeVehicle({
+      name: x.name,
+      brand: x.brand,
+      category: x.category,
+      daily_price_ttc: x.ttc,
+      status: "active",
+      image_name: x.file,
+      images: [x.file],
+      specs: x.specs
+    }, x));
+    PAYM = [...PAY_LOGOS];
+  }
+
+  async function loadRemoteData() {
+    loadDefaultCatalog();
+    if (!sb) return;
+    try {
+      const [vRes, sRes, pRes] = await Promise.all([
+        sb.from("vehicles").select("*").order("sort", { ascending: true }),
+        sb.from("settings").select("key,value"),
+        sb.from("payment_methods").select("*").order("sort", { ascending: true })
+      ]);
+
+      if (sRes.data && Array.isArray(sRes.data)) {
+        sRes.data.forEach((r) => {
+          const n = Number(r.value);
+          if (r.key === "vat_rate" && n >= 0) S.vat = n;
+          if (r.key === "rental_levy" && n >= 0) S.levy = n;
+          if (r.key === "stamp_fee" && n >= 0) S.stamp = n;
+          if (r.key === "eur_rate" && n > 0) S.eur = n;
+          if (r.key === "min_days" && n > 0) S.min = n;
+          if (r.key === "whatsapp") {
+            const digits = String(r.value || "").replace(/\D/g, "");
+            if (digits.length >= 8) S.wa = digits;
+          }
+        });
+      }
+
+      if (vRes.data && Array.isArray(vRes.data) && vRes.data.length) {
+        const visibleRows = vRes.data.filter((r) => {
+          const stVal = String(r.status || "active").toLowerCase();
+          return stVal !== "hidden" && stVal !== "inactive" && !/mazda/i.test(r.name || "");
+        });
+
+        const dbCars = visibleRows.map((r) => {
+          const fb = OFFICIAL_CATALOG.find((x) => x.name.toLowerCase() === String(r.name || "").trim().toLowerCase());
+          return normalizeVehicle(r, fb);
+        });
+
+        const seenNames = new Set(dbCars.map((c) => c.name.trim().toLowerCase()));
+        OFFICIAL_CATALOG.forEach((fb) => {
+          if (!seenNames.has(fb.name.trim().toLowerCase())) {
+            dbCars.push(normalizeVehicle({
+              name: fb.name,
+              brand: fb.brand,
+              category: fb.category,
+              daily_price_ttc: fb.ttc,
+              status: "active",
+              image_name: fb.file,
+              images: [fb.file],
+              specs: fb.specs
+            }, fb));
+          }
+        });
+
+        if (dbCars.length) {
+          CARS = dbCars;
+        }
+      }
+
+      if (pRes.data && Array.isArray(pRes.data) && pRes.data.length) {
+        const cleanPay = pRes.data
+          .filter((r) => r.active !== false && !/flouci/i.test(r.name || ""))
+          .map((r) => {
+            const isTpe = /tpe/i.test(r.name || "");
+            const fbLogo = PAY_LOGOS.find((x) => x.name.toLowerCase() === String(r.name || "").toLowerCase())?.logo || "";
+            return {
+              name: r.name,
+              type: isTpe ? "tpe" : "logo",
+              logo: safeUrl(r.logo_url) || fbLogo
+            };
+          });
+        if (!cleanPay.some((x) => /visa/i.test(x.name || ""))) {
+          const visaItem = PAY_LOGOS.find((x) => x.name === "Visa");
+          if (visaItem) cleanPay.splice(1, 0, visaItem);
+        }
+        if (cleanPay.length) PAYM = cleanPay;
+      }
+    } catch (_) {
+      // Keep safe defaults on network hiccup
+    }
+  }
+
+  function renderTicker() {
+    const seen = new Set();
+    const items = [];
+    CARS.forEach((c) => {
+      const k = c.brand.toLowerCase();
+      if (!seen.has(k)) {
+        seen.add(k);
+        items.push({ brand: c.brand, logo: c.logo });
+      }
+    });
+    const html = items.map((it) =>
+      `<span class="tick-item"><span class="tick-logo-box">${
+        it.logo
+          ? `<img src="${esc(it.logo)}" alt="${esc(it.brand)}" decoding="async" onerror="this.parentElement.innerHTML='<span class=\\'tick-fb\\'>${esc(it.brand.slice(0, 3).toUpperCase())}</span>'">`
+          : `<span class="tick-fb">${esc(it.brand.slice(0, 3).toUpperCase())}</span>`
+      }</span><span>${esc(it.brand)}</span></span>`
+    ).join("");
+    $("tick").innerHTML = html + html;
+  }
+
+  function renderPayments() {
+    $("pay").innerHTML = PAYM.map((p) => {
+      if (p.type === "tpe") {
+        return `<div class="pt"><span class="tpe-badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>TPE</span></div>`;
+      }
+      if (!p.logo) return "";
+      return `<div class="pt"><img src="${esc(p.logo)}" alt="${esc(p.name)}" decoding="async" onerror="this.closest('.pt').remove()"></div>`;
+    }).join("");
+  }
+
+  function renderCars() {
+    const days = (st.s && st.e) ? diffDays(st.s, st.e) : 0;
+    const filtered = CARS
+      .filter((c) => st.tier === "all" || c.tier === st.tier)
+      .sort((a, b) => (st.sort === "a" ? a.ttc - b.ttc : b.ttc - a.ttc));
+
+    $("cars").innerHTML = filtered.map((c) => {
+      const idx = CARS.indexOf(c);
+      const q = days >= S.min ? computeQuote(c, days) : null;
+      const totBadge = q
+        ? `<p class="tt">${esc(tr("totL").replace("{d}", q.d))} : ${esc(money(q.tot))}</p>`
+        : "";
+      const mainPrice = cur === "EUR"
+        ? Math.round(c.price / S.eur).toLocaleString("fr-FR")
+        : fmt3(c.price);
+      const unitSym = cur === "EUR" ? "€" : "DT";
+      const metaBits = [c.specs?.gearbox, c.specs?.fuel, c.specs?.seats ? c.specs.seats + "p" : ""].filter(Boolean);
+
+      return `<article class="car">
+        <div class="ci">
+          <img src="${esc(c.img)}" alt="${esc(c.name)}" decoding="async" onerror="this.src='${esc(ph("47672.png"))}'" />
+          <span class="tg">${esc(TIER[c.tier][L()])}</span>
+          <span class="st-chip${c.ok ? "" : " mt"}">${esc(tr(c.ok ? "availOk" : "availMt"))}</span>
+        </div>
+        <div class="cb">
+          <h3>${esc(c.name)}</h3>
+          ${metaBits.length ? `<p class="meta-line">${esc(metaBits.join(" · "))}</p>` : ""}
+          <div class="pr">
+            <small>${esc(tr("fromL"))}</small>
+            <b>${esc(mainPrice)}</b>
+            <small>${esc(unitSym)} ${esc(tr("perDay"))}</small>
+          </div>
+          <p class="ttc-sub">${esc(money(c.ttc))} ${esc(tr("ttcDay"))}</p>
+          ${totBadge}
+          <div class="car-actions">
+            <button class="btn b-red" type="button" data-book="${idx}">${esc(tr("bk"))}</button>
+            <button class="btn b-ln" type="button" data-gal="${idx}">${esc(tr("details"))}</button>
+          </div>
+        </div>
+      </article>`;
+    }).join("");
+  }
+
+  function breakdownHtml(q) {
+    const line = (label, val, cls = "") => `<div class="${cls}"><span>${esc(label)}</span><span>${esc(val)}</span></div>`;
+    const webLine = Math.abs(q.webDisc) >= 0.001
+      ? line(tr("tWebDisc"), (q.webDisc > 0 ? "− " : "+ ") + money(Math.abs(q.webDisc), true), "promo-line")
+      : "";
+    return `<div class="bd">
+      ${line(tr("tHt").replace("{d}", q.d), money(q.ht0, true))}
+      ${line(tr("tTva"), money(q.tva, true))}
+      ${line(tr("tLev").replace("{d}", q.d), money(q.lev, true))}
+      ${line(tr("tSt"), money(q.stamp, true))}
+      ${webLine}
+      ${line(tr("tTot"), money(q.tot))}
+    </div>`;
+  }
+
+  function openGallery(idx) {
+    const c = CARS[idx];
+    if (!c) return;
+    st.carIdx = idx;
+    $("gTitle").textContent = c.name;
+    const imgs = c.gallery.length ? c.gallery : [c.img];
+    $("gMain").src = imgs[0];
+    $("gMain").alt = c.name;
+
+    $("gThumbs").innerHTML = imgs.map((u, i) =>
+      `<img class="gal-thumb${i === 0 ? " on" : ""}" src="${esc(u)}" alt="${esc(c.name)} ${i + 1}" data-th="${esc(u)}" />`
+    ).join("");
+
+    const sp = c.specs || {};
+    const specItems = [
+      [tr("spSeats"), sp.seats || "5"],
+      [tr("spDoors"), sp.doors || "5"],
+      [tr("spGear"), sp.gearbox || "Manuelle"],
+      [tr("spFuel"), sp.fuel || "Essence"],
+      [tr("spTrunk"), sp.trunk || "—"],
+      [tr("spPower"), sp.power || "—"]
+    ];
+    $("gSpecs").innerHTML = specItems.map(([k, v]) =>
+      `<div class="spec-box"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`
+    ).join("");
+
+    $("gBookBtn").onclick = () => {
+      closeModal("mCar");
+      openBooking(idx);
+    };
+    openModal("mCar");
+  }
+
+  function openBooking(idx) {
+    const c = CARS[idx];
+    if (!c) return;
+    st.carIdx = idx;
+    $("bCar").textContent = c.name;
+
+    const t = todayTunis();
+    const s = (st.s && st.s >= t) ? st.s : t;
+    const e = (st.e && diffDays(s, st.e) >= S.min) ? st.e : addDays(s, S.min);
+
+    $("rS").min = t;
+    $("rS").value = s;
+    $("rE").min = addDays(s, S.min);
+    $("rE").value = e;
+
+    $("rLoc").innerHTML = LOCS.map((l) => `<option value="${esc(l[0])}">${esc(l[L()] || l[0])}</option>`).join("");
+    if ($("pickLoc").value) $("rLoc").value = $("pickLoc").value;
+
+    if (currentUser) {
+      if (!$("rName").value) $("rName").value = currentUser.user_metadata?.full_name || "";
+      if (!$("rPhone").value) $("rPhone").value = currentUser.user_metadata?.phone || "";
     }
 
-    $("addCarOk").textContent = "Véhicule ajouté.";
-    $("addCarForm").reset();
-    $("vSeats").value = "5";
-    await loadAll();
+    $("rBd").innerHTML = breakdownHtml(computeQuote(c, diffDays(s, e)));
+    $("rAcceptRules").checked = false;
+    ["nErr", "pErr", "dErr", "rulesErr"].forEach((id) => $(id).classList.remove("show"));
+    $("rForm").hidden = false;
+    $("rOk").hidden = true;
+    openModal("mBook");
+  }
+
+  function openModal(id) {
+    $(id).classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeModal(id) {
+    $(id).classList.remove("open");
+    if (!document.querySelector(".modal.open")) {
+      document.body.style.overflow = "";
+    }
+  }
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    $("langSel").value = lang;
+
+    document.querySelectorAll("[data-i]").forEach((el) => {
+      el.textContent = tr(el.dataset.i);
+    });
+    document.querySelectorAll("[data-loc]").forEach((el) => {
+      const idx = Number(el.dataset.loc);
+      el.textContent = (LOCS[idx] && (LOCS[idx][L()] || LOCS[idx][0])) || "";
+    });
+
+    const curPick = $("pickLoc").value;
+    $("pickLoc").innerHTML = LOCS.map((l) => `<option value="${esc(l[0])}">${esc(l[L()] || l[0])}</option>`).join("");
+    if (curPick) $("pickLoc").value = curPick;
+
+    const curCat = $("catSel").value;
+    $("catSel").innerHTML = `<option value="all">${esc(tr("all"))}</option>` +
+      Object.keys(TIER).map((k) => `<option value="${k}">${esc(TIER[k][L()])}</option>`).join("");
+    if (curCat) $("catSel").value = curCat;
+
+    const curSort = $("sortSel").value;
+    $("sortSel").innerHTML = `<option value="a">${esc(tr("sortA"))}</option><option value="d">${esc(tr("sortD"))}</option>`;
+    if (curSort) $("sortSel").value = curSort;
+
+    $("tabs").innerHTML = [["all", tr("all")], ...Object.keys(TIER).map((k) => [k, TIER[k][L()]])]
+      .map(([k, lbl]) => `<button type="button" class="tab${st.tier === k ? " on" : ""}" data-tier="${k}">${esc(lbl)}</button>`)
+      .join("");
+
+    const topCar = [...CARS].sort((a, b) => b.ttc - a.ttc)[0];
+    if (topCar) {
+      $("heroImg").src = topCar.img;
+      $("heroImg").alt = topCar.name;
+      $("heroTag").textContent = `${topCar.name} · ${fmt3(topCar.price)} DT HT`;
+    }
+
+    renderTicker();
+    renderPayments();
+    renderCars();
+
+    if ($("mBook").classList.contains("open") && st.carIdx != null && CARS[st.carIdx]) {
+      const d = diffDays($("rS").value, $("rE").value);
+      if (d >= S.min) $("rBd").innerHTML = breakdownHtml(computeQuote(CARS[st.carIdx], d));
+    }
+  }
+
+  function detectClientRegion() {
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+      if (/tunis/i.test(tz)) {
+        $("locIndicator").textContent = lang === "ar" ? "تونس" : (lang === "en" ? "Tunisia" : "Tunisie");
+      } else if (/europe/i.test(tz)) {
+        $("locIndicator").textContent = lang === "ar" ? "أوروبا" : (lang === "en" ? "Europe" : "Europe");
+      }
+    } catch (_) {
+      // Ignore timezone detection issues
+    }
+  }
+
+  $("langSel").addEventListener("change", () => {
+    lang = $("langSel").value;
+    localStorage.setItem("lang", lang);
+    detectClientRegion();
+    applyLang();
   });
 
-  $("carsTbody").addEventListener("click", async (e) => {
-    const tBtn = e.target.closest("[data-toggle]");
-    if (tBtn) {
-      await sb.from("vehicles").update({ status: tBtn.dataset.next }).eq("id", tBtn.dataset.toggle);
-      await loadAll();
-      return;
-    }
-    const dBtn = e.target.closest("[data-del]");
-    if (dBtn) {
-      await sb.from("vehicles").update({ status: "hidden" }).eq("id", dBtn.dataset.del);
-      await loadAll();
-    }
-  });
-
-  $("bookingsTbody").addEventListener("click", async (e) => {
-    const btn = e.target.closest("[data-bstat]");
+  $("curs").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-c]");
     if (!btn) return;
-    await sb.from("bookings").update({ status: btn.dataset.val }).eq("id", btn.dataset.bstat);
-    await loadAll();
+    cur = btn.dataset.c === "EUR" ? "EUR" : "TND";
+    localStorage.setItem("cur", cur);
+    document.querySelectorAll("#curs button").forEach((b) => b.classList.toggle("on", b.dataset.c === cur));
+    applyLang();
   });
 
-  $("settingsForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    $("setOk").textContent = "";
-    $("setErr").textContent = "";
-    const entries = [
-      ["vat_rate", $("sVat").value],
-      ["rental_levy", $("sLevy").value],
-      ["stamp_fee", $("sStamp").value],
-      ["eur_rate", $("sEur").value],
-      ["min_days", $("sMin").value],
-      ["whatsapp", $("sWa").value.trim()]
-    ].filter(([, val]) => val !== "");
+  $("burgerBtn").addEventListener("click", () => {
+    const open = !$("mobDrawer").classList.contains("open");
+    $("mobDrawer").classList.toggle("open", open);
+    $("burgerBtn").setAttribute("aria-expanded", String(open));
+  });
 
-    for (const [key, value] of entries) {
-      const { error } = await sb.from("settings").upsert({ key, value }, { onConflict: "key" });
-      if (error) {
-        $("setErr").textContent = error.message;
-        return;
+  $("mobDrawer").addEventListener("click", (e) => {
+    if (e.target.closest("a")) {
+      $("mobDrawer").classList.remove("open");
+      $("burgerBtn").setAttribute("aria-expanded", "false");
+    }
+  });
+
+  $("tabs").addEventListener("click", (e) => {
+    const tab = e.target.closest("[data-tier]");
+    if (!tab) return;
+    st.tier = tab.dataset.tier;
+    applyLang();
+  });
+
+  $("sortSel").addEventListener("change", () => {
+    st.sort = $("sortSel").value === "d" ? "d" : "a";
+    renderCars();
+  });
+
+  $("cars").addEventListener("click", (e) => {
+    const bBtn = e.target.closest("[data-book]");
+    if (bBtn) {
+      openBooking(Number(bBtn.dataset.book));
+      return;
+    }
+    const gBtn = e.target.closest("[data-gal]");
+    if (gBtn) {
+      openGallery(Number(gBtn.dataset.gal));
+    }
+  });
+
+  $("gThumbs").addEventListener("click", (e) => {
+    const th = e.target.closest("[data-th]");
+    if (!th) return;
+    $("gMain").src = th.dataset.th;
+    document.querySelectorAll(".gal-thumb").forEach((el) => el.classList.toggle("on", el === th));
+  });
+
+  document.querySelectorAll("[data-close]").forEach((btn) => {
+    btn.addEventListener("click", () => closeModal(btn.dataset.close));
+  });
+
+  document.querySelectorAll(".modal").forEach((m) => {
+    m.addEventListener("click", (e) => {
+      if (e.target === m) closeModal(m.id);
+    });
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      document.querySelectorAll(".modal.open").forEach((m) => closeModal(m.id));
+    }
+  });
+
+  $("sDate").min = todayTunis();
+  $("eDate").min = addDays(todayTunis(), S.min);
+  $("sDate").addEventListener("change", () => {
+    if ($("sDate").value) {
+      $("eDate").min = addDays($("sDate").value, S.min);
+    }
+  });
+
+  $("reserver").addEventListener("submit", (e) => {
+    e.preventDefault();
+    $("msg").textContent = "";
+    const s = $("sDate").value;
+    const en = $("eDate").value;
+    if (s && en && diffDays(s, en) < S.min) {
+      $("msg").textContent = tr("dErr");
+      return;
+    }
+    st.s = s;
+    st.e = en;
+    st.tier = $("catSel").value || "all";
+    applyLang();
+    $("flotte").scrollIntoView({ behavior: "smooth" });
+  });
+
+  $("rS").addEventListener("change", () => {
+    const c = CARS[st.carIdx];
+    if (!c || !$("rS").value) return;
+    $("rE").min = addDays($("rS").value, S.min);
+    if (!$("rE").value || diffDays($("rS").value, $("rE").value) < S.min) {
+      $("rE").value = addDays($("rS").value, S.min);
+    }
+    const d = diffDays($("rS").value, $("rE").value);
+    if (d >= S.min) $("rBd").innerHTML = breakdownHtml(computeQuote(c, d));
+  });
+
+  $("rE").addEventListener("change", () => {
+    const c = CARS[st.carIdx];
+    if (!c || !$("rS").value || !$("rE").value) return;
+    const d = diffDays($("rS").value, $("rE").value);
+    if (d >= S.min) $("rBd").innerHTML = breakdownHtml(computeQuote(c, d));
+  });
+
+  $("rForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const c = CARS[st.carIdx];
+    if (!c) return;
+
+    const fullName = $("rName").value.trim();
+    const rawPhone = $("rPhone").value.replace(/\s+/g, "");
+    const digits = rawPhone.replace(/^\+?216/, "");
+    const s = $("rS").value;
+    const en = $("rE").value;
+    const loc = $("rLoc").value;
+    const accepted = $("rAcceptRules").checked;
+
+    const nameOk = fullName.length >= 2;
+    const phoneOk = /^[2459][0-9]{7}$/.test(digits);
+    const days = (s && en) ? diffDays(s, en) : 0;
+    const datesOk = days >= S.min;
+
+    $("nErr").classList.toggle("show", !nameOk);
+    $("pErr").classList.toggle("show", !phoneOk);
+    $("dErr").textContent = tr("dErr");
+    $("dErr").classList.toggle("show", !datesOk);
+    $("rulesErr").classList.toggle("show", !accepted);
+
+    if (!nameOk || !phoneOk || !datesOk || !accepted) return;
+
+    const q = computeQuote(c, days);
+    let refCode = "";
+
+    if (sb && c.id) {
+      try {
+        const res = await sb.rpc("create_booking", {
+          p_vehicle_id: c.id,
+          p_guest_name: fullName,
+          p_guest_phone: digits,
+          p_pickup_text: loc,
+          p_dropoff_text: loc,
+          p_start_at: new Date(s + "T10:00:00").toISOString(),
+          p_end_at: new Date(en + "T10:00:00").toISOString()
+        });
+        if (res.data && res.data.ok) {
+          refCode = res.data.ref_code || "";
+        }
+      } catch (_) {
+        // Fallback to WhatsApp confirmation path
       }
     }
-    $("setOk").textContent = "Paramètres enregistrés.";
+
+    $("okRefBox").textContent = refCode ? `#${refCode} · ${c.name} (${s} → ${en})` : `${c.name} (${s} → ${en})`;
+    $("acctFollowNotice").hidden = Boolean(currentUser);
+    $("rAcctLink").hidden = Boolean(currentUser);
+
+    const waText = [
+      `Demande de réservation — AMINE RENT A CAR`,
+      refCode ? `Réf: #${refCode}` : "",
+      `Véhicule: ${c.name}`,
+      `Client: ${fullName} (${digits})`,
+      `Lieu: ${loc}`,
+      `Période: ${s} -> ${en} (${days} j)`,
+      `Total TTC: ${q.tot} DT`
+    ].filter(Boolean).join("\n");
+
+    $("rWa").href = `https://wa.me/${encodeURIComponent(S.wa)}?text=${encodeURIComponent(waText)}`;
+    $("rForm").hidden = true;
+    $("rOk").hidden = false;
   });
 
-  $("refreshBtn").addEventListener("click", loadAll);
+  // Boot
+  $("yr").textContent = String(new Date().getFullYear());
+  document.querySelectorAll("#curs button").forEach((b) => b.classList.toggle("on", b.dataset.c === cur));
+  detectClientRegion();
 
-  async function syncSession() {
-    if (!sb) return;
-    const { data } = await sb.auth.getSession();
-    const signedIn = Boolean(data && data.session && data.session.user);
-    $("loginSec").hidden = signedIn;
-    $("dashSec").hidden = !signedIn;
-    $("logoutBtn").hidden = !signedIn;
-    if (signedIn) await loadAll();
-  }
-
-  if (sb) {
-    sb.auth.onAuthStateChange(() => {
-      syncSession();
-    });
-  }
-  syncSession();
+  (async () => {
+    await loadRemoteData();
+    applyLang();
+    if (sb) {
+      try {
+        const { data } = await sb.auth.getSession();
+        if (data && data.session && data.session.user) {
+          currentUser = data.session.user;
+        }
+      } catch (_) {
+        // Guest session
+      }
+      try {
+        sb.channel("public-fleet-live")
+          .on("postgres_changes", { event: "*", schema: "public", table: "vehicles" }, async () => {
+            await loadRemoteData();
+            applyLang();
+          })
+          .subscribe();
+      } catch (_) {
+        // Ignore realtime errors if disabled
+      }
+    }
+  })();
 })();
 </script>
 </body>
