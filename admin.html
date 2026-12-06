@@ -174,8 +174,12 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
   <section class="card" id="sec-fleet" hidden>
     <div class="card-h">
       <h2 id="vFormTitle" data-i="addVehicle"></h2>
-      <button class="btn b-ln b-sm" type="button" id="btnResetVForm" data-i="newVehicleBtn"></button>
+      <div class="acts">
+        <span id="catHint" style="font-size:12px;color:var(--mu);font-weight:700"></span>
+        <button class="btn b-ln b-sm" type="button" id="btnResetVForm" data-i="newVehicleBtn"></button>
+      </div>
     </div>
+    <datalist id="catList"></datalist>
 
     <form id="vForm" novalidate>
       <input type="hidden" id="vId" />
@@ -184,11 +188,7 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
         <div class="fl"><label for="vPlate" data-i="lblPlate"></label><input id="vPlate" placeholder="245 TN 9876" /></div>
         <div class="fl">
           <label for="vCat" data-i="lblCat"></label>
-          <select id="vCat">
-            <option value="eco">eco</option>
-            <option value="comf">comf</option>
-            <option value="vip">vip</option>
-          </select>
+          <input id="vCat" list="catList" required placeholder="ex: economique, confort, luxe..." />
         </div>
       </div>
 
@@ -208,6 +208,12 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
         <div class="fl"><label for="vTrans" data-i="lblTrans"></label><input id="vTrans" placeholder="Manuel / Auto" /></div>
         <div class="fl"><label for="vFuel" data-i="lblFuel"></label><input id="vFuel" placeholder="Essence / Diesel" /></div>
         <div class="fl"><label for="vSeats" data-i="lblSeats"></label><input id="vSeats" type="number" min="1" max="15" placeholder="5" /></div>
+      </div>
+
+      <div class="fl">
+        <label for="vImgName" data-i="lblImgName"></label>
+        <input id="vImgName" placeholder="ex: virtus.jpg أو volkswagen-virtus.webp" />
+        <small id="imgHint" style="display:block;margin-top:4px;color:var(--mu);font-weight:700"></small>
       </div>
 
       <button class="btn b-red" type="submit" id="btnSaveV" data-i="saveVehicle"></button>
@@ -319,6 +325,7 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
     lblTrans: ["Transmission", "ناقل الحركة", "Transmission"],
     lblFuel: ["Carburant", "الوقود", "Fuel"],
     lblSeats: ["Places", "عدد المقاعد", "Seats"],
+    lblImgName: ["Nom de l'image (comme les anciennes voitures)", "اسم الصورة (مثل صور السيارات القديمة)", "Image filename (same as older cars)"],
     saveVehicle: ["Enregistrer le véhicule", "حفظ المركبة", "Save vehicle"],
     saveSettings: ["Enregistrer les paramètres", "حفظ الإعدادات", "Save settings"],
     savedOk: ["✓ Enregistré et synchronisé avec Supabase.", "✓ تم الحفظ والمزامنة مع قاعدة البيانات.", "✓ Saved and synced with Supabase."],
@@ -432,12 +439,27 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
     await loadBookings();
   }
 
+  function syncCategorySuggestions() {
+    const cats = [...new Set(carsCache.map((c) => String(c.category || "").trim()).filter(Boolean))];
+    if ($("catList")) {
+      $("catList").innerHTML = cats.map((cat) => `<option value="${esc(cat)}"></option>`).join("");
+    }
+    if ($("catHint")) {
+      $("catHint").textContent = cats.length ? ("Catégories existantes: " + cats.join(", ")) : "";
+    }
+    if (!$("vId").value && !$("vCat").value && cats.length) {
+      $("vCat").value = cats[0];
+    }
+  }
+
   async function loadVehicles() {
     if (!sb) return;
     const { data, error } = await sb.from("vehicles").select("*").order("sort", { ascending: true });
     if (error) { showNotice("err", "Vehicles read error: " + error.message); return; }
     carsCache = Array.isArray(data) ? data : [];
     computeKpis();
+    syncCategorySuggestions();
+    syncImageColumnHint();
     renderCarsTable();
   }
 
@@ -447,7 +469,8 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
       return;
     }
     $("carsBody").innerHTML = carsCache.map((c) => {
-      const meta = [c.transmission, c.fuel, c.seats ? c.seats + "p" : ""].filter(Boolean).join(" · ");
+      const imgFile = getVehicleImageName(c);
+      const meta = [c.transmission, c.fuel, c.seats ? c.seats + "p" : "", imgFile ? "img: " + imgFile : ""].filter(Boolean).join(" · ");
       const price = c.daily_price_htva ?? c.daily_price_ttc ?? "";
       return `<tr>
         <td><strong>${esc(c.name || "")}</strong>${meta ? `<br><small style="color:var(--mu)">${esc(meta)}</small>` : ""}</td>
@@ -465,11 +488,45 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
     }).join("");
   }
 
+  const IMG_CANDIDATES = ["image_name", "img_name", "image_key", "photo_name", "image_file", "file_name", "image_url", "image"];
+
+  function getVehicleImageName(car) {
+    if (!car || typeof car !== "object") return "";
+    for (const k of IMG_CANDIDATES) {
+      if (car[k] != null && String(car[k]).trim() !== "") return String(car[k]).trim();
+    }
+    return "";
+  }
+
+  function detectVehicleImageColumn() {
+    if (carsCache.length > 0 && typeof carsCache[0] === "object") {
+      const sample = carsCache[0];
+      for (const k of IMG_CANDIDATES) {
+        if (k in sample) return k;
+      }
+      return null;
+    }
+    return null;
+  }
+
+  function syncImageColumnHint() {
+    const col = detectVehicleImageColumn();
+    if (!$("imgHint")) return;
+    if (col) {
+      $("imgHint").textContent = "Colonne détectée في vehicles: " + col;
+    } else {
+      $("imgHint").textContent = "ملاحظة: جدول vehicles الحالي لا يحتوي على عمود اسم صورة؛ إذا أضفت عموداً مثل image_name أو image_key في Supabase سيظهر هنا تلقائياً.";
+    }
+  }
+
   function resetVehicleForm() {
+    const defaultCat = (carsCache[0] && carsCache[0].category) ? String(carsCache[0].category) : "";
     $("vId").value = ""; $("vName").value = ""; $("vPlate").value = "";
-    $("vCat").value = "eco"; $("vHtva").value = ""; $("vStatus").value = "active";
+    $("vCat").value = defaultCat; $("vHtva").value = ""; $("vStatus").value = "active";
     $("vSort").value = "10"; $("vTrans").value = ""; $("vFuel").value = ""; $("vSeats").value = "";
+    $("vImgName").value = "";
     $("vFormTitle").textContent = tr("addVehicle");
+    syncImageColumnHint();
   }
 
   function fillVehicleForm(id) {
@@ -478,14 +535,16 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
     $("vId").value = car.id;
     $("vName").value = car.name || "";
     $("vPlate").value = car.plate || "";
-    $("vCat").value = car.category || "eco";
+    $("vCat").value = car.category || "";
     $("vHtva").value = car.daily_price_htva ?? car.daily_price_ttc ?? "";
     $("vStatus").value = car.status || "active";
     $("vSort").value = car.sort ?? 10;
     $("vTrans").value = car.transmission || "";
     $("vFuel").value = car.fuel || "";
     $("vSeats").value = car.seats ?? "";
+    $("vImgName").value = getVehicleImageName(car);
     $("vFormTitle").textContent = tr("addVehicle") + " — " + (car.name || "");
+    syncImageColumnHint();
     $("vForm").scrollIntoView({ behavior: "smooth" });
   }
 
@@ -499,6 +558,7 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
     const transVal = $("vTrans").value.trim() || null;
     const fuelVal = $("vFuel").value.trim() || null;
     const seatsVal = $("vSeats").value ? Number($("vSeats").value) : null;
+    const imgNameVal = $("vImgName").value.trim() || null;
 
     const payload = {
       name: nameVal,
@@ -511,6 +571,11 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
       fuel: fuelVal,
       seats: seatsVal
     };
+
+    const imgCol = detectVehicleImageColumn();
+    if (imgCol) {
+      payload[imgCol] = imgNameVal;
+    }
 
     if (carsCache.length > 0 && typeof carsCache[0] === "object") {
       const sample = carsCache[0];
