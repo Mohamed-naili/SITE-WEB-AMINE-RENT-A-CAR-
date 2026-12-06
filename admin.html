@@ -181,7 +181,7 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
       <input type="hidden" id="vId" />
       <div class="f3">
         <div class="fl"><label for="vName" data-i="lblName"></label><input id="vName" required placeholder="Dacia Logan" /></div>
-        <div class="fl"><label for="vBrand" data-i="lblBrand"></label><input id="vBrand" required placeholder="Dacia" /></div>
+        <div class="fl"><label for="vPlate" data-i="lblPlate"></label><input id="vPlate" placeholder="245 TN 9876" /></div>
         <div class="fl">
           <label for="vCat" data-i="lblCat"></label>
           <select id="vCat">
@@ -193,7 +193,7 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
       </div>
 
       <div class="f3">
-        <div class="fl"><label for="vTtc" data-i="lblTtc"></label><input id="vTtc" type="number" step="0.001" min="1" required placeholder="92" /></div>
+        <div class="fl"><label for="vHtva" data-i="lblHtva"></label><input id="vHtva" type="number" step="0.001" min="0.1" required placeholder="75" /></div>
         <div class="fl">
           <label for="vStatus" data-i="lblStatus"></label>
           <select id="vStatus">
@@ -204,8 +204,11 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
         <div class="fl"><label for="vSort" data-i="lblSort"></label><input id="vSort" type="number" value="10" /></div>
       </div>
 
-      <div class="fl"><label for="vImg" data-i="lblImg"></label><input id="vImg" placeholder="https://..." /></div>
-      <div class="fl"><label for="vGallery" data-i="lblGallery"></label><textarea id="vGallery" rows="2" placeholder="https://.../img1.jpg, https://.../img2.jpg"></textarea></div>
+      <div class="f3">
+        <div class="fl"><label for="vTrans" data-i="lblTrans"></label><input id="vTrans" placeholder="Manuel / Auto" /></div>
+        <div class="fl"><label for="vFuel" data-i="lblFuel"></label><input id="vFuel" placeholder="Essence / Diesel" /></div>
+        <div class="fl"><label for="vSeats" data-i="lblSeats"></label><input id="vSeats" type="number" min="1" max="15" placeholder="5" /></div>
+      </div>
 
       <button class="btn b-red" type="submit" id="btnSaveV" data-i="saveVehicle"></button>
     </form>
@@ -216,10 +219,10 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
       <table>
         <thead>
           <tr>
-            <th data-i="thPhoto"></th>
             <th data-i="thCar"></th>
+            <th data-i="lblPlate"></th>
             <th data-i="thCat"></th>
-            <th data-i="thTtc"></th>
+            <th data-i="lblHtva"></th>
             <th data-i="thStatus"></th>
             <th data-i="thActions"></th>
           </tr>
@@ -308,13 +311,14 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
     addVehicle: ["Ajouter / Modifier un véhicule", "إضافة / تعديل مركبة", "Add / Edit vehicle"],
     newVehicleBtn: ["Nouveau véhicule", "مركبة جديدة", "New vehicle"],
     lblName: ["Nom du véhicule", "اسم المركبة", "Vehicle name"],
-    lblBrand: ["Marque", "العلامة", "Brand"],
+    lblPlate: ["Matricule", "الترقيم المنجمي", "Plate"],
     lblCat: ["Catégorie", "الفئة", "Category"],
-    lblTtc: ["Prix TTC / jour (DT)", "السعر شامل الضرائب / اليوم (د.ت)", "Daily TTC price (TND)"],
+    lblHtva: ["Prix HTVA / jour (DT)", "السعر HTVA / اليوم (د.ت)", "Daily HTVA (TND)"],
     lblStatus: ["Statut", "الحالة", "Status"],
     lblSort: ["Ordre d'affichage", "ترتيب العرض", "Display order"],
-    lblImg: ["Image principale (URL)", "الصورة الرئيسية (رابط)", "Main image (URL)"],
-    lblGallery: ["Images supplémentaires (virgule)", "صور إضافية (مفصولة بفاصلة)", "Extra images (comma-separated)"],
+    lblTrans: ["Transmission", "ناقل الحركة", "Transmission"],
+    lblFuel: ["Carburant", "الوقود", "Fuel"],
+    lblSeats: ["Places", "عدد المقاعد", "Seats"],
     saveVehicle: ["Enregistrer le véhicule", "حفظ المركبة", "Save vehicle"],
     saveSettings: ["Enregistrer les paramètres", "حفظ الإعدادات", "Save settings"],
     savedOk: ["✓ Enregistré et synchronisé avec Supabase.", "✓ تم الحفظ والمزامنة مع قاعدة البيانات.", "✓ Saved and synced with Supabase."],
@@ -443,12 +447,13 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
       return;
     }
     $("carsBody").innerHTML = carsCache.map((c) => {
-      const img = safeUrl(c.image_url || (Array.isArray(c.images) ? c.images[0] : ""));
+      const meta = [c.transmission, c.fuel, c.seats ? c.seats + "p" : ""].filter(Boolean).join(" · ");
+      const price = c.daily_price_htva ?? c.daily_price_ttc ?? "";
       return `<tr>
-        <td>${img ? `<img class="v-thumb" src="${esc(img)}" alt="${esc(c.name)}" />` : "—"}</td>
-        <td><strong>${esc(c.name || "")}</strong><br><small style="color:var(--mu)">${esc(c.brand || "")}</small></td>
+        <td><strong>${esc(c.name || "")}</strong>${meta ? `<br><small style="color:var(--mu)">${esc(meta)}</small>` : ""}</td>
+        <td dir="ltr">${esc(c.plate || "—")}</td>
         <td>${esc(c.category || "")}</td>
-        <td><strong>${esc(c.daily_price_ttc ?? "")} DT</strong></td>
+        <td><strong>${esc(price)} DT</strong></td>
         <td><span class="badge st-${esc(c.status || "active")}">${esc(c.status || "active")}</span></td>
         <td>
           <div class="acts">
@@ -461,9 +466,9 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
   }
 
   function resetVehicleForm() {
-    $("vId").value = ""; $("vName").value = ""; $("vBrand").value = "";
-    $("vCat").value = "eco"; $("vTtc").value = ""; $("vStatus").value = "active";
-    $("vSort").value = "10"; $("vImg").value = ""; $("vGallery").value = "";
+    $("vId").value = ""; $("vName").value = ""; $("vPlate").value = "";
+    $("vCat").value = "eco"; $("vHtva").value = ""; $("vStatus").value = "active";
+    $("vSort").value = "10"; $("vTrans").value = ""; $("vFuel").value = ""; $("vSeats").value = "";
     $("vFormTitle").textContent = tr("addVehicle");
   }
 
@@ -472,48 +477,47 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
     if (!car) return;
     $("vId").value = car.id;
     $("vName").value = car.name || "";
-    $("vBrand").value = car.brand || "";
+    $("vPlate").value = car.plate || "";
     $("vCat").value = car.category || "eco";
-    $("vTtc").value = car.daily_price_ttc ?? "";
+    $("vHtva").value = car.daily_price_htva ?? car.daily_price_ttc ?? "";
     $("vStatus").value = car.status || "active";
     $("vSort").value = car.sort ?? 10;
-    $("vImg").value = car.image_url || "";
-    $("vGallery").value = Array.isArray(car.images) ? car.images.join(", ") : "";
+    $("vTrans").value = car.transmission || "";
+    $("vFuel").value = car.fuel || "";
+    $("vSeats").value = car.seats ?? "";
     $("vFormTitle").textContent = tr("addVehicle") + " — " + (car.name || "");
     $("vForm").scrollIntoView({ behavior: "smooth" });
   }
 
   function buildVehiclePayload() {
     const nameVal = $("vName").value.trim();
-    const brandVal = $("vBrand").value.trim() || nameVal.split(" ")[0] || "Car";
+    const plateVal = $("vPlate").value.trim() || null;
     const catVal = $("vCat").value;
-    const ttcVal = Number($("vTtc").value);
+    const htvaVal = Number($("vHtva").value);
     const statusVal = $("vStatus").value;
     const sortVal = Number($("vSort").value || 10);
-    const imgVal = safeUrl($("vImg").value);
-    const galleryArr = $("vGallery").value.split(",").map((s) => safeUrl(s)).filter(Boolean);
+    const transVal = $("vTrans").value.trim() || null;
+    const fuelVal = $("vFuel").value.trim() || null;
+    const seatsVal = $("vSeats").value ? Number($("vSeats").value) : null;
 
     const payload = {
       name: nameVal,
-      brand: brandVal,
+      plate: plateVal,
       category: catVal,
-      daily_price_ttc: ttcVal,
+      daily_price_htva: htvaVal,
       status: statusVal,
       sort: sortVal,
-      image_url: imgVal || galleryArr[0] || null,
-      images: galleryArr
+      transmission: transVal,
+      fuel: fuelVal,
+      seats: seatsVal
     };
 
-    // If a sample vehicle exists, keep only columns that exist on vehicles table
     if (carsCache.length > 0 && typeof carsCache[0] === "object") {
       const sample = carsCache[0];
       const filtered = {};
       Object.keys(payload).forEach((k) => {
         if (k in sample) filtered[k] = payload[k];
       });
-      if ("name" in sample && filtered.name === undefined) filtered.name = nameVal;
-      if ("daily_price_ttc" in sample && filtered.daily_price_ttc === undefined) filtered.daily_price_ttc = ttcVal;
-      if ("status" in sample && filtered.status === undefined) filtered.status = statusVal;
       return filtered;
     }
     return payload;
@@ -526,10 +530,10 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
 
     const idVal = $("vId").value.trim();
     const nameVal = $("vName").value.trim();
-    const ttcVal = Number($("vTtc").value);
+    const htvaVal = Number($("vHtva").value);
 
-    if (!nameVal || !(ttcVal > 0)) {
-      showNotice("err", "Nom et prix TTC valide requis.");
+    if (!nameVal || !(htvaVal > 0)) {
+      showNotice("err", "Nom et prix HTVA valide requis.");
       return;
     }
 
@@ -617,8 +621,9 @@ th{font-size:11.5px;text-transform:uppercase;color:var(--mu);font-weight:800;bac
     const warnings = [];
     if (carsCache.length > 0) {
       const cols = Object.keys(carsCache[0]);
-      if (!("daily_price_ttc" in carsCache[0])) warnings.push("vehicles: missing 'daily_price_ttc' (found: " + cols.join(", ") + ")");
-      if (!("image_url" in carsCache[0]) && !("images" in carsCache[0])) warnings.push("vehicles: no image_url/images column found");
+      if (!("daily_price_htva" in carsCache[0]) && !("daily_price_ttc" in carsCache[0])) {
+        warnings.push("vehicles: missing price column (found: " + cols.join(", ") + ")");
+      }
     }
     if (warnings.length) {
       $("diagBox").textContent = "Diagnostic:\n" + warnings.join("\n");
