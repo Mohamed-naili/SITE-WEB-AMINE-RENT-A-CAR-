@@ -1506,7 +1506,11 @@ footer a:hover {
     { name: "Kia Stonic", brand: "Kia", category: "normal", ttc: 102, file: "47738.jpg", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "352 L", power: "100 ch" } },
     { name: "Mercedes C200", brand: "Mercedes", category: "vip", ttc: 250, file: "mercedes-benz-c200-01.png", specs: { seats: 5, doors: 4, gearbox: "Automatique", fuel: "Essence", trunk: "455 L", power: "204 ch" } },
     { name: "BYD", brand: "BYD", category: "vip", ttc: 250, file: "images (4).jpeg", specs: { seats: 5, doors: 5, gearbox: "Automatique", fuel: "Électrique", trunk: "440 L", power: "204 ch" } },
-    { name: "Kia Sportage", brand: "Kia", category: "vip", ttc: 250, file: "kia-sportage-hev-gtl-my26-1920x1080 (1).png", specs: { seats: 5, doors: 5, gearbox: "Automatique", fuel: "Hybride", trunk: "587 L", power: "180 ch" } }
+    { name: "Kia Sportage", brand: "Kia", category: "vip", ttc: 250, file: "kia-sportage-hev-gtl-my26-1920x1080 (1).png", specs: { seats: 5, doors: 5, gearbox: "Automatique", fuel: "Hybride", trunk: "587 L", power: "180 ch" } },
+    { name: "Hyundai i20", brand: "Hyundai", category: "normal", ttc: 102, file: "i20-exterior-right-front-three-quarter-13 (1).webp", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "352 L", power: "84 ch" } },
+    { name: "Citroën C3", brand: "Citroën", category: "normal", ttc: 92, file: "C3_Max_trim-card.png", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "300 L", power: "83 ch" } },
+    { name: "Volkswagen Virtus", brand: "Volkswagen", category: "normal", ttc: 110, file: "46905.jpg", specs: { seats: 5, doors: 4, gearbox: "Automatique", fuel: "Essence", trunk: "521 L", power: "110 ch" } },
+    { name: "Volkswagen Golf", brand: "Volkswagen", category: "normal", ttc: 120, file: "images (5).jpeg", specs: { seats: 5, doors: 5, gearbox: "Automatique", fuel: "Essence", trunk: "381 L", power: "150 ch" } }
   ];
 
   const MODEL_FILE_MAP = {
@@ -1521,7 +1525,20 @@ footer a:hover {
     "mercedes c200": "mercedes-benz-c200-01.png",
     "mercedes-benz c200": "mercedes-benz-c200-01.png",
     "byd": "images (4).jpeg",
-    "kia sportage": "kia-sportage-hev-gtl-my26-1920x1080 (1).png"
+    "kia sportage": "kia-sportage-hev-gtl-my26-1920x1080 (1).png",
+    "i20": "i20-exterior-right-front-three-quarter-13 (1).webp",
+    "hyundai i20": "i20-exterior-right-front-three-quarter-13 (1).webp",
+    "c3": "C3_Max_trim-card.png",
+    "citroen c3": "C3_Max_trim-card.png",
+    "citroën c3": "C3_Max_trim-card.png",
+    "virtus": "46905.jpg",
+    "vertus": "46905.jpg",
+    "volkswagen virtus": "46905.jpg",
+    "volkswagen vertus": "46905.jpg",
+    "golf": "images (5).jpeg",
+    "volkswagen golf": "images (5).jpeg",
+    "golf 8": "images (5).jpeg",
+    "golf 7": "images (5).jpeg"
   };
 
   const BRAND_LOGOS = {
@@ -1765,7 +1782,7 @@ footer a:hover {
     return list;
   }
 
-  // Prioritize image specified in DB/admin first, then fallback to model map
+  // Prioritize explicit image specified in DB/admin first, then model map, then fallbackMeta
   function guessImageFile(row, fallbackMeta) {
     const explicitCandidates = [
       row.image_url,
@@ -1782,7 +1799,7 @@ footer a:hover {
         return String(cand).trim();
       }
     }
-    const key = String(row.name || "").trim().toLowerCase();
+    const key = String(row.name || "").trim().toLowerCase().replace(/\s+/g, " ");
     if (MODEL_FILE_MAP[key]) return MODEL_FILE_MAP[key];
     for (const k of Object.keys(MODEL_FILE_MAP)) {
       if (key.includes(k)) return MODEL_FILE_MAP[k];
