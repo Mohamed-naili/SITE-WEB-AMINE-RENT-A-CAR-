@@ -132,6 +132,11 @@ tr:last-child td{border:0}
 .thumbs-strip{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .thumbs-strip img{height:68px;border-radius:8px;border:1px solid var(--line);object-fit:cover;cursor:pointer}
 
+.ai-note{
+  margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-2);
+  border:1px solid var(--line);font-size:12.5px;color:var(--ink-2)
+}
+
 pre{white-space:pre-wrap;font-size:11.5px;background:var(--ink);color:#f1f5f9;padding:10px;border-radius:8px;margin-top:6px;max-width:440px}
 .dg{border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;padding:11px 14px;margin-bottom:8px;background:#fff}
 .dg.warn{border-left-color:var(--warn);background:#fffbeb}.dg.fail{border-left-color:var(--accent);background:#fef2f2}
@@ -151,6 +156,12 @@ pre{white-space:pre-wrap;font-size:11.5px;background:var(--ink);color:#f1f5f9;pa
   nav{flex-direction:row;overflow-x:auto;flex:none}
   nav button{white-space:nowrap}
   main{padding:16px}
+}
+@media print{
+  aside,#toast,#login,#lockScreen,.acts,.bar,.drop-zone,.fleet-7-bar{display:none!important}
+  .app{display:block}
+  main{padding:0;max-width:none}
+  .card{box-shadow:none;border:1px solid #cbd5e1}
 }
 </style>
 </head>
@@ -265,11 +276,12 @@ pre{white-space:pre-wrap;font-size:11.5px;background:var(--ink);color:#f1f5f9;pa
       <div class="pro-head">
         <div>
           <h1 style="margin:0;color:#fff">Cargo Pro · 7 Véhicules & Contrats Partenaire</h1>
-          <p>Matricules réservés aux 7 véhicules de contrat & suivi partenaire.</p>
+          <p>Matricules réservés aux 7 véhicules de contrat & suivi partenaire · IA gemini-3.5-flash-lite.</p>
         </div>
         <div class="acts">
           <button type="button" class="btn ok sm" id="partnerModeBtn">Vue Partenaire</button>
           <button type="button" class="btn ghost sm" id="exportCsvBtn">Exporter Résumé CSV</button>
+          <button type="button" class="btn ghost sm" id="printCargoBtn">Imprimer / PDF</button>
           <button type="button" class="btn ghost sm" id="reloadCargoBtn">Actualiser</button>
         </div>
       </div>
@@ -277,20 +289,21 @@ pre{white-space:pre-wrap;font-size:11.5px;background:var(--ink);color:#f1f5f9;pa
       <div id="cargoKpis" class="kpis"></div>
 
       <div class="card">
-        <h2>Les 7 matricules de suivi (clic pour remplir le véhicule)</h2>
+        <h2>Les 7 matricules de suivi (clic pour remplir et filtrer)</h2>
         <div class="fleet-7-bar" id="fleet7Chips"></div>
       </div>
 
       <div id="cargoBuilderArea">
         <div class="card">
-          <h2>Configuration IA (Gemini Free Tier — stockage local sécurisé)</h2>
+          <h2>Configuration IA (Gemini — stockage local sécurisé)</h2>
           <div class="grid">
             <div class="fl"><label for="geminiKey">Clé API Gemini</label><input id="geminiKey" type="password" placeholder="AIza..."></div>
-            <div style="display:flex;align-items:flex-end;gap:8px">
+            <div style="display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap">
               <button type="button" class="btn dark" id="saveKeyBtn">Enregistrer clé</button>
               <button type="button" class="btn ghost" id="clearKeyBtn">Effacer</button>
             </div>
           </div>
+          <div class="ai-note">Modèles actifs : <b>gemini-3.5-flash-lite</b> (principal) → <b>gemini-3.6-flash</b> → <b>gemini-3.1-flash-lite</b> (secours automatique).</div>
         </div>
 
         <div class="card">
@@ -304,6 +317,7 @@ pre{white-space:pre-wrap;font-size:11.5px;background:var(--ink);color:#f1f5f9;pa
           </div>
           <div class="thumbs-strip" id="batchThumbs"></div>
           <p class="mu" id="aiStatus" style="margin-top:8px">Importez vos photos de contrats existantes. Cliquez sur une miniature pour la charger et l'analyser.</p>
+          <div class="ai-note" id="aiSummaryBox" hidden></div>
 
           <form id="contractForm" style="margin-top:14px">
             <input type="hidden" id="editContractId">
@@ -349,7 +363,10 @@ pre{white-space:pre-wrap;font-size:11.5px;background:var(--ink);color:#f1f5f9;pa
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
           <h2 style="margin:0">3. Contrats classés par ordre & Situation financière</h2>
-          <input class="in" id="cargoSearch" type="search" placeholder="Filtrer par client, véhicule, n° contrat…">
+          <div class="acts">
+            <input class="in" id="cargoSearch" type="search" placeholder="Filtrer par client, véhicule, n° contrat…">
+            <button type="button" class="btn ghost sm" id="clearCargoFilterBtn">Tout afficher</button>
+          </div>
         </div>
         <div class="tw">
           <table>
@@ -487,6 +504,11 @@ const DEFAULT_GPS={
   1:{label:"Traci — Cargo",url:"https://traci.tn/#/signin",user:"cargo",pass:"salem123"},
   2:{label:"BMC Track — Amine Rent A Car",url:"https://gps.bmctrack.com",user:"aminerentcar",pass:"aminerentcar"}
 };
+const GEMINI_MODELS_CHAIN=[
+  "gemini-3.5-flash-lite",
+  "gemini-3.6-flash",
+  "gemini-3.1-flash-lite"
+];
 const GEMINI_KEY_STORAGE="amine_rac_gemini_api_key";
 const DEVICE_STORAGE="amine_rac_device_label";
 const IDLE_MS=15*60*1000;
@@ -831,6 +853,53 @@ $("syncIndexBtn").onclick=async()=>{
   toast("Signal de mise à jour Index déclenché. Rechargez index.html si le cache navigateur est actif.");
 };
 
+/* ---------- Moteur IA Gemini (gemini-3.5-flash-lite + Fallback) ---------- */
+function extractGeminiResponseText(data){
+  if(Array.isArray(data?.outputs)){
+    const t=data.outputs.map(x=>x?.text||"").join("").trim();
+    if(t)return t;
+  }
+  const parts=data?.candidates?.[0]?.content?.parts;
+  if(Array.isArray(parts)){
+    return parts.map(p=>p?.text||"").join("").trim();
+  }
+  return "";
+}
+
+async function callGeminiWithFallback({apiKey,prompt,base64="",mimeType="image/jpeg"}){
+  const cleanKey=String(apiKey||"").trim();
+  if(!cleanKey)throw new Error("Clé API Gemini manquante.");
+  let lastErr=null;
+  for(const model of GEMINI_MODELS_CHAIN){
+    const url=`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(cleanKey)}`;
+    const parts=[{text:prompt}];
+    if(base64){
+      parts.push({inline_data:{mime_type:mimeType||"image/jpeg",data:base64}});
+    }
+    try{
+      const res=await fetch(url,{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({contents:[{role:"user",parts}]})
+      });
+      const json=await res.json().catch(()=>({}));
+      if(!res.ok){
+        lastErr=new Error(`${model}: ${json?.error?.message||"HTTP "+res.status}`);
+        continue;
+      }
+      const text=extractGeminiResponseText(json);
+      if(!text){
+        lastErr=new Error(`${model}: Réponse vide.`);
+        continue;
+      }
+      return {text,model};
+    }catch(err){
+      lastErr=new Error(`${model}: ${err?.message||"Erreur réseau"}`);
+    }
+  }
+  throw lastErr||new Error("Tous les modèles Gemini ont échoué.");
+}
+
 /* ---------- Cargo Pro · 7 Véhicules, Contrats, CSV & Vue Partenaire ---------- */
 function initFleet7Chips(){
   $("fleet7Chips").innerHTML=FLEET_7.map((label,idx)=>
@@ -840,11 +909,24 @@ function initFleet7Chips(){
     const btn=e.target.closest("[data-f7]");if(!btn)return;
     const val=btn.dataset.f7;
     $("cCar").value=val;
-    document.querySelectorAll("#fleet7Chips .plate-chip").forEach(x=>x.classList.toggle("on",x===btn));
-    $("cargoSearch").value=val.split("—").pop().trim();
+    const alreadyOn=btn.classList.contains("on");
+    document.querySelectorAll("#fleet7Chips .plate-chip").forEach(x=>x.classList.remove("on"));
+    if(alreadyOn){
+      $("cargoSearch").value="";
+    }else{
+      btn.classList.add("on");
+      $("cargoSearch").value=val.split("—").pop().trim();
+    }
     renderContractsTable();
   };
 }
+
+$("clearCargoFilterBtn").onclick=()=>{
+  $("cargoSearch").value="";
+  document.querySelectorAll("#fleet7Chips .plate-chip").forEach(x=>x.classList.remove("on"));
+  renderContractsTable();
+};
+$("printCargoBtn").onclick=()=>window.print();
 
 $("saveKeyBtn").onclick=()=>{
   const k=$("geminiKey").value.trim();
@@ -895,19 +977,18 @@ $("analyzePhotoBtn").onclick=async()=>{
   const item=batchPhotos[activePhotoIdx];
   if(!item||!item.b64)return toast("Sélectionnez d'abord une photo chargée.","err");
   $("analyzePhotoBtn").disabled=true;
-  $("aiStatus").textContent="Analyse IA en cours sur « "+item.name+" »...";
+  $("aiStatus").textContent=`Analyse IA en cours sur « ${item.name} » (gemini-3.5-flash-lite)...`;
+  $("aiSummaryBox").hidden=true;
   try{
     const prompt=`Extrais les informations de ce contrat de location de voiture et retourne uniquement un objet JSON valide avec ces clés :
-{"contract_no":string|null,"contract_date":"YYYY-MM-DD"|null,"client_name":string|null,"vehicle_name":string|null,"total_amount":number,"advance_amount":number,"notes":string|null}`;
-    const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(k)}`,{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({contents:[{parts:[{text:prompt},{inline_data:{mime_type:item.mime,data:item.b64}}]}]})
+{"contract_no":string|null,"contract_date":"YYYY-MM-DD"|null,"client_name":string|null,"vehicle_name":string|null,"total_amount":number,"advance_amount":number,"notes":string|null,"summary_fr":string|null}`;
+    const {text,model}=await callGeminiWithFallback({
+      apiKey:k,
+      prompt,
+      base64:item.b64,
+      mimeType:item.mime
     });
-    const d=await res.json();
-    if(!res.ok)throw new Error(d?.error?.message||"Erreur Gemini");
-    const txt=d?.candidates?.[0]?.content?.parts?.[0]?.text||"";
-    const m=txt.match(/\{[\s\S]*\}/);
+    const m=text.match(/\{[\s\S]*\}/);
     if(!m)throw new Error("Réponse IA non structurée");
     const p=JSON.parse(m[0]);
     if(p.contract_no)$("cNo").value=p.contract_no;
@@ -920,7 +1001,11 @@ $("analyzePhotoBtn").onclick=async()=>{
     if(typeof p.total_amount==="number")$("cTot").value=p.total_amount;
     if(typeof p.advance_amount==="number")$("cAdv").value=p.advance_amount;
     if(p.notes)$("cNotes").value=p.notes;
-    $("aiStatus").textContent="Extraction terminée pour « "+item.name+" ». Vérifiez et enregistrez.";
+    $("aiStatus").textContent=`Extraction terminée pour « ${item.name} » via ${model}. Vérifiez et enregistrez.`;
+    if(p.summary_fr){
+      $("aiSummaryBox").hidden=false;
+      $("aiSummaryBox").innerHTML=`<b>Synthèse IA (${esc(model)}) :</b> ${esc(p.summary_fr)}`;
+    }
   }catch(err){
     $("aiStatus").textContent="Erreur IA : "+err.message;
     fail(err,"Analyse IA");
