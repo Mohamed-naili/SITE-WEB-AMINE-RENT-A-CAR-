@@ -1509,8 +1509,7 @@ footer a:hover {
     { name: "Kia Sportage", brand: "Kia", category: "vip", ttc: 250, file: "kia-sportage-hev-gtl-my26-1920x1080 (1).png", specs: { seats: 5, doors: 5, gearbox: "Automatique", fuel: "Hybride", trunk: "587 L", power: "180 ch" } },
     { name: "Hyundai i20", brand: "Hyundai", category: "normal", ttc: 102, file: "i20-exterior-right-front-three-quarter-13 (1).webp", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "352 L", power: "84 ch" } },
     { name: "Citroën C3", brand: "Citroën", category: "normal", ttc: 92, file: "C3_Max_trim-card.png", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "300 L", power: "83 ch" } },
-    { name: "Volkswagen Virtus", brand: "Volkswagen", category: "normal", ttc: 110, file: "46905.jpg", specs: { seats: 5, doors: 4, gearbox: "Automatique", fuel: "Essence", trunk: "521 L", power: "110 ch" } },
-    { name: "Volkswagen Golf", brand: "Volkswagen", category: "normal", ttc: 120, file: "images (5).jpeg", specs: { seats: 5, doors: 5, gearbox: "Automatique", fuel: "Essence", trunk: "381 L", power: "150 ch" } }
+    { name: "Volkswagen Virtus", brand: "Volkswagen", category: "normal", ttc: 110, file: "46905.jpg", specs: { seats: 5, doors: 4, gearbox: "Automatique", fuel: "Essence", trunk: "521 L", power: "110 ch" } }
   ];
 
   const MODEL_FILE_MAP = {
@@ -1833,21 +1832,25 @@ footer a:hover {
       gallery: gallery.length ? gallery : [mainImg],
       logo: safeUrl(row.brand_logo) || BRAND_LOGOS[String(brandName).toLowerCase()] || "",
       specs,
-      ok: row.status !== "maintenance"
+      ok: String(row.status || "active").trim().toLowerCase() === "active"
     };
+  }
+
+  function normModelKey(name) {
+    return String(name || "")
+      .trim()
+      .toLowerCase()
+      .replace(/^mercedes-benz\s+/, "mercedes ")
+      .replace(/\s+/g, " ");
   }
 
   function dedupeByModelName(list) {
     const seen = new Set();
     const out = [];
     for (const item of list) {
-      const normKey = String(item.name || "")
-        .trim()
-        .toLowerCase()
-        .replace(/^mercedes-benz\s+/, "mercedes ")
-        .replace(/\s+/g, " ");
-      if (!normKey || seen.has(normKey)) continue;
-      seen.add(normKey);
+      const k = normModelKey(item.name);
+      if (!k || seen.has(k)) continue;
+      seen.add(k);
       out.push(item);
     }
     return out;
@@ -1893,37 +1896,27 @@ footer a:hover {
       }
 
       if (vRes.data && Array.isArray(vRes.data) && vRes.data.length) {
-        const visibleRows = vRes.data.filter((r) => {
-          const stVal = String(r.status || "active").trim().toLowerCase();
-          return !["hidden", "inactive", "archived", "deleted"].includes(stVal) && !/mazda/i.test(r.name || "");
+        // Strict active-only rule: only vehicles with status === "active" are shown on index.html
+        const activeRows = vRes.data.filter((r) => {
+          const stVal = String(r.status || "").trim().toLowerCase();
+          return stVal === "active" && !/mazda/i.test(r.name || "");
         });
 
-        const sortedDbRows = [...visibleRows].sort((a, b) => {
+        const sortedDbRows = [...activeRows].sort((a, b) => {
+          const sa = Number(a.sort ?? 999);
+          const sbSort = Number(b.sort ?? 999);
+          if (sa !== sbSort) return sa - sbSort;
           const ta = Date.parse(a.updated_at || a.created_at || 0) || 0;
           const tb = Date.parse(b.updated_at || b.created_at || 0) || 0;
           return tb - ta;
         });
 
         const dbCars = sortedDbRows.map((r) => {
-          const fb = OFFICIAL_CATALOG.find((x) => x.name.toLowerCase() === String(r.name || "").trim().toLowerCase());
+          const fb = OFFICIAL_CATALOG.find((x) => normModelKey(x.name) === normModelKey(r.name));
           return normalizeVehicle(r, fb);
         });
 
-        const fallbackCars = OFFICIAL_CATALOG.map((fb) => normalizeVehicle({
-          name: fb.name,
-          brand: fb.brand,
-          category: normalizeCategory(fb.category, "normal"),
-          daily_price_ttc: fb.ttc,
-          status: "active",
-          image_name: fb.file,
-          images: [fb.file],
-          specs: fb.specs
-        }, fb));
-
-        const merged = dedupeByModelName([...dbCars, ...fallbackCars]);
-        if (merged.length) {
-          CARS = merged;
-        }
+        CARS = dedupeByModelName(dbCars);
       }
 
       if (pRes.data && Array.isArray(pRes.data) && pRes.data.length) {
@@ -1982,7 +1975,7 @@ footer a:hover {
   function renderCars() {
     const days = (st.s && st.e) ? diffDays(st.s, st.e) : 0;
     const filtered = dedupeByModelName(CARS)
-      .filter((c) => st.tier === "all" || c.tier === st.tier)
+      .filter((c) => c.ok && (st.tier === "all" || c.tier === st.tier))
       .sort((a, b) => (st.sort === "a" ? a.ttc - b.ttc : b.ttc - a.ttc));
 
     $("cars").innerHTML = filtered.map((c) => {
@@ -2001,7 +1994,7 @@ footer a:hover {
         <div class="ci">
           <img src="${esc(c.img)}" alt="${esc(c.name)}" decoding="async" onerror="if(this.dataset.fb)return;this.dataset.fb='1';this.src='${esc(ph("47672.png"))}'" />
           <span class="tg">${esc(TIER[c.tier][L()])}</span>
-          <span class="st-chip${c.ok ? "" : " mt"}">${esc(tr(c.ok ? "availOk" : "availMt"))}</span>
+          <span class="st-chip">${esc(tr("availOk"))}</span>
         </div>
         <div class="cb">
           <h3>${esc(c.name)}</h3>
