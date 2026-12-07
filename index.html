@@ -625,8 +625,9 @@ section.alt {
 /* Fleet Grid & Cards */
 .cars {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
   gap: 20px;
+  align-items: stretch;
 }
 
 .car {
@@ -636,6 +637,7 @@ section.alt {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  height: 100%;
   box-shadow: var(--shadow-sm);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -646,16 +648,19 @@ section.alt {
 }
 
 .ci {
+  width: 100%;
   aspect-ratio: 16 / 10;
-  background: var(--cl);
+  background: #eef1f5;
   position: relative;
   overflow: hidden;
+  flex-shrink: 0;
 }
 
 .ci img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
 }
 
 .tg {
@@ -690,18 +695,20 @@ section.alt {
   padding: 16px 18px 18px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   flex: 1;
 }
 
 .cb h3 {
-  font-size: 20px;
+  font-size: 19px;
+  min-height: 24px;
 }
 
 .meta-line {
   font-size: 12.5px;
   color: var(--mu);
   font-weight: 700;
+  min-height: 20px;
 }
 
 .pr {
@@ -710,7 +717,7 @@ section.alt {
   gap: 6px;
   flex-wrap: wrap;
   margin-top: auto;
-  padding-top: 8px;
+  padding-top: 10px;
   border-top: 1px solid var(--cl);
 }
 
@@ -1490,13 +1497,13 @@ footer a:hover {
   const ph = (f) => IMGB + encodeURIComponent(String(f || "").replace(/^vehicle-images\//i, ""));
 
   const OFFICIAL_CATALOG = [
-    { name: "Dacia Logan", brand: "Dacia", category: "eco", ttc: 92, file: "47672.png", specs: { seats: 5, doors: 4, gearbox: "Manuelle", fuel: "Essence", trunk: "510 L", power: "73 ch" } },
-    { name: "Suzuki Swift", brand: "Suzuki", category: "eco", ttc: 92, file: "image51.png", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "265 L", power: "83 ch" } },
-    { name: "Kia Picanto", brand: "Kia", category: "eco", ttc: 92, file: "kia-picanto-my25-gtl-AdventurousGreen.png", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "255 L", power: "67 ch" } },
-    { name: "Dacia Stepway", brand: "Dacia", category: "comf", ttc: 102, file: "47670.png", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "328 L", power: "91 ch" } },
-    { name: "Renault Clio 5", brand: "Renault", category: "comf", ttc: 102, file: "images (1).jpeg", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "391 L", power: "90 ch" } },
-    { name: "Seat Ibiza", brand: "Seat", category: "comf", ttc: 102, file: "images (2).jpeg", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "355 L", power: "95 ch" } },
-    { name: "Kia Stonic", brand: "Kia", category: "comf", ttc: 102, file: "47738.jpg", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "352 L", power: "100 ch" } },
+    { name: "Dacia Logan", brand: "Dacia", category: "normal", ttc: 92, file: "47672.png", specs: { seats: 5, doors: 4, gearbox: "Manuelle", fuel: "Essence", trunk: "510 L", power: "73 ch" } },
+    { name: "Suzuki Swift", brand: "Suzuki", category: "normal", ttc: 92, file: "image51.png", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "265 L", power: "83 ch" } },
+    { name: "Kia Picanto", brand: "Kia", category: "normal", ttc: 92, file: "kia-picanto-my25-gtl-AdventurousGreen.png", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "255 L", power: "67 ch" } },
+    { name: "Dacia Stepway", brand: "Dacia", category: "normal", ttc: 102, file: "47670.png", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "328 L", power: "91 ch" } },
+    { name: "Renault Clio 5", brand: "Renault", category: "normal", ttc: 102, file: "images (1).jpeg", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "391 L", power: "90 ch" } },
+    { name: "Seat Ibiza", brand: "Seat", category: "normal", ttc: 102, file: "images (2).jpeg", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "355 L", power: "95 ch" } },
+    { name: "Kia Stonic", brand: "Kia", category: "normal", ttc: 102, file: "47738.jpg", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "352 L", power: "100 ch" } },
     { name: "Mercedes C200", brand: "Mercedes", category: "vip", ttc: 250, file: "mercedes-benz-c200-01.png", specs: { seats: 5, doors: 4, gearbox: "Automatique", fuel: "Essence", trunk: "455 L", power: "204 ch" } },
     { name: "BYD", brand: "BYD", category: "vip", ttc: 250, file: "images (4).jpeg", specs: { seats: 5, doors: 5, gearbox: "Automatique", fuel: "Électrique", trunk: "440 L", power: "204 ch" } },
     { name: "Kia Sportage", brand: "Kia", category: "vip", ttc: 250, file: "kia-sportage-hev-gtl-my26-1920x1080 (1).png", specs: { seats: 5, doors: 5, gearbox: "Automatique", fuel: "Hybride", trunk: "587 L", power: "180 ch" } }
@@ -1546,9 +1553,8 @@ footer a:hover {
   ];
 
   const TIER = {
-    eco: ["Économique", "اقتصادية", "Economy"],
-    comf: ["Intermédiaire", "متوسطة", "Intermediate"],
-    vip: ["Privilège", "فخامة", "Premium"]
+    normal: ["Standard / Économique", "عادية / اقتصادية", "Standard / Economy"],
+    vip: ["Privilège / VIP", "فخامة / VIP", "Privilege / VIP"]
   };
 
   const T = {
@@ -1737,12 +1743,10 @@ footer a:hover {
   }
 
   function normalizeCategory(rawCat, fallbackCat) {
-    const v = String(rawCat || fallbackCat || "eco").trim().toLowerCase();
-    if (TIER[v]) return v;
-    if (["economique", "économie", "economy", "eco"].includes(v)) return "eco";
-    if (["intermediaire", "intermédiaire", "confort", "comfort", "comf", "moyenne"].includes(v)) return "comf";
-    if (["privilege", "privilège", "luxe", "luxury", "vip"].includes(v)) return "vip";
-    return fallbackCat || "eco";
+    const v = String(rawCat || fallbackCat || "normal").trim().toLowerCase();
+    if (v === "vip" || ["privilege", "privilège", "luxe", "luxury"].includes(v)) return "vip";
+    if (v === "normal" || ["economique", "économie", "economy", "eco", "intermediaire", "intermédiaire", "confort", "comfort", "comf", "moyenne", "standard"].includes(v)) return "normal";
+    return (fallbackCat === "vip") ? "vip" : "normal";
   }
 
   function buildGallery(mainImg, rawImages, fbFile) {
@@ -1761,16 +1765,29 @@ footer a:hover {
     return list;
   }
 
-  // Always match model by name first so every model gets its own exact image file
+  // Prioritize image specified in DB/admin first, then fallback to model map
   function guessImageFile(row, fallbackMeta) {
+    const explicitCandidates = [
+      row.image_url,
+      row.image,
+      row.image_name,
+      row.img_name,
+      row.image_key,
+      row.photo_name,
+      row.image_file,
+      Array.isArray(row.images) && row.images.length ? (typeof row.images[0] === "string" ? row.images[0] : row.images[0]?.url) : ""
+    ];
+    for (const cand of explicitCandidates) {
+      if (cand != null && String(cand).trim() !== "") {
+        return String(cand).trim();
+      }
+    }
     const key = String(row.name || "").trim().toLowerCase();
     if (MODEL_FILE_MAP[key]) return MODEL_FILE_MAP[key];
     for (const k of Object.keys(MODEL_FILE_MAP)) {
       if (key.includes(k)) return MODEL_FILE_MAP[k];
     }
     if (fallbackMeta && fallbackMeta.file) return fallbackMeta.file;
-    const explicit = row.image_name ?? row.img_name ?? row.image_key ?? row.photo_name ?? row.image_file ?? row.image_url ?? row.image ?? "";
-    if (String(explicit || "").trim()) return String(explicit).trim();
     return "47672.png";
   }
 
@@ -1869,11 +1886,18 @@ footer a:hover {
 
       if (vRes.data && Array.isArray(vRes.data) && vRes.data.length) {
         const visibleRows = vRes.data.filter((r) => {
-          const stVal = String(r.status || "active").toLowerCase();
-          return stVal !== "hidden" && stVal !== "inactive" && !/mazda/i.test(r.name || "");
+          const stVal = String(r.status || "active").trim().toLowerCase();
+          return !["hidden", "inactive", "archived", "deleted"].includes(stVal) && !/mazda/i.test(r.name || "");
         });
 
-        const dbCars = visibleRows.map((r) => {
+        // Sort DB rows so most recently updated/created rows come first when deduplicating by model name
+        const sortedDbRows = [...visibleRows].sort((a, b) => {
+          const ta = Date.parse(a.updated_at || a.created_at || 0) || 0;
+          const tb = Date.parse(b.updated_at || b.created_at || 0) || 0;
+          return tb - ta;
+        });
+
+        const dbCars = sortedDbRows.map((r) => {
           const fb = OFFICIAL_CATALOG.find((x) => x.name.toLowerCase() === String(r.name || "").trim().toLowerCase());
           return normalizeVehicle(r, fb);
         });
@@ -1881,7 +1905,7 @@ footer a:hover {
         const fallbackCars = OFFICIAL_CATALOG.map((fb) => normalizeVehicle({
           name: fb.name,
           brand: fb.brand,
-          category: fb.category,
+          category: normalizeCategory(fb.category, "normal"),
           daily_price_ttc: fb.ttc,
           status: "active",
           image_name: fb.file,
