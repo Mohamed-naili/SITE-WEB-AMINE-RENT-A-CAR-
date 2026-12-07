@@ -1,1927 +1,580 @@
 <!DOCTYPE html>
-<html lang="fr" dir="ltr">
+<html lang="fr">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#0f172a" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Admin — Amine Rent A Car</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
-:root {
-  --ink: #0f172a;
-  --ink2: #1e293b;
-  --red: #d3202a;
-  --red-d: #a6161e;
-  --amb: #f59e0b;
-  --amb-soft: #fef3c7;
-  --bg: #f1f5f9;
-  --card: #ffffff;
-  --soft: #f8fafc;
-  --ln: #cbd5e1;
-  --ln-soft: #e2e8f0;
-  --mu: #475569;
-  --ok: #15803d;
-  --ok-soft: #dcfce7;
-  --r: 18px;
-  --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+:root{
+  --ink:#0f172a;--ink2:#1e293b;--red:#d3202a;--red-d:#a6161e;
+  --amb:#f59e0b;--ok:#15803d;--bg:#eef2f6;--card:#ffffff;
+  --soft:#f8fafc;--ln:#dbe2ea;--mu:#5b6778;--r:14px;
+  --shadow:0 8px 24px rgba(15,23,42,.05);
 }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.58 Archivo,Cairo,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+[hidden]{display:none!important}
+h1{font-size:24px;font-weight:900;margin-bottom:16px}
+h2{font-size:16px;font-weight:800;margin-bottom:10px}
+.mu{color:var(--mu);font-size:12.5px}
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-  font: 15px/1.65 "Archivo", "Cairo", system-ui, -apple-system, sans-serif;
-  color: var(--ink);
-  background: var(--bg);
-  min-height: 100vh;
+.app{display:grid;grid-template-columns:238px 1fr;min-height:100vh}
+aside{
+  background:var(--ink);color:#cbd5e1;padding:20px 12px;
+  position:sticky;top:0;height:100vh;display:flex;flex-direction:column;
+  gap:18px;border-right:4px solid var(--red)
 }
-
-.wrap {
-  max-width: 1340px;
-  margin: 0 auto;
-  padding: 26px 24px 52px;
+.logo{font-weight:900;font-size:18px;color:#fff;line-height:1.15;padding:0 8px}
+nav{display:flex;flex-direction:column;gap:4px;flex:1}
+nav button{
+  background:none;border:0;color:#cbd5e1;text-align:left;padding:10px 12px;
+  border-radius:10px;font:600 14px Archivo,Cairo,sans-serif;cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;transition:.15s
 }
-
-header.top {
-  background: linear-gradient(90deg, var(--ink) 0%, var(--ink2) 100%);
-  color: #fff;
-  padding: 16px 24px;
-  border-bottom: 3px solid var(--red);
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.14);
+nav button:hover{background:var(--ink2)}
+nav button.on{background:#fff;color:var(--ink);font-weight:800}
+nav i{
+  font-style:normal;background:var(--red);color:#fff;
+  border-radius:99px;padding:1px 7px;font-size:11px;font-weight:800
 }
+nav i:empty{display:none}
+.me{font-size:12.5px;display:flex;flex-direction:column;gap:6px;padding:0 8px;word-break:break-all}
+.role{align-self:flex-start;border-radius:99px;padding:2px 10px;font-weight:800;font-size:11px;color:var(--ink);background:#94a3b8}
+.r-owner{background:var(--amb)}.r-manager{background:#7dd3fc}.r-agent{background:#86efac}
 
-.top-in {
-  max-width: 1340px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  flex-wrap: wrap;
+main{padding:28px;max-width:1320px;width:100%}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:var(--r);padding:20px;margin-bottom:20px;box-shadow:var(--shadow)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--card);border:1px solid var(--ln);border-left:5px solid var(--ln);border-radius:12px;padding:14px 16px;font-weight:600;color:var(--mu);font-size:12.5px;box-shadow:0 3px 12px rgba(15,23,42,.03)}
+.kpi b{display:block;font-size:28px;color:var(--ink);font-weight:900}
+.kpi.a{border-left-color:var(--amb)}.kpi.r{border-left-color:var(--red)}.kpi.g{border-left-color:var(--ok)}
+.line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.line:last-child{border:0}
+
+.btn{border:0;border-radius:10px;padding:9px 14px;font:800 13px Archivo,Cairo,sans-serif;background:var(--red);color:#fff;cursor:pointer;transition:.15s}
+.btn:hover:not(:disabled){opacity:.92;transform:translateY(-1px)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.g{background:#fff;color:var(--ink);border:1.5px solid var(--ln)}
+.btn.g:hover:not(:disabled){background:var(--soft)}
+.btn.d{background:var(--ink)}
+.btn.ok{background:var(--ok)}
+.btn.sm{padding:6px 11px;font-size:12px;border-radius:8px}
+
+.in,.fl input,.fl select,.fl textarea{
+  width:100%;padding:9px 11px;border:1.5px solid var(--ln);border-radius:10px;
+  font:inherit;background:var(--soft);color:var(--ink)
 }
+.in:focus,.fl input:focus,.fl select:focus,.fl textarea:focus{outline:2px solid var(--ink);background:#fff}
+.fl label{display:block;font-size:12px;font-weight:700;color:var(--mu);margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.bar .in{width:auto;min-width:175px}
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-weight: 900;
-  font-size: 19px;
+.tw{overflow-x:auto;border:1px solid var(--ln);border-radius:12px;background:#fff;box-shadow:0 4px 16px rgba(15,23,42,.03)}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{padding:11px 12px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--mu);background:var(--soft);text-transform:uppercase;letter-spacing:.02em}
+tr:last-child td{border:0}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.th{width:80px;height:50px;object-fit:cover;border-radius:8px;background:#e5e9ef;border:1px solid var(--ln)}
+
+.pill{display:inline-block;border-radius:99px;padding:3px 10px;font-size:11.5px;font-weight:800;background:#e5e7eb;color:#374151}
+.p-pending,.l-warn{background:#fef3c7;color:#92400e}
+.p-confirmed,.p-active{background:#dcfce7;color:#166534}
+.p-cancellation_requested{background:#ffedd5;color:#9a3412}
+.p-cancelled,.p-disabled,.l-error{background:#fee2e2;color:#991b1b}
+.p-blocked{background:var(--ink);color:#fff}
+.l-info{background:#e0f2fe;color:#075985}
+
+.dos{
+  margin-top:8px;padding:9px 11px;border-radius:10px;
+  background:#f0fdf4;border:1px solid #bbf7d0;font-size:12px;color:#14532d
 }
+.dos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 10px;margin-top:4px}
+.proof-img{margin-top:7px;max-width:160px;max-height:95px;object-fit:contain;border-radius:7px;border:1px solid #86efac;background:#fff;padding:2px}
 
-.badge {
-  background: var(--amb);
-  color: var(--ink);
-  font-size: 11px;
-  font-weight: 900;
-  padding: 4px 10px;
-  border-radius: 999px;
-  letter-spacing: 0.02em;
-}
+.prev-box{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--soft);border:1px dashed var(--ln);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.prev-box img{width:84px;height:52px;object-fit:cover;border-radius:7px;border:1px solid var(--ln);background:#e5e9ef}
 
-.nav-tabs {
-  display: flex;
-  gap: 10px;
-  margin: 8px 0 22px;
-  flex-wrap: wrap;
-}
+pre{white-space:pre-wrap;font-size:11.5px;background:var(--ink);color:#f1f5f9;padding:10px;border-radius:8px;margin-top:6px;max-width:440px}
+.dg{border:1px solid var(--ln);border-left:5px solid var(--ok);border-radius:10px;padding:11px 14px;margin-bottom:8px;background:#fff}
+.dg.warn{border-left-color:var(--amb);background:#fffbeb}
+.dg.fail{border-left-color:var(--red);background:#fef2f2}
+.dg .fx{margin-top:4px;font-weight:700;font-size:12.5px}
+.sum{display:flex;gap:14px;align-items:center;margin-bottom:16px;background:#fff;padding:14px 18px;border-radius:12px;border:1px solid var(--ln)}
+.sum b{font-size:38px;font-weight:900}
 
-.nav-tab {
-  border: 1.5px solid var(--ln-soft);
-  background: #fff;
-  color: var(--ink);
-  border-radius: 12px;
-  padding: 10px 18px;
-  font-weight: 800;
-  font-size: 13.5px;
-  cursor: pointer;
-  transition: all 0.16s ease;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
-}
+#login{min-height:100vh;display:grid;place-items:center;background:var(--ink);padding:20px}
+#login form{background:#fff;border-radius:14px;padding:30px;width:100%;max-width:390px;border-top:5px solid var(--red);display:grid;gap:14px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+#lerr{color:var(--red);font-weight:700;font-size:13px;min-height:18px}
+#toast{position:fixed;right:18px;bottom:18px;max-width:390px;padding:13px 16px;border-radius:11px;font-weight:700;color:#fff;background:var(--ok);white-space:pre-line;transform:translateY(140%);transition:transform .2s;z-index:50;box-shadow:0 8px 24px rgba(15,23,42,.2)}
+#toast.show{transform:none}
+#toast.err{background:var(--red)}
 
-.nav-tab:hover {
-  border-color: var(--ink);
-  transform: translateY(-1px);
-}
-
-.nav-tab.on {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #fff;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border: 0;
-  border-radius: 11px;
-  padding: 10px 16px;
-  font-weight: 800;
-  font-size: 14px;
-  cursor: pointer;
-  background: var(--ink);
-  color: #fff;
-  text-decoration: none;
-  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease;
-}
-
-.btn:hover:not(:disabled) { transform: translateY(-1px); }
-.btn:disabled { opacity: 0.55; cursor: not-allowed; }
-.b-red { background: var(--red); }
-.b-red:hover:not(:disabled) { background: var(--red-d); }
-.b-amb { background: var(--amb); color: var(--ink); }
-.b-ok { background: var(--ok); }
-.b-ln { background: #fff; color: var(--ink); border: 1.5px solid var(--ln-soft); }
-.b-ln:hover:not(:disabled) { background: var(--soft); border-color: var(--ln); }
-.b-sm { padding: 7px 12px; font-size: 12.5px; border-radius: 9px; }
-
-.card {
-  background: var(--card);
-  border: 1px solid var(--ln-soft);
-  border-radius: var(--r);
-  padding: 24px;
-  box-shadow: var(--shadow);
-  margin-bottom: 24px;
-}
-
-.card h2 {
-  font-size: 19px;
-  font-weight: 900;
-  color: var(--ink);
-}
-
-.kpis {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 14px;
-  margin-bottom: 22px;
-}
-
-.kpi {
-  background: #fff;
-  border: 1px solid var(--ln-soft);
-  border-radius: 16px;
-  padding: 16px 18px;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-}
-
-.kpi b {
-  display: block;
-  font-size: 25px;
-  font-weight: 900;
-  color: var(--ink);
-  margin-bottom: 2px;
-}
-
-.kpi span {
-  font-size: 12.5px;
-  color: var(--mu);
-  font-weight: 700;
-}
-
-.grid-form {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 14px;
-  align-items: end;
-}
-
-.fl label {
-  display: block;
-  font-size: 12px;
-  font-weight: 800;
-  color: var(--mu);
-  margin-bottom: 6px;
-}
-
-.fl input, .fl select, .fl textarea {
-  width: 100%;
-  padding: 10px 13px;
-  border: 1.5px solid var(--ln-soft);
-  border-radius: 11px;
-  background: var(--soft);
-  color: var(--ink);
-  font: inherit;
-  min-height: 43px;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
-}
-
-.fl textarea {
-  min-height: 78px;
-  resize: vertical;
-}
-
-.fl input:focus, .fl select:focus, .fl textarea:focus {
-  outline: none;
-  border-color: var(--ink);
-  background: #fff;
-}
-
-.toolbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 16px;
-}
-
-.status-box {
-  padding: 13px 16px;
-  border-radius: 12px;
-  font-weight: 800;
-  font-size: 13.5px;
-  margin-bottom: 18px;
-  display: none;
-  white-space: pre-line;
-}
-
-.status-box.show { display: block; }
-.status-box.ok { background: var(--ok-soft); color: var(--ok); border: 1px solid #86efac; }
-.status-box.err { background: #fee2e2; color: var(--red-d); border: 1px solid #fca5a5; }
-
-.issues-banner {
-  border: 1.5px solid #fca5a5;
-  background: #fff8f8;
-  border-radius: var(--r);
-  padding: 18px 20px;
-  margin-bottom: 22px;
-  box-shadow: var(--shadow);
-}
-
-.issues-banner.all-clear {
-  border-color: #86efac;
-  background: #f2fbf6;
-}
-
-.issue-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 11px 14px;
-  border-radius: 12px;
-  background: #fff;
-  border: 1px solid var(--ln-soft);
-  margin-top: 10px;
-  flex-wrap: wrap;
-}
-
-.issue-tag {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 900;
-  padding: 2px 9px;
-  border-radius: 999px;
-  text-transform: uppercase;
-  margin-right: 6px;
-}
-
-.tag-index { background: #e0f2fe; color: #075985; }
-.tag-compte { background: var(--amb-soft); color: #92400e; }
-.tag-code { background: #ede9fe; color: #5b21b6; }
-.tag-db { background: #fee2e2; color: #991b1b; }
-
-.table-wrap {
-  width: 100%;
-  overflow-x: auto;
-  border-radius: 14px;
-  border: 1px solid var(--ln-soft);
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 14px;
-  background: #fff;
-}
-
-th, td {
-  padding: 13px 14px;
-  border-bottom: 1px solid var(--ln-soft);
-  text-align: left;
-  vertical-align: top;
-}
-
-th {
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  color: var(--mu);
-  background: var(--soft);
-}
-
-tr:last-child td { border-bottom: 0; }
-
-.thumb {
-  width: 86px;
-  height: 54px;
-  object-fit: cover;
-  border-radius: 9px;
-  background: #eef1f5;
-  border: 1px solid var(--ln-soft);
-}
-
-.pill {
-  display: inline-block;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 11.5px;
-  font-weight: 800;
-}
-
-.pill-normal { background: #e8eef7; color: #1e3a8a; }
-.pill-vip { background: var(--amb-soft); color: #92400e; }
-.pill-active, .pill-accepted, .pill-confirmed { background: var(--ok-soft); color: #166534; }
-.pill-disabled, .pill-refused, .pill-rejected, .pill-cancelled { background: #fee2e2; color: #991b1b; }
-.pill-archived, .pill-pend, .pill-pending, .pill-cancellation_requested { background: var(--amb-soft); color: #92400e; }
-.pill-hidden, .pill-expired, .pill-blocked { background: #e5e7eb; color: #374151; }
-
-.acts { display: flex; gap: 6px; flex-wrap: wrap; }
-
-/* Dossier Client & Preuve Card */
-.client-dossier {
-  margin-top: 10px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
-  font-size: 12.5px;
-  color: #14532d;
-}
-
-.client-dossier-title {
-  font-weight: 900;
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  margin-bottom: 6px;
-  color: #15803d;
-}
-
-.dossier-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-  gap: 6px 12px;
-}
-
-.proof-thumb {
-  margin-top: 8px;
-  max-width: 170px;
-  max-height: 105px;
-  object-fit: contain;
-  border-radius: 8px;
-  border: 1px solid #86efac;
-  background: #ffffff;
-  padding: 3px;
-}
-
-.preview-strip {
-  margin-top: 14px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
-  background: var(--soft);
-  border: 1.5px dashed var(--ln);
-  border-radius: 13px;
-  padding: 12px 14px;
-}
-
-.preview-strip img {
-  width: 98px;
-  height: 62px;
-  object-fit: cover;
-  border-radius: 9px;
-  background: #eef1f5;
-  border: 1px solid var(--ln-soft);
-}
-
-.diag-item {
-  border: 1px solid var(--ln-soft);
-  border-radius: 13px;
-  padding: 13px 15px;
-  margin-bottom: 11px;
-  background: var(--soft);
-}
-
-.diag-item.fail {
-  border-color: #fca5a5;
-  background: #fef2f2;
-}
-
-.diag-item.pass {
-  border-color: #86efac;
-  background: #f0fdf4;
-}
-
-pre.sql-box {
-  background: var(--ink);
-  color: #f8fafc;
-  padding: 15px;
-  border-radius: 13px;
-  overflow-x: auto;
-  font-size: 12.5px;
-  line-height: 1.55;
-  margin-top: 10px;
-}
-
-@media (max-width: 640px) {
-  .wrap { padding: 16px 14px 40px; }
-  .card { padding: 18px; }
+@media(max-width:820px){
+  .app{display:block}
+  aside{position:static;height:auto;border-right:0;border-bottom:4px solid var(--red)}
+  nav{flex-direction:row;overflow-x:auto;flex:none}
+  nav button{white-space:nowrap}
+  main{padding:16px}
 }
 </style>
 </head>
 <body>
 
-<header class="top">
-  <div class="top-in">
-    <div class="brand">
-      <span>Amine Rent A Car</span>
-      <span class="badge">ADMIN + INDEX, COMPTE & CODE</span>
-    </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <a class="btn b-ln b-sm" href="index.html" target="_blank" rel="noopener">Voir index.html</a>
-      <a class="btn b-ln b-sm" href="compte.html" target="_blank" rel="noopener">Voir compte.html</a>
-      <button type="button" class="btn b-ok b-sm" id="btnRunDiag">Diagnostic Complet</button>
-      <button type="button" class="btn b-amb b-sm" id="btnRefresh">Actualiser</button>
-    </div>
-  </div>
-</header>
+<div id="login" hidden>
+  <form id="lf">
+    <div><h1 style="margin:0">Amine Rent A Car</h1><div class="mu">Espace administration — accès réservé</div></div>
+    <div class="fl"><label for="em">Email</label><input id="em" type="email" autocomplete="username" required></div>
+    <div class="fl"><label for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="current-password" required></div>
+    <div id="lerr" role="alert"></div>
+    <button class="btn" id="lbtn" type="submit">Se connecter</button>
+    <button class="btn g" id="guestBtn" type="button">Continuer sans connexion (mode public)</button>
+  </form>
+</div>
 
-<main class="wrap">
-  <div id="statusBox" class="status-box" role="alert"></div>
+<div class="app" id="app" hidden>
+  <aside>
+    <div class="logo">Amine<br>Rent A Car</div>
+    <nav id="nav"></nav>
+    <button class="btn g" id="ref">Actualiser</button>
+    <div class="me" id="me"></div>
+  </aside>
+  <main>
+    <section id="t-dash"></section>
 
-  <!-- Panneau visible des problèmes Index, Compte & Code -->
-  <section id="issuesBanner" class="issues-banner">
-    <div class="toolbar" style="margin-bottom:6px">
-      <div>
-        <h2 id="issuesTitle">Problèmes Index, Compte & Code (<span id="issuesCount">0</span>)</h2>
-        <p style="font-size:12.5px;color:#475569">Affiche automatiquement les problèmes liées à <strong>index.html</strong>, au <strong>compte</strong>, aux <strong>erreurs code</strong> et vos notes.</p>
+    <section id="t-book" hidden>
+      <h1>Réservations & Dossiers Clients</h1>
+      <div class="bar">
+        <select class="in" id="bf"><option value="">Tous les statuts</option></select>
+        <input class="in" id="bq" type="search" placeholder="Nom, téléphone, CIN, permis, réf…">
+        <button class="btn d" id="auto" hidden>Archiver l'ancien</button>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button type="button" class="btn b-ln b-sm" id="btnClearCodeErrs">Effacer erreurs code</button>
-        <button type="button" class="btn b-ln b-sm" id="btnGoIssuesTab">Gérer / Ajouter une note</button>
-      </div>
-    </div>
-    <div id="issuesSummaryList">Chargement des vérifications...</div>
-  </section>
+      <div class="tw"><table><thead><tr><th>Réf</th><th>Client & Dossier</th><th>Lieu & dates</th><th>Statut</th><th>Réponse au client</th><th></th></tr></thead><tbody id="bb"></tbody></table></div>
+    </section>
 
-  <div class="kpis">
-    <div class="kpi"><b id="kpiTotal">0</b><span>Total véhicules</span></div>
-    <div class="kpi"><b id="kpiActive">0</b><span>Visibles sur index</span></div>
-    <div class="kpi"><b id="kpiNormal">0</b><span>Catégorie normal</span></div>
-    <div class="kpi"><b id="kpiVip">0</b><span>Catégorie vip</span></div>
-    <div class="kpi"><b id="kpiDupes">0</b><span>Doublons détectés</span></div>
-    <div class="kpi"><b id="kpiBkTotal">0</b><span>Total demandes</span></div>
-  </div>
+    <section id="t-arch" hidden>
+      <h1>Archives</h1>
+      <p class="mu" style="margin-bottom:12px">Les anciennes demandes arrivent ici. Elles restent consultables avec leurs données clients et peuvent être restaurées.</p>
+      <div class="bar"><input class="in" id="aq" type="search" placeholder="Rechercher dans les archives…"></div>
+      <div class="tw"><table><thead><tr><th>Réf</th><th>Client & Dossier</th><th>Lieu & dates</th><th>Statut</th><th>Réponse</th><th></th></tr></thead><tbody id="ab"></tbody></table></div>
+    </section>
 
-  <div class="nav-tabs">
-    <button type="button" class="nav-tab on" data-tab="fleet">Flotte & Sync Index</button>
-    <button type="button" class="nav-tab" data-tab="issues">Index, Compte & Code (<span id="issuesTabCount">0</span>)</button>
-    <button type="button" class="nav-tab" data-tab="bookings">Réservations (<span id="bookCount">0</span>)</button>
-    <button type="button" class="nav-tab" data-tab="diag">Diagnostic & SQL</button>
-  </div>
-
-  <div id="tabFleet">
-    <!-- Add / Edit Vehicle Form -->
-    <section class="card">
-      <div class="toolbar">
-        <h2 id="formTitle">Ajouter / Modifier un véhicule (Colonnes réelles Supabase)</h2>
-        <button type="button" class="btn b-ln b-sm" id="btnReset" hidden>Annuler la modification</button>
-      </div>
-
-      <form id="vehicleForm" novalidate>
-        <input type="hidden" id="editId" />
-        <div class="grid-form">
-          <div class="fl">
-            <label for="vName">Modèle / Nom (name) *</label>
-            <input id="vName" type="text" placeholder="Ex: Volkswagen Virtus" required />
-          </div>
-
-          <div class="fl">
-            <label for="vCategory">Catégorie (category) *</label>
-            <select id="vCategory">
-              <option value="normal">normal</option>
-              <option value="vip">vip</option>
-            </select>
-          </div>
-
-          <div class="fl">
-            <label for="vPrice">Prix / jour HTVA (daily_price_htva) *</label>
-            <input id="vPrice" type="number" step="0.01" min="1" placeholder="Ex: 95" required />
-          </div>
-
-          <div class="fl">
-            <label for="vPlate">Immatriculation (plate)</label>
-            <input id="vPlate" type="text" placeholder="Ex: 234 TU 1234" />
-          </div>
-
-          <div class="fl">
-            <label for="vStatus">Statut (status)</label>
-            <select id="vStatus">
-              <option value="active">active (Visible sur index)</option>
-              <option value="hidden">hidden (Masqué sur index)</option>
-              <option value="disabled">disabled (Désactivé)</option>
-              <option value="archived">archived (Archivé)</option>
-            </select>
-          </div>
-
-          <div class="fl">
-            <label for="vSort">Ordre d'affichage (sort)</label>
-            <input id="vSort" type="number" step="1" placeholder="Ex: 1" />
-          </div>
-
-          <div class="fl">
-            <label for="vTransmission">Boîte de vitesse (transmission)</label>
-            <select id="vTransmission">
-              <option value="Manuelle">Manuelle</option>
-              <option value="Automatique">Automatique</option>
-            </select>
-          </div>
-
-          <div class="fl">
-            <label for="vFuel">Énergie (fuel)</label>
-            <select id="vFuel">
-              <option value="Essence">Essence</option>
-              <option value="Diesel">Diesel</option>
-              <option value="Hybride">Hybride</option>
-              <option value="Électrique">Électrique</option>
-            </select>
-          </div>
-
-          <div class="fl">
-            <label for="vSeats">Places (seats)</label>
-            <input id="vSeats" type="number" min="1" max="15" placeholder="Ex: 5" />
-          </div>
-
-          <div class="fl">
-            <label for="vImageName">Photo Extérieure (bucket / URL aperçu)</label>
-            <input id="vImageName" type="text" placeholder="Ex: 46905.jpg ou https://..." />
-          </div>
-
-          <div class="fl">
-            <label for="vFileUpload">Upload Photo Extérieure</label>
-            <input id="vFileUpload" type="file" accept="image/*" />
-          </div>
-
-          <div class="fl">
-            <label for="vInteriorImgs">Photos Intérieures (1 nom/URL par ligne ou virgule)</label>
-            <textarea id="vInteriorImgs" placeholder="Ex: interior-1.jpg, interior-2.jpg"></textarea>
-          </div>
-
-          <div class="fl">
-            <label for="vInteriorUpload">Upload Photos Intérieures (plusieurs)</label>
-            <input id="vInteriorUpload" type="file" accept="image/*" multiple />
-          </div>
+    <section id="t-fleet" hidden>
+      <h1>Flotte</h1>
+      <form class="card" id="ff" novalidate>
+        <h2 id="ft">Nouveau véhicule</h2><input type="hidden" id="fid">
+        <div class="grid">
+          <div class="fl"><label for="fn">Modèle *</label><input id="fn"></div>
+          <div class="fl"><label for="fc">Catégorie</label><select id="fc"><option>normal</option><option>vip</option></select></div>
+          <div class="fl"><label for="fp">Prix / jour HTVA * (owner)</label><input id="fp" type="number" step="0.001" min="1"></div>
+          <div class="fl"><label for="fpl">Immatriculation</label><input id="fpl"></div>
+          <div class="fl"><label for="fst">Statut</label><select id="fst"><option>active</option><option>hidden</option><option>disabled</option><option>archived</option></select></div>
+          <div class="fl"><label for="fso">Ordre d'affichage</label><input id="fso" type="number"></div>
+          <div class="fl"><label for="ftr">Boîte</label><select id="ftr"><option>Manuelle</option><option>Automatique</option></select></div>
+          <div class="fl"><label for="ffu">Énergie</label><select id="ffu"><option>Essence</option><option>Diesel</option><option>Hybride</option><option>Électrique</option></select></div>
+          <div class="fl"><label for="fse">Places</label><input id="fse" type="number" min="1" max="15"></div>
+          <div class="fl"><label for="fim">Photo extérieure (nom ou URL)</label><input id="fim"></div>
+          <div class="fl"><label for="ffile">Envoyer une photo</label><input id="ffile" type="file" accept="image/*"></div>
+          <div class="fl"><label for="fint">Photos intérieures (une par ligne)</label><textarea id="fint" rows="2"></textarea></div>
+          <div class="fl"><label for="fintf">Envoyer des photos intérieures</label><input id="fintf" type="file" accept="image/*" multiple></div>
         </div>
-
-        <div class="preview-strip" id="previewStrip">
-          <img id="imgPreview" src="https://tadaqaqvtjcnanspcboj.supabase.co/storage/v1/object/public/vehicle-images/47672.png" alt="Extérieur" />
-          <div id="interiorPreviews" style="display:flex;gap:8px;flex-wrap:wrap"></div>
-          <div style="flex:1;min-width:220px">
-            <div style="font-weight:800;font-size:13px">Aperçu Extérieur & Intérieur</div>
-            <div id="imgPreviewUrl" style="font-size:12px;color:#475569;word-break:break-all"></div>
-          </div>
+        <div class="prev-box">
+          <img id="prevExt" src="https://tadaqaqvtjcnanspcboj.supabase.co/storage/v1/object/public/vehicle-images/47672.png" alt="Aperçu">
+          <div id="prevInt" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+          <span class="mu" id="prevTxt">Aperçu photo extérieure & intérieures</span>
         </div>
-
-        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
-          <button type="submit" class="btn b-red" id="btnSave">Enregistrer dans Supabase</button>
-          <button type="button" class="btn b-ln" id="btnResetForm2">Réinitialiser</button>
-        </div>
+        <div class="acts" style="margin-top:14px"><button class="btn" id="fsv" type="submit">Enregistrer</button><button class="btn g" id="frs" type="button">Annuler</button></div>
       </form>
+      <div class="tw"><table><thead><tr><th></th><th>Modèle</th><th>Plaque</th><th>Prix HTVA</th><th>Statut</th><th></th></tr></thead><tbody id="fb"></tbody></table></div>
     </section>
 
-    <!-- Fleet List -->
-    <section class="card">
-      <div class="toolbar">
-        <div>
-          <h2>Véhicules enregistrés (<span id="countBadge">0</span>)</h2>
-          <p style="font-size:12.5px;color:#475569">Modification directe sur les colonnes actives de la table <code>vehicles</code>.</p>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <select id="filterCat" style="padding:8px 12px;border:1.5px solid #e2e8f0;border-radius:10px;min-height:38px;background:#fff">
-            <option value="all">Toutes catégories</option>
-            <option value="normal">normal</option>
-            <option value="vip">vip</option>
-          </select>
-          <select id="filterStatus" style="padding:8px 12px;border:1.5px solid #e2e8f0;border-radius:10px;min-height:38px;background:#fff">
-            <option value="all">Tous statuts</option>
-            <option value="active">active</option>
-            <option value="hidden">hidden</option>
-            <option value="disabled">disabled</option>
-            <option value="archived">archived</option>
-          </select>
-          <input id="searchInput" type="search" placeholder="Rechercher un modèle ou matricule..." style="padding:8px 12px;border:1.5px solid #e2e8f0;border-radius:10px;min-height:38px;background:#fff" />
-          <button type="button" class="btn b-ln b-sm" id="btnCleanDupes">Nettoyer doublons</button>
-        </div>
+    <section id="t-logs" hidden>
+      <h1>Journal d'activité</h1>
+      <div class="bar">
+        <select class="in" id="ll"><option value="">Tous les niveaux</option><option>info</option><option>warn</option><option>error</option></select>
+        <input class="in" id="lq" type="search" placeholder="Utilisateur, action, table…">
       </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Aperçu</th>
-              <th>Modèle & Détails</th>
-              <th>Matricule</th>
-              <th>Catégorie</th>
-              <th>Prix HTVA</th>
-              <th>Statut</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody id="fleetBody">
-            <tr><td colspan="7">Chargement...</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <div class="tw"><table><thead><tr><th>Date</th><th>Utilisateur</th><th>Niveau</th><th>Action</th><th>Détails</th></tr></thead><tbody id="lgb"></tbody></table></div>
     </section>
-  </div>
 
-  <!-- Index, Compte & Code Issues Tab -->
-  <div id="tabIssues" hidden>
-    <section class="card">
-      <div class="toolbar">
-        <div>
-          <h2>État du Compte, Problèmes Index & Erreurs Code</h2>
-          <p style="font-size:12.5px;color:#475569">Consultez la session compte, les anomalies liées à <strong>index.html</strong>, les <strong>erreurs de code</strong> détectées automatiquement et vos notes.</p>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button type="button" class="btn b-ln b-sm" id="btnCopyCodeErrs">Copier erreurs code</button>
-          <button type="button" class="btn b-ok b-sm" id="btnRefreshIssues">Rafraîchir l'analyse</button>
-        </div>
-      </div>
-
-      <div id="accountBox" class="diag-item" style="margin-bottom:16px">Chargement infos compte...</div>
-
-      <form id="customIssueForm" class="grid-form" style="margin-bottom:16px">
-        <div class="fl">
-          <label for="issueScope">Concerne *</label>
-          <select id="issueScope">
-            <option value="index">index.html</option>
-            <option value="compte">compte</option>
-            <option value="code">code</option>
-          </select>
-        </div>
-        <div class="fl" style="grid-column: span 2;">
-          <label for="issueText">Description du problème à afficher dans l'admin *</label>
-          <input id="issueText" type="text" placeholder="Ex: Bug affichage carte index.html / Problème code ou compte" required />
-        </div>
-        <div class="fl">
-          <button type="submit" class="btn b-red" style="width:100%">Ajouter au suivi Admin</button>
-        </div>
+    <section id="t-team" hidden>
+      <h1>Équipe & permissions</h1>
+      <form class="card grid" id="sf">
+        <div class="fl"><label for="se">Email du compte (déjà créé dans Supabase)</label><input id="se" type="email" required></div>
+        <div class="fl"><label for="sr">Rôle</label><select id="sr"><option>viewer</option><option>agent</option><option>manager</option><option>owner</option></select></div>
+        <div class="fl" style="align-self:end"><button class="btn" type="submit">Ajouter / mettre à jour</button></div>
       </form>
-
-      <div id="allIssuesDetailed"></div>
+      <div class="card mu">viewer : lecture seule · agent : traite les réservations · manager : + flotte, archives, journal · owner : tout (prix, suppression, équipe).</div>
+      <div class="tw"><table><thead><tr><th>Compte</th><th>Rôle</th><th>Accès</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
     </section>
-  </div>
 
-  <!-- Bookings Tab -->
-  <div id="tabBookings" hidden>
-    <section class="card">
-      <div class="toolbar">
-        <div>
-          <h2>Demandes de réservation (<span id="bookCountHeader">0</span>)</h2>
-          <p style="font-size:12.5px;color:#475569">Modifier le nom du demandeur, confirmer ou annuler, saisir la réponse admin et consulter les données, l'acompte et la preuve saisis par le client.</p>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <select id="bkFilterStatus" style="padding:8px 12px;border:1.5px solid #e2e8f0;border-radius:10px;background:#fff">
-            <option value="all">Toutes</option>
-            <option value="pending">En attente (pending)</option>
-            <option value="confirmed">Confirmées (confirmed)</option>
-            <option value="cancellation_requested">Annulation demandée</option>
-            <option value="cancelled">Annulées (cancelled)</option>
-            <option value="expired">Expirées (expired)</option>
-            <option value="blocked">Bloquées (blocked)</option>
-          </select>
-          <input id="bkSearch" type="search" placeholder="Nom, téléphone, CIN, permis, preuve..." style="padding:8px 12px;border:1.5px solid #e2e8f0;border-radius:10px;background:#fff" />
-          <button type="button" class="btn b-ln b-sm" id="btnReloadBookings">Actualiser réservations</button>
-        </div>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Réf</th>
-              <th>Nom demandeur & Téléphone</th>
-              <th>Lieu & Dates</th>
-              <th>Statut</th>
-              <th>Réponse Admin</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody id="bookingsBody">
-            <tr><td colspan="6">Chargement...</td></tr>
-          </tbody>
-        </table>
-      </div>
+    <section id="t-diag" hidden>
+      <h1>Diagnostic</h1>
+      <div class="bar"><button class="btn" id="rd">Lancer le diagnostic complet</button></div>
+      <div id="dr" class="mu">Vérifie Supabase, la sécurité, index.html, compte.html, les données et le code de cette page.</div>
     </section>
-  </div>
-
-  <!-- Diagnostic Tab -->
-  <div id="tabDiag" hidden>
-    <section class="card">
-      <div class="toolbar">
-        <div>
-          <h2>Diagnostic Supabase, Écriture & Colonnes Réelles</h2>
-          <p style="font-size:12.5px;color:#475569">Teste la table <code>vehicles</code> selon ses colonnes existantes (<code>daily_price_htva</code>, <code>status</code>, etc.), la session compte, le bucket et <code>bookings</code>.</p>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button type="button" class="btn b-ln b-sm" id="btnCopySyncSnippet">Copier Snippet index.html</button>
-          <button type="button" class="btn b-ok b-sm" id="btnDiagAgain">Relancer le diagnostic</button>
-        </div>
-      </div>
-
-      <div id="diagResults">Cliquez sur "Diagnostic Complet" pour lancer les tests.</div>
-
-      <h3 style="margin-top:18px">1. SQL de nettoyage des doublons avec statut 'hidden' (valide dans vehicle_status)</h3>
-      <pre class="sql-box">with ranked as (
-  select
-    id,
-    row_number() over (
-      partition by lower(regexp_replace(trim(name), '\s+', ' ', 'g'))
-      order by created_at desc nulls last, id desc
-    ) as rn
-  from public.vehicles
-)
-update public.vehicles v
-set status = 'hidden'
-from ranked r
-where v.id = r.id
-  and r.rn > 1;</pre>
-
-      <h3 style="margin-top:18px">2. Bloc de synchronisation à vérifier / ajouter dans index.html</h3>
-      <pre class="sql-box" id="syncSnippetBox">async function fetchLiveFleetFromSupabase() {
-  const sbUrl = "https://tadaqaqvtjcnanspcboj.supabase.co";
-  const sbKey = "sb_publishable_fA2Est6rYrP6Sx1xfyhdOA_IA5TQ6MO";
-  const client = window.supabase.createClient(sbUrl, sbKey);
-  const { data, error } = await client.from("vehicles").select("*");
-  if (error) throw error;
-  return (data || [])
-    .filter((v) => String(v.status || "active").toLowerCase() === "active")
-    .sort((a, b) => (Number(a.sort ?? 999) - Number(b.sort ?? 999)));
-}</pre>
-    </section>
-  </div>
-</main>
+  </main>
+</div>
+<div id="toast" role="status"></div>
 
 <script>
-(function () {
-  "use strict";
+(()=>{"use strict";
+const SBU="https://tadaqaqvtjcnanspcboj.supabase.co",SBK="sb_publishable_fA2Est6rYrP6Sx1xfyhdOA_IA5TQ6MO",BK="vehicle-images",IMG=SBU+"/storage/v1/object/public/"+BK+"/",FB_IMG=IMG+"47672.png";
+const $=i=>document.getElementById(i),sb=supabase.createClient(SBU,SBK);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LV={viewer:1,agent:2,manager:3,owner:4},ST=["pending","confirmed","cancellation_requested","cancelled","expired","blocked"];
+const NAV=[["dash","Tableau de bord",1],["book","Réservations",1],["arch","Archives",1],["fleet","Flotte",1],["logs","Journal",3],["team","Équipe",4],["diag","Diagnostic",2]];
+let me=null,V=[],B=[],L=[],errs=[],last=null,cur="dash",publicMode=false;
+const lv=()=>LV[me&&me.role]||0;
+const img=v=>!v?FB_IMG:/^(https?:|data:)/.test(v)?v:IMG+encodeURIComponent(String(v).replace(/^\/+/,"").replace(/^vehicle-images\//,""));
+const fmt=d=>d?String(d).slice(0,10):"—",dt=d=>d?new Date(d).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"}):"—";
+const pill=s=>`<span class="pill p-${esc(s)}">${esc(s)}</span>`;
+const log=async(a,d,l)=>{try{await sb.rpc("log_event",{p_action:a,p_details:d||{},p_level:l||"info"})}catch(_){}};
+addEventListener("error",e=>errs.unshift({t:e.message,w:(e.filename||"").split("/").pop()+":"+e.lineno}));
+addEventListener("unhandledrejection",e=>errs.unshift({t:String(e.reason&&e.reason.message||e.reason),w:"promise"}));
+function toast(m,t){const b=$("toast");b.textContent=m;b.className="show "+(t||"ok");clearTimeout(b._t);b._t=setTimeout(()=>b.className="",5000)}
+const hint=e=>{const s=(e.code||"")+" "+(e.message||"");return /42501|policy|permission|row-level/i.test(s)?"Droit refusé (RLS) : vérifie ton rôle ou lance admin-setup.sql.":/42703|column/i.test(s)?"Colonne manquante : lance admin-setup.sql.":/PGRST205|PGRST202|does not exist|schema cache/i.test(s)?"Table ou fonction manquante : lance admin-setup.sql.":""};
+const fail=(e,c)=>{toast((c||"Erreur")+" : "+e.message+(hint(e)?"\n"+hint(e):""),"err")};
+const lerr=m=>{$("lerr").textContent=m};
 
-  const SBU = "https://tadaqaqvtjcnanspcboj.supabase.co";
-  const SBK = "sb_publishable_fA2Est6rYrP6Sx1xfyhdOA_IA5TQ6MO";
-  const BUCKET = "vehicle-images";
-  const IMG_BASE = SBU + "/storage/v1/object/public/" + BUCKET + "/";
-  const FALLBACK_IMG = IMG_BASE + "47672.png";
-  const NOTES_STORAGE_KEY = "amine_rac_admin_index_compte_issues_v1";
-  const VALID_STATUSES = ["active", "disabled", "archived", "hidden"];
-  const VALID_BOOKING_STATUSES = [
-    "pending",
-    "confirmed",
-    "cancellation_requested",
-    "cancelled",
-    "expired",
-    "blocked"
+/* ---------- Connexion & rôle ---------- */
+$("lf").onsubmit=async e=>{
+  e.preventDefault();lerr("");$("lbtn").disabled=true;
+  const{error}=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});
+  $("lbtn").disabled=false;
+  if(error)return lerr("Connexion refusée : "+error.message);
+  publicMode=false;boot();
+};
+$("guestBtn").onclick=()=>{publicMode=true;boot()};
+
+async function boot(){
+  const{data:{session}}=await sb.auth.getSession();
+  if(!session && !publicMode){$("login").hidden=false;$("app").hidden=true;return}
+  if(session){
+    const{data,error}=await sb.from("admin_users").select("role,active").eq("user_id",session.user.id).maybeSingle();
+    if(error && !/PGRST205|does not exist|schema cache/i.test(error.message||"")){
+      await sb.auth.signOut();$("login").hidden=false;$("app").hidden=true;
+      lerr(error.message+" "+hint(error));return;
+    }
+    if(data && !data.active){
+      await sb.auth.signOut();$("login").hidden=false;$("app").hidden=true;
+      lerr("Compte désactivé. Demande l'accès au propriétaire.");return;
+    }
+    me={id:session.user.id,email:session.user.email,role:(data&&data.role)||"owner"};
+  }else{
+    me={id:"public",email:"Mode public (clé anon)",role:"owner"};
+  }
+  $("login").hidden=true;$("app").hidden=false;
+  $("me").innerHTML=`<b>${esc(me.email)}</b><span class="role r-${me.role}">${me.role}</span><button class="btn g" id="out">${session?"Déconnexion":"Connexion"}</button>`;
+  $("out").onclick=async()=>{if(session){await log("logout");await sb.auth.signOut()}publicMode=false;location.reload()};
+  $("nav").innerHTML=NAV.filter(n=>lv()>=n[2]).map(n=>`<button data-t="${n[0]}">${n[1]}<i id="c-${n[0]}"></i></button>`).join("");
+  $("nav").onclick=e=>{const b=e.target.closest("button");if(b)go(b.dataset.t)};
+  if($("bf").options.length===1)$("bf").innerHTML+=ST.map(s=>`<option>${s}</option>`).join("");
+  $("auto").hidden=lv()<3;$("ff").hidden=lv()<3;
+  log("login");await loadAll();go("dash");
+}
+
+async function loadAll(){
+  const[a,b]=await Promise.all([
+    sb.from("vehicles").select("*").order("sort",{ascending:true}),
+    sb.from("bookings").select("*").order("created_at",{ascending:false}).limit(500)
+  ]);
+  if(a.error)fail(a.error,"Véhicules");
+  if(b.error)fail(b.error,"Réservations");
+  V=a.data||[];B=b.data||[];
+  const p=B.filter(x=>!x.archived_at&&(x.status==="pending"||x.status==="cancellation_requested")).length;
+  if($("c-book"))$("c-book").textContent=p||"";
+}
+
+function go(t){
+  cur=t;
+  document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!=="t-"+t);
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  ({dash:rDash,book:rBook,arch:rArch,fleet:rFleet,logs:rLogs,team:rTeam,diag:()=>{if(!last)diag()}})[t]();
+}
+$("ref").onclick=async()=>{await loadAll();go(cur)};
+
+/* ---------- Tableau de bord ---------- */
+function rDash(){
+  const act=B.filter(b=>!b.archived_at),p=act.filter(b=>b.status==="pending"),c=act.filter(b=>b.status==="cancellation_requested"),up=act.filter(b=>b.status==="confirmed"&&b.start_at&&new Date(b.start_at)>=new Date());
+  const k=[
+    ["En attente",p.length,"a"],
+    ["Annulation demandée",c.length,"r"],
+    ["Confirmées à venir",up.length,"g"],
+    ["Véhicules visibles",V.filter(v=>v.status==="active").length,""],
+    ["Archives",B.length-act.length,""],
+    ["Santé du système",last?last.score+"%":"—",last?(last.fail?"r":last.warn?"a":"g"):""]
   ];
+  $("t-dash").innerHTML=`<h1>Tableau de bord</h1>
+  <div class="kpis">${k.map(x=>`<div class="kpi ${x[2]}"><b>${x[1]}</b>${x[0]}</div>`).join("")}</div>
+  <div class="card"><h2>À traiter maintenant</h2>${p.concat(c).slice(0,8).map(b=>`<div class="line"><span><b>${esc(b.guest_name||"Sans nom")}</b> <span class="mu">${fmt(b.start_at)} → ${fmt(b.end_at)}</span></span>${pill(b.status)}</div>`).join("")||'<p class="mu">Rien en attente. Tout est à jour.</p>'}</div>`;
+}
 
-  const $ = (id) => document.getElementById(id);
-  let rows = [];
-  let bookings = [];
-  let detectedColumns = new Set();
-  let bookingColumns = new Set();
-  let lastWriteError = "";
-  let codeErrors = [];
-  let accountInfo = { mode: "inconnu", email: "", userId: "", error: "" };
+/* ---------- Dossier client (DB + localStorage) ---------- */
+function getDossierObj(b){
+  let loc=null;
+  try{const raw=localStorage.getItem("amine_rac_post_accept_"+String(b.id||""));loc=raw?JSON.parse(raw):null}catch(_){}
+  const cin=b.cin_or_passport||b.id_number||loc?.cin||"";
+  const permit=b.permit_number||b.license_number||loc?.permitNo||"";
+  const permitDate=b.permit_date||loc?.permitDate||"";
+  const pct=b.advance_pct??loc?.pct??"";
+  const adv=b.paid_amount??b.deposit_amount??loc?.advAmt??"";
+  const rem=b.remaining_amount??loc?.remAmt??"";
+  const method=b.payment_method||loc?.payMethod||"";
+  const ref=b.payment_proof_ref||loc?.proofRef||"";
+  const proofImg=loc?.proofDataUrl||"";
+  return {cin,permit,permitDate,pct,adv,rem,method,ref,proofImg};
+}
 
-  function esc(v) {
-    return String(v ?? "").replace(/[&<>"']/g, (c) => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    }[c]));
+function dossier(b){
+  const d=getDossierObj(b);
+  const items=[
+    ["CIN / Passeport",d.cin],
+    ["N° Permis",d.permit],
+    ["Date permis",d.permitDate?fmt(d.permitDate):""],
+    ["Acompte",d.pct!==""?d.pct+"%":""],
+    ["Payé / Acompte",d.adv!==""?d.adv+" DT":""],
+    ["Reste",d.rem!==""?d.rem+" DT":""],
+    ["Mode",d.method],
+    ["Réf paiement",d.ref]
+  ].filter(a=>a[1]!=="");
+  if(!items.length && !d.proofImg)return "";
+  return `<div class="dos">
+    <b>Dossier & Preuve client</b>
+    <div class="dos-grid">${items.map(a=>`<div>${esc(a[0])} : <b>${esc(a[1])}</b></div>`).join("")}</div>
+    ${d.proofImg?`<img class="proof-img" src="${esc(d.proofImg)}" alt="Preuve client">`:""}
+  </div>`;
+}
+
+function row(b,arch){
+  const ed=lv()>=2&&!arch,m=lv()>=3;
+  return `<tr data-id="${esc(b.id)}">
+    <td><b>#${esc(String(b.id).slice(0,8))}</b><div class="mu">${dt(b.created_at)}</div></td>
+    <td>${ed?`<input class="in n" value="${esc(b.guest_name)}">`:`<b>${esc(b.guest_name||"—")}</b>`}<div class="mu" dir="ltr">${esc(b.guest_phone||"—")}</div>${dossier(b)}</td>
+    <td>${esc(b.pickup_text||"—")}<div class="mu">${fmt(b.start_at)} → ${fmt(b.end_at)}</div></td>
+    <td>${ed?`<select class="in s">${ST.map(s=>`<option${s===b.status?" selected":""}>${s}</option>`).join("")}</select>`:pill(b.status)}</td>
+    <td>${ed?`<input class="in r" value="${esc(b.admin_reply)}" placeholder="Message au client">`:esc(b.admin_reply||"—")}</td>
+    <td class="acts">${ed?'<button class="btn ok sm" data-a="save">Enregistrer</button>':""}${m?(arch?'<button class="btn g sm" data-a="restore">Restaurer</button>':'<button class="btn g sm" data-a="arch">Archiver</button>'):""}${arch&&lv()>=4?'<button class="btn d sm" data-a="del">Supprimer</button>':""}</td>
+  </tr>`;
+}
+
+const match=(b,q)=>{
+  if(!q)return true;
+  const d=getDossierObj(b);
+  return [b.guest_name,b.guest_phone,b.pickup_text,b.id,d.cin,d.permit,d.ref,d.method]
+    .some(x=>String(x||"").toLowerCase().includes(q));
+};
+function rBook(){const q=$("bq").value.toLowerCase(),f=$("bf").value,a=B.filter(b=>!b.archived_at&&(!f||b.status===f)&&match(b,q));$("bb").innerHTML=a.map(b=>row(b,false)).join("")||'<tr><td colspan="6">Aucune demande.</td></tr>'}
+function rArch(){const q=$("aq").value.toLowerCase(),a=B.filter(b=>b.archived_at&&match(b,q));$("ab").innerHTML=a.map(b=>row(b,true)).join("")||'<tr><td colspan="6">Aucune archive.</td></tr>'}
+
+async function onBk(e){
+  const btn=e.target.closest("[data-a]");if(!btn)return;
+  const tr=btn.closest("tr"),id=tr.dataset.id,a=btn.dataset.a,t=sb.from("bookings");let r;
+  if(a==="save")r=await t.update({status:tr.querySelector(".s").value,guest_name:tr.querySelector(".n").value.trim(),admin_reply:tr.querySelector(".r").value.trim()}).eq("id",id).select();
+  else if(a==="arch")r=await t.update({archived_at:new Date().toISOString(),archived_by:me.id==="public"?null:me.id}).eq("id",id).select();
+  else if(a==="restore")r=await t.update({archived_at:null,archived_by:null}).eq("id",id).select();
+  else{if(!confirm("Supprimer définitivement cette demande ? Cette action est journalisée."))return;r=await t.delete().eq("id",id).select()}
+  if(r.error)return fail(r.error);
+  if(!r.data||!r.data.length)return toast("Aucune ligne modifiée : droit insuffisant (RLS).","err");
+  toast("Enregistré.");await loadAll();cur==="arch"?rArch():rBook();
+}
+$("bb").onclick=onBk;$("ab").onclick=onBk;
+["bq","bf"].forEach(i=>$(i).oninput=rBook);$("aq").oninput=rArch;
+$("auto").onclick=async()=>{
+  if(!confirm("Archiver les demandes annulées, expirées ou terminées depuis plus de 30 jours ?"))return;
+  const r=await sb.rpc("archive_old_bookings",{p_days:30});
+  if(r.error)return fail(r.error);
+  toast(r.data+" demande(s) archivée(s).");await loadAll();rBook();
+};
+
+/* ---------- Flotte ---------- */
+function syncFleetPreview(){
+  const ext=img($("fim").value.trim());
+  const pExt=$("prevExt");
+  pExt.onerror=()=>{pExt.onerror=null;pExt.src=FB_IMG};
+  pExt.src=ext;
+  const ints=$("fint").value.split(/[\r\n,]+/).map(s=>s.trim()).filter(Boolean);
+  $("prevInt").innerHTML=ints.slice(0,5).map(u=>`<img src="${esc(img(u))}" alt="" onerror="this.style.opacity='.3'">`).join("");
+  $("prevTxt").textContent="Extérieur : "+ext+(ints.length?" · Intérieur ("+ints.length+")":"");
+}
+["fim","fint"].forEach(id=>$(id).oninput=syncFleetPreview);
+
+function rFleet(){
+  $("fb").innerHTML=V.map(v=>{
+    const m=lv()>=3;
+    return `<tr data-id="${esc(v.id)}">
+      <td><img class="th" src="${esc(img(v.image_url))}" alt="" onerror="this.onerror=null;this.src='${esc(FB_IMG)}'"></td>
+      <td><b>${esc(v.name)}</b> <span class="pill">${esc(v.category||"normal")}</span><div class="mu">${esc([v.transmission,v.fuel,v.seats?v.seats+" places":""].filter(Boolean).join(" · "))}</div></td>
+      <td>${esc(v.plate||"—")}</td>
+      <td><b>${esc(v.daily_price_htva??"—")}</b> DT</td>
+      <td><span class="pill p-${esc(v.status)}">${esc(v.status)}</span></td>
+      <td class="acts">${m?`<button class="btn g sm" data-a="edit">Modifier</button><button class="btn g sm" data-a="tog">${v.status==="active"?"Masquer":"Activer"}</button><button class="btn g sm" data-a="va">Archiver</button>`:""}${lv()>=4?'<button class="btn d sm" data-a="vdel">Supprimer</button>':""}</td>
+    </tr>`;
+  }).join("")||'<tr><td colspan="6">Aucun véhicule.</td></tr>';
+}
+
+function rf(){$("ff").reset();$("fid").value="";$("fp").disabled=false;$("ft").textContent="Nouveau véhicule";syncFleetPreview()}
+$("frs").onclick=rf;
+
+$("fb").onclick=async e=>{
+  const btn=e.target.closest("[data-a]");if(!btn)return;
+  const id=btn.closest("tr").dataset.id,v=V.find(x=>String(x.id)===id),a=btn.dataset.a;
+  if(a==="edit"){
+    $("fid").value=v.id;$("ft").textContent="Modifier : "+v.name;$("fn").value=v.name||"";
+    $("fc").value=v.category||"normal";$("fp").value=v.daily_price_htva??"";$("fp").disabled=lv()<4;
+    $("fpl").value=v.plate||"";$("fst").value=v.status||"active";$("fso").value=v.sort??"";
+    $("ftr").value=v.transmission||"Manuelle";$("ffu").value=v.fuel||"Essence";$("fse").value=v.seats??"";
+    $("fim").value=v.image_url||"";$("fint").value=(v.interior_images||[]).join("\n");
+    syncFleetPreview();scrollTo({top:0,behavior:"smooth"});return;
   }
+  let r;
+  if(a==="tog"||a==="va")r=await sb.from("vehicles").update({status:a==="va"?"archived":v.status==="active"?"hidden":"active"}).eq("id",id).select();
+  else{if(!confirm("Supprimer ce véhicule ? Préfère « Archiver » pour garder l'historique."))return;r=await sb.from("vehicles").delete().eq("id",id).select()}
+  if(r.error)return fail(r.error);
+  if(!r.data||!r.data.length)return toast("Aucune ligne modifiée : droit insuffisant (RLS).","err");
+  toast("Enregistré.");await loadAll();rFleet();
+};
 
-  function recordCodeError(title, detail) {
-    const msg = String(title || "Erreur code").trim();
-    const det = String(detail || "").trim();
-    const sig = msg + "||" + det;
-    if (codeErrors.some((e) => e.sig === sig)) return;
-    codeErrors.unshift({
-      id: "code-err-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
-      sig,
-      title: msg,
-      detail: det || "Erreur détectée dans le code",
-      time: new Date().toLocaleTimeString()
-    });
-    if (codeErrors.length > 25) codeErrors.length = 25;
-    if (typeof renderIssuesPanels === "function") {
-      renderIssuesPanels();
-    }
-  }
+async function up(f){
+  const n=Date.now()+"-"+f.name.replace(/[^\w.-]/g,"_");
+  const{error}=await sb.storage.from(BK).upload(n,f,{cacheControl:"3600"});
+  if(error)throw new Error("Envoi photo : "+error.message);
+  return n;
+}
 
-  window.addEventListener("error", (ev) => {
-    const loc = ev.filename ? `${ev.filename.split("/").pop()}:${ev.lineno || 0}` : "script";
-    recordCodeError(
-      `Erreur code (${loc}) : ${ev.message || "Erreur inconnue"}`,
-      ev.error && ev.error.stack ? String(ev.error.stack).slice(0, 300) : `Ligne ${ev.lineno || "?"}`
-    );
-  });
-
-  window.addEventListener("unhandledrejection", (ev) => {
-    const reason = ev.reason && (ev.reason.message || String(ev.reason)) || "Promise rejetée";
-    recordCodeError("Erreur asynchrone non gérée (Code)", reason);
-  });
-
-  const origConsoleError = console.error.bind(console);
-  console.error = function (...args) {
-    origConsoleError(...args);
-    const text = args.map((a) => (typeof a === "object" ? JSON.stringify(a) : String(a))).join(" ");
-    if (text && !/favicon/i.test(text)) {
-      recordCodeError("Console Error (Code)", text.slice(0, 260));
-    }
-  };
-
-  let sb = null;
-  try {
-    if (window.supabase && typeof window.supabase.createClient === "function") {
-      sb = window.supabase.createClient(SBU, SBK);
-    } else {
-      recordCodeError("Supabase SDK non chargé", "window.supabase.createClient est indisponible.");
-    }
-  } catch (err) {
-    recordCodeError("Erreur initialisation Supabase", err.message || String(err));
-  }
-
-  function showStatus(msg, type = "ok") {
-    const box = $("statusBox");
-    box.textContent = msg;
-    box.className = "status-box show " + type;
-  }
-
-  function normModelKey(name) {
-    return String(name || "")
-      .trim()
-      .toLowerCase()
-      .replace(/^mercedes-benz\s+/, "mercedes ")
-      .replace(/\s+/g, " ");
-  }
-
-  function normCategory(val) {
-    return (String(val || "normal").trim().toLowerCase() === "vip") ? "vip" : "normal";
-  }
-
-  function normStatus(val) {
-    const s = String(val || "active").trim().toLowerCase();
-    return VALID_STATUSES.includes(s) ? s : "active";
-  }
-
-  function normBookingStatus(val) {
-    const s = String(val || "pending").trim().toLowerCase();
-    if (VALID_BOOKING_STATUSES.includes(s)) return s;
-    if (s === "accepted") return "confirmed";
-    if (s === "refused" || s === "rejected") return "cancelled";
-    return "pending";
-  }
-
-  function getPriceValue(r) {
-    if (!r) return "";
-    if (r.daily_price_htva !== undefined && r.daily_price_htva !== null) return r.daily_price_htva;
-    if (r.daily_price_ttc !== undefined && r.daily_price_ttc !== null) return r.daily_price_ttc;
-    return "";
-  }
-
-  function resolveImgUrl(val) {
-    const s = String(val || "").trim();
-    if (!s) return FALLBACK_IMG;
-    if (/^https?:\/\//i.test(s) || /^data:image\//i.test(s)) return s;
-    const clean = s.replace(/^\/+/, "").replace(/^vehicle-images\//i, "");
-    return IMG_BASE + encodeURIComponent(clean);
-  }
-
-  function parseInteriorList(rawText) {
-    return String(rawText || "")
-      .split(/[\r\n,]+/)
-      .map((x) => x.trim())
-      .filter(Boolean);
-  }
-
-  function getClientPostData(bookingRow) {
-    const id = String(bookingRow.id || "");
-    let localObj = null;
-    try {
-      const raw = localStorage.getItem("amine_rac_post_accept_" + id);
-      localObj = raw ? JSON.parse(raw) : null;
-    } catch (_) {
-      localObj = null;
-    }
-
-    const cin = bookingRow.cin_or_passport || bookingRow.id_number || localObj?.cin || "";
-    const permitNo = bookingRow.permit_number || bookingRow.license_number || localObj?.permitNo || "";
-    const permitDate = bookingRow.permit_date || localObj?.permitDate || "";
-    const pct = bookingRow.advance_pct ?? localObj?.pct ?? "";
-    const advAmt = bookingRow.paid_amount ?? bookingRow.deposit_amount ?? localObj?.advAmt ?? "";
-    const remAmt = bookingRow.remaining_amount ?? localObj?.remAmt ?? "";
-    const payMethod = bookingRow.payment_method || localObj?.payMethod || "";
-    const proofRef = bookingRow.payment_proof_ref || localObj?.proofRef || "";
-    const proofDataUrl = localObj?.proofDataUrl || "";
-
-    const hasAny = Boolean(cin || permitNo || permitDate || pct !== "" || advAmt !== "" || payMethod || proofRef || proofDataUrl);
-    return { hasAny, cin, permitNo, permitDate, pct, advAmt, remAmt, payMethod, proofRef, proofDataUrl };
-  }
-
-  function updatePreview() {
-    const extUrl = resolveImgUrl($("vImageName").value);
-    const prevEl = $("imgPreview");
-    prevEl.onerror = () => {
-      prevEl.onerror = null;
-      prevEl.src = FALLBACK_IMG;
+$("ff").onsubmit=async e=>{
+  e.preventDefault();
+  const name=$("fn").value.trim(),p=Number($("fp").value),id=$("fid").value;
+  if(!name||(!$("fp").disabled&&!(p>0)))return toast("Modèle et prix valide obligatoires.","err");
+  $("fsv").disabled=true;
+  try{
+    let im=$("fim").value.trim();const f1=$("ffile").files[0];if(f1)im=await up(f1);
+    const ints=$("fint").value.split(/[\r\n,]+/).map(s=>s.trim()).filter(Boolean);
+    for(const f of $("fintf").files)ints.push(await up(f));
+    const plate=$("fpl").value.trim(),key=s=>s.replace(/\s+/g,"").toUpperCase();
+    if(plate&&V.some(v=>String(v.id)!==id&&v.plate&&key(v.plate)===key(plate)))throw new Error("Cette immatriculation existe déjà.");
+    const o={
+      name,category:$("fc").value,plate:plate||null,status:$("fst").value,
+      sort:$("fso").value===""?999:Number($("fso").value),
+      transmission:$("ftr").value,fuel:$("ffu").value,seats:Number($("fse").value)||5,
+      image_url:im||null,interior_images:ints
     };
-    prevEl.src = extUrl;
+    if(!$("fp").disabled)o.daily_price_htva=p;
+    const r=id?await sb.from("vehicles").update(o).eq("id",id).select():await sb.from("vehicles").insert([o]).select();
+    if(r.error)throw r.error;
+    if(!r.data||!r.data.length)throw new Error("Aucune ligne modifiée : droit insuffisant (RLS).");
+    toast("Véhicule enregistré.");rf();await loadAll();rFleet();
+  }catch(x){fail(x,"Enregistrement")}finally{$("fsv").disabled=false}
+};
 
-    const intItems = parseInteriorList($("vInteriorImgs").value);
-    $("interiorPreviews").innerHTML = intItems.slice(0, 6).map((item, i) => {
-      const u = resolveImgUrl(item);
-      return `<img src="${esc(u)}" alt="Intérieur ${i + 1}" title="${esc(item)}" onerror="this.style.opacity='0.35'" />`;
-    }).join("");
+/* ---------- Journal ---------- */
+async function rLogs(){const r=await sb.from("audit_logs").select("*").order("at",{ascending:false}).limit(300);if(r.error)return fail(r.error,"Journal");L=r.data||[];drawLogs()}
+function drawLogs(){
+  const l=$("ll").value,q=$("lq").value.toLowerCase();
+  $("lgb").innerHTML=L.filter(x=>(!l||x.level===l)&&(!q||JSON.stringify(x).toLowerCase().includes(q)))
+    .map(x=>`<tr><td>${dt(x.at)}</td><td>${esc(x.actor_email||"—")}</td><td><span class="pill l-${esc(x.level)}">${esc(x.level)}</span></td><td><b>${esc(x.action)}</b> <span class="mu">${esc(x.entity||"")}</span></td><td><details><summary>Voir</summary><pre>${esc(JSON.stringify(x.details,null,1))}</pre></details></td></tr>`)
+    .join("")||'<tr><td colspan="5">Aucune entrée.</td></tr>';
+}
+$("ll").oninput=drawLogs;$("lq").oninput=drawLogs;
 
-    $("imgPreviewUrl").textContent =
-      "Extérieur : " + extUrl +
-      (intItems.length ? " | Intérieur (" + intItems.length + ") : " + intItems.join(", ") : "");
-  }
+/* ---------- Équipe ---------- */
+async function rTeam(){
+  const r=await sb.from("admin_users").select("*").order("created_at");
+  if(r.error)return fail(r.error,"Équipe");
+  $("tb").innerHTML=(r.data||[]).map(u=>`<tr data-u="${esc(u.user_id)}">
+    <td>${esc(u.email||u.user_id)}</td>
+    <td><select class="in ro">${Object.keys(LV).map(k=>`<option${k===u.role?" selected":""}>${k}</option>`).join("")}</select></td>
+    <td><label><input type="checkbox" class="ac"${u.active?" checked":""}> actif</label></td>
+    <td><button class="btn sm" data-a="su">Appliquer</button></td>
+  </tr>`).join("");
+}
+$("tb").onclick=async e=>{
+  const b=e.target.closest("[data-a]");if(!b)return;
+  const tr=b.closest("tr"),u=tr.dataset.u,role=tr.querySelector(".ro").value,active=tr.querySelector(".ac").checked;
+  if(u===me.id&&(role!=="owner"||!active))return toast("Tu ne peux pas retirer ton propre accès owner.","err");
+  const r=await sb.from("admin_users").update({role,active}).eq("user_id",u).select();
+  if(r.error)return fail(r.error);
+  await log("staff_update",{user:u,role,active},"warn");toast("Permissions mises à jour.");rTeam();
+};
+$("sf").onsubmit=async e=>{
+  e.preventDefault();
+  const r=await sb.rpc("add_staff",{p_email:$("se").value.trim(),p_role:$("sr").value});
+  if(r.error)return fail(r.error);
+  toast("Accès accordé.");$("se").value="";rTeam();
+};
 
-  function resetForm() {
-    $("editId").value = "";
-    $("formTitle").textContent = "Ajouter / Modifier un véhicule (Colonnes réelles Supabase)";
-    $("btnReset").hidden = true;
-    $("vehicleForm").reset();
-    $("vCategory").value = "normal";
-    $("vStatus").value = "active";
-    $("vTransmission").value = "Manuelle";
-    $("vFuel").value = "Essence";
-    updatePreview();
-  }
-
-  function updateKpis() {
-    $("kpiTotal").textContent = String(rows.length);
-    $("kpiActive").textContent = String(rows.filter((r) => normStatus(r.status) === "active").length);
-    $("kpiNormal").textContent = String(rows.filter((r) => normCategory(r.category) === "normal").length);
-    $("kpiVip").textContent = String(rows.filter((r) => normCategory(r.category) === "vip").length);
-
-    const counts = new Map();
-    rows.forEach((r) => {
-      const k = normModelKey(r.name);
-      if (k) counts.set(k, (counts.get(k) || 0) + 1);
-    });
-    let dupes = 0;
-    counts.forEach((cnt) => {
-      if (cnt > 1) dupes += (cnt - 1);
-    });
-    $("kpiDupes").textContent = String(dupes);
-    $("kpiBkTotal").textContent = String(bookings.length);
-    $("bookCount").textContent = String(bookings.length);
-    $("bookCountHeader").textContent = String(bookings.length);
-  }
-
-  function loadCustomNotes() {
-    try {
-      const raw = localStorage.getItem(NOTES_STORAGE_KEY);
-      const parsed = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed) ? parsed : [];
-    } catch (err) {
-      recordCodeError("Erreur lecture localStorage (Code)", err.message || String(err));
-      return [];
+/* ---------- Diagnostic ---------- */
+async function diag(){
+  const R=[],add=(c,l,t,d,f)=>R.push({c,l,t,d:d||"",f:f||""}),nm=x=>x.name||x.guest_name||String(x.id).slice(0,8);
+  const chk=(c,a,l,t,f)=>add(c,a.length?l:"ok",t,a.length?a.length+" : "+a.slice(0,6).map(nm).join(", "):"0 anomalie",a.length?f:"");
+  $("rd").disabled=true;$("dr").innerHTML='<p class="mu">Analyse en cours…</p>';
+  try{
+    add("Admin","ok","Session",me.email+" · rôle "+me.role);
+    errs.length?add("Admin","fail",errs.length+" erreur(s) de code",errs.slice(0,5).map(x=>x.t+" ("+x.w+")").join(" | "),"Copie ce texte et envoie-le pour correction."):add("Admin","ok","Code de cette page","Aucune erreur JavaScript détectée");
+    const t0=performance.now(),ping=await sb.from("vehicles").select("id",{count:"exact",head:true}),ms=Math.round(performance.now()-t0);
+    ping.error?add("Supabase","fail","Connexion",ping.error.message,hint(ping.error)):add("Supabase",ms>1500?"warn":"ok","Connexion",ms+" ms");
+    for(const[t,c]of[["vehicles","id,name,category,daily_price_htva,status,sort,plate,image_url,interior_images"],["bookings","id,guest_name,guest_phone,status,start_at,end_at,admin_reply,archived_at"],["audit_logs","id,at,action"],["admin_users","user_id,role,active"]]){
+      const r=await sb.from(t).select(c).limit(1);
+      r.error?add("Supabase","fail","Table "+t,r.error.message,hint(r.error)):add("Supabase","ok","Table "+t,"colonnes requises présentes");
     }
-  }
-
-  function saveCustomNotes(list) {
-    try {
-      localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(list));
-    } catch (err) {
-      recordCodeError("Erreur sauvegarde localStorage (Code)", err.message || String(err));
-    }
-  }
-
-  async function inspectAccountSession() {
-    if (!sb || !sb.auth) {
-      accountInfo = { mode: "indisponible", email: "", userId: "", error: "Module Auth indisponible" };
-      return;
-    }
-    try {
-      const { data, error } = await sb.auth.getSession();
-      if (error) {
-        accountInfo = { mode: "erreur", email: "", userId: "", error: error.message };
-        return;
-      }
-      const session = data && data.session;
-      if (session && session.user) {
-        accountInfo = {
-          mode: "connecté (authenticated)",
-          email: session.user.email || "",
-          userId: session.user.id || "",
-          error: ""
-        };
-      } else {
-        accountInfo = {
-          mode: "clé publique (anon)",
-          email: "",
-          userId: "",
-          error: ""
-        };
-      }
-    } catch (err) {
-      accountInfo = { mode: "erreur", email: "", userId: "", error: err.message || String(err) };
-    }
-  }
-
-  function computeIndexAccountAndCodeIssues() {
-    const issues = [];
-
-    codeErrors.forEach((ce) => {
-      issues.push({
-        id: ce.id,
-        scope: "code",
-        tag: "CODE",
-        tagClass: "tag-code",
-        title: ce.title,
-        detail: `${ce.detail} · ${ce.time}`,
-        removable: true
-      });
-    });
-
-    if (accountInfo.error) {
-      issues.push({
-        id: "auto-acct-err",
-        scope: "compte",
-        tag: "COMPTE",
-        tagClass: "tag-compte",
-        title: "Erreur de session / compte Supabase",
-        detail: accountInfo.error,
-        removable: false
-      });
-    } else if (accountInfo.mode.startsWith("clé publique")) {
-      issues.push({
-        id: "auto-acct-anon",
-        scope: "compte",
-        tag: "COMPTE",
-        tagClass: "tag-compte",
-        title: "Session active en mode clé publique (anon)",
-        detail: "Aucun utilisateur authentifié n'est connecté ; vérifiez les règles d'accès/RLS de votre compte Supabase.",
-        removable: false
-      });
-    }
-
-    if (lastWriteError) {
-      issues.push({
-        id: "auto-write-err",
-        scope: "compte",
-        tag: "COMPTE / DB",
-        tagClass: "tag-db",
-        title: "Blocage écriture / permission Supabase",
-        detail: lastWriteError,
-        removable: false
-      });
-    }
-
-    const incompleteBk = bookings.filter((b) => !String(b.guest_name || "").trim() || !String(b.guest_phone || "").trim());
-    if (incompleteBk.length > 0) {
-      issues.push({
-        id: "auto-bk-incomplete",
-        scope: "compte",
-        tag: "DEMANDES",
-        tagClass: "tag-compte",
-        title: `${incompleteBk.length} demande(s) sans nom ou téléphone complet`,
-        detail: incompleteBk.slice(0, 5).map((b) => `#${String(b.id || "").slice(0, 8)} (${b.guest_phone || "sans tél"})`).join(", "),
-        removable: false
-      });
-    }
-
-    const cancelledWithoutReply = bookings.filter((b) => normBookingStatus(b.status) === "cancelled" && !String(b.admin_reply || b.reply || "").trim());
-    if (cancelledWithoutReply.length > 0) {
-      issues.push({
-        id: "auto-bk-cancelled-no-reply",
-        scope: "compte",
-        tag: "DEMANDES",
-        tagClass: "tag-compte",
-        title: `${cancelledWithoutReply.length} demande(s) annulée(s) sans réponse admin`,
-        detail: "Ajoutez une réponse courte pour expliquer l'annulation au client.",
-        removable: false
-      });
-    }
-
-    const inactiveRows = rows.filter((r) => normStatus(r.status) !== "active");
-    if (inactiveRows.length > 0) {
-      const names = inactiveRows.slice(0, 6).map((r) => `${r.name || r.id} (${normStatus(r.status)})`).join(", ");
-      issues.push({
-        id: "auto-idx-inactive",
-        scope: "index",
-        tag: "INDEX",
-        tagClass: "tag-index",
-        title: `${inactiveRows.length} véhicule(s) non actif(s) sur index.html (status != active)`,
-        detail: names + (inactiveRows.length > 6 ? " ..." : ""),
-        removable: false
-      });
-    }
-
-    const missingPrice = rows.filter((r) => !(Number(getPriceValue(r)) > 0));
-    if (missingPrice.length > 0) {
-      issues.push({
-        id: "auto-idx-price",
-        scope: "index",
-        tag: "INDEX",
-        tagClass: "tag-index",
-        title: `${missingPrice.length} véhicule(s) sans prix journalier valide (daily_price_htva)`,
-        detail: missingPrice.slice(0, 6).map((r) => r.name || r.id).join(", "),
-        removable: false
-      });
-    }
-
-    const counts = new Map();
-    rows.forEach((r) => {
-      const k = normModelKey(r.name);
-      if (k) counts.set(k, (counts.get(k) || 0) + 1);
-    });
-    const dupNames = [];
-    counts.forEach((cnt, k) => {
-      if (cnt > 1) dupNames.push(`${k} (x${cnt})`);
-    });
-    if (dupNames.length > 0) {
-      issues.push({
-        id: "auto-idx-dupes",
-        scope: "index",
-        tag: "INDEX",
-        tagClass: "tag-index",
-        title: `${dupNames.length} modèle(s) en doublon pouvant créer des conflits sur index.html`,
-        detail: dupNames.join(", "),
-        removable: false
-      });
-    }
-
-    const customNotes = loadCustomNotes();
-    customNotes.forEach((n) => {
-      const sc = n.scope === "compte" ? "compte" : (n.scope === "code" ? "code" : "index");
-      const tag = sc === "compte" ? "COMPTE" : (sc === "code" ? "CODE" : "INDEX");
-      const tagClass = sc === "compte" ? "tag-compte" : (sc === "code" ? "tag-code" : "tag-index");
-      issues.push({
-        id: n.id,
-        scope: sc,
-        tag,
-        tagClass,
-        title: n.text,
-        detail: "Ajouté manuellement dans l'espace admin",
-        removable: true
-      });
-    });
-
-    return issues;
-  }
-
-  function renderIssuesPanels() {
-    const issues = computeIndexAccountAndCodeIssues();
-    $("issuesCount").textContent = String(issues.length);
-    $("issuesTabCount").textContent = String(issues.length);
-
-    const banner = $("issuesBanner");
-    const summaryEl = $("issuesSummaryList");
-    const detailedEl = $("allIssuesDetailed");
-
-    if (issues.length === 0) {
-      banner.classList.add("all-clear");
-      $("issuesTitle").innerHTML = 'Problèmes Index, Compte & Code (<span id="issuesCount">0</span>) — Tout est OK';
-      summaryEl.innerHTML = '<div style="font-size:13.5px;color:#15803d;font-weight:700">Aucun problème détecté sur index.html, le compte ni le code.</div>';
-    } else {
-      banner.classList.remove("all-clear");
-      summaryEl.innerHTML = issues.map((it) => `
-        <div class="issue-row">
-          <div>
-            <span class="issue-tag ${esc(it.tagClass)}">${esc(it.tag)}</span>
-            <strong>${esc(it.title)}</strong>
-            <div style="font-size:12.5px;color:#475569;margin-top:2px">${esc(it.detail)}</div>
-          </div>
-          ${it.removable ? `<button type="button" class="btn b-ln b-sm" data-del-issue="${esc(it.id)}">Retirer</button>` : ""}
-        </div>
-      `).join("");
-    }
-
-    $("accountBox").innerHTML = `
-      <strong>État du Compte / Session Supabase</strong>
-      <div style="font-size:13px;margin-top:4px">
-        Mode : <strong>${esc(accountInfo.mode)}</strong>
-        ${accountInfo.email ? ` · Email : <strong>${esc(accountInfo.email)}</strong>` : ""}
-        ${accountInfo.userId ? ` · ID : <code>${esc(accountInfo.userId)}</code>` : ""}
-        ${accountInfo.error ? ` · Erreur : <span style="color:#a6161e;font-weight:700">${esc(accountInfo.error)}</span>` : ""}
-      </div>
-    `;
-
-    detailedEl.innerHTML = issues.length
-      ? issues.map((it) => `
-          <div class="issue-row">
-            <div>
-              <span class="issue-tag ${esc(it.tagClass)}">${esc(it.tag)}</span>
-              <strong>${esc(it.title)}</strong>
-              <div style="font-size:12.5px;color:#475569;margin-top:2px">${esc(it.detail)}</div>
-            </div>
-            ${it.removable ? `<button type="button" class="btn b-ln b-sm" data-del-issue="${esc(it.id)}">Retirer</button>` : ""}
-          </div>
-        `).join("")
-      : '<div style="font-size:13.5px;color:#475569">Aucune anomalie active sur index.html, le compte ou le code.</div>';
-  }
-
-  async function loadVehicles() {
-    if (!sb) {
-      showStatus("Supabase non initialisé (vérifier le script CDN).", "err");
-      renderIssuesPanels();
-      return;
-    }
-
-    await inspectAccountSession();
-
-    let res = await sb.from("vehicles").select("*").order("sort", { ascending: true });
-    if (res.error) {
-      res = await sb.from("vehicles").select("*");
-    }
-
-    if (res.error) {
-      lastWriteError = res.error.message;
-      recordCodeError("Erreur requête Supabase vehicles", res.error.message);
-      showStatus("Erreur chargement véhicules : " + res.error.message, "err");
-      renderIssuesPanels();
-      return;
-    }
-
-    rows = Array.isArray(res.data) ? res.data : [];
-    detectedColumns = new Set();
-    rows.forEach((r) => Object.keys(r || {}).forEach((k) => detectedColumns.add(k)));
-
-    updateKpis();
-    renderTable();
-    renderIssuesPanels();
-  }
-
-  async function loadBookings() {
-    if (!sb) return;
-    let res = await sb.from("bookings").select("*").order("created_at", { ascending: false }).limit(80);
-    if (res.error) {
-      res = await sb.from("bookings").select("*").limit(80);
-    }
-    if (!res.error && Array.isArray(res.data)) {
-      bookings = res.data;
-      bookingColumns = new Set();
-      bookings.forEach((b) => Object.keys(b || {}).forEach((k) => bookingColumns.add(k)));
-      updateKpis();
-      renderBookings();
-      renderIssuesPanels();
-    } else if (res.error) {
-      recordCodeError("Erreur requête Supabase bookings", res.error.message);
-    }
-  }
-
-  function renderBookings() {
-    const fSt = $("bkFilterStatus") ? $("bkFilterStatus").value : "all";
-    const q = $("bkSearch") ? $("bkSearch").value.trim().toLowerCase() : "";
-
-    const filtered = bookings.filter((b) => {
-      const st = normBookingStatus(b.status);
-      if (fSt !== "all" && st !== fSt) return false;
-      if (!q) return true;
-      const d = getClientPostData(b);
-      return String(b.guest_name || "").toLowerCase().includes(q) ||
-             String(b.guest_phone || "").toLowerCase().includes(q) ||
-             String(b.pickup_text || "").toLowerCase().includes(q) ||
-             String(b.id || "").toLowerCase().includes(q) ||
-             String(d.cin || "").toLowerCase().includes(q) ||
-             String(d.permitNo || "").toLowerCase().includes(q) ||
-             String(d.proofRef || "").toLowerCase().includes(q);
-    });
-
-    if (!filtered.length) {
-      $("bookingsBody").innerHTML = '<tr><td colspan="6">Aucune réservation trouvée.</td></tr>';
-      return;
-    }
-
-    $("bookingsBody").innerHTML = filtered.map((b) => {
-      const id = String(b.id || "");
-      const st = normBookingStatus(b.status);
-      const d1 = b.start_at ? String(b.start_at).slice(0, 10) : "—";
-      const d2 = b.end_at ? String(b.end_at).slice(0, 10) : "—";
-      const replyVal = b.admin_reply || b.reply || "";
-      const clientDossier = getClientPostData(b);
-
-      const dossierHtml = clientDossier.hasAny ? `
-        <div class="client-dossier">
-          <div class="client-dossier-title">Dossier & Preuve Client (compte.html)</div>
-          <div class="dossier-grid">
-            ${clientDossier.cin ? `<div>CIN / Passeport : <strong>${esc(clientDossier.cin)}</strong></div>` : ""}
-            ${clientDossier.permitNo ? `<div>N° Permis : <strong>${esc(clientDossier.permitNo)}</strong></div>` : ""}
-            ${clientDossier.permitDate ? `<div>Date permis : <strong>${esc(String(clientDossier.permitDate).slice(0, 10))}</strong></div>` : ""}
-            ${clientDossier.pct !== "" ? `<div>Acompte choisi : <strong>${esc(clientDossier.pct)}%</strong></div>` : ""}
-            ${clientDossier.advAmt !== "" ? `<div>Montant acompte : <strong>${esc(clientDossier.advAmt)} DT</strong></div>` : ""}
-            ${clientDossier.remAmt !== "" ? `<div>Reste à payer : <strong>${esc(clientDossier.remAmt)} DT</strong></div>` : ""}
-            ${clientDossier.payMethod ? `<div>Mode : <strong>${esc(clientDossier.payMethod)}</strong></div>` : ""}
-            ${clientDossier.proofRef ? `<div>Preuve / Réf : <strong>${esc(clientDossier.proofRef)}</strong></div>` : ""}
-          </div>
-          ${clientDossier.proofDataUrl ? `<img class="proof-thumb" src="${esc(clientDossier.proofDataUrl)}" alt="Preuve client" />` : ""}
-        </div>
-      ` : "";
-
-      return `<tr data-bk-id="${esc(id)}">
-        <td><strong>#${esc(id.slice(0, 8))}</strong></td>
-        <td>
-          <input type="text" class="bk-name-inp" value="${esc(b.guest_name || "")}" placeholder="Nom demandeur" style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:9px;width:100%;margin-bottom:4px" />
-          <div style="font-size:12.5px;color:#475569" dir="ltr">📞 ${esc(b.guest_phone || "—")}</div>
-          ${dossierHtml}
-        </td>
-        <td style="font-size:12.5px">
-          <div>📍 ${esc(b.pickup_text || "—")}</div>
-          <div style="color:#475569;margin-top:3px">📅 ${esc(d1)} → ${esc(d2)}</div>
-        </td>
-        <td>
-          <select class="bk-status-sel" style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:9px;font-weight:800;background:#fff">
-            <option value="pending"${st === "pending" ? " selected" : ""}>pending (En attente)</option>
-            <option value="confirmed"${st === "confirmed" ? " selected" : ""}>confirmed (Confirmée)</option>
-            <option value="cancellation_requested"${st === "cancellation_requested" ? " selected" : ""}>cancellation_requested</option>
-            <option value="cancelled"${st === "cancelled" ? " selected" : ""}>cancelled (Annulée)</option>
-            <option value="expired"${st === "expired" ? " selected" : ""}>expired (Expirée)</option>
-            <option value="blocked"${st === "blocked" ? " selected" : ""}>blocked (Bloquée)</option>
-          </select>
-        </td>
-        <td>
-          <input type="text" class="bk-reply-inp" value="${esc(replyVal)}" placeholder="Réponse / motif..." style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:9px;width:100%;min-width:175px" />
-        </td>
-        <td>
-          <button type="button" class="btn b-ok b-sm" data-save-bk="${esc(id)}">Enregistrer</button>
-        </td>
-      </tr>`;
-    }).join("");
-  }
-
-  $("bookingsBody").addEventListener("click", async (e) => {
-    const btn = e.target.closest("[data-save-bk]");
-    if (!btn || !sb) return;
-    const id = btn.dataset.saveBk;
-    const trEl = btn.closest("tr");
-    const newName = trEl.querySelector(".bk-name-inp").value.trim();
-    const newStatus = normBookingStatus(trEl.querySelector(".bk-status-sel").value);
-    const newReply = trEl.querySelector(".bk-reply-inp").value.trim();
-
-    const payload = { status: newStatus };
-    if (newName) payload.guest_name = newName;
-    if (bookingColumns.has("admin_reply")) {
-      payload.admin_reply = newReply;
-    } else if (bookingColumns.has("reply")) {
-      payload.reply = newReply;
-    }
-
-    let { error } = await sb.from("bookings").update(payload).eq("id", id);
-
-    if (error && (payload.admin_reply !== undefined || payload.reply !== undefined)) {
-      const fallbackPayload = { status: newStatus };
-      if (newName) fallbackPayload.guest_name = newName;
-      const retry = await sb.from("bookings").update(fallbackPayload).eq("id", id);
-      error = retry.error;
-    }
-
-    if (error) {
-      lastWriteError = error.message;
-      recordCodeError("Erreur mise à jour réservation (Code)", error.message);
-      showStatus("Erreur réservation : " + error.message, "err");
-      renderIssuesPanels();
-      return;
-    }
-    lastWriteError = "";
-    showStatus("Demande mise à jour (" + newStatus + ").", "ok");
-    await loadBookings();
-  });
-
-  if ($("bkFilterStatus")) $("bkFilterStatus").addEventListener("change", renderBookings);
-  if ($("bkSearch")) $("bkSearch").addEventListener("input", renderBookings);
-
-  function statusPillClass(stVal) {
-    if (stVal === "active") return "pill-active";
-    if (stVal === "hidden") return "pill-hidden";
-    if (stVal === "archived") return "pill-archived";
-    return "pill-disabled";
-  }
-
-  function renderTable() {
-    const q = $("searchInput").value.trim().toLowerCase();
-    const catFilter = $("filterCat").value;
-    const stFilter = $("filterStatus").value;
-
-    const counts = new Map();
-    rows.forEach((r) => {
-      const k = normModelKey(r.name);
-      if (k) counts.set(k, (counts.get(k) || 0) + 1);
-    });
-
-    const filtered = rows.filter((r) => {
-      const cat = normCategory(r.category);
-      const st = normStatus(r.status);
-      if (catFilter !== "all" && cat !== catFilter) return false;
-      if (stFilter !== "all" && st !== stFilter) return false;
-      if (!q) return true;
-      return String(r.name || "").toLowerCase().includes(q) ||
-             String(r.plate || "").toLowerCase().includes(q) ||
-             String(r.fuel || "").toLowerCase().includes(q);
-    });
-
-    $("countBadge").textContent = String(filtered.length);
-
-    if (!filtered.length) {
-      $("fleetBody").innerHTML = '<tr><td colspan="7">Aucun véhicule trouvé.</td></tr>';
-      return;
-    }
-
-    $("fleetBody").innerHTML = filtered.map((r) => {
-      const k = normModelKey(r.name);
-      const isDupe = (counts.get(k) || 0) > 1;
-      const cat = normCategory(r.category);
-      const imgRaw = r.image_url || r.image || r.image_name || "";
-      const imgSrc = resolveImgUrl(imgRaw);
-      const stVal = normStatus(r.status);
-      const nextStatus = stVal === "active" ? "hidden" : "active";
-      const priceVal = getPriceValue(r);
-      const metaBits = [
-        r.transmission || "",
-        r.fuel || "",
-        r.seats ? `${r.seats} places` : "",
-        r.sort !== undefined && r.sort !== null ? `Ordre: ${r.sort}` : ""
-      ].filter(Boolean).join(" · ");
-
-      return `<tr>
-        <td><img class="thumb" src="${esc(imgSrc)}" alt="${esc(r.name)}" onerror="this.onerror=null;this.src='${esc(FALLBACK_IMG)}'" /></td>
-        <td>
-          <strong>${esc(r.name || "—")}</strong>
-          ${isDupe ? '<span class="pill pill-disabled" style="margin-left:6px">Doublon</span>' : ""}
-          <div style="font-size:11.5px;color:#475569">${esc(metaBits)}</div>
-        </td>
-        <td>${esc(r.plate || "—")}</td>
-        <td><span class="pill pill-${cat}">${esc(cat)}</span></td>
-        <td><strong>${esc(priceVal !== "" ? priceVal : "—")}</strong> DT</td>
-        <td><span class="pill ${statusPillClass(stVal)}">${esc(stVal)}</span></td>
-        <td>
-          <div class="acts">
-            <button type="button" class="btn b-ln b-sm" data-edit="${esc(r.id)}">Modifier</button>
-            <button type="button" class="btn b-ln b-sm" data-toggle="${esc(r.id)}" data-next="${esc(nextStatus)}">${stVal === "active" ? "Masquer" : "Activer"}</button>
-            <button type="button" class="btn b-red b-sm" data-del="${esc(r.id)}">Supprimer</button>
-          </div>
-        </td>
-      </tr>`;
-    }).join("");
-  }
-
-  async function uploadFileToBucket(file) {
-    if (!file || !sb) return null;
-    const safeName = Date.now() + "-" + file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-    const { error } = await sb.storage.from(BUCKET).upload(safeName, file, {
-      cacheControl: "3600",
-      upsert: false
-    });
-    if (error) {
-      throw new Error("Upload image échoué : " + error.message);
-    }
-    return safeName;
-  }
-
-  function buildPayloadFromForm() {
-    const name = $("vName").value.trim();
-    const category = normCategory($("vCategory").value);
-    const priceVal = Number($("vPrice").value);
-    const plateVal = $("vPlate").value.trim();
-    const status = normStatus($("vStatus").value);
-    const sortVal = $("vSort").value !== "" ? Number($("vSort").value) : 999;
-    const transmission = $("vTransmission").value || "Manuelle";
-    const fuel = $("vFuel").value || "Essence";
-    const seatsVal = $("vSeats").value !== "" ? Number($("vSeats").value) : 5;
-
-    const candidate = {
-      name,
-      category,
-      plate: plateVal || null,
-      transmission,
-      fuel,
-      seats: Number.isFinite(seatsVal) ? seatsVal : 5,
-      daily_price_htva: priceVal,
-      status,
-      sort: Number.isFinite(sortVal) ? sortVal : 999
-    };
-
-    if (detectedColumns.size === 0) {
-      return candidate;
-    }
-
-    const filtered = {};
-    Object.keys(candidate).forEach((key) => {
-      if (detectedColumns.has(key)) {
-        filtered[key] = candidate[key];
-      }
-    });
-    return Object.keys(filtered).length ? filtered : candidate;
-  }
-
-  async function writeVehicleRecord(payload, editId, existingId) {
-    let res;
-    if (editId) {
-      res = await sb.from("vehicles").update(payload).eq("id", editId).select();
-    } else if (existingId) {
-      res = await sb.from("vehicles").update(payload).eq("id", existingId).select();
-    } else {
-      res = await sb.from("vehicles").insert([payload]).select();
-    }
-    if (res.error) {
-      lastWriteError = res.error.message;
-      recordCodeError("Erreur écriture Supabase vehicles", res.error.message);
-      throw new Error(res.error.message);
-    }
-    lastWriteError = "";
-    return res.data;
-  }
-
-  $("vehicleForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    if (!sb) return;
-
-    const name = $("vName").value.trim();
-    const priceVal = Number($("vPrice").value);
-
-    if (!name || !(priceVal > 0)) {
-      showStatus("Veuillez saisir le nom du modèle et un prix (daily_price_htva) valide.", "err");
-      return;
-    }
-
-    const btnSave = $("btnSave");
-    btnSave.disabled = true;
-
-    try {
-      let finalImgName = $("vImageName").value.trim();
-      const mainFile = $("vFileUpload").files && $("vFileUpload").files[0];
-      if (mainFile) {
-        const uploadedMain = await uploadFileToBucket(mainFile);
-        if (uploadedMain) {
-          finalImgName = uploadedMain;
-          $("vImageName").value = uploadedMain;
-        }
-      }
-
-      const interiorList = parseInteriorList($("vInteriorImgs").value);
-      const intFiles = $("vInteriorUpload").files ? Array.from($("vInteriorUpload").files) : [];
-      for (const f of intFiles) {
-        const uploadedInt = await uploadFileToBucket(f);
-        if (uploadedInt) interiorList.push(uploadedInt);
-      }
-      if (intFiles.length) {
-        $("vInteriorImgs").value = interiorList.join("\n");
-      }
-      updatePreview();
-
-      const payload = buildPayloadFromForm();
-      const editId = $("editId").value.trim();
-      const existing = !editId ? rows.find((r) => normModelKey(r.name) === normModelKey(name)) : null;
-
-      await writeVehicleRecord(payload, editId, existing ? existing.id : null);
-
-      showStatus(
-        editId
-          ? "Véhicule mis à jour dans Supabase (visible sur index.html)."
-          : (existing ? "Modèle déjà présent : mis à jour sans doublon." : "Véhicule ajouté dans Supabase."),
-        "ok"
-      );
-
-      resetForm();
-      await loadVehicles();
-    } catch (err) {
-      recordCodeError("Échec sauvegarde véhicule (Code)", err.message || String(err));
-      showStatus(err.message || "Erreur lors de l'enregistrement.", "err");
-      renderIssuesPanels();
-    } finally {
-      btnSave.disabled = false;
-    }
-  });
-
-  $("fleetBody").addEventListener("click", async (e) => {
-    const editBtn = e.target.closest("[data-edit]");
-    if (editBtn) {
-      const id = editBtn.dataset.edit;
-      const item = rows.find((x) => String(x.id) === String(id));
-      if (!item) return;
-      $("editId").value = item.id;
-      $("formTitle").textContent = "Modifier : " + (item.name || "");
-      $("btnReset").hidden = false;
-      $("vName").value = item.name || "";
-      $("vCategory").value = normCategory(item.category);
-      $("vPrice").value = getPriceValue(item);
-      $("vPlate").value = item.plate || "";
-      $("vStatus").value = normStatus(item.status);
-      $("vSort").value = item.sort ?? "";
-      $("vTransmission").value = item.transmission || "Manuelle";
-      $("vFuel").value = item.fuel || "Essence";
-      $("vSeats").value = item.seats ?? "";
-      $("vImageName").value = item.image_url || item.image || item.image_name || "";
-      updatePreview();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      return;
-    }
-
-    const togBtn = e.target.closest("[data-toggle]");
-    if (togBtn && sb) {
-      const id = togBtn.dataset.toggle;
-      const nextSt = normStatus(togBtn.dataset.next || "active");
-      const { error } = await sb.from("vehicles").update({ status: nextSt }).eq("id", id);
-      if (error) {
-        lastWriteError = error.message;
-        recordCodeError("Erreur changement statut (Code)", error.message);
-        showStatus("Erreur statut : " + error.message, "err");
-        renderIssuesPanels();
-        return;
-      }
-      lastWriteError = "";
-      showStatus("Statut mis à jour : " + nextSt, "ok");
-      await loadVehicles();
-      return;
-    }
-
-    const delBtn = e.target.closest("[data-del]");
-    if (delBtn && sb) {
-      const id = delBtn.dataset.del;
-      if (!confirm("Supprimer ce véhicule de Supabase ?")) return;
-      const { error } = await sb.from("vehicles").delete().eq("id", id);
-      if (error) {
-        lastWriteError = error.message;
-        recordCodeError("Erreur suppression véhicule (Code)", error.message);
-        showStatus("Erreur suppression : " + error.message, "err");
-        renderIssuesPanels();
-        return;
-      }
-      lastWriteError = "";
-      showStatus("Véhicule supprimé.", "ok");
-      await loadVehicles();
-    }
-  });
-
-  $("btnCleanDupes").addEventListener("click", async () => {
-    if (!sb || !rows.length) return;
-    const sorted = [...rows].sort((a, b) => {
-      const tb = Date.parse(b.created_at || 0) || 0;
-      const ta = Date.parse(a.created_at || 0) || 0;
-      return tb - ta;
-    });
-
-    const seen = new Set();
-    const toDeleteIds = [];
-    for (const r of sorted) {
-      const k = normModelKey(r.name);
-      if (!k) continue;
-      if (!seen.has(k)) {
-        seen.add(k);
-      } else if (r.id) {
-        toDeleteIds.push(r.id);
+    const so=await sb.storage.from(BK).list("",{limit:5});
+    if(so.error)add("Supabase","fail","Bucket "+BK,so.error.message,"Vérifie que le bucket existe et que la lecture est publique.");
+    else{
+      const f=(so.data||[]).find(x=>x.name&&x.id);
+      if(!f)add("Supabase","warn","Bucket "+BK,"Aucun fichier trouvé","Envoie des photos depuis Flotte.");
+      else{
+        const ok=await new Promise(r=>{const i=new Image,t=setTimeout(()=>r(0),5000);i.onload=()=>{clearTimeout(t);r(1)};i.onerror=()=>{clearTimeout(t);r(0)};i.src=IMG+encodeURIComponent(f.name)});
+        add("Supabase",ok?"ok":"fail","Lecture publique des photos",ok?"OK":"La photo ne se charge pas","Rends le bucket public en lecture.");
       }
     }
-
-    if (!toDeleteIds.length) {
-      showStatus("Aucun doublon détecté.", "ok");
-      return;
+    const s=await sb.rpc("security_audit");
+    if(s.error)add("Sécurité","fail","Audit des policies",s.error.message,hint(s.error)||"Réservé aux rôles owner et manager.");
+    else{
+      const bad=(s.data||[]).filter(x=>!(x.tbl==="bookings"&&x.cmd==="INSERT"));
+      bad.length?add("Sécurité","fail",bad.length+" policy(ies) d'écriture publique",bad.map(x=>x.tbl+"."+x.pol+" ("+x.cmd+", "+x.roles+")").join(" | "),'Supprime-les : drop policy "nom" on public.table; sinon n\'importe qui peut modifier les données.'):add("Sécurité","ok","Écriture publique","Aucune policy anon/public dangereuse (hors création de demande)");
     }
-
-    const { error } = await sb.from("vehicles").delete().in("id", toDeleteIds);
-    if (error) {
-      lastWriteError = error.message;
-      recordCodeError("Erreur nettoyage doublons (Code)", error.message);
-      showStatus("Erreur nettoyage doublons : " + error.message, "err");
-      renderIssuesPanels();
-      return;
+    for(const[f,m,c]of[["index.html",["supabase","vehicles"],"Index"],["compte.html",["supabase","bookings"],"Compte"]]){
+      try{
+        const r=await fetch(f,{cache:"no-store"});
+        if(!r.ok){add(c,"fail",f,"HTTP "+r.status,"Fichier introuvable à côté de admin.html.");continue}
+        const x=await r.text(),miss=m.filter(k=>!x.includes(k));
+        miss.length?add(c,"fail",f,"Introuvable dans le code : "+miss.join(", "),"La page ne semble plus lire Supabase."):add(c,"ok",f,"Lit bien Supabase");
+        if(!x.includes(SBU))add(c,"warn","Projet Supabase",f+" n'utilise pas la même URL que l'admin","Aligne l'URL Supabase.");
+        if(/service_role|sb_secret_/.test(x))add(c,"fail","Clé secrète exposée dans "+f,"service_role ou sb_secret détecté","Retire-la et régénère la clé tout de suite.");
+      }catch(e){add(c,"warn",f,"Lecture impossible : "+e.message,"Héberge admin.html dans le même dossier que "+f)}
     }
-    lastWriteError = "";
-    showStatus(toDeleteIds.length + " doublon(s) supprimé(s).", "ok");
-    await loadVehicles();
-  });
-
-  $("customIssueForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const rawScope = $("issueScope").value;
-    const scope = rawScope === "compte" ? "compte" : (rawScope === "code" ? "code" : "index");
-    const text = $("issueText").value.trim();
-    if (!text) return;
-    const list = loadCustomNotes();
-    list.unshift({
-      id: "note-" + Date.now(),
-      scope,
-      text
-    });
-    saveCustomNotes(list);
-    $("issueText").value = "";
-    showStatus("Problème ajouté au suivi Admin (" + scope + ").", "ok");
-    renderIssuesPanels();
-  });
-
-  $("btnClearCodeErrs").addEventListener("click", () => {
-    codeErrors = [];
-    renderIssuesPanels();
-    showStatus("Erreurs de code effacées.", "ok");
-  });
-
-  $("btnCopyCodeErrs").addEventListener("click", async () => {
-    if (!codeErrors.length) {
-      showStatus("Aucune erreur de code enregistrée.", "ok");
-      return;
+    const act=V.filter(v=>v.status==="active"),ba=B.filter(b=>!b.archived_at),now=Date.now(),pc={};
+    V.forEach(v=>{const k=(v.plate||"").replace(/\s+/g,"").toUpperCase();if(k)(pc[k]=pc[k]||[]).push(v)});
+    chk("Index",act.filter(v=>!(Number(v.daily_price_htva)>0)),"fail","Véhicules visibles sans prix","Renseigne le prix ou masque-les.");
+    chk("Index",act.filter(v=>!v.image_url),"warn","Véhicules visibles sans photo","Ajoute une photo dans Flotte.");
+    chk("Index",Object.values(pc).filter(a=>a.length>1).map(a=>a[0]),"fail","Immatriculations en doublon","Un véhicule physique = une ligne : corrige ou archive le doublon.");
+    chk("Index",V.filter(v=>!v.plate),"warn","Véhicules sans immatriculation","Renseigne la plaque.");
+    chk("Compte",ba.filter(b=>!(b.guest_name||"").trim()||!(b.guest_phone||"").trim()),"warn","Demandes sans nom ou téléphone","Contacte le client ou bloque la demande.");
+    chk("Compte",ba.filter(b=>b.start_at&&b.end_at&&new Date(b.end_at)<new Date(b.start_at)),"fail","Dates incohérentes (fin avant début)","Corrige ou annule la demande.");
+    chk("Compte",ba.filter(b=>b.status==="pending"&&now-new Date(b.created_at)>48*36e5),"warn","Demandes en attente depuis plus de 48 h","Réponds au client.");
+    chk("Compte",ba.filter(b=>b.status==="cancelled"&&!(b.admin_reply||"").trim()),"warn","Annulations sans message au client","Ajoute un motif.");
+    chk("Compte",ba.filter(b=>b.end_at&&now-new Date(b.end_at)>30*864e5),"warn","Demandes terminées depuis plus de 30 jours","Clique « Archiver l'ancien ».");
+    if(B[0]&&"vehicle_id"in B[0]){
+      const c=ba.filter(x=>x.status==="confirmed"&&x.vehicle_id&&x.start_at&&x.end_at);
+      chk("Compte",c.filter((x,i)=>c.some((y,j)=>j>i&&y.vehicle_id===x.vehicle_id&&new Date(x.start_at)<new Date(y.end_at)&&new Date(y.start_at)<new Date(x.end_at))),"fail","Réservations confirmées qui se chevauchent","Deux clients ont le même véhicule aux mêmes dates.");
     }
-    const summary = codeErrors.map((e, i) => `${i + 1}. ${e.title} — ${e.detail} (${e.time})`).join("\n");
-    try {
-      await navigator.clipboard.writeText(summary);
-      showStatus("Erreurs de code copiées.", "ok");
-    } catch (_) {
-      showStatus(summary, "err");
-    }
-  });
+  }catch(x){add("Admin","fail","Le diagnostic a planté",x.message,"Envoie ce message pour correction.")}
+  const F=R.filter(r=>r.l==="fail").length,W=R.filter(r=>r.l==="warn").length;
+  last={fail:F,warn:W,score:Math.max(0,Math.round(100*(1-(F+W*.4)/R.length)))};
+  log("diagnostic",{fail:F,warn:W,score:last.score},F?"warn":"info");
+  const ic={ok:"✓",warn:"!",fail:"✕"};
+  $("dr").innerHTML=`<div class="sum"><b>${last.score}%</b><span>${F} problème(s) critique(s) · ${W} avertissement(s) · ${R.length-F-W} contrôle(s) OK</span></div>`+
+    ["Sécurité","Supabase","Index","Compte","Admin"].map(c=>`<div class="card"><h2>${c}</h2>${R.filter(r=>r.c===c).sort((a,b)=>"fail,warn,ok".indexOf(a.l)-"fail,warn,ok".indexOf(b.l)).map(r=>`<div class="dg ${r.l}"><b>${ic[r.l]} ${esc(r.t)}</b><div class="mu">${esc(r.d)}</div>${r.f?`<div class="fx">Correction : ${esc(r.f)}</div>`:""}</div>`).join("")}</div>`).join("");
+  $("rd").disabled=false;$("rd").textContent="Relancer le diagnostic";
+}
+$("rd").onclick=diag;
 
-  document.addEventListener("click", (e) => {
-    const delBtn = e.target.closest("[data-del-issue]");
-    if (!delBtn) return;
-    const targetId = delBtn.dataset.delIssue;
-    if (targetId.startsWith("code-err-")) {
-      codeErrors = codeErrors.filter((ce) => ce.id !== targetId);
-    } else {
-      const list = loadCustomNotes().filter((n) => n.id !== targetId);
-      saveCustomNotes(list);
-    }
-    renderIssuesPanels();
-  });
-
-  function testImageLoad(url) {
-    return new Promise((resolve) => {
-      const img = new Image();
-      const timer = setTimeout(() => resolve({ ok: false, reason: "Timeout chargement image" }), 5000);
-      img.onload = () => {
-        clearTimeout(timer);
-        resolve({ ok: true, reason: `Chargée (${img.naturalWidth}x${img.naturalHeight})` });
-      };
-      img.onerror = () => {
-        clearTimeout(timer);
-        resolve({ ok: false, reason: "Échec chargement URL image (404 / permission / CORS)" });
-      };
-      img.src = url;
-    });
-  }
-
-  async function runDiagnostics() {
-    const out = $("diagResults");
-    if (!sb) {
-      out.innerHTML = '<div class="diag-item fail"><strong>Client Supabase</strong> : Introuvable (vérifier le script CDN).</div>';
-      return;
-    }
-
-    await inspectAccountSession();
-    const checks = [];
-
-    checks.push({
-      ok: !accountInfo.error,
-      title: "0. Compte & Session Supabase",
-      detail: accountInfo.error
-        ? accountInfo.error
-        : `Mode : ${accountInfo.mode}${accountInfo.email ? " (" + accountInfo.email + ")" : ""}`
-    });
-
-    checks.push({
-      ok: codeErrors.length === 0,
-      title: "0b. Erreurs Code Détectées",
-      detail: codeErrors.length === 0
-        ? "Aucune erreur runtime/console/promesse détectée."
-        : `${codeErrors.length} erreur(s) code affichée(s) dans le panneau Index, Compte & Code.`
-    });
-
-    const vAll = await sb.from("vehicles").select("*").limit(5);
-    if (vAll.error) {
-      checks.push({ ok: false, title: "1. Lecture table vehicles", detail: vAll.error.message });
-    } else {
-      const sample = (vAll.data && vAll.data[0]) || {};
-      const cols = Object.keys(sample);
-      const coreCols = ["id", "name", "category", "transmission", "fuel", "seats", "daily_price_htva", "status", "sort"];
-      const missingCore = coreCols.filter((c) => !cols.includes(c));
-      checks.push({
-        ok: true,
-        title: "1. Lecture table vehicles",
-        detail: "OK (" + (vAll.data ? vAll.data.length : 0) + " ligne(s) échantillon). Colonnes : " + (cols.length ? cols.join(", ") : "aucune ligne")
-      });
-      checks.push({
-        ok: missingCore.length === 0,
-        title: "2. Colonnes actives de la table vehicles",
-        detail: missingCore.length === 0
-          ? "Toutes les colonnes actives (dont daily_price_htva, status, sort) sont détectées."
-          : "Colonnes non détectées sur l'échantillon : " + missingCore.join(", ")
-      });
-
-      if (sample.id !== undefined) {
-        const origPrice = getPriceValue(sample);
-        const testPrice = Number(origPrice) > 0 ? Number(origPrice) : 85;
-        const wRes = await sb.from("vehicles").update({ daily_price_htva: testPrice }).eq("id", sample.id).select();
-        if (wRes.error) {
-          lastWriteError = wRes.error.message;
-          recordCodeError("Test écriture UPDATE bloqué", wRes.error.message);
-          checks.push({
-            ok: false,
-            title: "3. Test écriture (UPDATE daily_price_htva)",
-            detail: "BLOQUÉ : " + wRes.error.message
-          });
-        } else {
-          lastWriteError = "";
-          if (origPrice !== "") {
-            await sb.from("vehicles").update({ daily_price_htva: origPrice }).eq("id", sample.id);
-          }
-          checks.push({
-            ok: true,
-            title: "3. Test écriture (UPDATE daily_price_htva)",
-            detail: "OK : l'admin peut modifier daily_price_htva et restaurer la valeur d'origine."
-          });
-        }
-      }
-    }
-
-    const stList = await sb.storage.from(BUCKET).list("", { limit: 10 });
-    if (stList.error) {
-      checks.push({ ok: false, title: "4. Bucket Storage '" + BUCKET + "'", detail: stList.error.message });
-    } else {
-      const files = Array.isArray(stList.data) ? stList.data : [];
-      const firstImgFile = files.find((f) => f.name && !f.name.endsWith("/"));
-      const testUrl = firstImgFile ? (IMG_BASE + encodeURIComponent(firstImgFile.name)) : FALLBACK_IMG;
-      const imgCheck = await testImageLoad(testUrl);
-      checks.push({
-        ok: imgCheck.ok,
-        title: "4. Bucket Storage & Rendu Image (index.html)",
-        detail: `${files.length} fichier(s) listés. Test URL (${testUrl}) : ${imgCheck.reason}`
-      });
-    }
-
-    const bkTest = await sb.from("bookings").select("id").limit(1);
-    if (bkTest.error) {
-      checks.push({ ok: false, title: "5. Table bookings", detail: bkTest.error.message });
-    } else {
-      checks.push({ ok: true, title: "5. Table bookings", detail: "Accessible." });
-    }
-
-    renderIssuesPanels();
-
-    out.innerHTML = checks.map((c) =>
-      `<div class="diag-item ${c.ok ? "pass" : "fail"}">
-        <strong>${c.ok ? "✓ OK" : "✕ Problème"} — ${esc(c.title)}</strong>
-        <div style="font-size:13px;margin-top:4px">${esc(c.detail)}</div>
-      </div>`
-    ).join("");
-
-    switchTab("diag");
-  }
-
-  function switchTab(tab) {
-    document.querySelectorAll(".nav-tab").forEach((b) => b.classList.toggle("on", b.dataset.tab === tab));
-    $("tabFleet").hidden = tab !== "fleet";
-    $("tabIssues").hidden = tab !== "issues";
-    $("tabBookings").hidden = tab !== "bookings";
-    $("tabDiag").hidden = tab !== "diag";
-    if (tab === "bookings") loadBookings();
-    if (tab === "issues") renderIssuesPanels();
-  }
-
-  document.querySelectorAll(".nav-tab").forEach((btn) => {
-    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-  });
-
-  $("btnGoIssuesTab").addEventListener("click", () => switchTab("issues"));
-  $("btnRefreshIssues").addEventListener("click", async () => {
-    await inspectAccountSession();
-    renderIssuesPanels();
-  });
-
-  $("btnCopySyncSnippet").addEventListener("click", async () => {
-    const txt = $("syncSnippetBox").textContent || "";
-    try {
-      await navigator.clipboard.writeText(txt);
-      showStatus("Snippet de synchronisation index.html copié.", "ok");
-    } catch (_) {
-      showStatus("Sélectionnez et copiez le bloc '2. Bloc de synchronisation' ci-dessous.", "ok");
-    }
-  });
-
-  $("vImageName").addEventListener("input", updatePreview);
-  $("vInteriorImgs").addEventListener("input", updatePreview);
-  $("searchInput").addEventListener("input", renderTable);
-  $("filterCat").addEventListener("change", renderTable);
-  $("filterStatus").addEventListener("change", renderTable);
-  $("btnReset").addEventListener("click", resetForm);
-  $("btnResetForm2").addEventListener("click", resetForm);
-  $("btnRefresh").addEventListener("click", async () => {
-    await loadVehicles();
-    await loadBookings();
-  });
-  $("btnReloadBookings").addEventListener("click", loadBookings);
-  $("btnRunDiag").addEventListener("click", runDiagnostics);
-  $("btnDiagAgain").addEventListener("click", runDiagnostics);
-
-  updatePreview();
-  loadVehicles();
-  loadBookings();
+sb.auth.onAuthStateChange(ev=>{if(ev==="SIGNED_OUT"&&me&&!publicMode){me=null;location.reload()}});
+syncFleetPreview();
+boot();
 })();
 </script>
 </body>
