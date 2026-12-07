@@ -221,6 +221,46 @@ header.top {
 .status-box.ok { background: rgba(18, 129, 74, 0.12); color: var(--ok); border: 1px solid rgba(18, 129, 74, 0.25); }
 .status-box.err { background: rgba(211, 32, 42, 0.12); color: var(--red-d); border: 1px solid rgba(211, 32, 42, 0.25); }
 
+.issues-banner {
+  border: 1.5px solid rgba(211, 32, 42, 0.35);
+  background: #fff5f5;
+  border-radius: var(--r);
+  padding: 16px 18px;
+  margin-bottom: 18px;
+}
+
+.issues-banner.all-clear {
+  border-color: rgba(18, 129, 74, 0.35);
+  background: #f2fbf6;
+}
+
+.issue-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid var(--ln);
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.issue-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  margin-right: 6px;
+}
+
+.tag-index { background: #e0f2fe; color: #075985; }
+.tag-compte { background: #fef3c7; color: #92400e; }
+.tag-db { background: #fee2e2; color: #991b1b; }
+
 .table-wrap {
   width: 100%;
   overflow-x: auto;
@@ -330,7 +370,7 @@ pre.sql-box {
   <div class="top-in">
     <div class="brand">
       <span>Amine Rent A Car</span>
-      <span class="badge">ADMIN + SYNC INDEX + DIAGNOSTIC</span>
+      <span class="badge">ADMIN + INDEX & COMPTE</span>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <a class="btn b-ln b-sm" href="index.html" target="_blank" rel="noopener">Voir index.html</a>
@@ -343,6 +383,18 @@ pre.sql-box {
 <main class="wrap">
   <div id="statusBox" class="status-box" role="alert"></div>
 
+  <!-- Panneau visible des problèmes Index & Compte -->
+  <section id="issuesBanner" class="issues-banner">
+    <div class="toolbar" style="margin-bottom:6px">
+      <div>
+        <h2 id="issuesTitle">Problèmes Index & Compte (<span id="issuesCount">0</span>)</h2>
+        <p style="font-size:12.5px;color:#5c6675">Affiche automatiquement les anomalies liées à <strong>index.html</strong> et au <strong>compte</strong>, plus vos notes personnelles.</p>
+      </div>
+      <button type="button" class="btn b-ln b-sm" id="btnGoIssuesTab">Gérer / Ajouter une note</button>
+    </div>
+    <div id="issuesSummaryList">Chargement des vérifications...</div>
+  </section>
+
   <div class="kpis">
     <div class="kpi"><b id="kpiTotal">0</b><span>Total véhicules</span></div>
     <div class="kpi"><b id="kpiActive">0</b><span>Visibles sur index</span></div>
@@ -352,16 +404,17 @@ pre.sql-box {
   </div>
 
   <div class="nav-tabs">
-    <button type="button" class="nav-tab on" data-tab="fleet">Flotte & Champs Index</button>
+    <button type="button" class="nav-tab on" data-tab="fleet">Flotte & Sync Index</button>
+    <button type="button" class="nav-tab" data-tab="issues">Index & Compte (<span id="issuesTabCount">0</span>)</button>
     <button type="button" class="nav-tab" data-tab="bookings">Réservations (<span id="bookCount">0</span>)</button>
-    <button type="button" class="nav-tab" data-tab="diag">Diagnostic, Sync Index & SQL</button>
+    <button type="button" class="nav-tab" data-tab="diag">Diagnostic & SQL</button>
   </div>
 
   <div id="tabFleet">
     <!-- Add / Edit Vehicle Form -->
     <section class="card">
       <div class="toolbar">
-        <h2 id="formTitle">Ajouter / Modifier un véhicule (Synchronisé avec index.html)</h2>
+        <h2 id="formTitle">Ajouter / Modifier un véhicule (Colonnes réelles Supabase)</h2>
         <button type="button" class="btn b-ln b-sm" id="btnReset" hidden>Annuler la modification</button>
       </div>
 
@@ -369,17 +422,12 @@ pre.sql-box {
         <input type="hidden" id="editId" />
         <div class="grid-form">
           <div class="fl">
-            <label for="vName">Modèle / Nom (index.html) *</label>
+            <label for="vName">Modèle / Nom (name) *</label>
             <input id="vName" type="text" placeholder="Ex: Volkswagen Virtus" required />
           </div>
 
           <div class="fl">
-            <label for="vBrand">Marque *</label>
-            <input id="vBrand" type="text" placeholder="Ex: Volkswagen" required />
-          </div>
-
-          <div class="fl">
-            <label for="vCategory">Catégorie *</label>
+            <label for="vCategory">Catégorie (category) *</label>
             <select id="vCategory">
               <option value="normal">normal</option>
               <option value="vip">vip</option>
@@ -387,36 +435,54 @@ pre.sql-box {
           </div>
 
           <div class="fl">
-            <label for="vPrice">Prix / jour TTC (DT) *</label>
-            <input id="vPrice" type="number" step="0.001" min="1" placeholder="Ex: 110" required />
+            <label for="vPrice">Prix / jour HTVA (daily_price_htva) *</label>
+            <input id="vPrice" type="number" step="0.01" min="1" placeholder="Ex: 95" required />
           </div>
 
           <div class="fl">
-            <label for="vStatus">Statut (index.html)</label>
+            <label for="vPlate">Immatriculation (plate)</label>
+            <input id="vPlate" type="text" placeholder="Ex: 234 TU 1234" />
+          </div>
+
+          <div class="fl">
+            <label for="vStatus">Statut (status)</label>
             <select id="vStatus">
-              <option value="active">active (Visible / Disponible)</option>
+              <option value="active">active (Visible sur index)</option>
               <option value="maintenance">maintenance</option>
               <option value="hidden">hidden (Masqué sur index)</option>
             </select>
           </div>
 
           <div class="fl">
-            <label for="vBadge">Badge / Étiquette (optionnel)</label>
-            <input id="vBadge" type="text" placeholder="Ex: Populaire, Promo, VIP" />
+            <label for="vSort">Ordre d'affichage (sort)</label>
+            <input id="vSort" type="number" step="1" placeholder="Ex: 1" />
           </div>
 
           <div class="fl">
-            <label for="vDeposit">Caution (DT, optionnel)</label>
-            <input id="vDeposit" type="number" step="1" min="0" placeholder="Ex: 500" />
+            <label for="vTransmission">Boîte de vitesse (transmission)</label>
+            <select id="vTransmission">
+              <option value="Manuelle">Manuelle</option>
+              <option value="Automatique">Automatique</option>
+            </select>
           </div>
 
           <div class="fl">
-            <label for="vSortOrder">Ordre d'affichage (optionnel)</label>
-            <input id="vSortOrder" type="number" step="1" placeholder="Ex: 1" />
+            <label for="vFuel">Énergie (fuel)</label>
+            <select id="vFuel">
+              <option value="Essence">Essence</option>
+              <option value="Diesel">Diesel</option>
+              <option value="Hybride">Hybride</option>
+              <option value="Électrique">Électrique</option>
+            </select>
           </div>
 
           <div class="fl">
-            <label for="vImageName">Photo Extérieure (fichier bucket ou URL)</label>
+            <label for="vSeats">Places (seats)</label>
+            <input id="vSeats" type="number" min="1" max="15" placeholder="Ex: 5" />
+          </div>
+
+          <div class="fl">
+            <label for="vImageName">Photo Extérieure (bucket / URL aperçu)</label>
             <input id="vImageName" type="text" placeholder="Ex: 46905.jpg ou https://..." />
           </div>
 
@@ -434,39 +500,6 @@ pre.sql-box {
             <label for="vInteriorUpload">Upload Photos Intérieures (plusieurs)</label>
             <input id="vInteriorUpload" type="file" accept="image/*" multiple />
           </div>
-
-          <div class="fl">
-            <label for="vGearbox">Boîte de vitesse</label>
-            <select id="vGearbox">
-              <option value="Manuelle">Manuelle</option>
-              <option value="Automatique">Automatique</option>
-            </select>
-          </div>
-
-          <div class="fl">
-            <label for="vFuel">Énergie</label>
-            <select id="vFuel">
-              <option value="Essence">Essence</option>
-              <option value="Diesel">Diesel</option>
-              <option value="Hybride">Hybride</option>
-              <option value="Électrique">Électrique</option>
-            </select>
-          </div>
-
-          <div class="fl">
-            <label for="vSeatsCount">Nombre de places</label>
-            <input id="vSeatsCount" type="number" min="1" max="15" placeholder="Ex: 5" />
-          </div>
-
-          <div class="fl">
-            <label for="vDoors">Nombre de portes</label>
-            <input id="vDoors" type="number" min="2" max="7" placeholder="Ex: 4" />
-          </div>
-
-          <div class="fl">
-            <label for="vSeats">Coffre / Puissance / Détails</label>
-            <input id="vSeats" type="text" placeholder="Ex: 521 L · 110 ch" />
-          </div>
         </div>
 
         <div class="preview-strip" id="previewStrip">
@@ -479,7 +512,7 @@ pre.sql-box {
         </div>
 
         <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
-          <button type="submit" class="btn b-red" id="btnSave">Enregistrer & Synchroniser Supabase</button>
+          <button type="submit" class="btn b-red" id="btnSave">Enregistrer dans Supabase</button>
           <button type="button" class="btn b-ln" id="btnResetForm2">Réinitialiser</button>
         </div>
       </form>
@@ -490,7 +523,7 @@ pre.sql-box {
       <div class="toolbar">
         <div>
           <h2>Véhicules enregistrés (<span id="countBadge">0</span>)</h2>
-          <p style="font-size:12.5px;color:#5c6675">Chaque modification met à jour Supabase en direct pour index.html.</p>
+          <p style="font-size:12.5px;color:#5c6675">Modification directe sur les colonnes actives de la table <code>vehicles</code>.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <select id="filterCat" style="padding:8px 12px;border:1.5px solid #e2e6ec;border-radius:10px;min-height:38px">
@@ -504,7 +537,7 @@ pre.sql-box {
             <option value="maintenance">maintenance</option>
             <option value="hidden">hidden</option>
           </select>
-          <input id="searchInput" type="search" placeholder="Rechercher un modèle..." style="padding:8px 12px;border:1.5px solid #e2e6ec;border-radius:10px;min-height:38px" />
+          <input id="searchInput" type="search" placeholder="Rechercher un modèle ou matricule..." style="padding:8px 12px;border:1.5px solid #e2e6ec;border-radius:10px;min-height:38px" />
           <button type="button" class="btn b-ln b-sm" id="btnCleanDupes">Nettoyer doublons</button>
         </div>
       </div>
@@ -513,11 +546,11 @@ pre.sql-box {
         <table>
           <thead>
             <tr>
-              <th>Photo</th>
-              <th>Modèle & Infos Index</th>
-              <th>Marque</th>
+              <th>Aperçu</th>
+              <th>Modèle & Détails</th>
+              <th>Matricule</th>
               <th>Catégorie</th>
-              <th>Prix TTC</th>
+              <th>Prix HTVA</th>
               <th>Statut</th>
               <th>Actions</th>
             </tr>
@@ -527,6 +560,40 @@ pre.sql-box {
           </tbody>
         </table>
       </div>
+    </section>
+  </div>
+
+  <!-- Index & Compte Issues Tab -->
+  <div id="tabIssues" hidden>
+    <section class="card">
+      <div class="toolbar">
+        <div>
+          <h2>État du Compte & Problèmes liés à index.html</h2>
+          <p style="font-size:12.5px;color:#5c6675">Consultez l'état de votre compte/session et ajoutez tout problème à afficher dans l'admin concernant <strong>index</strong> ou le <strong>compte</strong>.</p>
+        </div>
+        <button type="button" class="btn b-ok b-sm" id="btnRefreshIssues">Rafraîchir l'analyse</button>
+      </div>
+
+      <div id="accountBox" class="diag-item" style="margin-bottom:16px">Chargement infos compte...</div>
+
+      <form id="customIssueForm" class="grid-form" style="margin-bottom:16px">
+        <div class="fl">
+          <label for="issueScope">Concerne *</label>
+          <select id="issueScope">
+            <option value="index">index.html</option>
+            <option value="compte">compte</option>
+          </select>
+        </div>
+        <div class="fl" style="grid-column: span 2;">
+          <label for="issueText">Description du problème à afficher dans l'admin *</label>
+          <input id="issueText" type="text" placeholder="Ex: Prix ou photo d'une voiture non mis à jour sur index.html / Problème permissions compte" required />
+        </div>
+        <div class="fl">
+          <button type="submit" class="btn b-red" style="width:100%">Ajouter au suivi Admin</button>
+        </div>
+      </form>
+
+      <div id="allIssuesDetailed"></div>
     </section>
   </div>
 
@@ -562,8 +629,8 @@ pre.sql-box {
     <section class="card">
       <div class="toolbar">
         <div>
-          <h2>Diagnostic Supabase, Écriture RLS & Sync index.html</h2>
-          <p style="font-size:12.5px;color:#5c6675">Teste la lecture, l'écriture réelle (avec restauration auto), le bucket photos et les champs attendus par index.html.</p>
+          <h2>Diagnostic Supabase, Écriture & Colonnes Réelles</h2>
+          <p style="font-size:12.5px;color:#5c6675">Teste la table <code>vehicles</code> selon ses colonnes existantes (<code>daily_price_htva</code>, <code>status</code>, etc.), la session compte, le bucket et <code>bookings</code>.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button type="button" class="btn b-ln b-sm" id="btnCopySyncSnippet">Copier Snippet index.html</button>
@@ -571,24 +638,15 @@ pre.sql-box {
         </div>
       </div>
 
-      <div id="diagResults">Cliquez sur "Diagnostic Complet" pour tester la connexion et l'écriture.</div>
+      <div id="diagResults">Cliquez sur "Diagnostic Complet" pour lancer les tests.</div>
 
-      <h3 style="margin-top:18px">1. Script SQL Supabase (Colonnes + RLS pour admin.html & index.html)</h3>
-      <pre class="sql-box">alter table public.vehicles add column if not exists updated_at timestamptz default now();
-alter table public.vehicles add column if not exists created_at timestamptz default now();
-alter table public.vehicles add column if not exists image_name text;
+      <h3 style="margin-top:18px">1. SQL optionnel si vous voulez ajouter les colonnes manquantes dans Supabase</h3>
+      <pre class="sql-box">alter table public.vehicles add column if not exists brand text;
+alter table public.vehicles add column if not exists daily_price_ttc numeric;
 alter table public.vehicles add column if not exists image_url text;
 alter table public.vehicles add column if not exists images jsonb default '[]'::jsonb;
 alter table public.vehicles add column if not exists specs jsonb default '{}'::jsonb;
-alter table public.vehicles add column if not exists badge text;
-alter table public.vehicles add column if not exists deposit numeric;
-alter table public.vehicles add column if not exists sort_order int default 999;
-alter table public.vehicles add column if not exists status text default 'active';
-
--- Exemple policy si RLS est activée (à adapter selon votre sécurité):
--- alter table public.vehicles enable row level security;
--- create policy "public_read_vehicles" on public.vehicles for select using (true);
--- create policy "public_write_vehicles" on public.vehicles for all using (true) with check (true);</pre>
+alter table public.vehicles add column if not exists updated_at timestamptz default now();</pre>
 
       <h3 style="margin-top:18px">2. Bloc de synchronisation à vérifier / ajouter dans index.html</h3>
       <pre class="sql-box" id="syncSnippetBox">async function fetchLiveFleetFromSupabase() {
@@ -599,7 +657,7 @@ alter table public.vehicles add column if not exists status text default 'active
   if (error) throw error;
   return (data || [])
     .filter((v) => String(v.status || "active").toLowerCase() !== "hidden")
-    .sort((a, b) => (Number(a.sort_order ?? 999) - Number(b.sort_order ?? 999)));
+    .sort((a, b) => (Number(a.sort ?? 999) - Number(b.sort ?? 999)));
 }</pre>
     </section>
   </div>
@@ -614,6 +672,7 @@ alter table public.vehicles add column if not exists status text default 'active
   const BUCKET = "vehicle-images";
   const IMG_BASE = SBU + "/storage/v1/object/public/" + BUCKET + "/";
   const FALLBACK_IMG = IMG_BASE + "47672.png";
+  const NOTES_STORAGE_KEY = "amine_rac_admin_index_compte_issues_v1";
 
   const sb = (window.supabase && typeof window.supabase.createClient === "function")
     ? window.supabase.createClient(SBU, SBK)
@@ -622,6 +681,9 @@ alter table public.vehicles add column if not exists status text default 'active
   const $ = (id) => document.getElementById(id);
   let rows = [];
   let bookings = [];
+  let detectedColumns = new Set();
+  let lastWriteError = "";
+  let accountInfo = { mode: "inconnu", email: "", userId: "", error: "" };
 
   function esc(v) {
     return String(v ?? "").replace(/[&<>"']/g, (c) => ({
@@ -651,6 +713,13 @@ alter table public.vehicles add column if not exists status text default 'active
     const s = String(val || "active").trim().toLowerCase();
     if (s === "maintenance" || s === "hidden" || s === "active") return s;
     return "active";
+  }
+
+  function getPriceValue(r) {
+    if (!r) return "";
+    if (r.daily_price_htva !== undefined && r.daily_price_htva !== null) return r.daily_price_htva;
+    if (r.daily_price_ttc !== undefined && r.daily_price_ttc !== null) return r.daily_price_ttc;
+    return "";
   }
 
   function resolveImgUrl(val) {
@@ -690,11 +759,13 @@ alter table public.vehicles add column if not exists status text default 'active
 
   function resetForm() {
     $("editId").value = "";
-    $("formTitle").textContent = "Ajouter / Modifier un véhicule (Synchronisé avec index.html)";
+    $("formTitle").textContent = "Ajouter / Modifier un véhicule (Colonnes réelles Supabase)";
     $("btnReset").hidden = true;
     $("vehicleForm").reset();
     $("vCategory").value = "normal";
     $("vStatus").value = "active";
+    $("vTransmission").value = "Manuelle";
+    $("vFuel").value = "Essence";
     updatePreview();
   }
 
@@ -716,25 +787,237 @@ alter table public.vehicles add column if not exists status text default 'active
     $("kpiDupes").textContent = String(dupes);
   }
 
+  function loadCustomNotes() {
+    try {
+      const raw = localStorage.getItem(NOTES_STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveCustomNotes(list) {
+    try {
+      localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(list));
+    } catch (_) {}
+  }
+
+  async function inspectAccountSession() {
+    if (!sb || !sb.auth) {
+      accountInfo = { mode: "indisponible", email: "", userId: "", error: "Module Auth indisponible" };
+      return;
+    }
+    try {
+      const { data, error } = await sb.auth.getSession();
+      if (error) {
+        accountInfo = { mode: "erreur", email: "", userId: "", error: error.message };
+        return;
+      }
+      const session = data && data.session;
+      if (session && session.user) {
+        accountInfo = {
+          mode: "connecté (authenticated)",
+          email: session.user.email || "",
+          userId: session.user.id || "",
+          error: ""
+        };
+      } else {
+        accountInfo = {
+          mode: "clé publique (anon)",
+          email: "",
+          userId: "",
+          error: ""
+        };
+      }
+    } catch (err) {
+      accountInfo = { mode: "erreur", email: "", userId: "", error: err.message || String(err) };
+    }
+  }
+
+  function computeIndexAndAccountIssues() {
+    const issues = [];
+
+    // 1. Account / Auth / Write issues
+    if (accountInfo.error) {
+      issues.push({
+        id: "auto-acct-err",
+        scope: "compte",
+        tag: "COMPTE",
+        tagClass: "tag-compte",
+        title: "Erreur de session / compte Supabase",
+        detail: accountInfo.error,
+        removable: false
+      });
+    } else if (accountInfo.mode.startsWith("clé publique")) {
+      issues.push({
+        id: "auto-acct-anon",
+        scope: "compte",
+        tag: "COMPTE",
+        tagClass: "tag-compte",
+        title: "Session active en mode clé publique (anon)",
+        detail: "Aucun utilisateur authentifié n'est connecté ; si les policies RLS exigent un compte connecté ou autorisent anon, vérifiez vos règles Supabase.",
+        removable: false
+      });
+    }
+
+    if (lastWriteError) {
+      issues.push({
+        id: "auto-write-err",
+        scope: "compte",
+        tag: "COMPTE / DB",
+        tagClass: "tag-db",
+        title: "Blocage écriture / permission Supabase",
+        detail: lastWriteError,
+        removable: false
+      });
+    }
+
+    // 2. Index.html issues derived from vehicles data
+    const hiddenOrMaint = rows.filter((r) => normStatus(r.status) !== "active");
+    if (hiddenOrMaint.length > 0) {
+      const names = hiddenOrMaint.slice(0, 6).map((r) => `${r.name || r.id} (${normStatus(r.status)})`).join(", ");
+      issues.push({
+        id: "auto-idx-inactive",
+        scope: "index",
+        tag: "INDEX",
+        tagClass: "tag-index",
+        title: `${hiddenOrMaint.length} véhicule(s) non visible(s) sur index.html (status != active)`,
+        detail: names + (hiddenOrMaint.length > 6 ? " ..." : ""),
+        removable: false
+      });
+    }
+
+    const missingPrice = rows.filter((r) => !(Number(getPriceValue(r)) > 0));
+    if (missingPrice.length > 0) {
+      issues.push({
+        id: "auto-idx-price",
+        scope: "index",
+        tag: "INDEX",
+        tagClass: "tag-index",
+        title: `${missingPrice.length} véhicule(s) sans prix journalier valide (daily_price_htva)`,
+        detail: missingPrice.slice(0, 6).map((r) => r.name || r.id).join(", "),
+        removable: false
+      });
+    }
+
+    const counts = new Map();
+    rows.forEach((r) => {
+      const k = normModelKey(r.name);
+      if (k) counts.set(k, (counts.get(k) || 0) + 1);
+    });
+    const dupNames = [];
+    counts.forEach((cnt, k) => {
+      if (cnt > 1) dupNames.push(`${k} (x${cnt})`);
+    });
+    if (dupNames.length > 0) {
+      issues.push({
+        id: "auto-idx-dupes",
+        scope: "index",
+        tag: "INDEX",
+        tagClass: "tag-index",
+        title: `${dupNames.length} modèle(s) en doublon pouvant créer des conflits sur index.html`,
+        detail: dupNames.join(", "),
+        removable: false
+      });
+    }
+
+    // 3. User-added notes for index or compte
+    const customNotes = loadCustomNotes();
+    customNotes.forEach((n) => {
+      const isCompte = n.scope === "compte";
+      issues.push({
+        id: n.id,
+        scope: isCompte ? "compte" : "index",
+        tag: isCompte ? "COMPTE" : "INDEX",
+        tagClass: isCompte ? "tag-compte" : "tag-index",
+        title: n.text,
+        detail: "Ajouté manuellement dans l'espace admin",
+        removable: true
+      });
+    });
+
+    return issues;
+  }
+
+  function renderIssuesPanels() {
+    const issues = computeIndexAndAccountIssues();
+    $("issuesCount").textContent = String(issues.length);
+    $("issuesTabCount").textContent = String(issues.length);
+
+    const banner = $("issuesBanner");
+    const summaryEl = $("issuesSummaryList");
+    const detailedEl = $("allIssuesDetailed");
+
+    if (issues.length === 0) {
+      banner.classList.add("all-clear");
+      $("issuesTitle").innerHTML = 'Problèmes Index & Compte (<span id="issuesCount">0</span>) — Tout est OK';
+      summaryEl.innerHTML = '<div style="font-size:13.5px;color:#12814a;font-weight:700">Aucun problème détecté sur index.html ni sur le compte.</div>';
+    } else {
+      banner.classList.remove("all-clear");
+      summaryEl.innerHTML = issues.map((it) => `
+        <div class="issue-row">
+          <div>
+            <span class="issue-tag ${esc(it.tagClass)}">${esc(it.tag)}</span>
+            <strong>${esc(it.title)}</strong>
+            <div style="font-size:12.5px;color:#5c6675;margin-top:2px">${esc(it.detail)}</div>
+          </div>
+          ${it.removable ? `<button type="button" class="btn b-ln b-sm" data-del-note="${esc(it.id)}">Retirer</button>` : ""}
+        </div>
+      `).join("");
+    }
+
+    $("accountBox").innerHTML = `
+      <strong>État du Compte / Session Supabase</strong>
+      <div style="font-size:13px;margin-top:4px">
+        Mode : <strong>${esc(accountInfo.mode)}</strong>
+        ${accountInfo.email ? ` · Email : <strong>${esc(accountInfo.email)}</strong>` : ""}
+        ${accountInfo.userId ? ` · ID : <code>${esc(accountInfo.userId)}</code>` : ""}
+        ${accountInfo.error ? ` · Erreur : <span style="color:#a6161e;font-weight:700">${esc(accountInfo.error)}</span>` : ""}
+      </div>
+    `;
+
+    detailedEl.innerHTML = issues.length
+      ? issues.map((it) => `
+          <div class="issue-row">
+            <div>
+              <span class="issue-tag ${esc(it.tagClass)}">${esc(it.tag)}</span>
+              <strong>${esc(it.title)}</strong>
+              <div style="font-size:12.5px;color:#5c6675;margin-top:2px">${esc(it.detail)}</div>
+            </div>
+            ${it.removable ? `<button type="button" class="btn b-ln b-sm" data-del-note="${esc(it.id)}">Retirer</button>` : ""}
+          </div>
+        `).join("")
+      : '<div style="font-size:13.5px;color:#5c6675">Aucune anomalie active. Vous pouvez ajouter une note ci-dessus si besoin.</div>';
+  }
+
   async function loadVehicles() {
     if (!sb) {
       showStatus("Supabase non initialisé (vérifier le script CDN).", "err");
       return;
     }
 
-    let res = await sb.from("vehicles").select("*").order("updated_at", { ascending: false });
+    await inspectAccountSession();
+
+    let res = await sb.from("vehicles").select("*").order("sort", { ascending: true });
     if (res.error) {
       res = await sb.from("vehicles").select("*");
     }
 
     if (res.error) {
+      lastWriteError = res.error.message;
       showStatus("Erreur chargement véhicules : " + res.error.message, "err");
+      renderIssuesPanels();
       return;
     }
 
     rows = Array.isArray(res.data) ? res.data : [];
+    detectedColumns = new Set();
+    rows.forEach((r) => Object.keys(r || {}).forEach((k) => detectedColumns.add(k)));
+
     updateKpis();
     renderTable();
+    renderIssuesPanels();
   }
 
   async function loadBookings() {
@@ -769,18 +1052,6 @@ alter table public.vehicles add column if not exists status text default 'active
     }).join("");
   }
 
-  function extractInteriorFromRow(r) {
-    if (Array.isArray(r.images)) {
-      return r.images
-        .map((x) => (typeof x === "string" ? x : (x && x.url ? x.url : "")))
-        .filter(Boolean);
-    }
-    if (r.specs && Array.isArray(r.specs.interior_images)) {
-      return r.specs.interior_images.filter(Boolean);
-    }
-    return [];
-  }
-
   function renderTable() {
     const q = $("searchInput").value.trim().toLowerCase();
     const catFilter = $("filterCat").value;
@@ -799,8 +1070,8 @@ alter table public.vehicles add column if not exists status text default 'active
       if (stFilter !== "all" && st !== stFilter) return false;
       if (!q) return true;
       return String(r.name || "").toLowerCase().includes(q) ||
-             String(r.brand || "").toLowerCase().includes(q) ||
-             String(r.badge || "").toLowerCase().includes(q);
+             String(r.plate || "").toLowerCase().includes(q) ||
+             String(r.fuel || "").toLowerCase().includes(q);
     });
 
     $("countBadge").textContent = String(filtered.length);
@@ -816,16 +1087,15 @@ alter table public.vehicles add column if not exists status text default 'active
       const cat = normCategory(r.category);
       const imgRaw = r.image_url || r.image || r.image_name || "";
       const imgSrc = resolveImgUrl(imgRaw);
-      const intImgs = extractInteriorFromRow(r);
       const stVal = normStatus(r.status);
       const nextStatus = stVal === "active" ? "maintenance" : "active";
       const stClass = stVal === "active" ? "pill-active" : (stVal === "hidden" ? "pill-hidden" : "pill-maint");
+      const priceVal = getPriceValue(r);
       const metaBits = [
-        r.badge ? `Badge: ${r.badge}` : "",
-        `Ext: ${imgRaw || "défaut"}`,
-        `Int: ${intImgs.length}`,
-        r.specs?.gearbox || "",
-        r.specs?.fuel || ""
+        r.transmission || "",
+        r.fuel || "",
+        r.seats ? `${r.seats} places` : "",
+        r.sort !== undefined && r.sort !== null ? `Ordre: ${r.sort}` : ""
       ].filter(Boolean).join(" · ");
 
       return `<tr>
@@ -835,9 +1105,9 @@ alter table public.vehicles add column if not exists status text default 'active
           ${isDupe ? '<span class="pill pill-maint" style="margin-left:6px">Doublon</span>' : ""}
           <div style="font-size:11.5px;color:#5c6675">${esc(metaBits)}</div>
         </td>
-        <td>${esc(r.brand || "—")}</td>
+        <td>${esc(r.plate || "—")}</td>
         <td><span class="pill pill-${cat}">${esc(cat)}</span></td>
-        <td><strong>${esc(r.daily_price_ttc ?? "—")}</strong> DT</td>
+        <td><strong>${esc(priceVal !== "" ? priceVal : "—")}</strong> DT</td>
         <td><span class="pill ${stClass}">${esc(stVal)}</span></td>
         <td>
           <div class="acts">
@@ -863,32 +1133,57 @@ alter table public.vehicles add column if not exists status text default 'active
     return safeName;
   }
 
-  async function writeVehicleRecord(payload, editId, existingId) {
-    const attempt = async (obj) => {
-      if (editId) {
-        return await sb.from("vehicles").update(obj).eq("id", editId).select();
-      }
-      if (existingId) {
-        return await sb.from("vehicles").update(obj).eq("id", existingId).select();
-      }
-      return await sb.from("vehicles").insert([obj]).select();
+  // Only send columns that actually exist in public.vehicles
+  function buildPayloadFromForm() {
+    const name = $("vName").value.trim();
+    const category = normCategory($("vCategory").value);
+    const priceVal = Number($("vPrice").value);
+    const plateVal = $("vPlate").value.trim();
+    const status = normStatus($("vStatus").value);
+    const sortVal = $("vSort").value !== "" ? Number($("vSort").value) : 999;
+    const transmission = $("vTransmission").value || "Manuelle";
+    const fuel = $("vFuel").value || "Essence";
+    const seatsVal = $("vSeats").value !== "" ? Number($("vSeats").value) : 5;
+
+    const candidate = {
+      name,
+      category,
+      plate: plateVal || null,
+      transmission,
+      fuel,
+      seats: Number.isFinite(seatsVal) ? seatsVal : 5,
+      daily_price_htva: priceVal,
+      status,
+      sort: Number.isFinite(sortVal) ? sortVal : 999
     };
 
-    let res = await attempt(payload);
-    if (res.error && /column .* does not exist/i.test(res.error.message || "")) {
-      const fallbackObj = { ...payload };
-      delete fallbackObj.updated_at;
-      delete fallbackObj.created_at;
-      delete fallbackObj.images;
-      delete fallbackObj.image_name;
-      delete fallbackObj.badge;
-      delete fallbackObj.deposit;
-      delete fallbackObj.sort_order;
-      res = await attempt(fallbackObj);
+    if (detectedColumns.size === 0) {
+      return candidate;
+    }
+
+    const filtered = {};
+    Object.keys(candidate).forEach((key) => {
+      if (detectedColumns.has(key)) {
+        filtered[key] = candidate[key];
+      }
+    });
+    return Object.keys(filtered).length ? filtered : candidate;
+  }
+
+  async function writeVehicleRecord(payload, editId, existingId) {
+    let res;
+    if (editId) {
+      res = await sb.from("vehicles").update(payload).eq("id", editId).select();
+    } else if (existingId) {
+      res = await sb.from("vehicles").update(payload).eq("id", existingId).select();
+    } else {
+      res = await sb.from("vehicles").insert([payload]).select();
     }
     if (res.error) {
+      lastWriteError = res.error.message;
       throw new Error(res.error.message);
     }
+    lastWriteError = "";
     return res.data;
   }
 
@@ -897,16 +1192,10 @@ alter table public.vehicles add column if not exists status text default 'active
     if (!sb) return;
 
     const name = $("vName").value.trim();
-    const brand = $("vBrand").value.trim() || (name.split(" ")[0] || "Vehicle");
-    const category = normCategory($("vCategory").value);
-    const priceTtc = Number($("vPrice").value);
-    const status = normStatus($("vStatus").value);
-    const badgeVal = $("vBadge").value.trim();
-    const depositVal = $("vDeposit").value !== "" ? Number($("vDeposit").value) : null;
-    const sortOrderVal = $("vSortOrder").value !== "" ? Number($("vSortOrder").value) : 999;
+    const priceVal = Number($("vPrice").value);
 
-    if (!name || !(priceTtc > 0)) {
-      showStatus("Veuillez saisir le nom du modèle et un prix TTC valide.", "err");
+    if (!name || !(priceVal > 0)) {
+      showStatus("Veuillez saisir le nom du modèle et un prix (daily_price_htva) valide.", "err");
       return;
     }
 
@@ -935,51 +1224,16 @@ alter table public.vehicles add column if not exists status text default 'active
       }
       updatePreview();
 
-      const galleryItems = [
-        ...(finalImgName ? [finalImgName] : []),
-        ...interiorList
-      ];
-
-      const seatsCount = $("vSeatsCount").value !== "" ? Number($("vSeatsCount").value) : null;
-      const doorsCount = $("vDoors").value !== "" ? Number($("vDoors").value) : null;
-      const trunkText = $("vSeats").value.trim();
-
-      const payload = {
-        name,
-        brand,
-        category,
-        daily_price_ttc: priceTtc,
-        status,
-        badge: badgeVal || null,
-        deposit: depositVal,
-        sort_order: Number.isFinite(sortOrderVal) ? sortOrderVal : 999,
-        image_name: finalImgName || null,
-        image_url: finalImgName ? resolveImgUrl(finalImgName) : null,
-        images: galleryItems,
-        specs: {
-          gearbox: $("vGearbox").value,
-          fuel: $("vFuel").value,
-          ...(seatsCount ? { seats: seatsCount } : {}),
-          ...(doorsCount ? { doors: doorsCount } : {}),
-          ...(trunkText ? { trunk: trunkText } : {}),
-          ...(interiorList.length ? { interior_images: interiorList } : {})
-        },
-        updated_at: new Date().toISOString()
-      };
-
+      const payload = buildPayloadFromForm();
       const editId = $("editId").value.trim();
       const existing = !editId ? rows.find((r) => normModelKey(r.name) === normModelKey(name)) : null;
-
-      if (!editId && !existing) {
-        payload.created_at = new Date().toISOString();
-      }
 
       await writeVehicleRecord(payload, editId, existing ? existing.id : null);
 
       showStatus(
         editId
           ? "Véhicule mis à jour dans Supabase (visible sur index.html)."
-          : (existing ? "Modèle déjà présent : mis à jour sans doublon." : "Véhicule ajouté dans Supabase (visible sur index.html)."),
+          : (existing ? "Modèle déjà présent : mis à jour sans doublon." : "Véhicule ajouté dans Supabase."),
         "ok"
       );
 
@@ -987,6 +1241,7 @@ alter table public.vehicles add column if not exists status text default 'active
       await loadVehicles();
     } catch (err) {
       showStatus(err.message || "Erreur lors de l'enregistrement.", "err");
+      renderIssuesPanels();
     } finally {
       btnSave.disabled = false;
     }
@@ -1002,20 +1257,15 @@ alter table public.vehicles add column if not exists status text default 'active
       $("formTitle").textContent = "Modifier : " + (item.name || "");
       $("btnReset").hidden = false;
       $("vName").value = item.name || "";
-      $("vBrand").value = item.brand || "";
       $("vCategory").value = normCategory(item.category);
-      $("vPrice").value = item.daily_price_ttc ?? "";
+      $("vPrice").value = getPriceValue(item);
+      $("vPlate").value = item.plate || "";
       $("vStatus").value = normStatus(item.status);
-      $("vBadge").value = item.badge || "";
-      $("vDeposit").value = item.deposit ?? "";
-      $("vSortOrder").value = item.sort_order ?? "";
-      $("vImageName").value = item.image_name || item.image_url || item.image || "";
-      $("vInteriorImgs").value = extractInteriorFromRow(item).join("\n");
-      $("vGearbox").value = item.specs?.gearbox || "Manuelle";
-      $("vFuel").value = item.specs?.fuel || "Essence";
-      $("vSeatsCount").value = item.specs?.seats ?? "";
-      $("vDoors").value = item.specs?.doors ?? "";
-      $("vSeats").value = item.specs?.trunk || "";
+      $("vSort").value = item.sort ?? "";
+      $("vTransmission").value = item.transmission || "Manuelle";
+      $("vFuel").value = item.fuel || "Essence";
+      $("vSeats").value = item.seats ?? "";
+      $("vImageName").value = item.image_url || item.image || item.image_name || "";
       updatePreview();
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
@@ -1024,13 +1274,16 @@ alter table public.vehicles add column if not exists status text default 'active
     const togBtn = e.target.closest("[data-toggle]");
     if (togBtn && sb) {
       const id = togBtn.dataset.toggle;
-      const nextSt = togBtn.dataset.next || "active";
-      const { error } = await sb.from("vehicles").update({ status: nextSt, updated_at: new Date().toISOString() }).eq("id", id);
+      const nextSt = normStatus(togBtn.dataset.next || "active");
+      const { error } = await sb.from("vehicles").update({ status: nextSt }).eq("id", id);
       if (error) {
+        lastWriteError = error.message;
         showStatus("Erreur statut : " + error.message, "err");
+        renderIssuesPanels();
         return;
       }
-      showStatus("Statut mis à jour : " + nextSt + " (synchronisé avec index.html)", "ok");
+      lastWriteError = "";
+      showStatus("Statut mis à jour : " + nextSt, "ok");
       await loadVehicles();
       return;
     }
@@ -1041,9 +1294,12 @@ alter table public.vehicles add column if not exists status text default 'active
       if (!confirm("Supprimer ce véhicule de Supabase ?")) return;
       const { error } = await sb.from("vehicles").delete().eq("id", id);
       if (error) {
+        lastWriteError = error.message;
         showStatus("Erreur suppression : " + error.message, "err");
+        renderIssuesPanels();
         return;
       }
+      lastWriteError = "";
       showStatus("Véhicule supprimé.", "ok");
       await loadVehicles();
     }
@@ -1052,8 +1308,8 @@ alter table public.vehicles add column if not exists status text default 'active
   $("btnCleanDupes").addEventListener("click", async () => {
     if (!sb || !rows.length) return;
     const sorted = [...rows].sort((a, b) => {
-      const tb = Date.parse(b.updated_at || b.created_at || 0) || 0;
-      const ta = Date.parse(a.updated_at || a.created_at || 0) || 0;
+      const tb = Date.parse(b.created_at || 0) || 0;
+      const ta = Date.parse(a.created_at || 0) || 0;
       return tb - ta;
     });
 
@@ -1076,11 +1332,40 @@ alter table public.vehicles add column if not exists status text default 'active
 
     const { error } = await sb.from("vehicles").delete().in("id", toDeleteIds);
     if (error) {
+      lastWriteError = error.message;
       showStatus("Erreur nettoyage doublons : " + error.message, "err");
+      renderIssuesPanels();
       return;
     }
+    lastWriteError = "";
     showStatus(toDeleteIds.length + " doublon(s) supprimé(s).", "ok");
     await loadVehicles();
+  });
+
+  $("customIssueForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const scope = $("issueScope").value === "compte" ? "compte" : "index";
+    const text = $("issueText").value.trim();
+    if (!text) return;
+    const list = loadCustomNotes();
+    list.unshift({
+      id: "note-" + Date.now(),
+      scope,
+      text
+    });
+    saveCustomNotes(list);
+    $("issueText").value = "";
+    showStatus("Problème ajouté au suivi Admin (" + scope + ").", "ok");
+    renderIssuesPanels();
+  });
+
+  document.addEventListener("click", (e) => {
+    const delNoteBtn = e.target.closest("[data-del-note]");
+    if (!delNoteBtn) return;
+    const noteId = delNoteBtn.dataset.delNote;
+    const list = loadCustomNotes().filter((n) => n.id !== noteId);
+    saveCustomNotes(list);
+    renderIssuesPanels();
   });
 
   function testImageLoad(url) {
@@ -1099,7 +1384,6 @@ alter table public.vehicles add column if not exists status text default 'active
     });
   }
 
-  // Diagnostic engine with real write + rollback test
   async function runDiagnostics() {
     const out = $("diagResults");
     if (!sb) {
@@ -1107,55 +1391,63 @@ alter table public.vehicles add column if not exists status text default 'active
       return;
     }
 
+    await inspectAccountSession();
     const checks = [];
 
-    // 1. Vehicles table & columns
+    checks.push({
+      ok: !accountInfo.error,
+      title: "0. Compte & Session Supabase",
+      detail: accountInfo.error
+        ? accountInfo.error
+        : `Mode : ${accountInfo.mode}${accountInfo.email ? " (" + accountInfo.email + ")" : ""}`
+    });
+
     const vAll = await sb.from("vehicles").select("*").limit(5);
     if (vAll.error) {
       checks.push({ ok: false, title: "1. Lecture table vehicles", detail: vAll.error.message });
     } else {
       const sample = (vAll.data && vAll.data[0]) || {};
       const cols = Object.keys(sample);
-      const recommendedCols = ["name", "brand", "category", "daily_price_ttc", "status", "image_url", "images", "specs", "updated_at"];
-      const missingCols = recommendedCols.filter((c) => !cols.includes(c));
+      const coreCols = ["id", "name", "category", "transmission", "fuel", "seats", "daily_price_htva", "status", "sort"];
+      const missingCore = coreCols.filter((c) => !cols.includes(c));
       checks.push({
         ok: true,
         title: "1. Lecture table vehicles",
         detail: "OK (" + (vAll.data ? vAll.data.length : 0) + " ligne(s) échantillon). Colonnes : " + (cols.length ? cols.join(", ") : "aucune ligne")
       });
       checks.push({
-        ok: missingCols.length === 0,
-        title: "2. Colonnes recommandées pour index.html & admin",
-        detail: missingCols.length === 0
-          ? "Toutes les colonnes clés sont présentes."
-          : "Colonnes manquantes (optionnelles si gérées via fallback, mais conseillées en SQL) : " + missingCols.join(", ")
+        ok: missingCore.length === 0,
+        title: "2. Colonnes actives de la table vehicles",
+        detail: missingCore.length === 0
+          ? "Toutes les colonnes actives (dont daily_price_htva, status, sort) sont détectées."
+          : "Colonnes non détectées sur l'échantillon : " + missingCore.join(", ")
       });
 
-      // 3. Real write test on first row (restores original value immediately)
       if (sample.id !== undefined) {
-        const origPrice = sample.daily_price_ttc;
-        const testPrice = Number(origPrice) > 0 ? Number(origPrice) : 99;
-        const wRes = await sb.from("vehicles").update({ daily_price_ttc: testPrice }).eq("id", sample.id).select();
+        const origPrice = getPriceValue(sample);
+        const testPrice = Number(origPrice) > 0 ? Number(origPrice) : 85;
+        const wRes = await sb.from("vehicles").update({ daily_price_htva: testPrice }).eq("id", sample.id).select();
         if (wRes.error) {
+          lastWriteError = wRes.error.message;
           checks.push({
             ok: false,
-            title: "3. Test écriture (UPDATE Supabase)",
-            detail: "BLOQUÉ : " + wRes.error.message + " -> Vérifiez les policies RLS UPDATE sur 'vehicles'."
+            title: "3. Test écriture (UPDATE daily_price_htva)",
+            detail: "BLOQUÉ : " + wRes.error.message
           });
         } else {
-          if (origPrice !== undefined) {
-            await sb.from("vehicles").update({ daily_price_ttc: origPrice }).eq("id", sample.id);
+          lastWriteError = "";
+          if (origPrice !== "") {
+            await sb.from("vehicles").update({ daily_price_htva: origPrice }).eq("id", sample.id);
           }
           checks.push({
             ok: true,
-            title: "3. Test écriture (UPDATE Supabase)",
-            detail: "OK : l'admin peut modifier les données en base et restaurer proprement."
+            title: "3. Test écriture (UPDATE daily_price_htva)",
+            detail: "OK : l'admin peut modifier daily_price_htva et restaurer la valeur d'origine."
           });
         }
       }
     }
 
-    // 4. Storage bucket + real image load
     const stList = await sb.storage.from(BUCKET).list("", { limit: 10 });
     if (stList.error) {
       checks.push({ ok: false, title: "4. Bucket Storage '" + BUCKET + "'", detail: stList.error.message });
@@ -1171,13 +1463,14 @@ alter table public.vehicles add column if not exists status text default 'active
       });
     }
 
-    // 5. Bookings table
     const bkTest = await sb.from("bookings").select("id").limit(1);
     if (bkTest.error) {
       checks.push({ ok: false, title: "5. Table bookings", detail: bkTest.error.message });
     } else {
       checks.push({ ok: true, title: "5. Table bookings", detail: "Accessible." });
     }
+
+    renderIssuesPanels();
 
     out.innerHTML = checks.map((c) =>
       `<div class="diag-item ${c.ok ? "pass" : "fail"}">
@@ -1186,21 +1479,27 @@ alter table public.vehicles add column if not exists status text default 'active
       </div>`
     ).join("");
 
-    document.querySelectorAll(".nav-tab").forEach((b) => b.classList.toggle("on", b.dataset.tab === "diag"));
-    $("tabFleet").hidden = true;
-    $("tabBookings").hidden = true;
-    $("tabDiag").hidden = false;
+    switchTab("diag");
+  }
+
+  function switchTab(tab) {
+    document.querySelectorAll(".nav-tab").forEach((b) => b.classList.toggle("on", b.dataset.tab === tab));
+    $("tabFleet").hidden = tab !== "fleet";
+    $("tabIssues").hidden = tab !== "issues";
+    $("tabBookings").hidden = tab !== "bookings";
+    $("tabDiag").hidden = tab !== "diag";
+    if (tab === "bookings") loadBookings();
+    if (tab === "issues") renderIssuesPanels();
   }
 
   document.querySelectorAll(".nav-tab").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".nav-tab").forEach((b) => b.classList.toggle("on", b === btn));
-      const tab = btn.dataset.tab;
-      $("tabFleet").hidden = tab !== "fleet";
-      $("tabBookings").hidden = tab !== "bookings";
-      $("tabDiag").hidden = tab !== "diag";
-      if (tab === "bookings") loadBookings();
-    });
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  });
+
+  $("btnGoIssuesTab").addEventListener("click", () => switchTab("issues"));
+  $("btnRefreshIssues").addEventListener("click", async () => {
+    await inspectAccountSession();
+    renderIssuesPanels();
   });
 
   $("btnCopySyncSnippet").addEventListener("click", async () => {
