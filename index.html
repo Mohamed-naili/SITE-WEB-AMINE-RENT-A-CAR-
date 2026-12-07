@@ -323,7 +323,7 @@ header.site-hd {
   font-size: 14.5px;
 }
 
-/* Brand Ticker - pauses on hover or press/focus */
+/* Brand Ticker */
 .tick {
   background: var(--ink2);
   color: #eef1f5;
@@ -1530,8 +1530,8 @@ footer a:hover {
     "citroen c3": "C3_Max_trim-card.png",
     "volkswagen virtus": "46905.jpg",
     "volkswagen vertus": "46905.jpg",
-    "golf 7": "images (5).jpeg"
-    "Land Rover Defender": "images (3).jpeg" 
+    "golf 7": "images (5).jpeg",
+    "land rover defender": "images (3).jpeg"
   };
 
   const BRAND_LOGOS = {
@@ -1775,7 +1775,6 @@ footer a:hover {
     return list;
   }
 
-  // Prioritize explicit image specified in DB/admin first, then model map, then fallbackMeta
   function guessImageFile(row, fallbackMeta) {
     const explicitCandidates = [
       row.image_url,
@@ -1827,7 +1826,7 @@ footer a:hover {
       id: row.id || null,
       name: String(row.name || fallbackMeta?.name || "Véhicule"),
       brand: String(brandName),
-      tier: normalizeCategory(row.category, fallbackMeta?.category || "eco"),
+      tier: normalizeCategory(row.category, fallbackMeta?.category || "normal"),
       ttc,
       price: htvaFromTtc(ttc),
       img: mainImg,
@@ -1838,7 +1837,6 @@ footer a:hover {
     };
   }
 
-  // Deduplicate vehicles strictly by normalized model name so no model appears more than once
   function dedupeByModelName(list) {
     const seen = new Set();
     const out = [];
@@ -1900,7 +1898,6 @@ footer a:hover {
           return !["hidden", "inactive", "archived", "deleted"].includes(stVal) && !/mazda/i.test(r.name || "");
         });
 
-        // Sort DB rows so most recently updated/created rows come first when deduplicating by model name
         const sortedDbRows = [...visibleRows].sort((a, b) => {
           const ta = Date.parse(a.updated_at || a.created_at || 0) || 0;
           const tb = Date.parse(b.updated_at || b.created_at || 0) || 0;
@@ -1965,7 +1962,7 @@ footer a:hover {
     const html = items.map((it) =>
       `<span class="tick-item"><span class="tick-logo-box">${
         it.logo
-          ? `<img src="${esc(it.logo)}" alt="${esc(it.brand)}" decoding="async" onerror="this.parentElement.innerHTML='<span class=\\'tick-fb\\'>${esc(it.brand.slice(0, 3).toUpperCase())}</span>'">`
+          ? `<img src="${esc(it.logo)}" alt="${esc(it.brand)}" decoding="async" onerror="this.parentElement.innerHTML='<span class=\'tick-fb\'>${esc(it.brand.slice(0, 3).toUpperCase())}</span>'">`
           : `<span class="tick-fb">${esc(it.brand.slice(0, 3).toUpperCase())}</span>`
       }</span><span>${esc(it.brand)}</span></span>`
     ).join("");
@@ -2176,7 +2173,6 @@ footer a:hover {
     }
   }
 
-  // Ticker pause toggle on click/press as well as hover
   $("tickBox").addEventListener("click", () => {
     $("tickBox").classList.toggle("paused");
   });
