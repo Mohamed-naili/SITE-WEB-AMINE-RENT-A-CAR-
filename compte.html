@@ -513,12 +513,12 @@ header.site-hd {
   color: #7f1d1d;
 }
 
-/* Post-Acceptance Client Space */
+/* Post-Acceptance Client Space & Circular Dial */
 .post-accept-box {
   margin-top: 12px;
-  padding: 14px;
-  border-radius: 14px;
-  background: #f0fdf4;
+  padding: 16px;
+  border-radius: 16px;
+  background: #f4fbf7;
   border: 1.5px solid #86efac;
 }
 
@@ -528,21 +528,150 @@ header.site-hd {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .post-accept-title {
   font-weight: 900;
-  font-size: 14px;
+  font-size: 14.5px;
   color: #14532d;
 }
 
-.post-accept-summary {
-  margin-top: 10px;
-  padding: 10px 12px;
-  border-radius: 10px;
+.dial-panel {
+  display: grid;
+  grid-template-columns: 164px 1fr;
+  gap: 16px;
+  align-items: center;
   background: #ffffff;
-  border: 1px solid #bbf7d0;
+  border: 1px solid #ccebd8;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.dial-stage {
+  position: relative;
+  width: 152px;
+  height: 152px;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  user-select: none;
+  cursor: pointer;
+}
+
+.dial-ring {
+  width: 152px;
+  height: 152px;
+  border-radius: 50%;
+  background: conic-gradient(var(--ok) calc(var(--pct, 20) * 1%), #e5e7eb 0);
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 0 1px rgba(18, 129, 74, 0.14);
+}
+
+.dial-hole {
+  width: 114px;
+  height: 114px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 10px rgba(11, 15, 20, 0.06);
+}
+
+.dial-pct-val {
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.dial-pct-sub {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--mu);
+  margin-top: 2px;
+}
+
+.dial-quick-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.pct-chip {
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.pct-chip.on {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #ffffff;
+}
+
+.calc-summary {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 13px;
+}
+
+.calc-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 0;
+}
+
+.calc-line.deduct {
+  color: var(--ok);
+  font-weight: 800;
+}
+
+.calc-line.rem {
+  border-top: 1.5px solid #cbd5e1;
+  margin-top: 6px;
+  padding-top: 8px;
+  font-weight: 900;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.proof-preview {
+  margin-top: 8px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  max-height: 170px;
+}
+
+.proof-preview img {
+  width: 100%;
+  max-height: 170px;
+  object-fit: contain;
+}
+
+.post-accept-summary {
+  margin-top: 12px;
+  padding: 11px 13px;
+  border-radius: 11px;
+  background: #ffffff;
+  border: 1px solid #86efac;
   font-size: 13px;
   color: #14532d;
 }
@@ -653,7 +782,8 @@ header.site-hd {
     grid-template-columns: 1fr;
   }
 
-  .f2 {
+  .f2,
+  .dial-panel {
     grid-template-columns: 1fr;
   }
 }
@@ -902,16 +1032,22 @@ header.site-hd {
       blocked: "Bloquée"
     },
     replyLabel: ["Réponse de l'agence", "رد الإدارة", "Agency reply"],
-    postTitle: ["Demande acceptée — Complétez vos données & montant à payer", "تم قبول الطلب — أدخل معطياتك وحدّد المبلغ الذي تريد دفعه", "Request accepted — Fill your details & amount to pay"],
+    postTitle: ["Demande acceptée — Renseignez vos infos & votre acompte", "تم قبول الطلب — أدخل معطياتك وحدّد نسبة الدفع", "Request accepted — Fill your details & advance payment"],
     lblCin: ["CIN ou Passeport", "رقم بطاقة التعريف أو الجواز", "ID or Passport"],
     lblPermitNo: ["N° Permis de conduire", "رقم رخصة السياقة", "Driver's license No."],
     lblPermitDate: ["Date obtention permis", "تاريخ الحصول على الرخصة", "License issue date"],
-    lblPayAmt: ["Montant que vous souhaitez payer (DT)", "المبلغ الذي تحب تدفعو (د.ت)", "Amount you want to pay (TND)"],
-    lblPayMethod: ["Mode de paiement choisi", "طريقة الدفع المختارة", "Selected payment method"],
-    btnSaveDetails: ["Enregistrer mes données & montant", "حفظ المعطيات والمبلغ", "Save details & amount"],
-    errPostFields: ["Veuillez remplir CIN/Passeport, N° permis et un montant valide (> 0).", "يرجى إدخال رقم التعريف/الجواز، رقم الرخصة ومبلغ صحيح أكبر من 0.", "Please enter ID/Passport, license number, and a valid amount (> 0)."],
-    savedPostOk: ["Vos données et le montant choisi ont bien été enregistrés.", "تم حفظ معطياتك والمبلغ المختار بنجاح.", "Your details and chosen amount have been saved."],
-    savedSummaryPrefix: ["Données & montant enregistrés :", "المعطيات والمبلغ المسجّلان:", "Saved details & amount:"],
+    lblPayMethod: ["Mode de paiement", "طريقة الدفع", "Payment method"],
+    lblProofRef: ["Référence ou justificatif de preuve", "مرجع أو إثبات الدفع (Preuve)", "Payment proof reference / note"],
+    lblProofFile: ["Joindre la preuve (photo / capture)", "إرفاق صورة الإثبات (Preuve)", "Attach proof (photo / screenshot)"],
+    dialPctLabel: ["Part à régler maintenant", "النسبة المختارة للدفع", "Share to pay now"],
+    dialHint: ["Tournez la molette circulaire ou cliquez sur un palier entre 20% et 100%.", "حرّك القرص الدائري أو اختر نسبة من 20% إلى 100%.", "Drag the dial or pick a step between 20% and 100%."],
+    lblTotalLoc: ["Total de la location", "المبلغ الجملي للكراء", "Total rental amount"],
+    lblAdvanceDeduct: ["Acompte déduit ({pct}%)", "المبلغ المخصوم ({pct}%)", "Advance deducted ({pct}%)"],
+    lblRemaining: ["Reste à payer sur le total", "الباقي من المبلغ الجملي", "Remaining balance on total"],
+    btnSaveDetails: ["Valider mes infos, l'acompte & la preuve", "تأكيد المعطيات ونسبة الدفع والإثبات", "Save details, advance & proof"],
+    errPostFields: ["Veuillez remplir CIN/Passeport, N° permis et une preuve (référence ou fichier).", "يرجى إدخال رقم التعريف/الجواز، رقم الرخصة وإثبات الدفع (مرجع أو ملف).", "Please fill ID/Passport, license number, and payment proof (reference or file)."],
+    savedPostOk: ["Vos informations, votre acompte et votre preuve ont été enregistrés.", "تم حفظ معطياتك ونسبة الدفع والإثبات بنجاح.", "Your details, advance payment, and proof have been saved."],
+    savedSummaryPrefix: ["Dossier enregistré :", "الملف المسجّل:", "Saved record:"],
     tHt: ["Location HT ({d} j)", "الكراء HT ({d} أيام)", "Rental HT ({d} d)"],
     tTva: ["TVA 19%", "TVA 19%", "VAT 19%"],
     tLev: ["Taxe location ({d} j × 2 DT)", "رسم الكراء ({d} أيام × 2 د.ت)", "Levy ({d} d × 2 DT)"],
@@ -933,6 +1069,7 @@ header.site-hd {
   let CARS = [];
   let activePromo = null;
   let lastBookingsList = [];
+  const dialDrafts = new Map();
 
   const cleanPhone = (p) => String(p || "").replace(/\D/g, "").replace(/^216/, "");
   const validPhone = (p) => /^[2459][0-9]{7}$/.test(cleanPhone(p));
@@ -942,6 +1079,12 @@ header.site-hd {
   const diff = (a, b) => Math.round((utc(b) - utc(a)) / 864e5);
   const addD = (i, n) => new Date(utc(i) + n * 864e5).toISOString().slice(0, 10);
   const today = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Africa/Tunis" });
+
+  function clampPct(p) {
+    const num = Number(p);
+    if (!Number.isFinite(num)) return 20;
+    return Math.min(100, Math.max(20, Math.round(num)));
+  }
 
   function getPostStorage(bookingId) {
     try {
@@ -976,6 +1119,56 @@ header.site-hd {
     const target = Math.round((ttc * (1 - promoPct / 100) * d + S.stamp) * 1000) / 1000;
     const calc = Math.round((htNet + tva + lev + S.stamp) * 1000) / 1000;
     return { d, ht0, promoDisc, tva, lev, stamp: S.stamp, webDisc: Math.round((calc - target) * 1000) / 1000, tot: target };
+  }
+
+  function computeBookingTotal(b) {
+    if (b.total_ttc && Number(b.total_ttc) > 0) return Number(b.total_ttc);
+    const carObj = CARS.find((c) => c.id && String(c.id) === String(b.vehicle_id)) || OFFICIAL[0];
+    const d = Math.max(S.min, diff((b.start_at || "").slice(0, 10), (b.end_at || "").slice(0, 10)) || S.min);
+    return localQuote(carObj ? carObj.ttc : 92, d, 0).tot;
+  }
+
+  function updateDialUI(box, pct) {
+    const safePct = clampPct(pct);
+    const totalVal = Number(box.dataset.total || 0);
+    const advVal = Math.round((totalVal * (safePct / 100)) * 1000) / 1000;
+    const remVal = Math.max(0, Math.round((totalVal - advVal) * 1000) / 1000);
+
+    box.dataset.pct = String(safePct);
+    const ring = box.querySelector(".dial-ring");
+    if (ring) ring.style.setProperty("--pct", String(safePct));
+
+    const pctEl = box.querySelector(".dial-pct-val");
+    if (pctEl) pctEl.textContent = safePct + "%";
+
+    const advEl = box.querySelector(".pa-adv-val");
+    if (advEl) advEl.textContent = "− " + money(advVal, true);
+
+    const remEl = box.querySelector(".pa-rem-val");
+    if (remEl) remEl.textContent = money(remVal, true);
+
+    const totEl = box.querySelector(".pa-tot-val");
+    if (totEl) totEl.textContent = money(totalVal, true);
+
+    box.querySelectorAll(".pct-chip").forEach((ch) => {
+      ch.classList.toggle("on", Number(ch.dataset.step) === safePct);
+    });
+
+    const bId = box.dataset.postBox;
+    if (bId) dialDrafts.set(String(bId), safePct);
+  }
+
+  function pctFromPointer(stageEl, clientX, clientY) {
+    const rect = stageEl.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const dx = clientX - cx;
+    const dy = clientY - cy;
+    let deg = Math.atan2(dy, dx) * (180 / Math.PI) + 90;
+    if (deg < 0) deg += 360;
+    const ratio = deg / 360;
+    const rawPct = 20 + ratio * 80;
+    return clampPct(Math.round(rawPct / 5) * 5);
   }
 
   function renderTickPay() {
@@ -1069,17 +1262,31 @@ header.site-hd {
       const carName = b.vehicles?.name || b.vehicle_name || "";
       const savedPost = getPostStorage(id) || {};
 
+      const totalVal = computeBookingTotal(b);
+      const initialPct = dialDrafts.has(id)
+        ? clampPct(dialDrafts.get(id))
+        : clampPct(savedPost.pct ?? 20);
+      const advVal = Math.round((totalVal * (initialPct / 100)) * 1000) / 1000;
+      const remVal = Math.max(0, Math.round((totalVal - advVal) * 1000) / 1000);
+
       const cinVal = b.cin_or_passport || b.id_number || savedPost.cin || "";
       const permitNoVal = b.permit_number || b.license_number || savedPost.permitNo || "";
       const permitDateVal = b.permit_date || savedPost.permitDate || "";
-      const payAmtVal = b.paid_amount ?? b.deposit_amount ?? savedPost.payAmt ?? "";
       const payMethodVal = b.payment_method || savedPost.payMethod || "TPE / Agence";
+      const proofRefVal = b.payment_proof_ref || savedPost.proofRef || "";
+      const proofDataUrl = savedPost.proofDataUrl || "";
+
+      const steps = [20, 35, 50, 75, 100];
+      const chipsHtml = steps.map((st) =>
+        `<button type="button" class="pct-chip${st === initialPct ? " on" : ""}" data-step="${st}">${st}%</button>`
+      ).join("");
 
       const postSpaceHtml = isAccepted ? `
-        <div class="post-accept-box" data-post-box="${esc(id)}">
+        <div class="post-accept-box" data-post-box="${esc(id)}" data-total="${esc(totalVal)}" data-pct="${esc(initialPct)}">
           <div class="post-accept-head">
             <span class="post-accept-title">${esc(tr("postTitle"))}</span>
           </div>
+
           <div class="f2">
             <div class="fl">
               <label>${esc(tr("lblCin"))}</label>
@@ -1090,34 +1297,81 @@ header.site-hd {
               <input type="text" class="pa-permit-no" value="${esc(permitNoVal)}" placeholder="12/345678" />
             </div>
           </div>
+
           <div class="f2">
             <div class="fl">
               <label>${esc(tr("lblPermitDate"))}</label>
               <input type="date" class="pa-permit-date" value="${esc(String(permitDateVal).slice(0, 10))}" />
             </div>
             <div class="fl">
-              <label>${esc(tr("lblPayAmt"))}</label>
-              <input type="number" step="0.001" min="1" class="pa-pay-amt" value="${esc(payAmtVal)}" placeholder="Ex: 150" />
+              <label>${esc(tr("lblPayMethod"))}</label>
+              <select class="pa-pay-method">
+                <option value="TPE / Agence"${payMethodVal === "TPE / Agence" ? " selected" : ""}>TPE / Agence</option>
+                <option value="Virement / Versement bancaire"${payMethodVal === "Virement / Versement bancaire" ? " selected" : ""}>Virement / Versement bancaire</option>
+                <option value="Carte bancaire (Visa / Mastercard)"${payMethodVal === "Carte bancaire (Visa / Mastercard)" ? " selected" : ""}>Carte bancaire (Visa / Mastercard)</option>
+                <option value="D17 / Paiement mobile"${payMethodVal === "D17 / Paiement mobile" ? " selected" : ""}>D17 / Paiement mobile</option>
+              </select>
             </div>
           </div>
-          <div class="fl">
-            <label>${esc(tr("lblPayMethod"))}</label>
-            <select class="pa-pay-method">
-              <option value="TPE / Agence"${payMethodVal === "TPE / Agence" ? " selected" : ""}>TPE / Agence</option>
-              <option value="Virement / Versement bancaire"${payMethodVal === "Virement / Versement bancaire" ? " selected" : ""}>Virement / Versement bancaire</option>
-              <option value="Carte bancaire (Visa / Mastercard)"${payMethodVal === "Carte bancaire (Visa / Mastercard)" ? " selected" : ""}>Carte bancaire (Visa / Mastercard)</option>
-              <option value="D17 / Paiement mobile"${payMethodVal === "D17 / Paiement mobile" ? " selected" : ""}>D17 / Paiement mobile</option>
-            </select>
+
+          <div class="dial-panel">
+            <div>
+              <div class="dial-stage" title="${esc(tr("dialHint"))}">
+                <div class="dial-ring" style="--pct:${esc(initialPct)}">
+                  <div class="dial-hole">
+                    <span class="dial-pct-val">${esc(initialPct)}%</span>
+                    <span class="dial-pct-sub">${esc(tr("dialPctLabel"))}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="dial-quick-row">${chipsHtml}</div>
+            </div>
+
+            <div>
+              <div style="font-weight:800;font-size:13.5px;margin-bottom:4px">${esc(tr("dialPctLabel"))} (20% – 100%)</div>
+              <div style="font-size:12px;color:var(--mu);margin-bottom:8px">${esc(tr("dialHint"))}</div>
+              <div class="calc-summary">
+                <div class="calc-line">
+                  <span>${esc(tr("lblTotalLoc"))}</span>
+                  <strong class="pa-tot-val">${esc(money(totalVal, true))}</strong>
+                </div>
+                <div class="calc-line deduct">
+                  <span>${esc(tr("lblAdvanceDeduct").replace("{pct}", String(initialPct)))}</span>
+                  <span class="pa-adv-val">− ${esc(money(advVal, true))}</span>
+                </div>
+                <div class="calc-line rem">
+                  <span>${esc(tr("lblRemaining"))}</span>
+                  <span class="pa-rem-val">${esc(money(remVal, true))}</span>
+                </div>
+              </div>
+            </div>
           </div>
-          <button type="button" class="btn b-ok b-sm" data-save-post="${esc(id)}">${esc(tr("btnSaveDetails"))}</button>
+
+          <div class="f2">
+            <div class="fl">
+              <label>${esc(tr("lblProofRef"))}</label>
+              <input type="text" class="pa-proof-ref" value="${esc(proofRefVal)}" placeholder="N° reçu / virement / note..." />
+            </div>
+            <div class="fl">
+              <label>${esc(tr("lblProofFile"))}</label>
+              <input type="file" accept="image/*" class="pa-proof-file" />
+            </div>
+          </div>
+
+          <div class="proof-preview" data-proof-wrap ${proofDataUrl ? "" : "hidden"}>
+            <img class="pa-proof-img" src="${esc(proofDataUrl || "")}" alt="Preuve" />
+          </div>
+
+          <button type="button" class="btn b-ok b-sm" style="margin-top:8px" data-save-post="${esc(id)}">${esc(tr("btnSaveDetails"))}</button>
           <div class="pa-feedback" style="margin-top:8px"></div>
-          ${(cinVal || permitNoVal || payAmtVal) ? `
+
+          ${(savedPost.cin || savedPost.permitNo || savedPost.proofRef || savedPost.proofDataUrl) ? `
             <div class="post-accept-summary">
               <strong>${esc(tr("savedSummaryPrefix"))}</strong>
-              ${cinVal ? ` CIN/Passeport: <strong>${esc(cinVal)}</strong>` : ""}
-              ${permitNoVal ? ` · Permis: <strong>${esc(permitNoVal)}</strong>` : ""}
-              ${payAmtVal !== "" ? ` · Montant choisi: <strong>${esc(money(payAmtVal))}</strong>` : ""}
-              ${payMethodVal ? ` (${esc(payMethodVal)})` : ""}
+              ${savedPost.cin ? ` CIN/Passeport: <strong>${esc(savedPost.cin)}</strong>` : ""}
+              ${savedPost.permitNo ? ` · Permis: <strong>${esc(savedPost.permitNo)}</strong>` : ""}
+              ${savedPost.pct ? ` · Part choisie: <strong>${esc(savedPost.pct)}%</strong> (${esc(money(savedPost.advAmt || advVal, true))})` : ""}
+              ${savedPost.proofRef ? ` · Preuve: <strong>${esc(savedPost.proofRef)}</strong>` : ""}
             </div>
           ` : ""}
         </div>
@@ -1139,6 +1393,69 @@ header.site-hd {
     }).join("");
   }
 
+  function readFileAsDataUrl(file) {
+    return new Promise((resolve) => {
+      if (!file) return resolve("");
+      const reader = new FileReader();
+      reader.onload = () => resolve(typeof reader.result === "string" ? reader.result : "");
+      reader.onerror = () => resolve("");
+      reader.readAsDataURL(file);
+    });
+  }
+
+  $("bookingsBox").addEventListener("click", (e) => {
+    const chip = e.target.closest(".pct-chip");
+    if (chip) {
+      const box = chip.closest("[data-post-box]");
+      if (box) updateDialUI(box, Number(chip.dataset.step));
+      return;
+    }
+
+    const stage = e.target.closest(".dial-stage");
+    if (stage) {
+      const box = stage.closest("[data-post-box]");
+      if (box) updateDialUI(box, pctFromPointer(stage, e.clientX, e.clientY));
+    }
+  });
+
+  $("bookingsBox").addEventListener("pointerdown", (e) => {
+    const stage = e.target.closest(".dial-stage");
+    if (!stage) return;
+    const box = stage.closest("[data-post-box]");
+    if (!box) return;
+    stage.setPointerCapture(e.pointerId);
+    updateDialUI(box, pctFromPointer(stage, e.clientX, e.clientY));
+
+    const onMove = (ev) => {
+      updateDialUI(box, pctFromPointer(stage, ev.clientX, ev.clientY));
+    };
+    const onUp = () => {
+      stage.removeEventListener("pointermove", onMove);
+      stage.removeEventListener("pointerup", onUp);
+      stage.removeEventListener("pointercancel", onUp);
+    };
+    stage.addEventListener("pointermove", onMove);
+    stage.addEventListener("pointerup", onUp);
+    stage.addEventListener("pointercancel", onUp);
+  });
+
+  $("bookingsBox").addEventListener("change", async (e) => {
+    const fileInp = e.target.closest(".pa-proof-file");
+    if (!fileInp) return;
+    const box = fileInp.closest("[data-post-box]");
+    if (!box) return;
+    const f = fileInp.files && fileInp.files[0];
+    if (!f) return;
+    const dataUrl = await readFileAsDataUrl(f);
+    const wrap = box.querySelector("[data-proof-wrap]");
+    const img = box.querySelector(".pa-proof-img");
+    if (dataUrl && wrap && img) {
+      img.src = dataUrl;
+      wrap.hidden = false;
+      box.dataset.proofPreview = dataUrl;
+    }
+  });
+
   $("bookingsBox").addEventListener("click", async (e) => {
     const btn = e.target.closest("[data-save-post]");
     if (!btn) return;
@@ -1149,21 +1466,38 @@ header.site-hd {
     const cin = box.querySelector(".pa-cin").value.trim();
     const permitNo = box.querySelector(".pa-permit-no").value.trim();
     const permitDate = box.querySelector(".pa-permit-date").value;
-    const payAmt = Number(box.querySelector(".pa-pay-amt").value);
     const payMethod = box.querySelector(".pa-pay-method").value;
+    const proofRef = box.querySelector(".pa-proof-ref").value.trim();
+    const fileInp = box.querySelector(".pa-proof-file");
+    const chosenFile = fileInp && fileInp.files && fileInp.files[0];
     const fb = box.querySelector(".pa-feedback");
 
-    if (!cin || !permitNo || !(payAmt > 0)) {
+    let proofDataUrl = box.dataset.proofPreview || (getPostStorage(bookingId)?.proofDataUrl) || "";
+    if (chosenFile) {
+      const readUrl = await readFileAsDataUrl(chosenFile);
+      if (readUrl) proofDataUrl = readUrl;
+    }
+
+    if (!cin || !permitNo || (!proofRef && !proofDataUrl)) {
       fb.innerHTML = `<div class="alert alert-err" style="margin:0">${esc(tr("errPostFields"))}</div>`;
       return;
     }
+
+    const pct = clampPct(box.dataset.pct);
+    const totalVal = Number(box.dataset.total || 0);
+    const advAmt = Math.round((totalVal * (pct / 100)) * 1000) / 1000;
+    const remAmt = Math.max(0, Math.round((totalVal - advAmt) * 1000) / 1000);
 
     const postRecord = {
       cin,
       permitNo,
       permitDate,
-      payAmt,
+      pct,
+      advAmt,
+      remAmt,
       payMethod,
+      proofRef,
+      proofDataUrl,
       updatedAt: new Date().toISOString()
     };
     setPostStorage(bookingId, postRecord);
@@ -1173,8 +1507,9 @@ header.site-hd {
         cin_or_passport: cin,
         permit_number: permitNo,
         permit_date: permitDate || null,
-        paid_amount: payAmt,
-        payment_method: payMethod
+        paid_amount: advAmt,
+        payment_method: payMethod,
+        payment_proof_ref: proofRef || (chosenFile ? chosenFile.name : "")
       };
       const existingRow = lastBookingsList.find((x) => String(x.id) === String(bookingId)) || {};
       const filteredUpdate = {};
