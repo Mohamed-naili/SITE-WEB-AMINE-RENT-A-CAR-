@@ -269,6 +269,7 @@ th {
 .pill-active { background: #dcfce7; color: #166534; }
 .pill-maint { background: #fee2e2; color: #991b1b; }
 .pill-pend { background: #fef3c7; color: #92400e; }
+.pill-site { background: #e0f2fe; color: #075985; }
 
 .acts { display: flex; gap: 6px; flex-wrap: wrap; }
 
@@ -333,7 +334,7 @@ pre.sql-box {
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <a class="btn b-ln b-sm" href="index.html">Voir le site</a>
-      <button type="button" class="btn b-ok b-sm" id="btnRunDiag">Diagnostic Supabase</button>
+      <button type="button" class="btn b-ok b-sm" id="btnRunDiag">Diagnostic & Erreurs</button>
       <button type="button" class="btn b-amb b-sm" id="btnRefresh">Actualiser</button>
     </div>
   </div>
@@ -343,9 +344,9 @@ pre.sql-box {
   <div id="statusBox" class="status-box" role="alert"></div>
 
   <div class="kpis">
-    <div class="kpi"><b id="kpiTotal">0</b><span>Total véhicules</span></div>
-    <div class="kpi"><b id="kpiNormal">0</b><span>Catégorie normal</span></div>
-    <div class="kpi"><b id="kpiVip">0</b><span>Catégorie vip</span></div>
+    <div class="kpi"><b id="kpiTotal">0</b><span>Flotte totale (Site + DB)</span></div>
+    <div class="kpi"><b id="kpiDbOnly">0</b><span>Dans Supabase</span></div>
+    <div class="kpi"><b id="kpiMissingDb">0</b><span>Sur site (manquants DB)</span></div>
     <div class="kpi"><b id="kpiDupes">0</b><span>Doublons détectés</span></div>
   </div>
 
@@ -356,7 +357,6 @@ pre.sql-box {
   </div>
 
   <div id="tabFleet">
-    <!-- Add / Edit Vehicle Form -->
     <section class="card">
       <div class="toolbar">
         <h2 id="formTitle">Ajouter / Modifier un véhicule (Prix, Extérieur & Intérieur)</h2>
@@ -410,7 +410,7 @@ pre.sql-box {
 
           <div class="fl">
             <label for="vInteriorImgs">Photos Intérieures (1 nom/URL par ligne ou virgule)</label>
-            <textarea id="vInteriorImgs" placeholder="Ex: interior-1.jpg&#10;interior-2.jpg"></textarea>
+            <textarea id="vInteriorImgs" placeholder="Ex: interior-1.jpg, interior-2.jpg"></textarea>
           </div>
 
           <div class="fl">
@@ -458,12 +458,11 @@ pre.sql-box {
       </form>
     </section>
 
-    <!-- Fleet List -->
     <section class="card">
       <div class="toolbar">
         <div>
-          <h2>Véhicules enregistrés (<span id="countBadge">0</span>)</h2>
-          <p style="font-size:12.5px;color:#5c6675">Modification directe du prix, des photos extérieures/intérieures, du statut ou suppression.</p>
+          <h2>Véhicules de la flotte (<span id="countBadge">0</span>)</h2>
+          <p style="font-size:12.5px;color:#5c6675">Affiche toute la flotte du site et de Supabase. Vous pouvez publier les véhicules manquants dans Supabase en 1 clic.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <select id="filterCat" style="padding:8px 12px;border:1.5px solid #e2e6ec;border-radius:10px;min-height:38px">
@@ -472,6 +471,7 @@ pre.sql-box {
             <option value="vip">vip</option>
           </select>
           <input id="searchInput" type="search" placeholder="Rechercher un modèle..." style="padding:8px 12px;border:1.5px solid #e2e6ec;border-radius:10px;min-height:38px" />
+          <button type="button" class="btn b-ok b-sm" id="btnSyncSiteFleet">Publier flotte site vers DB</button>
           <button type="button" class="btn b-ln b-sm" id="btnCleanDupes">Nettoyer doublons</button>
         </div>
       </div>
@@ -481,7 +481,7 @@ pre.sql-box {
           <thead>
             <tr>
               <th>Photo</th>
-              <th>Modèle & Intérieur</th>
+              <th>Modèle & Source</th>
               <th>Marque</th>
               <th>Catégorie</th>
               <th>Prix TTC</th>
@@ -497,7 +497,6 @@ pre.sql-box {
     </section>
   </div>
 
-  <!-- Bookings Tab -->
   <div id="tabBookings" hidden>
     <section class="card">
       <div class="toolbar">
@@ -524,18 +523,17 @@ pre.sql-box {
     </section>
   </div>
 
-  <!-- Diagnostic Tab -->
   <div id="tabDiag" hidden>
     <section class="card">
       <div class="toolbar">
         <div>
-          <h2>Diagnostic Supabase & Base de Données</h2>
-          <p style="font-size:12.5px;color:#5c6675">Vérifie la connexion Supabase, les colonnes de <code>vehicles</code>, le bucket <code>vehicle-images</code>, et la table <code>bookings</code>.</p>
+          <h2>Diagnostic Erreurs, Images, Prix & Supabase</h2>
+          <p style="font-size:12.5px;color:#5c6675">Détecte automatiquement les erreurs d'images introuvables, les prix manquants/invalides, les doublons, et l'état de Supabase.</p>
         </div>
         <button type="button" class="btn b-ok b-sm" id="btnDiagAgain">Relancer le test</button>
       </div>
 
-      <div id="diagResults">Cliquez sur "Diagnostic Supabase" pour tester la connexion.</div>
+      <div id="diagResults">Cliquez sur "Diagnostic & Erreurs" pour tester.</div>
 
       <h3 style="margin-top:18px">Script SQL recommandé (si une colonne comme <code>updated_at</code> ou <code>images</code> manque)</h3>
       <pre class="sql-box">alter table public.vehicles add column if not exists updated_at timestamptz default now();
@@ -559,12 +557,30 @@ alter table public.vehicles add column if not exists status text default 'active
   const IMG_BASE = SBU + "/storage/v1/object/public/" + BUCKET + "/";
   const FALLBACK_IMG = IMG_BASE + "47672.png";
 
+  const SITE_FLEET = [
+    { name: "Dacia Logan", brand: "Dacia", category: "normal", daily_price_ttc: 92, image_name: "47672.png", specs: { seats: 5, doors: 4, gearbox: "Manuelle", fuel: "Essence", trunk: "510 L", power: "73 ch" } },
+    { name: "Suzuki Swift", brand: "Suzuki", category: "normal", daily_price_ttc: 92, image_name: "image51.png", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "265 L", power: "83 ch" } },
+    { name: "Kia Picanto", brand: "Kia", category: "normal", daily_price_ttc: 92, image_name: "kia-picanto-my25-gtl-AdventurousGreen.png", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "255 L", power: "67 ch" } },
+    { name: "Dacia Stepway", brand: "Dacia", category: "normal", daily_price_ttc: 102, image_name: "47670.png", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "328 L", power: "91 ch" } },
+    { name: "Renault Clio 5", brand: "Renault", category: "normal", daily_price_ttc: 102, image_name: "images (1).jpeg", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "391 L", power: "90 ch" } },
+    { name: "Seat Ibiza", brand: "Seat", category: "normal", daily_price_ttc: 102, image_name: "images (2).jpeg", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "355 L", power: "95 ch" } },
+    { name: "Kia Stonic", brand: "Kia", category: "normal", daily_price_ttc: 102, image_name: "47738.jpg", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "352 L", power: "100 ch" } },
+    { name: "Mercedes C200", brand: "Mercedes", category: "vip", daily_price_ttc: 250, image_name: "mercedes-benz-c200-01.png", specs: { seats: 5, doors: 4, gearbox: "Automatique", fuel: "Essence", trunk: "455 L", power: "204 ch" } },
+    { name: "BYD", brand: "BYD", category: "vip", daily_price_ttc: 250, image_name: "images (4).jpeg", specs: { seats: 5, doors: 5, gearbox: "Automatique", fuel: "Électrique", trunk: "440 L", power: "204 ch" } },
+    { name: "Kia Sportage", brand: "Kia", category: "vip", daily_price_ttc: 250, image_name: "kia-sportage-hev-gtl-my26-1920x1080 (1).png", specs: { seats: 5, doors: 5, gearbox: "Automatique", fuel: "Hybride", trunk: "587 L", power: "180 ch" } },
+    { name: "Hyundai i20", brand: "Hyundai", category: "normal", daily_price_ttc: 102, image_name: "i20-exterior-right-front-three-quarter-13 (1).webp", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "352 L", power: "84 ch" } },
+    { name: "Citroën C3", brand: "Citroën", category: "normal", daily_price_ttc: 92, image_name: "C3_Max_trim-card.png", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "300 L", power: "83 ch" } },
+    { name: "Volkswagen Virtus", brand: "Volkswagen", category: "normal", daily_price_ttc: 110, image_name: "46905.jpg", specs: { seats: 5, doors: 4, gearbox: "Automatique", fuel: "Essence", trunk: "521 L", power: "110 ch" } },
+    { name: "Volkswagen Golf", brand: "Volkswagen", category: "normal", daily_price_ttc: 120, image_name: "images (5).jpeg", specs: { seats: 5, doors: 5, gearbox: "Automatique", fuel: "Essence", trunk: "381 L", power: "150 ch" } }
+  ];
+
   const sb = (window.supabase && typeof window.supabase.createClient === "function")
     ? window.supabase.createClient(SBU, SBK)
     : null;
 
   const $ = (id) => document.getElementById(id);
-  let rows = [];
+  let dbRows = [];
+  let mergedRows = [];
   let bookings = [];
 
   function esc(v) {
@@ -584,6 +600,8 @@ alter table public.vehicles add column if not exists status text default 'active
       .trim()
       .toLowerCase()
       .replace(/^mercedes-benz\s+/, "mercedes ")
+      .replace(/^volkswagen\s+vertus$/, "volkswagen virtus")
+      .replace(/^golf\s*7$/, "volkswagen golf")
       .replace(/\s+/g, " ");
   }
 
@@ -605,6 +623,18 @@ alter table public.vehicles add column if not exists status text default 'active
 ,]+/)
       .map((x) => x.trim())
       .filter(Boolean);
+  }
+
+  function extractInteriorFromRow(r) {
+    if (Array.isArray(r.images)) {
+      return r.images
+        .map((x) => (typeof x === "string" ? x : (x && x.url ? x.url : "")))
+        .filter(Boolean);
+    }
+    if (r.specs && Array.isArray(r.specs.interior_images)) {
+      return r.specs.interior_images.filter(Boolean);
+    }
+    return [];
   }
 
   function updatePreview() {
@@ -630,13 +660,51 @@ alter table public.vehicles add column if not exists status text default 'active
     updatePreview();
   }
 
+  function buildMergedFleet() {
+    const combined = [];
+    const seen = new Set();
+
+    dbRows.forEach((r) => {
+      const k = normModelKey(r.name);
+      if (!k) return;
+      seen.add(k);
+      combined.push({
+        ...r,
+        _inDb: true,
+        _key: k
+      });
+    });
+
+    SITE_FLEET.forEach((sf) => {
+      const k = normModelKey(sf.name);
+      if (!k || seen.has(k)) return;
+      seen.add(k);
+      combined.push({
+        id: "site-" + k.replace(/[^a-z0-9]+/g, "-"),
+        name: sf.name,
+        brand: sf.brand,
+        category: sf.category,
+        daily_price_ttc: sf.daily_price_ttc,
+        status: "active",
+        image_name: sf.image_name,
+        image_url: resolveImgUrl(sf.image_name),
+        images: [sf.image_name],
+        specs: sf.specs,
+        _inDb: false,
+        _key: k
+      });
+    });
+
+    mergedRows = combined;
+  }
+
   function updateKpis() {
-    $("kpiTotal").textContent = String(rows.length);
-    $("kpiNormal").textContent = String(rows.filter((r) => normCategory(r.category) === "normal").length);
-    $("kpiVip").textContent = String(rows.filter((r) => normCategory(r.category) === "vip").length);
+    buildMergedFleet();
+    const dbOnlyCount = dbRows.length;
+    const missingDbCount = mergedRows.filter((r) => !r._inDb).length;
 
     const counts = new Map();
-    rows.forEach((r) => {
+    dbRows.forEach((r) => {
       const k = normModelKey(r.name);
       if (k) counts.set(k, (counts.get(k) || 0) + 1);
     });
@@ -644,13 +712,19 @@ alter table public.vehicles add column if not exists status text default 'active
     counts.forEach((cnt) => {
       if (cnt > 1) dupes += (cnt - 1);
     });
+
+    $("kpiTotal").textContent = String(mergedRows.length);
+    $("kpiDbOnly").textContent = String(dbOnlyCount);
+    $("kpiMissingDb").textContent = String(missingDbCount);
     $("kpiDupes").textContent = String(dupes);
   }
 
-  // Safe fetch that never crashes if updated_at or sort column is absent in schema
   async function loadVehicles() {
     if (!sb) {
-      showStatus("Supabase non initialisé.", "err");
+      showStatus("Supabase non initialisé : affichage de la flotte locale du site.", "err");
+      dbRows = [];
+      updateKpis();
+      renderTable();
       return;
     }
 
@@ -660,11 +734,15 @@ alter table public.vehicles add column if not exists status text default 'active
     }
 
     if (res.error) {
-      showStatus("Erreur chargement véhicules : " + res.error.message, "err");
+      showStatus("Erreur lecture Supabase ('vehicles') : " + res.error.message + "
+La flotte du site reste affichée ci-dessous.", "err");
+      dbRows = [];
+      updateKpis();
+      renderTable();
       return;
     }
 
-    rows = Array.isArray(res.data) ? res.data : [];
+    dbRows = Array.isArray(res.data) ? res.data : [];
     updateKpis();
     renderTable();
   }
@@ -701,29 +779,17 @@ alter table public.vehicles add column if not exists status text default 'active
     }).join("");
   }
 
-  function extractInteriorFromRow(r) {
-    if (Array.isArray(r.images)) {
-      return r.images
-        .map((x) => (typeof x === "string" ? x : (x && x.url ? x.url : "")))
-        .filter(Boolean);
-    }
-    if (r.specs && Array.isArray(r.specs.interior_images)) {
-      return r.specs.interior_images.filter(Boolean);
-    }
-    return [];
-  }
-
   function renderTable() {
     const q = $("searchInput").value.trim().toLowerCase();
     const catFilter = $("filterCat").value;
 
     const counts = new Map();
-    rows.forEach((r) => {
+    dbRows.forEach((r) => {
       const k = normModelKey(r.name);
       if (k) counts.set(k, (counts.get(k) || 0) + 1);
     });
 
-    const filtered = rows.filter((r) => {
+    const filtered = mergedRows.filter((r) => {
       const cat = normCategory(r.category);
       if (catFilter !== "all" && cat !== catFilter) return false;
       if (!q) return true;
@@ -747,23 +813,32 @@ alter table public.vehicles add column if not exists status text default 'active
       const intImgs = extractInteriorFromRow(r);
       const stVal = String(r.status || "active").toLowerCase();
       const nextStatus = stVal === "active" ? "maintenance" : "active";
+      const priceVal = Number(r.daily_price_ttc);
+      const priceOk = priceVal > 0;
+
+      const sourceBadge = r._inDb
+        ? '<span class="pill pill-active" style="margin-left:6px">Supabase</span>'
+        : '<span class="pill pill-site" style="margin-left:6px">Catalogue Site (non DB)</span>';
 
       return `<tr>
         <td><img class="thumb" src="${esc(imgSrc)}" alt="${esc(r.name)}" onerror="this.src='${esc(FALLBACK_IMG)}'" /></td>
         <td>
           <strong>${esc(r.name || "—")}</strong>
+          ${sourceBadge}
           ${isDupe ? '<span class="pill pill-maint" style="margin-left:6px">Doublon</span>' : ""}
           <div style="font-size:11.5px;color:#5c6675">Ext: ${esc(imgRaw || "défaut")} · Int: ${intImgs.length} photo(s)</div>
         </td>
         <td>${esc(r.brand || "—")}</td>
         <td><span class="pill pill-${cat}">${esc(cat)}</span></td>
-        <td><strong>${esc(r.daily_price_ttc ?? "—")}</strong> DT</td>
+        <td>
+          <strong style="color:${priceOk ? "inherit" : "#a6161e"}">${priceOk ? esc(priceVal) + " DT" : "Erreur prix"}</strong>
+        </td>
         <td><span class="pill ${stVal === "active" ? "pill-active" : "pill-maint"}">${esc(stVal)}</span></td>
         <td>
           <div class="acts">
-            <button type="button" class="btn b-ln b-sm" data-edit="${esc(r.id)}">Modifier</button>
-            <button type="button" class="btn b-ln b-sm" data-toggle="${esc(r.id)}" data-next="${esc(nextStatus)}">${stVal === "active" ? "Maint." : "Activer"}</button>
-            <button type="button" class="btn b-red b-sm" data-del="${esc(r.id)}">Supprimer</button>
+            <button type="button" class="btn b-ln b-sm" data-edit="${esc(r.id)}">${r._inDb ? "Modifier" : "Publier / Éditer"}</button>
+            ${r._inDb ? `<button type="button" class="btn b-ln b-sm" data-toggle="${esc(r.id)}" data-next="${esc(nextStatus)}">${stVal === "active" ? "Maint." : "Activer"}</button>` : ""}
+            ${r._inDb ? `<button type="button" class="btn b-red b-sm" data-del="${esc(r.id)}">Supprimer</button>` : ""}
           </div>
         </td>
       </tr>`;
@@ -778,19 +853,18 @@ alter table public.vehicles add column if not exists status text default 'active
       upsert: false
     });
     if (error) {
-      throw new Error("Upload image échoué : " + error.message);
+      throw new Error("Erreur photo (" + file.name + ") : " + error.message);
     }
     return safeName;
   }
 
-  // Write safely even if optional columns like updated_at or images are missing in DB
-  async function writeVehicleRecord(payload, editId, existingId) {
+  async function writeVehicleRecord(payload, editId, existingDbId) {
+    const isRealDbId = editId && !String(editId).startsWith("site-");
+    const targetId = isRealDbId ? editId : existingDbId;
+
     const attempt = async (obj) => {
-      if (editId) {
-        return await sb.from("vehicles").update(obj).eq("id", editId);
-      }
-      if (existingId) {
-        return await sb.from("vehicles").update(obj).eq("id", existingId);
+      if (targetId) {
+        return await sb.from("vehicles").update(obj).eq("id", targetId);
       }
       return await sb.from("vehicles").insert([obj]);
     };
@@ -805,13 +879,16 @@ alter table public.vehicles add column if not exists status text default 'active
       res = await attempt(fallbackObj);
     }
     if (res.error) {
-      throw new Error(res.error.message);
+      throw new Error("Erreur enregistrement prix/véhicule : " + res.error.message);
     }
   }
 
   $("vehicleForm").addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (!sb) return;
+    if (!sb) {
+      showStatus("Supabase non disponible : impossible d'enregistrer en base.", "err");
+      return;
+    }
 
     const name = $("vName").value.trim();
     const brand = $("vBrand").value.trim() || (name.split(" ")[0] || "Vehicle");
@@ -819,8 +896,12 @@ alter table public.vehicles add column if not exists status text default 'active
     const priceTtc = Number($("vPrice").value);
     const status = $("vStatus").value || "active";
 
-    if (!name || !(priceTtc > 0)) {
-      showStatus("Veuillez saisir le nom du modèle et un prix TTC valide.", "err");
+    if (!name) {
+      showStatus("Erreur : le nom du modèle est obligatoire.", "err");
+      return;
+    }
+    if (!(priceTtc > 0)) {
+      showStatus("Erreur prix : saisissez un prix TTC supérieur à 0 DT.", "err");
       return;
     }
 
@@ -874,18 +955,16 @@ alter table public.vehicles add column if not exists status text default 'active
       };
 
       const editId = $("editId").value.trim();
-      const existing = !editId ? rows.find((r) => normModelKey(r.name) === normModelKey(name)) : null;
+      const existingDb = dbRows.find((r) => normModelKey(r.name) === normModelKey(name));
 
-      if (!editId && !existing) {
+      if (!editId && !existingDb) {
         payload.created_at = new Date().toISOString();
       }
 
-      await writeVehicleRecord(payload, editId, existing ? existing.id : null);
+      await writeVehicleRecord(payload, editId, existingDb ? existingDb.id : null);
 
       showStatus(
-        editId
-          ? "Véhicule mis à jour avec succès (prix & photos)."
-          : (existing ? "Modèle déjà présent : mis à jour sans doublon." : "Véhicule ajouté avec succès."),
+        "Enregistré avec succès : " + name + " (" + priceTtc + " DT TTC).",
         "ok"
       );
 
@@ -898,14 +977,56 @@ alter table public.vehicles add column if not exists status text default 'active
     }
   });
 
+  $("btnSyncSiteFleet").addEventListener("click", async () => {
+    if (!sb) {
+      showStatus("Supabase non disponible.", "err");
+      return;
+    }
+
+    const missing = mergedRows.filter((r) => !r._inDb);
+    if (!missing.length) {
+      showStatus("Toute la flotte du site est déjà présente dans Supabase.", "ok");
+      return;
+    }
+
+    const btn = $("btnSyncSiteFleet");
+    btn.disabled = true;
+    try {
+      let added = 0;
+      for (const m of missing) {
+        const rowPayload = {
+          name: m.name,
+          brand: m.brand,
+          category: m.category,
+          daily_price_ttc: m.daily_price_ttc,
+          status: "active",
+          image_name: m.image_name,
+          image_url: resolveImgUrl(m.image_name),
+          images: [m.image_name],
+          specs: m.specs || {},
+          created_at: new Date().toISOString(),
+          updated_at: new Date().toISOString()
+        };
+        await writeVehicleRecord(rowPayload, "", null);
+        added++;
+      }
+      showStatus(added + " véhicule(s) du site publié(s) dans Supabase.", "ok");
+      await loadVehicles();
+    } catch (err) {
+      showStatus("Erreur publication flotte : " + err.message, "err");
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
   $("fleetBody").addEventListener("click", async (e) => {
     const editBtn = e.target.closest("[data-edit]");
     if (editBtn) {
       const id = editBtn.dataset.edit;
-      const item = rows.find((x) => String(x.id) === String(id));
+      const item = mergedRows.find((x) => String(x.id) === String(id));
       if (!item) return;
-      $("editId").value = item.id;
-      $("formTitle").textContent = "Modifier : " + (item.name || "");
+      $("editId").value = item._inDb ? item.id : "";
+      $("formTitle").textContent = (item._inDb ? "Modifier : " : "Publier dans Supabase : ") + (item.name || "");
       $("btnReset").hidden = false;
       $("vName").value = item.name || "";
       $("vBrand").value = item.brand || "";
@@ -929,7 +1050,7 @@ alter table public.vehicles add column if not exists status text default 'active
       const nextSt = togBtn.dataset.next || "active";
       const { error } = await sb.from("vehicles").update({ status: nextSt }).eq("id", id);
       if (error) {
-        showStatus("Erreur statut : " + error.message, "err");
+        showStatus("Erreur changement statut : " + error.message, "err");
         return;
       }
       showStatus("Statut mis à jour : " + nextSt, "ok");
@@ -940,7 +1061,7 @@ alter table public.vehicles add column if not exists status text default 'active
     const delBtn = e.target.closest("[data-del]");
     if (delBtn && sb) {
       const id = delBtn.dataset.del;
-      if (!confirm("Supprimer ce véhicule ?")) return;
+      if (!confirm("Supprimer ce véhicule de Supabase ?")) return;
       const { error } = await sb.from("vehicles").delete().eq("id", id);
       if (error) {
         showStatus("Erreur suppression : " + error.message, "err");
@@ -952,8 +1073,8 @@ alter table public.vehicles add column if not exists status text default 'active
   });
 
   $("btnCleanDupes").addEventListener("click", async () => {
-    if (!sb || !rows.length) return;
-    const sorted = [...rows].sort((a, b) => {
+    if (!sb || !dbRows.length) return;
+    const sorted = [...dbRows].sort((a, b) => {
       const tb = Date.parse(b.updated_at || b.created_at || 0) || 0;
       const ta = Date.parse(a.updated_at || a.created_at || 0) || 0;
       return tb - ta;
@@ -972,7 +1093,7 @@ alter table public.vehicles add column if not exists status text default 'active
     }
 
     if (!toDeleteIds.length) {
-      showStatus("Aucun doublon détecté.", "ok");
+      showStatus("Aucun doublon détecté dans Supabase.", "ok");
       return;
     }
 
@@ -985,64 +1106,88 @@ alter table public.vehicles add column if not exists status text default 'active
     await loadVehicles();
   });
 
-  // Diagnostic engine
+  function checkImageLoad(url) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => resolve(true);
+      img.onerror = () => resolve(false);
+      img.src = url;
+    });
+  }
+
   async function runDiagnostics() {
     const out = $("diagResults");
-    if (!sb) {
-      out.innerHTML = '<div class="diag-item fail"><strong>Client Supabase</strong> : Introuvable (vérifier le script CDN).</div>';
-      return;
-    }
+    out.innerHTML = '<div class="diag-item">Analyse en cours (connexion, prix, images)...</div>';
 
     const checks = [];
 
-    // 1. Vehicles table & columns
-    const vAll = await sb.from("vehicles").select("*").limit(5);
-    if (vAll.error) {
-      checks.push({ ok: false, title: "Table vehicles (lecture)", detail: vAll.error.message });
+    if (!sb) {
+      checks.push({ ok: false, title: "Client Supabase", detail: "Introuvable (vérifier le script CDN)." });
     } else {
-      const sample = (vAll.data && vAll.data[0]) || {};
-      const cols = Object.keys(sample);
-      const hasUpdatedAt = cols.includes("updated_at");
-      checks.push({
-        ok: true,
-        title: "Table vehicles (lecture)",
-        detail: "OK (" + (vAll.data ? vAll.data.length : 0) + " ligne(s) échantillon). Colonnes détectées : " + (cols.length ? cols.join(", ") : "aucune ligne")
-      });
-      checks.push({
-        ok: hasUpdatedAt,
-        title: "Colonne vehicles.updated_at",
-        detail: hasUpdatedAt ? "Présente." : "Absente dans la table vehicles (le code admin gère ce cas automatiquement)."
-      });
+      const vAll = await sb.from("vehicles").select("*").limit(50);
+      if (vAll.error) {
+        checks.push({ ok: false, title: "Table vehicles (lecture)", detail: vAll.error.message });
+      } else {
+        const sample = (vAll.data && vAll.data[0]) || {};
+        const cols = Object.keys(sample);
+        checks.push({
+          ok: true,
+          title: "Table vehicles (lecture)",
+          detail: "OK (" + (vAll.data ? vAll.data.length : 0) + " véhicule(s) en base). Colonnes : " + (cols.length ? cols.join(", ") : "aucune ligne")
+        });
+      }
+
+      const stList = await sb.storage.from(BUCKET).list("", { limit: 50 });
+      if (stList.error) {
+        checks.push({ ok: false, title: "Bucket Storage '" + BUCKET + "'", detail: stList.error.message });
+      } else {
+        checks.push({
+          ok: true,
+          title: "Bucket Storage '" + BUCKET + "'",
+          detail: "Accessible (" + (stList.data ? stList.data.length : 0) + " fichier(s) listés)."
+        });
+      }
+
+      const bkTest = await sb.from("bookings").select("id").limit(1);
+      if (bkTest.error) {
+        checks.push({ ok: false, title: "Table bookings", detail: bkTest.error.message });
+      } else {
+        checks.push({ ok: true, title: "Table bookings", detail: "Accessible." });
+      }
     }
 
-    // 2. Storage bucket
-    const stList = await sb.storage.from(BUCKET).list("", { limit: 10 });
-    if (stList.error) {
-      checks.push({ ok: false, title: "Bucket Storage '" + BUCKET + "'", detail: stList.error.message });
-    } else {
-      checks.push({
-        ok: true,
-        title: "Bucket Storage '" + BUCKET + "'",
-        detail: "Accessible (" + (stList.data ? stList.data.length : 0) + " fichier(s) listés)."
-      });
-    }
+    const priceErrors = mergedRows.filter((r) => !(Number(r.daily_price_ttc) > 0)).map((r) => r.name);
+    checks.push({
+      ok: priceErrors.length === 0,
+      title: "Vérification des prix TTC",
+      detail: priceErrors.length === 0
+        ? "Tous les véhicules ont un prix TTC valide."
+        : "Erreur prix sur : " + priceErrors.join(", ")
+    });
 
-    // 3. Bookings table
-    const bkTest = await sb.from("bookings").select("id").limit(1);
-    if (bkTest.error) {
-      checks.push({ ok: false, title: "Table bookings", detail: bkTest.error.message });
-    } else {
-      checks.push({ ok: true, title: "Table bookings", detail: "Accessible." });
+    const brokenImgs = [];
+    for (const r of mergedRows) {
+      const url = resolveImgUrl(r.image_url || r.image || r.image_name || "");
+      const okImg = await checkImageLoad(url);
+      if (!okImg) {
+        brokenImgs.push(r.name + " (" + url + ")");
+      }
     }
+    checks.push({
+      ok: brokenImgs.length === 0,
+      title: "Vérification chargement des images",
+      detail: brokenImgs.length === 0
+        ? "Toutes les images extérieures chargent correctement."
+        : "Image introuvable / erreur chargement : " + brokenImgs.join(" | ")
+    });
 
     out.innerHTML = checks.map((c) =>
       `<div class="diag-item ${c.ok ? "pass" : "fail"}">
-        <strong>${c.ok ? "✓ OK" : "✕ Problème"} — ${esc(c.title)}</strong>
+        <strong>${c.ok ? "✓ OK" : "✕ Erreur détectée"} — ${esc(c.title)}</strong>
         <div style="font-size:13px;margin-top:4px">${esc(c.detail)}</div>
       </div>`
     ).join("");
 
-    // Switch to diagnostic tab so results are immediately visible
     document.querySelectorAll(".nav-tab").forEach((b) => b.classList.toggle("on", b.dataset.tab === "diag"));
     $("tabFleet").hidden = true;
     $("tabBookings").hidden = true;
