@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent IA Contrats & Excel — Cargo</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+  :root{
+    --ink:#0f172a;--red:#d3202a;--ok:#15803d;--amb:#d97706;
+    --bg:#eef2f6;--card:#ffffff;--soft:#f8fafc;--ln:#dbe2ea;--mu:#5b6778;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);padding:20px}
+  .wrap{max-width:980px;margin:0 auto;display:grid;gap:16px}
+  .card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:20px;box-shadow:0 8px 24px rgba(15,23,42,.05)}
+  h1{font-size:22px;font-weight:900;margin-bottom:6px}
+  h2{font-size:16px;font-weight:800;margin-bottom:10px}
+  .mu{color:var(--mu);font-size:13px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+  label{display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:4px}
+  input,textarea,select{width:100%;padding:10px 12px;border:1.5px solid var(--ln);border-radius:10px;background:var(--soft);font:inherit;color:var(--ink)}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--ink);background:#fff}
+  .btn{border:0;border-radius:10px;padding:10px 16px;font-weight:800;font-size:13px;cursor:pointer;background:var(--red);color:#fff;display:inline-flex;align-items:center;gap:6px}
+  .btn.sec{background:var(--ink)}
+  .btn.g{background:#fff;color:var(--ink);border:1.5px solid var(--ln)}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .row-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:12px}
+  .kpi{background:var(--soft);border:1px solid var(--ln);border-left:4px solid var(--ink);border-radius:12px;padding:12px}
+  .kpi b{display:block;font-size:22px;font-weight:900}
+  .kpi.g{border-left-color:var(--ok)}.kpi.a{border-left-color:var(--amb)}.kpi.r{border-left-color:var(--red)}
+  .preview-img{max-height:220px;border-radius:10px;border:1px solid var(--ln);margin-top:10px;display:none}
+  .status-box{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--soft);border:1px solid var(--ln);font-size:13px}
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--ln);text-align:left}
+  th{background:var(--soft);color:var(--mu);font-size:11.5px;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>Agent الذكي للعقود الورقية وملفات Excel — Cargo</h1>
+    <p class="mu">يقرأ صور العقود بالذكاء الاصطناعي (Gemini Free Tier)، يحلّل ملفات CSV/Excel، يرتّب العقود، ويحفظ النتائج في Supabase لتظهر منظّمة لحساب الشريك في كندا.</p>
+
+    <div class="grid" style="margin-top:14px">
+      <div>
+        <label for="geminiKey">مفتاح Gemini API (يُحفظ محلياً على جهازك فقط)</label>
+        <input id="geminiKey" type="password" placeholder="AIza...">
+      </div>
+      <div style="display:flex;align-items:flex-end;gap:8px">
+        <button type="button" class="btn sec" id="saveKeyBtn">حفظ المفتاح</button>
+        <button type="button" class="btn g" id="clearKeyBtn">مسح المفتاح</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>1. تصوير / رفع صورة العقد وقراءتها تلقائياً</h2>
+    <div class="grid">
+      <div>
+        <label for="contractPhoto">صورة العقد الورقي</label>
+        <input id="contractPhoto" type="file" accept="image/*" capture="environment">
+      </div>
+      <div>
+        <label for="photoUrlInput">رابط صورة العقد (اختياري)</label>
+        <input id="photoUrlInput" type="text" placeholder="https://... أو اسم ملف">
+      </div>
+    </div>
+    <img id="photoPreview" class="preview-img" alt="معاينة العقد">
+    <div class="row-btns">
+      <button type="button" class="btn sec" id="analyzePhotoBtn">تحليل العقد بالذكاء الاصطناعي</button>
+    </div>
+    <div id="aiStatus" class="status-box">اختر صورة عقد ثم اضغط على «تحليل العقد بالذكاء الاصطناعي» لتعبئة الحقول تلقائياً.</div>
+
+    <form id="contractForm" style="margin-top:14px">
+      <div class="grid">
+        <div><label for="cNo">رقم العقد</label><input id="cNo" placeholder="Ex: C-2026-045"></div>
+        <div><label for="cDate">تاريخ العقد</label><input id="cDate" type="date"></div>
+        <div><label for="cClient">اسم الحريف</label><input id="cClient" required placeholder="Nom complet"></div>
+        <div><label for="cCar">السيارة</label><input id="cCar" required placeholder="Modèle / Immatriculation"></div>
+        <div><label for="cTot">المبلغ الجملي (DT)</label><input id="cTot" type="number" step="0.001" value="0"></div>
+        <div><label for="cAdv">التسبيق / المدفوع (DT)</label><input id="cAdv" type="number" step="0.001" value="0"></div>
+        <div><label for="cOrder">ترتيب العرض (Ordre)</label><input id="cOrder" type="number" value="1"></div>
+        <div><label for="cNotes">ملاحظات / وضوح العقد</label><input id="cNotes" placeholder="مثال: عقد واضح، باقي الخلاص عند التسليم"></div>
+      </div>
+      <div class="row-btns">
+        <button type="submit" class="btn">حفظ العقد في قاعدة البيانات</button>
+        <button type="button" class="btn g" id="refreshSummaryBtn">تحديث الملخص والترتيب</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>2. تحليل ملف Excel (مصدّر بصيغة CSV) وإرساله للشريك</h2>
+    <div class="grid">
+      <div>
+        <label for="csvInput">ملف CSV (مصدّر من Excel)</label>
+        <input id="csvInput" type="file" accept=".csv,text/csv">
+      </div>
+      <div>
+        <label for="csvPeriod">الفترة / العنوان</label>
+        <input id="csvPeriod" type="text" placeholder="مثال: ديسمبر 2026 - مصاريف وكراء">
+      </div>
+    </div>
+    <div id="csvResult" class="status-box">لم يتم رفع ملف CSV بعد.</div>
+  </div>
+
+  <div class="card">
+    <h2>3. ملخص العقود المرتّبة والمبالغ (جاهز لمتابعة الشريك)</h2>
+    <div class="kpis" id="summaryKpis">
+      <div class="kpi"><b>0</b>عدد العقود</div>
+      <div class="kpi g"><b>0.000 DT</b>مجموع العقود</div>
+      <div class="kpi a"><b>0.000 DT</b>مجموع التسبيقات</div>
+      <div class="kpi r"><b>0.000 DT</b>الباقي المستحق</div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>الترتيب</th>
+          <th>رقم العقد</th>
+          <th>التاريخ</th>
+          <th>الحريف</th>
+          <th>السيارة</th>
+          <th>الجملي</th>
+          <th>التسبيق</th>
+          <th>الباقي</th>
+        </tr>
+      </thead>
+      <tbody id="contractsTbody">
+        <tr><td colspan="8" class="mu">جاري التحميل...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const SBU = "https://tadaqaqvtjcnanspcboj.supabase.co";
+  const SBK = "sb_publishable_fA2Est6rYrP6Sx1xfyhdOA_IA5TQ6MO";
+  const KEY_STORAGE = "amine_rac_gemini_api_key";
+  const sb = supabase.createClient(SBU, SBK);
+  const $ = (id) => document.getElementById(id);
+
+  let selectedImageBase64 = "";
+  let selectedImageMime = "image/jpeg";
+
+  function loadSavedKey() {
+    const k = localStorage.getItem(KEY_STORAGE) || "";
+    $("geminiKey").value = k;
+  }
+
+  $("saveKeyBtn").addEventListener("click", () => {
+    const val = $("geminiKey").value.trim();
+    if (!val) return alert("أدخل مفتاح Gemini API أولاً.");
+    localStorage.setItem(KEY_STORAGE, val);
+    alert("تم حفظ مفتاح Gemini API محلياً على هذا الجهاز.");
+  });
+
+  $("clearKeyBtn").addEventListener("click", () => {
+    localStorage.removeItem(KEY_STORAGE);
+    $("geminiKey").value = "";
+    alert("تم مسح المفتاح المحلي.");
+  });
+
+  $("contractPhoto").addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    selectedImageMime = file.type || "image/jpeg";
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = String(reader.result || "");
+      $("photoPreview").src = dataUrl;
+      $("photoPreview").style.display = "block";
+      selectedImageBase64 = dataUrl.includes(",") ? dataUrl.split(",")[1] : "";
+    };
+    reader.readAsDataURL(file);
+  });
+
+  $("analyzePhotoBtn").addEventListener("click", async () => {
+    const apiKey = ($("geminiKey").value || localStorage.getItem(KEY_STORAGE) || "").trim();
+    if (!apiKey) return alert("الرجاء إدخال مفتاح Gemini API أولاً.");
+    if (!selectedImageBase64) return alert("الرجاء اختيار صورة عقد أولاً.");
+
+    $("analyzePhotoBtn").disabled = true;
+    $("aiStatus").textContent = "جاري قراءة صورة العقد واستخراج البيانات...";
+
+    try {
+      const prompt = `استخرج بيانات عقد كراء سيارة من الصورة وأعد JSON فقط دون أي نص إضافي بهذه الحقول:
+{
+  "contract_no": "رقم العقد أو null",
+  "contract_date": "YYYY-MM-DD أو null",
+  "client_name": "اسم الحريف أو null",
+  "vehicle_name": "السيارة أو رقم اللوحة أو null",
+  "total_amount": رقم المبلغ الجملي بالدينار أو 0,
+  "advance_amount": رقم التسبيق أو 0,
+  "notes": "ملاحظة مختصرة حول وضوح الصورة أو الشروط"
+}`;
+
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: prompt },
+                { inline_data: { mime_type: selectedImageMime, data: selectedImageBase64 } }
+              ]
+            }]
+          })
+        }
+      );
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data?.error?.message || "فشل طلب Gemini API");
+      }
+
+      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      const jsonMatch = rawText.match(/\{[\s\S]*\}/);
+      if (!jsonMatch) throw new Error("لم يتمكن النموذج من استخراج JSON واضح.");
+
+      const parsed = JSON.parse(jsonMatch[0]);
+      if (parsed.contract_no) $("cNo").value = parsed.contract_no;
+      if (parsed.contract_date) $("cDate").value = String(parsed.contract_date).slice(0, 10);
+      if (parsed.client_name) $("cClient").value = parsed.client_name;
+      if (parsed.vehicle_name) $("cCar").value = parsed.vehicle_name;
+      if (typeof parsed.total_amount === "number") $("cTot").value = parsed.total_amount;
+      if (typeof parsed.advance_amount === "number") $("cAdv").value = parsed.advance_amount;
+      if (parsed.notes) $("cNotes").value = parsed.notes;
+
+      $("aiStatus").textContent = "تم استخراج بيانات العقد بنجاح. راجع الحقول ثم اضغط على «حفظ العقد في قاعدة البيانات».";
+    } catch (err) {
+      $("aiStatus").textContent = "خطأ في التحليل: " + err.message;
+    } finally {
+      $("analyzePhotoBtn").disabled = false;
+    }
+  });
+
+  $("contractForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const tot = Number($("cTot").value || 0);
+    const adv = Number($("cAdv").value || 0);
+    const rem = Math.max(0, Math.round((tot - adv) * 1000) / 1000);
+
+    const row = {
+      contract_no: $("cNo").value.trim() || null,
+      contract_date: $("cDate").value || null,
+      client_name: $("cClient").value.trim(),
+      vehicle_name: $("cCar").value.trim(),
+      total_amount: tot,
+      advance_amount: adv,
+      remaining_amount: rem,
+      photo_url: $("photoUrlInput").value.trim() || null,
+      notes: $("cNotes").value.trim() || null,
+      sort_order: Number($("cOrder").value || 999)
+    };
+
+    const { error } = await sb.from("cargo_contracts").insert([row]);
+    if (error) return alert("خطأ أثناء الحفظ: " + error.message);
+
+    alert("تم حفظ العقد وترتيبه بنجاح.");
+    $("contractForm").reset();
+    $("photoPreview").style.display = "none";
+    selectedImageBase64 = "";
+    await loadContractsSummary();
+  });
+
+  $("csvInput").addEventListener("change", async (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+
+    const text = await file.text();
+    const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    const rowsCount = Math.max(0, lines.length - 1);
+
+    let numericSum = 0;
+    for (const line of lines.slice(1)) {
+      const cells = line.split(/[;,]/);
+      for (const cell of cells) {
+        const num = Number(cell.replace(/\s+/g, "").replace(",", ".").replace(/[^\d.-]/g, ""));
+        if (!Number.isNaN(num) && Math.abs(num) > 0) {
+          numericSum += num;
+        }
+      }
+    }
+
+    const period = $("csvPeriod").value.trim() || file.name;
+    $("csvResult").textContent = `تم تحليل الملف «${file.name}» — عدد الأسطر: ${rowsCount} — مجموع القيم الرقمية: ${numericSum.toFixed(3)}`;
+
+    const { error } = await sb.from("excel_summaries").insert([{
+      sheet_title: file.name,
+      period_label: period,
+      rows_count: rowsCount,
+      total_income: numericSum,
+      net_balance: numericSum,
+      summary_notes: "تحليل تلقائي لملف CSV"
+    }]);
+
+    if (error) {
+      $("csvResult").textContent += " (تنبيه: لم يُحفظ في excel_summaries: " + error.message + ")";
+    }
+  });
+
+  async function loadContractsSummary() {
+    const { data, error } = await sb
+      .from("cargo_contracts")
+      .select("*")
+      .order("sort_order", { ascending: true })
+      .order("contract_date", { ascending: true })
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      $("contractsTbody").innerHTML = `<tr><td colspan="8">تعذّر تحميل العقود: ${error.message}</td></tr>`;
+      return;
+    }
+
+    const list = data || [];
+    const totalSum = list.reduce((acc, r) => acc + Number(r.total_amount || 0), 0);
+    const advSum = list.reduce((acc, r) => acc + Number(r.advance_amount || 0), 0);
+    const remSum = list.reduce((acc, r) => acc + Number(r.remaining_amount || 0), 0);
+
+    $("summaryKpis").innerHTML = `
+      <div class="kpi"><b>${list.length}</b>عدد العقود</div>
+      <div class="kpi g"><b>${totalSum.toFixed(3)} DT</b>مجموع العقود</div>
+      <div class="kpi a"><b>${advSum.toFixed(3)} DT</b>مجموع التسبيقات</div>
+      <div class="kpi r"><b>${remSum.toFixed(3)} DT</b>الباقي المستحق</div>
+    `;
+
+    if (!list.length) {
+      $("contractsTbody").innerHTML = `<tr><td colspan="8" class="mu">لا توجد عقود مسجلة بعد.</td></tr>`;
+      return;
+    }
+
+    $("contractsTbody").innerHTML = list.map((r) => `
+      <tr>
+        <td><b>#${r.sort_order ?? "—"}</b></td>
+        <td>${r.contract_no || "—"}</td>
+        <td>${r.contract_date || "—"}</td>
+        <td><b>${r.client_name || "—"}</b></td>
+        <td>${r.vehicle_name || "—"}</td>
+        <td>${Number(r.total_amount || 0).toFixed(3)}</td>
+        <td>${Number(r.advance_amount || 0).toFixed(3)}</td>
+        <td><b>${Number(r.remaining_amount || 0).toFixed(3)}</b></td>
+      </tr>
+    `).join("");
+  }
+
+  $("refreshSummaryBtn").addEventListener("click", loadContractsSummary);
+  loadSavedKey();
+  loadContractsSummary();
+})();
+</script>
+</body>
+</html>
