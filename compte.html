@@ -149,6 +149,12 @@ h1, h2, h3 {
   background: #eef1f5;
 }
 
+.b-sm {
+  padding: 8px 13px;
+  font-size: 12.5px;
+  border-radius: 10px;
+}
+
 /* Top Bar */
 .util {
   background: var(--ink);
@@ -456,7 +462,8 @@ header.site-hd {
   text-transform: uppercase;
 }
 
-.st-pending {
+.st-pending,
+.st-cancellation_requested {
   background: #fef3c7;
   color: #92400e;
 }
@@ -470,7 +477,8 @@ header.site-hd {
 .st-refused,
 .st-rejected,
 .st-cancelled,
-.st-expired {
+.st-expired,
+.st-blocked {
   background: #fee2e2;
   color: #991b1b;
 }
@@ -503,6 +511,40 @@ header.site-hd {
   background: #fef2f2;
   border-inline-start-color: var(--red);
   color: #7f1d1d;
+}
+
+/* Post-Acceptance Client Space */
+.post-accept-box {
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 14px;
+  background: #f0fdf4;
+  border: 1.5px solid #86efac;
+}
+
+.post-accept-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.post-accept-title {
+  font-weight: 900;
+  font-size: 14px;
+  color: #14532d;
+}
+
+.post-accept-summary {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #bbf7d0;
+  font-size: 13px;
+  color: #14532d;
 }
 
 /* Quote Breakdown */
@@ -663,7 +705,7 @@ header.site-hd {
     </a>
     <div class="nav-c">
       <a class="btn b-ln" href="index.html" data-i="backSite"></a>
-      <a class="btn b-red" href="admin.html" data-i="adminBtn"></a>
+      <a class="btn b-amb" href="conditions.html" data-i="condBtn"></a>
     </div>
   </div>
 </header>
@@ -682,7 +724,7 @@ header.site-hd {
   </section>
 
   <div class="grid-main">
-    <!-- Left: Track existing requests by phone number -->
+    <!-- Left: Track existing requests by phone number + Post-acceptance client space -->
     <div>
       <section class="card">
         <div class="card-h">
@@ -823,9 +865,9 @@ header.site-hd {
   const T = {
     uTop: ["Réservation & suivi en direct", "حجز ومتابعة الطلب مباشرة", "Direct booking & tracking"],
     backSite: ["Retour au site", "العودة للموقع", "Back to site"],
-    adminBtn: ["Espace Admin", "فضاء الإدارة", "Admin Space"],
+    condBtn: ["Conditions", "الشروط", "Conditions"],
     heroTitle: ["Réserver & suivre votre demande", "إرسال طلب الحجز ومتابعة الرد", "Book & track your request"],
-    heroSub: ["Envoyez votre demande directement vers l'administration et consultez son état avec votre numéro de téléphone.", "أرسل طلبك مباشرة إلى الإدارة وتابع قبوله أو رفضه عبر رقم هاتفك.", "Submit your request directly to administration and check its status by phone number."],
+    heroSub: ["Envoyez votre demande directement vers l'agence et consultez son état avec votre numéro de téléphone.", "أرسل طلبك مباشرة إلى الوكالة وتابع قبوله أو رفضه عبر رقم هاتفك.", "Submit your request directly to the agency and check its status by phone number."],
     browseFleet: ["Voir la flotte", "تصفح الأسطول", "Browse fleet"],
     trackTitle: ["Suivi de demande", "متابعة الطلب", "Request tracking"],
     trackHint: ["Saisissez votre numéro de téléphone (8 chiffres) pour consulter l'état et la réponse de l'agence.", "أدخل رقم الهاتف (8 أرقام) للاطلاع على حالة الطلب ورد الإدارة.", "Enter your phone number (8 digits) to check status and agency reply."],
@@ -854,9 +896,22 @@ header.site-hd {
       confirmed: "Acceptée",
       refused: "Refusée",
       rejected: "Refusée",
-      cancelled: "Annulée"
+      cancelled: "Annulée",
+      cancellation_requested: "Annulation demandée",
+      expired: "Expirée",
+      blocked: "Bloquée"
     },
     replyLabel: ["Réponse de l'agence", "رد الإدارة", "Agency reply"],
+    postTitle: ["Demande acceptée — Complétez vos données & montant à payer", "تم قبول الطلب — أدخل معطياتك وحدّد المبلغ الذي تريد دفعه", "Request accepted — Fill your details & amount to pay"],
+    lblCin: ["CIN ou Passeport", "رقم بطاقة التعريف أو الجواز", "ID or Passport"],
+    lblPermitNo: ["N° Permis de conduire", "رقم رخصة السياقة", "Driver's license No."],
+    lblPermitDate: ["Date obtention permis", "تاريخ الحصول على الرخصة", "License issue date"],
+    lblPayAmt: ["Montant que vous souhaitez payer (DT)", "المبلغ الذي تحب تدفعو (د.ت)", "Amount you want to pay (TND)"],
+    lblPayMethod: ["Mode de paiement choisi", "طريقة الدفع المختارة", "Selected payment method"],
+    btnSaveDetails: ["Enregistrer mes données & montant", "حفظ المعطيات والمبلغ", "Save details & amount"],
+    errPostFields: ["Veuillez remplir CIN/Passeport, N° permis et un montant valide (> 0).", "يرجى إدخال رقم التعريف/الجواز، رقم الرخصة ومبلغ صحيح أكبر من 0.", "Please enter ID/Passport, license number, and a valid amount (> 0)."],
+    savedPostOk: ["Vos données et le montant choisi ont bien été enregistrés.", "تم حفظ معطياتك والمبلغ المختار بنجاح.", "Your details and chosen amount have been saved."],
+    savedSummaryPrefix: ["Données & montant enregistrés :", "المعطيات والمبلغ المسجّلان:", "Saved details & amount:"],
     tHt: ["Location HT ({d} j)", "الكراء HT ({d} أيام)", "Rental HT ({d} d)"],
     tTva: ["TVA 19%", "TVA 19%", "VAT 19%"],
     tLev: ["Taxe location ({d} j × 2 DT)", "رسم الكراء ({d} أيام × 2 د.ت)", "Levy ({d} d × 2 DT)"],
@@ -877,6 +932,7 @@ header.site-hd {
   const S = { vat: 19, levy: 2, stamp: 1, eur: 3.4, min: 3 };
   let CARS = [];
   let activePromo = null;
+  let lastBookingsList = [];
 
   const cleanPhone = (p) => String(p || "").replace(/\D/g, "").replace(/^216/, "");
   const validPhone = (p) => /^[2459][0-9]{7}$/.test(cleanPhone(p));
@@ -886,6 +942,23 @@ header.site-hd {
   const diff = (a, b) => Math.round((utc(b) - utc(a)) / 864e5);
   const addD = (i, n) => new Date(utc(i) + n * 864e5).toISOString().slice(0, 10);
   const today = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Africa/Tunis" });
+
+  function getPostStorage(bookingId) {
+    try {
+      const raw = localStorage.getItem("amine_rac_post_accept_" + String(bookingId));
+      return raw ? JSON.parse(raw) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function setPostStorage(bookingId, payload) {
+    try {
+      localStorage.setItem("amine_rac_post_accept_" + String(bookingId), JSON.stringify(payload));
+    } catch (_) {
+      // Ignore storage quota errors
+    }
+  }
 
   function money(n, exact3) {
     if (cur === "EUR") return "≈ " + Math.round(Number(n) / S.eur).toLocaleString("fr-FR") + " €";
@@ -973,25 +1046,86 @@ header.site-hd {
     }
     renderTickPay();
     drawQuote();
+    if (lastBookingsList.length) {
+      renderBookingsList(lastBookingsList);
+    }
   }
 
   function renderBookingsList(list) {
-    if (!list || !list.length) {
+    lastBookingsList = Array.isArray(list) ? list : [];
+    if (!lastBookingsList.length) {
       $("bookingsBox").innerHTML = `<p style="color:var(--mu)">${esc(tr("noBookings"))}</p>`;
       return;
     }
-    $("bookingsBox").innerHTML = list.map((b) => {
+
+    $("bookingsBox").innerHTML = lastBookingsList.map((b) => {
+      const id = String(b.id || "");
       const rawSt = String(b.status || "pending").toLowerCase();
       const stClass = "st-" + rawSt.replace(/[^a-z0-9_-]/g, "");
       const stText = T.stLabel[rawSt] || rawSt;
-      const isOk = ["accepted", "confirmed"].includes(rawSt);
-      const isNo = ["refused", "rejected", "cancelled"].includes(rawSt);
+      const isAccepted = ["accepted", "confirmed"].includes(rawSt);
+      const isRefused = ["refused", "rejected", "cancelled"].includes(rawSt);
       const replyText = b.admin_reply || b.reply || b.note || "";
       const carName = b.vehicles?.name || b.vehicle_name || "";
+      const savedPost = getPostStorage(id) || {};
+
+      const cinVal = b.cin_or_passport || b.id_number || savedPost.cin || "";
+      const permitNoVal = b.permit_number || b.license_number || savedPost.permitNo || "";
+      const permitDateVal = b.permit_date || savedPost.permitDate || "";
+      const payAmtVal = b.paid_amount ?? b.deposit_amount ?? savedPost.payAmt ?? "";
+      const payMethodVal = b.payment_method || savedPost.payMethod || "TPE / Agence";
+
+      const postSpaceHtml = isAccepted ? `
+        <div class="post-accept-box" data-post-box="${esc(id)}">
+          <div class="post-accept-head">
+            <span class="post-accept-title">${esc(tr("postTitle"))}</span>
+          </div>
+          <div class="f2">
+            <div class="fl">
+              <label>${esc(tr("lblCin"))}</label>
+              <input type="text" class="pa-cin" value="${esc(cinVal)}" placeholder="07123456 / P123456" />
+            </div>
+            <div class="fl">
+              <label>${esc(tr("lblPermitNo"))}</label>
+              <input type="text" class="pa-permit-no" value="${esc(permitNoVal)}" placeholder="12/345678" />
+            </div>
+          </div>
+          <div class="f2">
+            <div class="fl">
+              <label>${esc(tr("lblPermitDate"))}</label>
+              <input type="date" class="pa-permit-date" value="${esc(String(permitDateVal).slice(0, 10))}" />
+            </div>
+            <div class="fl">
+              <label>${esc(tr("lblPayAmt"))}</label>
+              <input type="number" step="0.001" min="1" class="pa-pay-amt" value="${esc(payAmtVal)}" placeholder="Ex: 150" />
+            </div>
+          </div>
+          <div class="fl">
+            <label>${esc(tr("lblPayMethod"))}</label>
+            <select class="pa-pay-method">
+              <option value="TPE / Agence"${payMethodVal === "TPE / Agence" ? " selected" : ""}>TPE / Agence</option>
+              <option value="Virement / Versement bancaire"${payMethodVal === "Virement / Versement bancaire" ? " selected" : ""}>Virement / Versement bancaire</option>
+              <option value="Carte bancaire (Visa / Mastercard)"${payMethodVal === "Carte bancaire (Visa / Mastercard)" ? " selected" : ""}>Carte bancaire (Visa / Mastercard)</option>
+              <option value="D17 / Paiement mobile"${payMethodVal === "D17 / Paiement mobile" ? " selected" : ""}>D17 / Paiement mobile</option>
+            </select>
+          </div>
+          <button type="button" class="btn b-ok b-sm" data-save-post="${esc(id)}">${esc(tr("btnSaveDetails"))}</button>
+          <div class="pa-feedback" style="margin-top:8px"></div>
+          ${(cinVal || permitNoVal || payAmtVal) ? `
+            <div class="post-accept-summary">
+              <strong>${esc(tr("savedSummaryPrefix"))}</strong>
+              ${cinVal ? ` CIN/Passeport: <strong>${esc(cinVal)}</strong>` : ""}
+              ${permitNoVal ? ` · Permis: <strong>${esc(permitNoVal)}</strong>` : ""}
+              ${payAmtVal !== "" ? ` · Montant choisi: <strong>${esc(money(payAmtVal))}</strong>` : ""}
+              ${payMethodVal ? ` (${esc(payMethodVal)})` : ""}
+            </div>
+          ` : ""}
+        </div>
+      ` : "";
 
       return `<div class="bk-item">
         <div class="bk-top">
-          <span class="bk-ref">#${esc(b.ref_code || String(b.id || "").slice(0, 8))}${carName ? " · " + esc(carName) : ""}</span>
+          <span class="bk-ref">#${esc(String(id).slice(0, 8))}${carName ? " · " + esc(carName) : ""}</span>
           <span class="badge ${stClass}">${esc(stText)}</span>
         </div>
         <div style="font-weight:800;font-size:14px">${esc(b.guest_name || "")} · <span dir="ltr">${esc(b.guest_phone || "")}</span></div>
@@ -999,10 +1133,65 @@ header.site-hd {
           <span>📅 ${esc((b.start_at || "").slice(0, 10))} → ${esc((b.end_at || "").slice(0, 10))}</span>
           <span>📍 ${esc(b.pickup_text || "")}</span>
         </div>
-        ${replyText ? `<div class="bk-reply ${isOk ? "ok" : (isNo ? "no" : "")}"><strong>${esc(tr("replyLabel"))} :</strong> ${esc(replyText)}</div>` : ""}
+        ${replyText ? `<div class="bk-reply ${isAccepted ? "ok" : (isRefused ? "no" : "")}"><strong>${esc(tr("replyLabel"))} :</strong> ${esc(replyText)}</div>` : ""}
+        ${postSpaceHtml}
       </div>`;
     }).join("");
   }
+
+  $("bookingsBox").addEventListener("click", async (e) => {
+    const btn = e.target.closest("[data-save-post]");
+    if (!btn) return;
+    const bookingId = btn.dataset.savePost;
+    const box = btn.closest("[data-post-box]");
+    if (!box) return;
+
+    const cin = box.querySelector(".pa-cin").value.trim();
+    const permitNo = box.querySelector(".pa-permit-no").value.trim();
+    const permitDate = box.querySelector(".pa-permit-date").value;
+    const payAmt = Number(box.querySelector(".pa-pay-amt").value);
+    const payMethod = box.querySelector(".pa-pay-method").value;
+    const fb = box.querySelector(".pa-feedback");
+
+    if (!cin || !permitNo || !(payAmt > 0)) {
+      fb.innerHTML = `<div class="alert alert-err" style="margin:0">${esc(tr("errPostFields"))}</div>`;
+      return;
+    }
+
+    const postRecord = {
+      cin,
+      permitNo,
+      permitDate,
+      payAmt,
+      payMethod,
+      updatedAt: new Date().toISOString()
+    };
+    setPostStorage(bookingId, postRecord);
+
+    if (sb) {
+      const candidateCols = {
+        cin_or_passport: cin,
+        permit_number: permitNo,
+        permit_date: permitDate || null,
+        paid_amount: payAmt,
+        payment_method: payMethod
+      };
+      const existingRow = lastBookingsList.find((x) => String(x.id) === String(bookingId)) || {};
+      const filteredUpdate = {};
+      Object.keys(candidateCols).forEach((k) => {
+        if (k in existingRow) filteredUpdate[k] = candidateCols[k];
+      });
+      if (Object.keys(filteredUpdate).length) {
+        await sb.from("bookings").update(filteredUpdate).eq("id", bookingId);
+      }
+    }
+
+    fb.innerHTML = `<div class="alert alert-ok" style="margin:0">${esc(tr("savedPostOk"))}</div>`;
+    const currentDigits = cleanPhone($("trackPhone").value || localStorage.getItem("amine_rac_last_phone") || "");
+    if (validPhone(currentDigits)) {
+      await lookupByPhone(currentDigits);
+    }
+  });
 
   async function lookupByPhone(rawPhone) {
     const digits = cleanPhone(rawPhone);
@@ -1022,7 +1211,7 @@ header.site-hd {
     try {
       const { data, error } = await sb
         .from("bookings")
-        .select("id,ref_code,guest_name,guest_phone,start_at,end_at,pickup_text,status,admin_reply,vehicles(name)")
+        .select("*")
         .eq("guest_phone", digits)
         .order("created_at", { ascending: false });
 
@@ -1030,7 +1219,16 @@ header.site-hd {
         $("bookingsBox").innerHTML = `<div class="alert alert-err">${esc(error.message)}</div>`;
         return;
       }
-      renderBookingsList(Array.isArray(data) ? data : []);
+
+      const list = Array.isArray(data) ? data.map((b) => {
+        const carObj = CARS.find((c) => c.id && String(c.id) === String(b.vehicle_id));
+        return {
+          ...b,
+          vehicle_name: b.vehicle_name || (carObj ? carObj.name : "")
+        };
+      }) : [];
+
+      renderBookingsList(list);
     } catch (_) {
       renderBookingsList([]);
     }
@@ -1124,57 +1322,28 @@ header.site-hd {
       return;
     }
 
-    let refCode = "";
-    let saved = false;
+    const ins = await sb.from("bookings").insert([{
+      vehicle_id: c.id || null,
+      guest_name: nm,
+      guest_phone: digits,
+      pickup_text: loc,
+      dropoff_text: loc,
+      start_at: new Date(s + "T10:00:00").toISOString(),
+      end_at: new Date(en + "T10:00:00").toISOString(),
+      status: "pending"
+    }]).select().single();
 
-    if (c.id) {
-      try {
-        const res = await sb.rpc("create_booking", {
-          p_vehicle_id: c.id,
-          p_guest_name: nm,
-          p_guest_phone: digits,
-          p_pickup_text: loc,
-          p_dropoff_text: loc,
-          p_start_at: new Date(s + "T10:00:00").toISOString(),
-          p_end_at: new Date(en + "T10:00:00").toISOString(),
-          p_promo_code: activePromo?.code || null
-        });
-        if (res.data && res.data.ok) {
-          refCode = res.data.ref_code || "";
-          saved = true;
-        }
-      } catch (_) {
-        // Fallback to direct table insert if RPC is not deployed
-      }
+    if (ins.error) {
+      $("bkMsg").className = "alert alert-err";
+      $("bkMsg").textContent = ins.error.message || tr("errSubmit");
+      $("bkMsg").hidden = false;
+      return;
     }
 
-    if (!saved) {
-      const genRef = "DEM-" + Math.floor(100000 + Math.random() * 900000);
-      const ins = await sb.from("bookings").insert([{
-        ref_code: genRef,
-        vehicle_id: c.id || null,
-        guest_name: nm,
-        guest_phone: digits,
-        pickup_text: loc,
-        dropoff_text: loc,
-        start_at: new Date(s + "T10:00:00").toISOString(),
-        end_at: new Date(en + "T10:00:00").toISOString(),
-        status: "pending"
-      }]).select().single();
-
-      if (ins.error) {
-        $("bkMsg").className = "alert alert-err";
-        $("bkMsg").textContent = ins.error.message || tr("errSubmit");
-        $("bkMsg").hidden = false;
-        return;
-      }
-      refCode = ins.data?.ref_code || genRef;
-      saved = true;
-    }
-
+    const refId = String(ins.data?.id || "").slice(0, 8);
     localStorage.setItem("amine_rac_last_phone", digits);
     $("bkMsg").className = "alert alert-ok";
-    $("bkMsg").textContent = `${tr("bkCreated")} #${refCode}`;
+    $("bkMsg").textContent = `${tr("bkCreated")} #${refId}`;
     $("bkMsg").hidden = false;
     await lookupByPhone(digits);
   };
