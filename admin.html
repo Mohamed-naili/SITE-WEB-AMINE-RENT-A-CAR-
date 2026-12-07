@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#0b0f14" />
+<meta name="theme-color" content="#0f172a" />
 <title>Admin — Amine Rent A Car</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,45 +15,48 @@
   --ink2: #1e293b;
   --red: #d3202a;
   --red-d: #a6161e;
-  --amb: #ffc629;
-  --bg: #eef2f6;
+  --amb: #f59e0b;
+  --amb-soft: #fef3c7;
+  --bg: #f1f5f9;
   --card: #ffffff;
   --soft: #f8fafc;
-  --ln: #dbe2ea;
-  --mu: #526071;
-  --ok: #12814a;
-  --warn: #b45309;
+  --ln: #cbd5e1;
+  --ln-soft: #e2e8f0;
+  --mu: #475569;
+  --ok: #15803d;
+  --ok-soft: #dcfce7;
   --r: 18px;
-  --shadow: 0 6px 22px rgba(15, 23, 42, 0.05);
+  --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  font: 15px/1.6 "Archivo", "Cairo", system-ui, -apple-system, sans-serif;
+  font: 15px/1.65 "Archivo", "Cairo", system-ui, -apple-system, sans-serif;
   color: var(--ink);
   background: var(--bg);
   min-height: 100vh;
 }
 
 .wrap {
-  max-width: 1320px;
+  max-width: 1340px;
   margin: 0 auto;
-  padding: 24px 22px 48px;
+  padding: 26px 24px 52px;
 }
 
 header.top {
-  background: var(--ink);
+  background: linear-gradient(90deg, var(--ink) 0%, var(--ink2) 100%);
   color: #fff;
-  padding: 15px 22px;
+  padding: 16px 24px;
   border-bottom: 3px solid var(--red);
   position: sticky;
   top: 0;
   z-index: 40;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.14);
 }
 
 .top-in {
-  max-width: 1320px;
+  max-width: 1340px;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -65,9 +68,9 @@ header.top {
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   font-weight: 900;
-  font-size: 18px;
+  font-size: 19px;
 }
 
 .badge {
@@ -75,31 +78,34 @@ header.top {
   color: var(--ink);
   font-size: 11px;
   font-weight: 900;
-  padding: 3px 9px;
+  padding: 4px 10px;
   border-radius: 999px;
+  letter-spacing: 0.02em;
 }
 
 .nav-tabs {
   display: flex;
   gap: 10px;
-  margin: 6px 0 20px;
+  margin: 8px 0 22px;
   flex-wrap: wrap;
 }
 
 .nav-tab {
-  border: 1.5px solid var(--ln);
+  border: 1.5px solid var(--ln-soft);
   background: #fff;
   color: var(--ink);
-  border-radius: 999px;
-  padding: 9px 18px;
+  border-radius: 12px;
+  padding: 10px 18px;
   font-weight: 800;
   font-size: 13.5px;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transition: all 0.16s ease;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
 }
 
 .nav-tab:hover {
   border-color: var(--ink);
+  transform: translateY(-1px);
 }
 
 .nav-tab.on {
@@ -114,7 +120,7 @@ header.top {
   justify-content: center;
   gap: 8px;
   border: 0;
-  border-radius: 12px;
+  border-radius: 11px;
   padding: 10px 16px;
   font-weight: 800;
   font-size: 14px;
@@ -122,46 +128,55 @@ header.top {
   background: var(--ink);
   color: #fff;
   text-decoration: none;
-  transition: transform 0.15s ease, opacity 0.15s ease;
+  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease;
 }
 
 .btn:hover:not(:disabled) { transform: translateY(-1px); }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 .b-red { background: var(--red); }
+.b-red:hover:not(:disabled) { background: var(--red-d); }
 .b-amb { background: var(--amb); color: var(--ink); }
 .b-ok { background: var(--ok); }
-.b-ln { background: #fff; color: var(--ink); border: 1.5px solid var(--ln); }
-.b-sm { padding: 7px 12px; font-size: 12.5px; border-radius: 10px; }
+.b-ln { background: #fff; color: var(--ink); border: 1.5px solid var(--ln-soft); }
+.b-ln:hover:not(:disabled) { background: var(--soft); border-color: var(--ln); }
+.b-sm { padding: 7px 12px; font-size: 12.5px; border-radius: 9px; }
 
 .card {
   background: var(--card);
-  border: 1px solid var(--ln);
+  border: 1px solid var(--ln-soft);
   border-radius: var(--r);
   padding: 24px;
   box-shadow: var(--shadow);
-  margin-bottom: 22px;
+  margin-bottom: 24px;
+}
+
+.card h2 {
+  font-size: 19px;
+  font-weight: 900;
+  color: var(--ink);
 }
 
 .kpis {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   gap: 14px;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
 .kpi {
   background: #fff;
-  border: 1px solid var(--ln);
-  border-radius: 15px;
+  border: 1px solid var(--ln-soft);
+  border-radius: 16px;
   padding: 16px 18px;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
 }
 
 .kpi b {
   display: block;
-  font-size: 24px;
+  font-size: 25px;
   font-weight: 900;
   color: var(--ink);
+  margin-bottom: 2px;
 }
 
 .kpi span {
@@ -188,12 +203,13 @@ header.top {
 .fl input, .fl select, .fl textarea {
   width: 100%;
   padding: 10px 13px;
-  border: 1.5px solid var(--ln);
+  border: 1.5px solid var(--ln-soft);
   border-radius: 11px;
-  background: #fff;
+  background: var(--soft);
   color: var(--ink);
   font: inherit;
   min-height: 43px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .fl textarea {
@@ -204,6 +220,7 @@ header.top {
 .fl input:focus, .fl select:focus, .fl textarea:focus {
   outline: none;
   border-color: var(--ink);
+  background: #fff;
 }
 
 .toolbar {
@@ -220,27 +237,27 @@ header.top {
   border-radius: 12px;
   font-weight: 800;
   font-size: 13.5px;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
   display: none;
   white-space: pre-line;
 }
 
 .status-box.show { display: block; }
-.status-box.ok { background: rgba(18, 129, 74, 0.12); color: var(--ok); border: 1px solid rgba(18, 129, 74, 0.25); }
-.status-box.err { background: rgba(211, 32, 42, 0.12); color: var(--red-d); border: 1px solid rgba(211, 32, 42, 0.25); }
+.status-box.ok { background: var(--ok-soft); color: var(--ok); border: 1px solid #86efac; }
+.status-box.err { background: #fee2e2; color: var(--red-d); border: 1px solid #fca5a5; }
 
 .issues-banner {
-  border: 1.5px solid rgba(211, 32, 42, 0.3);
+  border: 1.5px solid #fca5a5;
   background: #fff8f8;
   border-radius: var(--r);
   padding: 18px 20px;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
   box-shadow: var(--shadow);
 }
 
 .issues-banner.all-clear {
-  border-color: rgba(18, 129, 74, 0.35);
-  background: #f4fbf7;
+  border-color: #86efac;
+  background: #f2fbf6;
 }
 
 .issue-row {
@@ -251,7 +268,7 @@ header.top {
   padding: 11px 14px;
   border-radius: 12px;
   background: #fff;
-  border: 1px solid var(--ln);
+  border: 1px solid var(--ln-soft);
   margin-top: 10px;
   flex-wrap: wrap;
 }
@@ -267,7 +284,7 @@ header.top {
 }
 
 .tag-index { background: #e0f2fe; color: #075985; }
-.tag-compte { background: #fef3c7; color: #92400e; }
+.tag-compte { background: var(--amb-soft); color: #92400e; }
 .tag-code { background: #ede9fe; color: #5b21b6; }
 .tag-db { background: #fee2e2; color: #991b1b; }
 
@@ -275,7 +292,7 @@ header.top {
   width: 100%;
   overflow-x: auto;
   border-radius: 14px;
-  border: 1px solid var(--ln);
+  border: 1px solid var(--ln-soft);
 }
 
 table {
@@ -286,8 +303,8 @@ table {
 }
 
 th, td {
-  padding: 12px 13px;
-  border-bottom: 1px solid var(--ln);
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--ln-soft);
   text-align: left;
   vertical-align: top;
 }
@@ -303,57 +320,66 @@ th {
 tr:last-child td { border-bottom: 0; }
 
 .thumb {
-  width: 84px;
-  height: 52px;
+  width: 86px;
+  height: 54px;
   object-fit: cover;
   border-radius: 9px;
   background: #eef1f5;
-  border: 1px solid var(--ln);
+  border: 1px solid var(--ln-soft);
 }
 
 .pill {
   display: inline-block;
-  padding: 3px 10px;
+  padding: 4px 10px;
   border-radius: 999px;
   font-size: 11.5px;
   font-weight: 800;
 }
 
 .pill-normal { background: #e8eef7; color: #1e3a8a; }
-.pill-vip { background: #fef3c7; color: #92400e; }
-.pill-active, .pill-accepted, .pill-confirmed { background: #dcfce7; color: #166534; }
+.pill-vip { background: var(--amb-soft); color: #92400e; }
+.pill-active, .pill-accepted, .pill-confirmed { background: var(--ok-soft); color: #166534; }
 .pill-disabled, .pill-refused, .pill-rejected, .pill-cancelled { background: #fee2e2; color: #991b1b; }
-.pill-archived, .pill-pend, .pill-pending, .pill-cancellation_requested { background: #fef3c7; color: #92400e; }
+.pill-archived, .pill-pend, .pill-pending, .pill-cancellation_requested { background: var(--amb-soft); color: #92400e; }
 .pill-hidden, .pill-expired, .pill-blocked { background: #e5e7eb; color: #374151; }
 
 .acts { display: flex; gap: 6px; flex-wrap: wrap; }
 
-/* Client Post-Acceptance Details inside Bookings */
+/* Dossier Client & Preuve Card */
 .client-dossier {
-  margin-top: 8px;
-  padding: 10px 12px;
-  border-radius: 11px;
-  background: var(--soft);
-  border: 1px solid var(--ln);
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
   font-size: 12.5px;
-  line-height: 1.5;
+  color: #14532d;
+}
+
+.client-dossier-title {
+  font-weight: 900;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-bottom: 6px;
+  color: #15803d;
 }
 
 .dossier-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
   gap: 6px 12px;
-  margin-top: 4px;
 }
 
 .proof-thumb {
   margin-top: 8px;
-  max-width: 150px;
-  max-height: 92px;
+  max-width: 170px;
+  max-height: 105px;
   object-fit: contain;
   border-radius: 8px;
-  border: 1px solid var(--ln);
-  background: #fff;
+  border: 1px solid #86efac;
+  background: #ffffff;
+  padding: 3px;
 }
 
 .preview-strip {
@@ -363,7 +389,7 @@ tr:last-child td { border-bottom: 0; }
   gap: 14px;
   flex-wrap: wrap;
   background: var(--soft);
-  border: 1px dashed #cbd5e1;
+  border: 1.5px dashed var(--ln);
   border-radius: 13px;
   padding: 12px 14px;
 }
@@ -374,11 +400,11 @@ tr:last-child td { border-bottom: 0; }
   object-fit: cover;
   border-radius: 9px;
   background: #eef1f5;
-  border: 1px solid var(--ln);
+  border: 1px solid var(--ln-soft);
 }
 
 .diag-item {
-  border: 1px solid var(--ln);
+  border: 1px solid var(--ln-soft);
   border-radius: 13px;
   padding: 13px 15px;
   margin-bottom: 11px;
@@ -386,13 +412,13 @@ tr:last-child td { border-bottom: 0; }
 }
 
 .diag-item.fail {
-  border-color: rgba(211, 32, 42, 0.35);
-  background: rgba(211, 32, 42, 0.05);
+  border-color: #fca5a5;
+  background: #fef2f2;
 }
 
 .diag-item.pass {
-  border-color: rgba(18, 129, 74, 0.35);
-  background: rgba(18, 129, 74, 0.05);
+  border-color: #86efac;
+  background: #f0fdf4;
 }
 
 pre.sql-box {
@@ -407,8 +433,8 @@ pre.sql-box {
 }
 
 @media (max-width: 640px) {
-  .wrap { padding: 16px 14px 36px; }
-  .card { padding: 17px; }
+  .wrap { padding: 16px 14px 40px; }
+  .card { padding: 18px; }
 }
 </style>
 </head>
@@ -437,7 +463,7 @@ pre.sql-box {
     <div class="toolbar" style="margin-bottom:6px">
       <div>
         <h2 id="issuesTitle">Problèmes Index, Compte & Code (<span id="issuesCount">0</span>)</h2>
-        <p style="font-size:12.5px;color:#526071">Affiche automatiquement les problèmes liées à <strong>index.html</strong>, au <strong>compte</strong>, aux <strong>erreurs code</strong> et vos notes.</p>
+        <p style="font-size:12.5px;color:#475569">Affiche automatiquement les problèmes liées à <strong>index.html</strong>, au <strong>compte</strong>, aux <strong>erreurs code</strong> et vos notes.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button type="button" class="btn b-ln b-sm" id="btnClearCodeErrs">Effacer erreurs code</button>
@@ -561,7 +587,7 @@ pre.sql-box {
           <div id="interiorPreviews" style="display:flex;gap:8px;flex-wrap:wrap"></div>
           <div style="flex:1;min-width:220px">
             <div style="font-weight:800;font-size:13px">Aperçu Extérieur & Intérieur</div>
-            <div id="imgPreviewUrl" style="font-size:12px;color:#526071;word-break:break-all"></div>
+            <div id="imgPreviewUrl" style="font-size:12px;color:#475569;word-break:break-all"></div>
           </div>
         </div>
 
@@ -577,22 +603,22 @@ pre.sql-box {
       <div class="toolbar">
         <div>
           <h2>Véhicules enregistrés (<span id="countBadge">0</span>)</h2>
-          <p style="font-size:12.5px;color:#526071">Modification directe sur les colonnes actives de la table <code>vehicles</code>.</p>
+          <p style="font-size:12.5px;color:#475569">Modification directe sur les colonnes actives de la table <code>vehicles</code>.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <select id="filterCat" style="padding:8px 12px;border:1.5px solid #dbe2ea;border-radius:10px;min-height:38px;background:#fff">
+          <select id="filterCat" style="padding:8px 12px;border:1.5px solid #e2e8f0;border-radius:10px;min-height:38px;background:#fff">
             <option value="all">Toutes catégories</option>
             <option value="normal">normal</option>
             <option value="vip">vip</option>
           </select>
-          <select id="filterStatus" style="padding:8px 12px;border:1.5px solid #dbe2ea;border-radius:10px;min-height:38px;background:#fff">
+          <select id="filterStatus" style="padding:8px 12px;border:1.5px solid #e2e8f0;border-radius:10px;min-height:38px;background:#fff">
             <option value="all">Tous statuts</option>
             <option value="active">active</option>
             <option value="hidden">hidden</option>
             <option value="disabled">disabled</option>
             <option value="archived">archived</option>
           </select>
-          <input id="searchInput" type="search" placeholder="Rechercher un modèle ou matricule..." style="padding:8px 12px;border:1.5px solid #dbe2ea;border-radius:10px;min-height:38px;background:#fff" />
+          <input id="searchInput" type="search" placeholder="Rechercher un modèle ou matricule..." style="padding:8px 12px;border:1.5px solid #e2e8f0;border-radius:10px;min-height:38px;background:#fff" />
           <button type="button" class="btn b-ln b-sm" id="btnCleanDupes">Nettoyer doublons</button>
         </div>
       </div>
@@ -624,7 +650,7 @@ pre.sql-box {
       <div class="toolbar">
         <div>
           <h2>État du Compte, Problèmes Index & Erreurs Code</h2>
-          <p style="font-size:12.5px;color:#526071">Consultez la session compte, les anomalies liées à <strong>index.html</strong>, les <strong>erreurs de code</strong> détectées automatiquement et vos notes.</p>
+          <p style="font-size:12.5px;color:#475569">Consultez la session compte, les anomalies liées à <strong>index.html</strong>, les <strong>erreurs de code</strong> détectées automatiquement et vos notes.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button type="button" class="btn b-ln b-sm" id="btnCopyCodeErrs">Copier erreurs code</button>
@@ -661,11 +687,11 @@ pre.sql-box {
     <section class="card">
       <div class="toolbar">
         <div>
-          <h2>Demandes de réservation & Dossiers Clients (<span id="bookCountHeader">0</span>)</h2>
-          <p style="font-size:12.5px;color:#526071">Retrouvez ici les informations, la part d'acompte choisie et la preuve saisies par le client après acceptation sur <code>compte.html</code>.</p>
+          <h2>Demandes de réservation (<span id="bookCountHeader">0</span>)</h2>
+          <p style="font-size:12.5px;color:#475569">Modifier le nom du demandeur, confirmer ou annuler, saisir la réponse admin et consulter les données, l'acompte et la preuve saisis par le client.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <select id="bkFilterStatus" style="padding:8px 12px;border:1.5px solid #dbe2ea;border-radius:10px;background:#fff">
+          <select id="bkFilterStatus" style="padding:8px 12px;border:1.5px solid #e2e8f0;border-radius:10px;background:#fff">
             <option value="all">Toutes</option>
             <option value="pending">En attente (pending)</option>
             <option value="confirmed">Confirmées (confirmed)</option>
@@ -674,7 +700,7 @@ pre.sql-box {
             <option value="expired">Expirées (expired)</option>
             <option value="blocked">Bloquées (blocked)</option>
           </select>
-          <input id="bkSearch" type="search" placeholder="Nom, téléphone, CIN, permis, preuve..." style="padding:8px 12px;border:1.5px solid #dbe2ea;border-radius:10px;background:#fff" />
+          <input id="bkSearch" type="search" placeholder="Nom, téléphone, CIN, permis, preuve..." style="padding:8px 12px;border:1.5px solid #e2e8f0;border-radius:10px;background:#fff" />
           <button type="button" class="btn b-ln b-sm" id="btnReloadBookings">Actualiser réservations</button>
         </div>
       </div>
@@ -683,7 +709,7 @@ pre.sql-box {
           <thead>
             <tr>
               <th>Réf</th>
-              <th>Nom demandeur, Téléphone & Dossier Client</th>
+              <th>Nom demandeur & Téléphone</th>
               <th>Lieu & Dates</th>
               <th>Statut</th>
               <th>Réponse Admin</th>
@@ -704,7 +730,7 @@ pre.sql-box {
       <div class="toolbar">
         <div>
           <h2>Diagnostic Supabase, Écriture & Colonnes Réelles</h2>
-          <p style="font-size:12.5px;color:#526071">Teste la table <code>vehicles</code> selon ses colonnes existantes (<code>daily_price_htva</code>, <code>status</code>, etc.), la session compte, le bucket et <code>bookings</code>.</p>
+          <p style="font-size:12.5px;color:#475569">Teste la table <code>vehicles</code> selon ses colonnes existantes (<code>daily_price_htva</code>, <code>status</code>, etc.), la session compte, le bucket et <code>bookings</code>.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button type="button" class="btn b-ln b-sm" id="btnCopySyncSnippet">Copier Snippet index.html</button>
@@ -905,18 +931,7 @@ where v.id = r.id
     const proofDataUrl = localObj?.proofDataUrl || "";
 
     const hasAny = Boolean(cin || permitNo || permitDate || pct !== "" || advAmt !== "" || payMethod || proofRef || proofDataUrl);
-    return {
-      hasAny,
-      cin,
-      permitNo,
-      permitDate,
-      pct,
-      advAmt,
-      remAmt,
-      payMethod,
-      proofRef,
-      proofDataUrl
-    };
+    return { hasAny, cin, permitNo, permitDate, pct, advAmt, remAmt, payMethod, proofRef, proofDataUrl };
   }
 
   function updatePreview() {
@@ -1177,7 +1192,7 @@ where v.id = r.id
     if (issues.length === 0) {
       banner.classList.add("all-clear");
       $("issuesTitle").innerHTML = 'Problèmes Index, Compte & Code (<span id="issuesCount">0</span>) — Tout est OK';
-      summaryEl.innerHTML = '<div style="font-size:13.5px;color:#12814a;font-weight:700">Aucun problème détecté sur index.html, le compte ni le code.</div>';
+      summaryEl.innerHTML = '<div style="font-size:13.5px;color:#15803d;font-weight:700">Aucun problème détecté sur index.html, le compte ni le code.</div>';
     } else {
       banner.classList.remove("all-clear");
       summaryEl.innerHTML = issues.map((it) => `
@@ -1185,7 +1200,7 @@ where v.id = r.id
           <div>
             <span class="issue-tag ${esc(it.tagClass)}">${esc(it.tag)}</span>
             <strong>${esc(it.title)}</strong>
-            <div style="font-size:12.5px;color:#526071;margin-top:2px">${esc(it.detail)}</div>
+            <div style="font-size:12.5px;color:#475569;margin-top:2px">${esc(it.detail)}</div>
           </div>
           ${it.removable ? `<button type="button" class="btn b-ln b-sm" data-del-issue="${esc(it.id)}">Retirer</button>` : ""}
         </div>
@@ -1208,12 +1223,12 @@ where v.id = r.id
             <div>
               <span class="issue-tag ${esc(it.tagClass)}">${esc(it.tag)}</span>
               <strong>${esc(it.title)}</strong>
-              <div style="font-size:12.5px;color:#526071;margin-top:2px">${esc(it.detail)}</div>
+              <div style="font-size:12.5px;color:#475569;margin-top:2px">${esc(it.detail)}</div>
             </div>
             ${it.removable ? `<button type="button" class="btn b-ln b-sm" data-del-issue="${esc(it.id)}">Retirer</button>` : ""}
           </div>
         `).join("")
-      : '<div style="font-size:13.5px;color:#526071">Aucune anomalie active sur index.html, le compte ou le code.</div>';
+      : '<div style="font-size:13.5px;color:#475569">Aucune anomalie active sur index.html, le compte ou le code.</div>';
   }
 
   async function loadVehicles() {
@@ -1298,31 +1313,31 @@ where v.id = r.id
 
       const dossierHtml = clientDossier.hasAny ? `
         <div class="client-dossier">
-          <strong>Dossier client (compte.html) :</strong>
+          <div class="client-dossier-title">Dossier & Preuve Client (compte.html)</div>
           <div class="dossier-grid">
             ${clientDossier.cin ? `<div>CIN / Passeport : <strong>${esc(clientDossier.cin)}</strong></div>` : ""}
             ${clientDossier.permitNo ? `<div>N° Permis : <strong>${esc(clientDossier.permitNo)}</strong></div>` : ""}
             ${clientDossier.permitDate ? `<div>Date permis : <strong>${esc(String(clientDossier.permitDate).slice(0, 10))}</strong></div>` : ""}
             ${clientDossier.pct !== "" ? `<div>Acompte choisi : <strong>${esc(clientDossier.pct)}%</strong></div>` : ""}
-            ${clientDossier.advAmt !== "" ? `<div>Montant payé / acompte : <strong>${esc(clientDossier.advAmt)} DT</strong></div>` : ""}
+            ${clientDossier.advAmt !== "" ? `<div>Montant acompte : <strong>${esc(clientDossier.advAmt)} DT</strong></div>` : ""}
             ${clientDossier.remAmt !== "" ? `<div>Reste à payer : <strong>${esc(clientDossier.remAmt)} DT</strong></div>` : ""}
             ${clientDossier.payMethod ? `<div>Mode : <strong>${esc(clientDossier.payMethod)}</strong></div>` : ""}
             ${clientDossier.proofRef ? `<div>Preuve / Réf : <strong>${esc(clientDossier.proofRef)}</strong></div>` : ""}
           </div>
-          ${clientDossier.proofDataUrl ? `<img class="proof-thumb" src="${esc(clientDossier.proofDataUrl)}" alt="Preuve paiement" />` : ""}
+          ${clientDossier.proofDataUrl ? `<img class="proof-thumb" src="${esc(clientDossier.proofDataUrl)}" alt="Preuve client" />` : ""}
         </div>
       ` : "";
 
       return `<tr data-bk-id="${esc(id)}">
         <td><strong>#${esc(id.slice(0, 8))}</strong></td>
         <td>
-          <input type="text" class="bk-name-inp" value="${esc(b.guest_name || "")}" placeholder="Nom demandeur" style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:9px;width:100%;margin-bottom:5px" />
-          <div style="font-size:12.5px;color:#526071" dir="ltr">📞 ${esc(b.guest_phone || "—")}</div>
+          <input type="text" class="bk-name-inp" value="${esc(b.guest_name || "")}" placeholder="Nom demandeur" style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:9px;width:100%;margin-bottom:4px" />
+          <div style="font-size:12.5px;color:#475569" dir="ltr">📞 ${esc(b.guest_phone || "—")}</div>
           ${dossierHtml}
         </td>
-        <td style="font-size:13px">
+        <td style="font-size:12.5px">
           <div>📍 ${esc(b.pickup_text || "—")}</div>
-          <div style="color:#526071;margin-top:3px">📅 ${esc(d1)} → ${esc(d2)}</div>
+          <div style="color:#475569;margin-top:3px">📅 ${esc(d1)} → ${esc(d2)}</div>
         </td>
         <td>
           <select class="bk-status-sel" style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:9px;font-weight:800;background:#fff">
@@ -1442,7 +1457,7 @@ where v.id = r.id
         <td>
           <strong>${esc(r.name || "—")}</strong>
           ${isDupe ? '<span class="pill pill-disabled" style="margin-left:6px">Doublon</span>' : ""}
-          <div style="font-size:11.5px;color:#526071">${esc(metaBits)}</div>
+          <div style="font-size:11.5px;color:#475569">${esc(metaBits)}</div>
         </td>
         <td>${esc(r.plate || "—")}</td>
         <td><span class="pill pill-${cat}">${esc(cat)}</span></td>
