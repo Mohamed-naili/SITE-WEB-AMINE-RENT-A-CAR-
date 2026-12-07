@@ -11,40 +11,41 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
 <style>
 :root {
-  --ink: #0b0f14;
-  --ink2: #141b24;
+  --ink: #0f172a;
+  --ink2: #1e293b;
   --red: #d3202a;
   --red-d: #a6161e;
   --amb: #ffc629;
-  --bg: #f4f5f7;
+  --bg: #eef2f6;
   --card: #ffffff;
-  --ln: #e2e6ec;
-  --mu: #5c6675;
+  --soft: #f8fafc;
+  --ln: #dbe2ea;
+  --mu: #526071;
   --ok: #12814a;
   --warn: #b45309;
-  --r: 16px;
-  --shadow: 0 8px 24px rgba(11, 15, 20, 0.06);
+  --r: 18px;
+  --shadow: 0 6px 22px rgba(15, 23, 42, 0.05);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  font: 15px/1.55 "Archivo", "Cairo", system-ui, -apple-system, sans-serif;
+  font: 15px/1.6 "Archivo", "Cairo", system-ui, -apple-system, sans-serif;
   color: var(--ink);
   background: var(--bg);
   min-height: 100vh;
 }
 
 .wrap {
-  max-width: 1280px;
+  max-width: 1320px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 24px 22px 48px;
 }
 
 header.top {
   background: var(--ink);
   color: #fff;
-  padding: 14px 20px;
+  padding: 15px 22px;
   border-bottom: 3px solid var(--red);
   position: sticky;
   top: 0;
@@ -52,12 +53,12 @@ header.top {
 }
 
 .top-in {
-  max-width: 1280px;
+  max-width: 1320px;
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 14px;
   flex-wrap: wrap;
 }
 
@@ -74,14 +75,14 @@ header.top {
   color: var(--ink);
   font-size: 11px;
   font-weight: 900;
-  padding: 3px 8px;
+  padding: 3px 9px;
   border-radius: 999px;
 }
 
 .nav-tabs {
   display: flex;
-  gap: 8px;
-  margin-bottom: 16px;
+  gap: 10px;
+  margin: 6px 0 20px;
   flex-wrap: wrap;
 }
 
@@ -90,10 +91,15 @@ header.top {
   background: #fff;
   color: var(--ink);
   border-radius: 999px;
-  padding: 8px 16px;
+  padding: 9px 18px;
   font-weight: 800;
   font-size: 13.5px;
   cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.nav-tab:hover {
+  border-color: var(--ink);
 }
 
 .nav-tab.on {
@@ -108,7 +114,7 @@ header.top {
   justify-content: center;
   gap: 8px;
   border: 0;
-  border-radius: 11px;
+  border-radius: 12px;
   padding: 10px 16px;
   font-weight: 800;
   font-size: 14px;
@@ -125,47 +131,49 @@ header.top {
 .b-amb { background: var(--amb); color: var(--ink); }
 .b-ok { background: var(--ok); }
 .b-ln { background: #fff; color: var(--ink); border: 1.5px solid var(--ln); }
-.b-sm { padding: 7px 11px; font-size: 12.5px; border-radius: 9px; }
+.b-sm { padding: 7px 12px; font-size: 12.5px; border-radius: 10px; }
 
 .card {
   background: var(--card);
   border: 1px solid var(--ln);
   border-radius: var(--r);
-  padding: 20px;
+  padding: 24px;
   box-shadow: var(--shadow);
-  margin-bottom: 18px;
+  margin-bottom: 22px;
 }
 
 .kpis {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 12px;
-  margin-bottom: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
 }
 
 .kpi {
   background: #fff;
   border: 1px solid var(--ln);
-  border-radius: 14px;
-  padding: 14px 16px;
+  border-radius: 15px;
+  padding: 16px 18px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
 }
 
 .kpi b {
   display: block;
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 900;
+  color: var(--ink);
 }
 
 .kpi span {
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--mu);
   font-weight: 700;
 }
 
 .grid-form {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
   align-items: end;
 }
 
@@ -174,22 +182,22 @@ header.top {
   font-size: 12px;
   font-weight: 800;
   color: var(--mu);
-  margin-bottom: 5px;
+  margin-bottom: 6px;
 }
 
 .fl input, .fl select, .fl textarea {
   width: 100%;
-  padding: 10px 12px;
+  padding: 10px 13px;
   border: 1.5px solid var(--ln);
-  border-radius: 10px;
+  border-radius: 11px;
   background: #fff;
   color: var(--ink);
   font: inherit;
-  min-height: 42px;
+  min-height: 43px;
 }
 
 .fl textarea {
-  min-height: 76px;
+  min-height: 78px;
   resize: vertical;
 }
 
@@ -202,17 +210,17 @@ header.top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .status-box {
-  padding: 12px 15px;
-  border-radius: 11px;
+  padding: 13px 16px;
+  border-radius: 12px;
   font-weight: 800;
   font-size: 13.5px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
   display: none;
   white-space: pre-line;
 }
@@ -222,16 +230,17 @@ header.top {
 .status-box.err { background: rgba(211, 32, 42, 0.12); color: var(--red-d); border: 1px solid rgba(211, 32, 42, 0.25); }
 
 .issues-banner {
-  border: 1.5px solid rgba(211, 32, 42, 0.35);
-  background: #fff5f5;
+  border: 1.5px solid rgba(211, 32, 42, 0.3);
+  background: #fff8f8;
   border-radius: var(--r);
-  padding: 16px 18px;
-  margin-bottom: 18px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
 }
 
 .issues-banner.all-clear {
   border-color: rgba(18, 129, 74, 0.35);
-  background: #f2fbf6;
+  background: #f4fbf7;
 }
 
 .issue-row {
@@ -239,11 +248,11 @@ header.top {
   justify-content: space-between;
   align-items: flex-start;
   gap: 12px;
-  padding: 10px 12px;
-  border-radius: 10px;
+  padding: 11px 14px;
+  border-radius: 12px;
   background: #fff;
   border: 1px solid var(--ln);
-  margin-top: 8px;
+  margin-top: 10px;
   flex-wrap: wrap;
 }
 
@@ -251,7 +260,7 @@ header.top {
   display: inline-block;
   font-size: 11px;
   font-weight: 900;
-  padding: 2px 8px;
+  padding: 2px 9px;
   border-radius: 999px;
   text-transform: uppercase;
   margin-right: 6px;
@@ -265,7 +274,7 @@ header.top {
 .table-wrap {
   width: 100%;
   overflow-x: auto;
-  border-radius: 12px;
+  border-radius: 14px;
   border: 1px solid var(--ln);
 }
 
@@ -277,10 +286,10 @@ table {
 }
 
 th, td {
-  padding: 10px 12px;
+  padding: 12px 13px;
   border-bottom: 1px solid var(--ln);
   text-align: left;
-  vertical-align: middle;
+  vertical-align: top;
 }
 
 th {
@@ -288,23 +297,23 @@ th {
   text-transform: uppercase;
   letter-spacing: 0.03em;
   color: var(--mu);
-  background: #fafbfc;
+  background: var(--soft);
 }
 
 tr:last-child td { border-bottom: 0; }
 
 .thumb {
-  width: 82px;
-  height: 50px;
+  width: 84px;
+  height: 52px;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 9px;
   background: #eef1f5;
   border: 1px solid var(--ln);
 }
 
 .pill {
   display: inline-block;
-  padding: 3px 9px;
+  padding: 3px 10px;
   border-radius: 999px;
   font-size: 11.5px;
   font-weight: 800;
@@ -319,33 +328,61 @@ tr:last-child td { border-bottom: 0; }
 
 .acts { display: flex; gap: 6px; flex-wrap: wrap; }
 
+/* Client Post-Acceptance Details inside Bookings */
+.client-dossier {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: var(--soft);
+  border: 1px solid var(--ln);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.dossier-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 6px 12px;
+  margin-top: 4px;
+}
+
+.proof-thumb {
+  margin-top: 8px;
+  max-width: 150px;
+  max-height: 92px;
+  object-fit: contain;
+  border-radius: 8px;
+  border: 1px solid var(--ln);
+  background: #fff;
+}
+
 .preview-strip {
-  margin-top: 12px;
+  margin-top: 14px;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   flex-wrap: wrap;
-  background: #fafbfc;
-  border: 1px dashed #cbd2dc;
-  border-radius: 12px;
-  padding: 10px 12px;
+  background: var(--soft);
+  border: 1px dashed #cbd5e1;
+  border-radius: 13px;
+  padding: 12px 14px;
 }
 
 .preview-strip img {
-  width: 96px;
-  height: 60px;
+  width: 98px;
+  height: 62px;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 9px;
   background: #eef1f5;
   border: 1px solid var(--ln);
 }
 
 .diag-item {
   border: 1px solid var(--ln);
-  border-radius: 12px;
-  padding: 12px 14px;
-  margin-bottom: 10px;
-  background: #fafbfc;
+  border-radius: 13px;
+  padding: 13px 15px;
+  margin-bottom: 11px;
+  background: var(--soft);
 }
 
 .diag-item.fail {
@@ -361,12 +398,17 @@ tr:last-child td { border-bottom: 0; }
 pre.sql-box {
   background: var(--ink);
   color: #f8fafc;
-  padding: 14px;
-  border-radius: 12px;
+  padding: 15px;
+  border-radius: 13px;
   overflow-x: auto;
   font-size: 12.5px;
-  line-height: 1.5;
+  line-height: 1.55;
   margin-top: 10px;
+}
+
+@media (max-width: 640px) {
+  .wrap { padding: 16px 14px 36px; }
+  .card { padding: 17px; }
 }
 </style>
 </head>
@@ -395,7 +437,7 @@ pre.sql-box {
     <div class="toolbar" style="margin-bottom:6px">
       <div>
         <h2 id="issuesTitle">Problèmes Index, Compte & Code (<span id="issuesCount">0</span>)</h2>
-        <p style="font-size:12.5px;color:#5c6675">Affiche automatiquement les problèmes liées à <strong>index.html</strong>, au <strong>compte</strong>, aux <strong>erreurs code</strong> et vos notes.</p>
+        <p style="font-size:12.5px;color:#526071">Affiche automatiquement les problèmes liées à <strong>index.html</strong>, au <strong>compte</strong>, aux <strong>erreurs code</strong> et vos notes.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button type="button" class="btn b-ln b-sm" id="btnClearCodeErrs">Effacer erreurs code</button>
@@ -519,11 +561,11 @@ pre.sql-box {
           <div id="interiorPreviews" style="display:flex;gap:8px;flex-wrap:wrap"></div>
           <div style="flex:1;min-width:220px">
             <div style="font-weight:800;font-size:13px">Aperçu Extérieur & Intérieur</div>
-            <div id="imgPreviewUrl" style="font-size:12px;color:#5c6675;word-break:break-all"></div>
+            <div id="imgPreviewUrl" style="font-size:12px;color:#526071;word-break:break-all"></div>
           </div>
         </div>
 
-        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
           <button type="submit" class="btn b-red" id="btnSave">Enregistrer dans Supabase</button>
           <button type="button" class="btn b-ln" id="btnResetForm2">Réinitialiser</button>
         </div>
@@ -535,22 +577,22 @@ pre.sql-box {
       <div class="toolbar">
         <div>
           <h2>Véhicules enregistrés (<span id="countBadge">0</span>)</h2>
-          <p style="font-size:12.5px;color:#5c6675">Modification directe sur les colonnes actives de la table <code>vehicles</code>.</p>
+          <p style="font-size:12.5px;color:#526071">Modification directe sur les colonnes actives de la table <code>vehicles</code>.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <select id="filterCat" style="padding:8px 12px;border:1.5px solid #e2e6ec;border-radius:10px;min-height:38px">
+          <select id="filterCat" style="padding:8px 12px;border:1.5px solid #dbe2ea;border-radius:10px;min-height:38px;background:#fff">
             <option value="all">Toutes catégories</option>
             <option value="normal">normal</option>
             <option value="vip">vip</option>
           </select>
-          <select id="filterStatus" style="padding:8px 12px;border:1.5px solid #e2e6ec;border-radius:10px;min-height:38px">
+          <select id="filterStatus" style="padding:8px 12px;border:1.5px solid #dbe2ea;border-radius:10px;min-height:38px;background:#fff">
             <option value="all">Tous statuts</option>
             <option value="active">active</option>
             <option value="hidden">hidden</option>
             <option value="disabled">disabled</option>
             <option value="archived">archived</option>
           </select>
-          <input id="searchInput" type="search" placeholder="Rechercher un modèle ou matricule..." style="padding:8px 12px;border:1.5px solid #e2e6ec;border-radius:10px;min-height:38px" />
+          <input id="searchInput" type="search" placeholder="Rechercher un modèle ou matricule..." style="padding:8px 12px;border:1.5px solid #dbe2ea;border-radius:10px;min-height:38px;background:#fff" />
           <button type="button" class="btn b-ln b-sm" id="btnCleanDupes">Nettoyer doublons</button>
         </div>
       </div>
@@ -582,7 +624,7 @@ pre.sql-box {
       <div class="toolbar">
         <div>
           <h2>État du Compte, Problèmes Index & Erreurs Code</h2>
-          <p style="font-size:12.5px;color:#5c6675">Consultez la session compte, les anomalies liées à <strong>index.html</strong>, les <strong>erreurs de code</strong> détectées automatiquement et vos notes.</p>
+          <p style="font-size:12.5px;color:#526071">Consultez la session compte, les anomalies liées à <strong>index.html</strong>, les <strong>erreurs de code</strong> détectées automatiquement et vos notes.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button type="button" class="btn b-ln b-sm" id="btnCopyCodeErrs">Copier erreurs code</button>
@@ -619,11 +661,11 @@ pre.sql-box {
     <section class="card">
       <div class="toolbar">
         <div>
-          <h2>Demandes de réservation (<span id="bookCountHeader">0</span>)</h2>
-          <p style="font-size:12.5px;color:#5c6675">Modifier le nom du demandeur, confirmer ou annuler, et saisir la réponse visible sur <code>compte.html</code>.</p>
+          <h2>Demandes de réservation & Dossiers Clients (<span id="bookCountHeader">0</span>)</h2>
+          <p style="font-size:12.5px;color:#526071">Retrouvez ici les informations, la part d'acompte choisie et la preuve saisies par le client après acceptation sur <code>compte.html</code>.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <select id="bkFilterStatus" style="padding:8px 12px;border:1.5px solid #e2e6ec;border-radius:10px;background:#fff">
+          <select id="bkFilterStatus" style="padding:8px 12px;border:1.5px solid #dbe2ea;border-radius:10px;background:#fff">
             <option value="all">Toutes</option>
             <option value="pending">En attente (pending)</option>
             <option value="confirmed">Confirmées (confirmed)</option>
@@ -632,7 +674,7 @@ pre.sql-box {
             <option value="expired">Expirées (expired)</option>
             <option value="blocked">Bloquées (blocked)</option>
           </select>
-          <input id="bkSearch" type="search" placeholder="Nom, téléphone..." style="padding:8px 12px;border:1.5px solid #e2e6ec;border-radius:10px;background:#fff" />
+          <input id="bkSearch" type="search" placeholder="Nom, téléphone, CIN, permis, preuve..." style="padding:8px 12px;border:1.5px solid #dbe2ea;border-radius:10px;background:#fff" />
           <button type="button" class="btn b-ln b-sm" id="btnReloadBookings">Actualiser réservations</button>
         </div>
       </div>
@@ -641,7 +683,7 @@ pre.sql-box {
           <thead>
             <tr>
               <th>Réf</th>
-              <th>Nom demandeur & Téléphone</th>
+              <th>Nom demandeur, Téléphone & Dossier Client</th>
               <th>Lieu & Dates</th>
               <th>Statut</th>
               <th>Réponse Admin</th>
@@ -662,7 +704,7 @@ pre.sql-box {
       <div class="toolbar">
         <div>
           <h2>Diagnostic Supabase, Écriture & Colonnes Réelles</h2>
-          <p style="font-size:12.5px;color:#5c6675">Teste la table <code>vehicles</code> selon ses colonnes existantes (<code>daily_price_htva</code>, <code>status</code>, etc.), la session compte, le bucket et <code>bookings</code>.</p>
+          <p style="font-size:12.5px;color:#526071">Teste la table <code>vehicles</code> selon ses colonnes existantes (<code>daily_price_htva</code>, <code>status</code>, etc.), la session compte, le bucket et <code>bookings</code>.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button type="button" class="btn b-ln b-sm" id="btnCopySyncSnippet">Copier Snippet index.html</button>
@@ -830,7 +872,7 @@ where v.id = r.id
   function resolveImgUrl(val) {
     const s = String(val || "").trim();
     if (!s) return FALLBACK_IMG;
-    if (/^https?:\/\//i.test(s)) return s;
+    if (/^https?:\/\//i.test(s) || /^data:image\//i.test(s)) return s;
     const clean = s.replace(/^\/+/, "").replace(/^vehicle-images\//i, "");
     return IMG_BASE + encodeURIComponent(clean);
   }
@@ -840,6 +882,41 @@ where v.id = r.id
       .split(/[\r\n,]+/)
       .map((x) => x.trim())
       .filter(Boolean);
+  }
+
+  function getClientPostData(bookingRow) {
+    const id = String(bookingRow.id || "");
+    let localObj = null;
+    try {
+      const raw = localStorage.getItem("amine_rac_post_accept_" + id);
+      localObj = raw ? JSON.parse(raw) : null;
+    } catch (_) {
+      localObj = null;
+    }
+
+    const cin = bookingRow.cin_or_passport || bookingRow.id_number || localObj?.cin || "";
+    const permitNo = bookingRow.permit_number || bookingRow.license_number || localObj?.permitNo || "";
+    const permitDate = bookingRow.permit_date || localObj?.permitDate || "";
+    const pct = bookingRow.advance_pct ?? localObj?.pct ?? "";
+    const advAmt = bookingRow.paid_amount ?? bookingRow.deposit_amount ?? localObj?.advAmt ?? "";
+    const remAmt = bookingRow.remaining_amount ?? localObj?.remAmt ?? "";
+    const payMethod = bookingRow.payment_method || localObj?.payMethod || "";
+    const proofRef = bookingRow.payment_proof_ref || localObj?.proofRef || "";
+    const proofDataUrl = localObj?.proofDataUrl || "";
+
+    const hasAny = Boolean(cin || permitNo || permitDate || pct !== "" || advAmt !== "" || payMethod || proofRef || proofDataUrl);
+    return {
+      hasAny,
+      cin,
+      permitNo,
+      permitDate,
+      pct,
+      advAmt,
+      remAmt,
+      payMethod,
+      proofRef,
+      proofDataUrl
+    };
   }
 
   function updatePreview() {
@@ -1108,7 +1185,7 @@ where v.id = r.id
           <div>
             <span class="issue-tag ${esc(it.tagClass)}">${esc(it.tag)}</span>
             <strong>${esc(it.title)}</strong>
-            <div style="font-size:12.5px;color:#5c6675;margin-top:2px">${esc(it.detail)}</div>
+            <div style="font-size:12.5px;color:#526071;margin-top:2px">${esc(it.detail)}</div>
           </div>
           ${it.removable ? `<button type="button" class="btn b-ln b-sm" data-del-issue="${esc(it.id)}">Retirer</button>` : ""}
         </div>
@@ -1131,12 +1208,12 @@ where v.id = r.id
             <div>
               <span class="issue-tag ${esc(it.tagClass)}">${esc(it.tag)}</span>
               <strong>${esc(it.title)}</strong>
-              <div style="font-size:12.5px;color:#5c6675;margin-top:2px">${esc(it.detail)}</div>
+              <div style="font-size:12.5px;color:#526071;margin-top:2px">${esc(it.detail)}</div>
             </div>
             ${it.removable ? `<button type="button" class="btn b-ln b-sm" data-del-issue="${esc(it.id)}">Retirer</button>` : ""}
           </div>
         `).join("")
-      : '<div style="font-size:13.5px;color:#5c6675">Aucune anomalie active sur index.html, le compte ou le code.</div>';
+      : '<div style="font-size:13.5px;color:#526071">Aucune anomalie active sur index.html, le compte ou le code.</div>';
   }
 
   async function loadVehicles() {
@@ -1196,10 +1273,14 @@ where v.id = r.id
       const st = normBookingStatus(b.status);
       if (fSt !== "all" && st !== fSt) return false;
       if (!q) return true;
+      const d = getClientPostData(b);
       return String(b.guest_name || "").toLowerCase().includes(q) ||
              String(b.guest_phone || "").toLowerCase().includes(q) ||
              String(b.pickup_text || "").toLowerCase().includes(q) ||
-             String(b.id || "").toLowerCase().includes(q);
+             String(b.id || "").toLowerCase().includes(q) ||
+             String(d.cin || "").toLowerCase().includes(q) ||
+             String(d.permitNo || "").toLowerCase().includes(q) ||
+             String(d.proofRef || "").toLowerCase().includes(q);
     });
 
     if (!filtered.length) {
@@ -1213,19 +1294,38 @@ where v.id = r.id
       const d1 = b.start_at ? String(b.start_at).slice(0, 10) : "—";
       const d2 = b.end_at ? String(b.end_at).slice(0, 10) : "—";
       const replyVal = b.admin_reply || b.reply || "";
+      const clientDossier = getClientPostData(b);
+
+      const dossierHtml = clientDossier.hasAny ? `
+        <div class="client-dossier">
+          <strong>Dossier client (compte.html) :</strong>
+          <div class="dossier-grid">
+            ${clientDossier.cin ? `<div>CIN / Passeport : <strong>${esc(clientDossier.cin)}</strong></div>` : ""}
+            ${clientDossier.permitNo ? `<div>N° Permis : <strong>${esc(clientDossier.permitNo)}</strong></div>` : ""}
+            ${clientDossier.permitDate ? `<div>Date permis : <strong>${esc(String(clientDossier.permitDate).slice(0, 10))}</strong></div>` : ""}
+            ${clientDossier.pct !== "" ? `<div>Acompte choisi : <strong>${esc(clientDossier.pct)}%</strong></div>` : ""}
+            ${clientDossier.advAmt !== "" ? `<div>Montant payé / acompte : <strong>${esc(clientDossier.advAmt)} DT</strong></div>` : ""}
+            ${clientDossier.remAmt !== "" ? `<div>Reste à payer : <strong>${esc(clientDossier.remAmt)} DT</strong></div>` : ""}
+            ${clientDossier.payMethod ? `<div>Mode : <strong>${esc(clientDossier.payMethod)}</strong></div>` : ""}
+            ${clientDossier.proofRef ? `<div>Preuve / Réf : <strong>${esc(clientDossier.proofRef)}</strong></div>` : ""}
+          </div>
+          ${clientDossier.proofDataUrl ? `<img class="proof-thumb" src="${esc(clientDossier.proofDataUrl)}" alt="Preuve paiement" />` : ""}
+        </div>
+      ` : "";
 
       return `<tr data-bk-id="${esc(id)}">
         <td><strong>#${esc(id.slice(0, 8))}</strong></td>
         <td>
-          <input type="text" class="bk-name-inp" value="${esc(b.guest_name || "")}" placeholder="Nom demandeur" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:8px;width:100%;margin-bottom:4px" />
-          <div style="font-size:12px;color:#5c6675" dir="ltr">📞 ${esc(b.guest_phone || "—")}</div>
+          <input type="text" class="bk-name-inp" value="${esc(b.guest_name || "")}" placeholder="Nom demandeur" style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:9px;width:100%;margin-bottom:5px" />
+          <div style="font-size:12.5px;color:#526071" dir="ltr">📞 ${esc(b.guest_phone || "—")}</div>
+          ${dossierHtml}
         </td>
-        <td style="font-size:12.5px">
+        <td style="font-size:13px">
           <div>📍 ${esc(b.pickup_text || "—")}</div>
-          <div style="color:#5c6675">📅 ${esc(d1)} → ${esc(d2)}</div>
+          <div style="color:#526071;margin-top:3px">📅 ${esc(d1)} → ${esc(d2)}</div>
         </td>
         <td>
-          <select class="bk-status-sel" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:8px;font-weight:800;background:#fff">
+          <select class="bk-status-sel" style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:9px;font-weight:800;background:#fff">
             <option value="pending"${st === "pending" ? " selected" : ""}>pending (En attente)</option>
             <option value="confirmed"${st === "confirmed" ? " selected" : ""}>confirmed (Confirmée)</option>
             <option value="cancellation_requested"${st === "cancellation_requested" ? " selected" : ""}>cancellation_requested</option>
@@ -1235,7 +1335,7 @@ where v.id = r.id
           </select>
         </td>
         <td>
-          <input type="text" class="bk-reply-inp" value="${esc(replyVal)}" placeholder="Réponse / motif..." style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:8px;width:100%;min-width:165px" />
+          <input type="text" class="bk-reply-inp" value="${esc(replyVal)}" placeholder="Réponse / motif..." style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:9px;width:100%;min-width:175px" />
         </td>
         <td>
           <button type="button" class="btn b-ok b-sm" data-save-bk="${esc(id)}">Enregistrer</button>
@@ -1342,7 +1442,7 @@ where v.id = r.id
         <td>
           <strong>${esc(r.name || "—")}</strong>
           ${isDupe ? '<span class="pill pill-disabled" style="margin-left:6px">Doublon</span>' : ""}
-          <div style="font-size:11.5px;color:#5c6675">${esc(metaBits)}</div>
+          <div style="font-size:11.5px;color:#526071">${esc(metaBits)}</div>
         </td>
         <td>${esc(r.plate || "—")}</td>
         <td><span class="pill pill-${cat}">${esc(cat)}</span></td>
