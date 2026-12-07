@@ -313,9 +313,9 @@ tr:last-child td { border-bottom: 0; }
 .pill-normal { background: #e8eef7; color: #1e3a8a; }
 .pill-vip { background: #fef3c7; color: #92400e; }
 .pill-active, .pill-accepted, .pill-confirmed { background: #dcfce7; color: #166534; }
-.pill-disabled, .pill-refused, .pill-rejected { background: #fee2e2; color: #991b1b; }
-.pill-archived, .pill-pend, .pill-pending { background: #fef3c7; color: #92400e; }
-.pill-hidden { background: #e5e7eb; color: #374151; }
+.pill-disabled, .pill-refused, .pill-rejected, .pill-cancelled { background: #fee2e2; color: #991b1b; }
+.pill-archived, .pill-pend, .pill-pending, .pill-cancellation_requested { background: #fef3c7; color: #92400e; }
+.pill-hidden, .pill-expired, .pill-blocked { background: #e5e7eb; color: #374151; }
 
 .acts { display: flex; gap: 6px; flex-wrap: wrap; }
 
@@ -620,14 +620,17 @@ pre.sql-box {
       <div class="toolbar">
         <div>
           <h2>Demandes de réservation (<span id="bookCountHeader">0</span>)</h2>
-          <p style="font-size:12.5px;color:#5c6675">Modifier le nom du demandeur, accepter ou refuser, et saisir la réponse visible sur <code>compte.html</code>.</p>
+          <p style="font-size:12.5px;color:#5c6675">Modifier le nom du demandeur, confirmer ou annuler, et saisir la réponse visible sur <code>compte.html</code>.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <select id="bkFilterStatus" style="padding:8px 12px;border:1.5px solid #e2e6ec;border-radius:10px;background:#fff">
             <option value="all">Toutes</option>
-            <option value="pending">En attente</option>
-            <option value="accepted">Acceptées</option>
-            <option value="refused">Refusées</option>
+            <option value="pending">En attente (pending)</option>
+            <option value="confirmed">Confirmées (confirmed)</option>
+            <option value="cancellation_requested">Annulation demandée</option>
+            <option value="cancelled">Annulées (cancelled)</option>
+            <option value="expired">Expirées (expired)</option>
+            <option value="blocked">Bloquées (blocked)</option>
           </select>
           <input id="bkSearch" type="search" placeholder="Nom, téléphone..." style="padding:8px 12px;border:1.5px solid #e2e6ec;border-radius:10px;background:#fff" />
           <button type="button" class="btn b-ln b-sm" id="btnReloadBookings">Actualiser réservations</button>
@@ -711,6 +714,14 @@ where v.id = r.id
   const FALLBACK_IMG = IMG_BASE + "47672.png";
   const NOTES_STORAGE_KEY = "amine_rac_admin_index_compte_issues_v1";
   const VALID_STATUSES = ["active", "disabled", "archived", "hidden"];
+  const VALID_BOOKING_STATUSES = [
+    "pending",
+    "confirmed",
+    "cancellation_requested",
+    "cancelled",
+    "expired",
+    "blocked"
+  ];
 
   const $ = (id) => document.getElementById(id);
   let rows = [];
@@ -803,8 +814,9 @@ where v.id = r.id
 
   function normBookingStatus(val) {
     const s = String(val || "pending").trim().toLowerCase();
-    if (["accepted", "confirmed"].includes(s)) return "accepted";
-    if (["refused", "rejected", "cancelled"].includes(s)) return "refused";
+    if (VALID_BOOKING_STATUSES.includes(s)) return s;
+    if (s === "accepted") return "confirmed";
+    if (s === "refused" || s === "rejected") return "cancelled";
     return "pending";
   }
 
@@ -996,15 +1008,15 @@ where v.id = r.id
       });
     }
 
-    const refusedWithoutReply = bookings.filter((b) => normBookingStatus(b.status) === "refused" && !String(b.admin_reply || b.reply || "").trim());
-    if (refusedWithoutReply.length > 0) {
+    const cancelledWithoutReply = bookings.filter((b) => normBookingStatus(b.status) === "cancelled" && !String(b.admin_reply || b.reply || "").trim());
+    if (cancelledWithoutReply.length > 0) {
       issues.push({
-        id: "auto-bk-refused-no-reply",
+        id: "auto-bk-cancelled-no-reply",
         scope: "compte",
         tag: "DEMANDES",
         tagClass: "tag-compte",
-        title: `${refusedWithoutReply.length} demande(s) refusée(s) sans réponse admin`,
-        detail: "Ajoutez une réponse courte pour expliquer le refus au client.",
+        title: `${cancelledWithoutReply.length} demande(s) annulée(s) sans réponse admin`,
+        detail: "Ajoutez une réponse courte pour expliquer l'annulation au client.",
         removable: false
       });
     }
@@ -1214,9 +1226,12 @@ where v.id = r.id
         </td>
         <td>
           <select class="bk-status-sel" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:8px;font-weight:800;background:#fff">
-            <option value="pending"${st === "pending" ? " selected" : ""}>En attente</option>
-            <option value="accepted"${st === "accepted" ? " selected" : ""}>Acceptée</option>
-            <option value="refused"${st === "refused" ? " selected" : ""}>Refusée</option>
+            <option value="pending"${st === "pending" ? " selected" : ""}>pending (En attente)</option>
+            <option value="confirmed"${st === "confirmed" ? " selected" : ""}>confirmed (Confirmée)</option>
+            <option value="cancellation_requested"${st === "cancellation_requested" ? " selected" : ""}>cancellation_requested</option>
+            <option value="cancelled"${st === "cancelled" ? " selected" : ""}>cancelled (Annulée)</option>
+            <option value="expired"${st === "expired" ? " selected" : ""}>expired (Expirée)</option>
+            <option value="blocked"${st === "blocked" ? " selected" : ""}>blocked (Bloquée)</option>
           </select>
         </td>
         <td>
@@ -1235,18 +1250,26 @@ where v.id = r.id
     const id = btn.dataset.saveBk;
     const trEl = btn.closest("tr");
     const newName = trEl.querySelector(".bk-name-inp").value.trim();
-    const newStatus = trEl.querySelector(".bk-status-sel").value;
+    const newStatus = normBookingStatus(trEl.querySelector(".bk-status-sel").value);
     const newReply = trEl.querySelector(".bk-reply-inp").value.trim();
 
     const payload = { status: newStatus };
     if (newName) payload.guest_name = newName;
-    if (bookingColumns.size === 0 || bookingColumns.has("admin_reply")) {
+    if (bookingColumns.has("admin_reply")) {
       payload.admin_reply = newReply;
     } else if (bookingColumns.has("reply")) {
       payload.reply = newReply;
     }
 
-    const { error } = await sb.from("bookings").update(payload).eq("id", id);
+    let { error } = await sb.from("bookings").update(payload).eq("id", id);
+
+    if (error && (payload.admin_reply !== undefined || payload.reply !== undefined)) {
+      const fallbackPayload = { status: newStatus };
+      if (newName) fallbackPayload.guest_name = newName;
+      const retry = await sb.from("bookings").update(fallbackPayload).eq("id", id);
+      error = retry.error;
+    }
+
     if (error) {
       lastWriteError = error.message;
       recordCodeError("Erreur mise à jour réservation (Code)", error.message);
@@ -1255,7 +1278,7 @@ where v.id = r.id
       return;
     }
     lastWriteError = "";
-    showStatus("Demande mise à jour.", "ok");
+    showStatus("Demande mise à jour (" + newStatus + ").", "ok");
     await loadBookings();
   });
 
