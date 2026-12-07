@@ -21,10 +21,10 @@ h1{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
 h2{font-size:15px;font-weight:700;margin-bottom:10px}
 .mu{color:var(--muted);font-size:12.5px}
 
-.app{display:grid;grid-template-columns:252px 1fr;min-height:100vh}
+.app{display:grid;grid-template-columns:256px 1fr;min-height:100vh}
 aside{
   background:var(--ink);color:#cbd5e1;padding:18px 12px;
-  position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:14px;
+  position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:12px;
   overflow-y:auto;border-right:1px solid #1e293b
 }
 .brand{display:flex;align-items:center;gap:10px;padding:4px 8px}
@@ -34,6 +34,13 @@ aside{
 }
 .brand b{color:#fff;font-size:14.5px;display:block;line-height:1.2}
 .brand small{color:#94a3b8;font-size:11px;font-weight:500}
+
+.srv-pill{
+  margin:0 6px;padding:7px 10px;border-radius:9px;background:#111b2e;border:1px solid #1e293b;
+  font-size:11.5px;display:flex;align-items:center;justify-content:space-between;gap:8px
+}
+.dot{width:8px;height:8px;border-radius:999px;background:#22c55e;display:inline-block;flex-shrink:0}
+.dot.warn{background:#f59e0b}.dot.bad{background:#ef4444}
 
 nav{display:flex;flex-direction:column;gap:3px;flex:1}
 nav button{
@@ -48,14 +55,14 @@ nav i:empty{display:none}
 
 .me{border-top:1px solid #1e293b;padding-top:12px;padding-inline:8px;font-size:12px;display:grid;gap:6px;word-break:break-all}
 .role{justify-self:start;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;background:#334155;color:#fff}
-.r-owner{background:#fbbf24;color:#0b1220}.r-manager{background:#38bdf8;color:#0b1220}.r-agent{background:#4ade80;color:#0b1220}
+.r-owner{background:#fbbf24;color:#0b1220}.r-manager{background:#38bdf8;color:#0b1220}.r-partner{background:#a78bfa;color:#0b1220}.r-agent{background:#4ade80;color:#0b1220}
 
-main{padding:24px 28px;max-width:1400px;width:100%}
+main{padding:24px 28px;max-width:1420px;width:100%}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-bottom:18px;box-shadow:var(--shadow)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-bottom:18px}
 .kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
 .kpi span{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}
-.kpi b{font-size:24px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.kpi b{font-size:22px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
 .kpi.ok b{color:var(--ok)}.kpi.warn b{color:var(--warn)}.kpi.bad b{color:var(--accent)}
 
 .line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -102,6 +109,10 @@ tr:last-child td{border:0}
 .prev-box{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-2);border:1px dashed var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .prev-box img{width:80px;height:48px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
 
+.fleet-7-bar{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.plate-chip{padding:5px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font-size:12px;font-weight:700;cursor:pointer}
+.plate-chip:hover,.plate-chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
 .gps-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .gps-tabs button.on{background:var(--ink);color:#fff}
 .cred-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
@@ -128,10 +139,10 @@ pre{white-space:pre-wrap;font-size:11.5px;background:var(--ink);color:#f1f5f9;pa
 .sum{display:flex;gap:14px;align-items:center;margin-bottom:16px;background:#fff;padding:14px 18px;border-radius:12px;border:1px solid var(--line)}
 .sum b{font-size:36px;font-weight:800}
 
-#login{min-height:100vh;display:grid;place-items:center;background:var(--ink);padding:20px}
-#login form{background:#fff;border-radius:14px;padding:28px;width:100%;max-width:390px;border-top:4px solid var(--accent);display:grid;gap:14px}
-#lerr{color:var(--accent);font-weight:700;font-size:12.5px;min-height:18px}
-#toast{position:fixed;right:18px;bottom:18px;max-width:390px;padding:12px 16px;border-radius:10px;font-weight:700;font-size:13px;color:#fff;background:var(--ok);white-space:pre-line;transform:translateY(140%);transition:transform .2s;z-index:50;box-shadow:0 10px 25px rgba(15,23,42,.2)}
+#login,#lockScreen{position:fixed;inset:0;display:grid;place-items:center;background:var(--ink);padding:20px;z-index:100}
+#login form,#lockScreen .lock-card{background:#fff;border-radius:14px;padding:28px;width:100%;max-width:400px;border-top:4px solid var(--accent);display:grid;gap:14px}
+#lerr,#lockErr{color:var(--accent);font-weight:700;font-size:12.5px;min-height:18px}
+#toast{position:fixed;right:18px;bottom:18px;max-width:390px;padding:12px 16px;border-radius:10px;font-weight:700;font-size:13px;color:#fff;background:var(--ok);white-space:pre-line;transform:translateY(140%);transition:transform .2s;z-index:120;box-shadow:0 10px 25px rgba(15,23,42,.2)}
 #toast.show{transform:none}#toast.err{background:var(--accent)}
 
 @media(max-width:820px){
@@ -151,25 +162,52 @@ pre{white-space:pre-wrap;font-size:11.5px;background:var(--ink);color:#f1f5f9;pa
       <div class="brand-badge">AR</div>
       <div>
         <b style="color:#0b1220;font-size:18px">Amine Rent A Car</b>
-        <small style="color:#64748b">Administration Pro & Partenaire Cargo</small>
+        <small style="color:#64748b">Accès Sécurisé · Compte Obligatoire</small>
       </div>
+    </div>
+    <div class="fl">
+      <label for="deviceTag">Poste / Appareil</label>
+      <select id="deviceTag">
+        <option value="iPad Owner">iPad (Propriétaire)</option>
+        <option value="PC Bureau">PC Bureau (Agence)</option>
+        <option value="Partenaire">Partenaire</option>
+      </select>
     </div>
     <div class="fl"><label for="em">Email</label><input id="em" type="email" autocomplete="username" required></div>
     <div class="fl"><label for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="current-password" required></div>
     <div id="lerr" role="alert"></div>
-    <button class="btn" id="lbtn" type="submit">Se connecter</button>
-    <button class="btn ghost" id="guestBtn" type="button">Continuer sans connexion (mode public)</button>
+    <button class="btn" id="lbtn" type="submit">Connexion sécurisée</button>
   </form>
+</div>
+
+<div id="lockScreen" hidden>
+  <div class="lock-card">
+    <h2>Session verrouillée</h2>
+    <p class="mu">Verrouillage automatique après inactivité ou manuel. Entrez votre mot de passe pour continuer.</p>
+    <div class="fl"><label for="unlockPw">Mot de passe (<span id="lockEmail"></span>)</label><input id="unlockPw" type="password" autocomplete="current-password"></div>
+    <div id="lockErr" role="alert"></div>
+    <div class="acts">
+      <button type="button" class="btn" id="unlockBtn">Déverrouiller</button>
+      <button type="button" class="btn ghost" id="lockLogoutBtn">Déconnexion</button>
+    </div>
+  </div>
 </div>
 
 <div class="app" id="app" hidden>
   <aside>
     <div class="brand">
       <div class="brand-badge">AR</div>
-      <div><b>Amine Rent A Car</b><small>Suite Pro · Cargo · GPS</small></div>
+      <div><b>Amine Rent A Car</b><small>Suite Pro · Sécurité · GPS</small></div>
+    </div>
+    <div class="srv-pill" id="srvSidebar">
+      <span><i class="dot" id="srvDot"></i> <b id="srvLabel">Serveur OK</b></span>
+      <span id="srvMs" class="mu" style="color:#94a3b8">—</span>
     </div>
     <nav id="nav"></nav>
-    <button class="btn ghost" id="ref">Actualiser</button>
+    <div class="acts" style="padding:0 6px">
+      <button class="btn ghost sm" style="flex:1" id="ref">Actualiser</button>
+      <button class="btn dark sm" id="lockNowBtn" title="Verrouiller">Verrou</button>
+    </div>
     <div class="me" id="me"></div>
   </aside>
   <main>
@@ -193,14 +231,16 @@ pre{white-space:pre-wrap;font-size:11.5px;background:var(--ink);color:#f1f5f9;pa
     </section>
 
     <section id="t-fleet" hidden>
-      <h1>Flotte</h1>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+        <h1 style="margin:0">Flotte (Sans immatriculation)</h1>
+        <button type="button" class="btn ok sm" id="syncIndexBtn">Publier / Forcer maj Index</button>
+      </div>
       <form class="card" id="ff" novalidate>
         <h2 id="ft">Nouveau véhicule</h2><input type="hidden" id="fid">
         <div class="grid">
           <div class="fl"><label for="fn">Modèle *</label><input id="fn"></div>
           <div class="fl"><label for="fc">Catégorie</label><select id="fc"><option>normal</option><option>vip</option></select></div>
           <div class="fl"><label for="fp">Prix / jour HTVA * (owner)</label><input id="fp" type="number" step="0.001" min="1"></div>
-          <div class="fl"><label for="fpl">Immatriculation</label><input id="fpl"></div>
           <div class="fl"><label for="fst">Statut</label><select id="fst"><option>active</option><option>hidden</option><option>disabled</option><option>archived</option></select></div>
           <div class="fl"><label for="fso">Ordre d'affichage</label><input id="fso" type="number"></div>
           <div class="fl"><label for="ftr">Boîte</label><select id="ftr"><option>Manuelle</option><option>Automatique</option></select></div>
@@ -218,14 +258,14 @@ pre{white-space:pre-wrap;font-size:11.5px;background:var(--ink);color:#f1f5f9;pa
         </div>
         <div class="acts" style="margin-top:14px"><button class="btn" id="fsv" type="submit">Enregistrer</button><button class="btn ghost" id="frs" type="button">Annuler</button></div>
       </form>
-      <div class="tw"><table><thead><tr><th></th><th>Modèle</th><th>Plaque</th><th>Prix HTVA</th><th>Statut</th><th></th></tr></thead><tbody id="fb"></tbody></table></div>
+      <div class="tw"><table><thead><tr><th></th><th>Modèle</th><th>Prix HTVA</th><th>Statut</th><th></th></tr></thead><tbody id="fb"></tbody></table></div>
     </section>
 
     <section id="t-cargo" hidden>
       <div class="pro-head">
         <div>
-          <h1 style="margin:0;color:#fff">Cargo Pro · Contrats, Fichiers Excel & Vue Partenaire</h1>
-          <p>Traitement des photos existantes par IA, tri par ordre, calcul des montants et vue claire dédiée au partenaire.</p>
+          <h1 style="margin:0;color:#fff">Cargo Pro · 7 Véhicules & Contrats Partenaire</h1>
+          <p>Matricules réservés aux 7 véhicules de contrat & suivi partenaire.</p>
         </div>
         <div class="acts">
           <button type="button" class="btn ok sm" id="partnerModeBtn">Vue Partenaire</button>
@@ -235,6 +275,11 @@ pre{white-space:pre-wrap;font-size:11.5px;background:var(--ink);color:#f1f5f9;pa
       </div>
 
       <div id="cargoKpis" class="kpis"></div>
+
+      <div class="card">
+        <h2>Les 7 matricules de suivi (clic pour remplir le véhicule)</h2>
+        <div class="fleet-7-bar" id="fleet7Chips"></div>
+      </div>
 
       <div id="cargoBuilderArea">
         <div class="card">
@@ -266,7 +311,19 @@ pre{white-space:pre-wrap;font-size:11.5px;background:var(--ink);color:#f1f5f9;pa
               <div class="fl"><label for="cNo">N° Contrat</label><input id="cNo" placeholder="Ex: C-2026-101"></div>
               <div class="fl"><label for="cDate">Date contrat</label><input id="cDate" type="date"></div>
               <div class="fl"><label for="cClient">Client *</label><input id="cClient" required placeholder="Nom complet"></div>
-              <div class="fl"><label for="cCar">Véhicule *</label><input id="cCar" required placeholder="Modèle / Matricule"></div>
+              <div class="fl">
+                <label for="cCar">Véhicule & Matricule (7 véhicules) *</label>
+                <select id="cCar" required>
+                  <option value="">— Choisir parmi les 7 véhicules —</option>
+                  <option value="Kia Picanto — 261 TUN 9315">Kia Picanto — 261 TUN 9315</option>
+                  <option value="Kia Picanto — 261 TUN 9316">Kia Picanto — 261 TUN 9316</option>
+                  <option value="Kia Picanto — 261 TUN 9317">Kia Picanto — 261 TUN 9317</option>
+                  <option value="Renault Clio 5 — 262 TUN 981">Renault Clio 5 — 262 TUN 981</option>
+                  <option value="Renault Clio 5 — 262 TUN 982">Renault Clio 5 — 262 TUN 982</option>
+                  <option value="Seat Ibiza — 262 TUN 8439">Seat Ibiza — 262 TUN 8439</option>
+                  <option value="Seat Ibiza — 262 TUN 8440">Seat Ibiza — 262 TUN 8440</option>
+                </select>
+              </div>
               <div class="fl"><label for="cTot">Montant total (DT)</label><input id="cTot" type="number" step="0.001" value="0"></div>
               <div class="fl"><label for="cAdv">Avance / Encaissé (DT)</label><input id="cAdv" type="number" step="0.001" value="0"></div>
               <div class="fl"><label for="cOrder">Ordre (1, 2, 3…)</label><input id="cOrder" type="number" value="1"></div>
@@ -355,8 +412,15 @@ pre{white-space:pre-wrap;font-size:11.5px;background:var(--ink);color:#f1f5f9;pa
     </section>
 
     <section id="t-visits" hidden>
-      <h1>Visites & Statistiques du Site</h1>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+        <h1 style="margin:0">Visites Site & État Serveur</h1>
+        <button type="button" class="btn dark sm" id="pingServerBtn">Tester Serveur Maintenant</button>
+      </div>
       <div id="visitsSummary" class="kpis"></div>
+      <div class="card">
+        <h2>Alertes & État Serveur / Télémétrie</h2>
+        <div class="tw"><table><thead><tr><th>Date</th><th>Type</th><th>Détail / Latence</th><th>Appareil / Page</th></tr></thead><tbody id="telemetryBody"></tbody></table></div>
+      </div>
       <div class="card">
         <h2>Détails des visites enregistrées</h2>
         <div class="tw"><table><thead><tr><th>Date</th><th>Page / Source</th><th>Appareil / Langue</th><th>Référence</th></tr></thead><tbody id="visitsBody"></tbody></table></div>
@@ -376,10 +440,10 @@ pre{white-space:pre-wrap;font-size:11.5px;background:var(--ink);color:#f1f5f9;pa
       <h1>Équipe & permissions</h1>
       <form class="card grid" id="sf">
         <div class="fl"><label for="se">Email du compte (déjà créé dans Supabase)</label><input id="se" type="email" required></div>
-        <div class="fl"><label for="sr">Rôle</label><select id="sr"><option>viewer</option><option>agent</option><option>manager</option><option>owner</option></select></div>
+        <div class="fl"><label for="sr">Rôle</label><select id="sr"><option>viewer</option><option>agent</option><option>manager</option><option>partner</option><option>owner</option></select></div>
         <div class="fl" style="align-self:end"><button class="btn" type="submit">Ajouter / mettre à jour</button></div>
       </form>
-      <div class="card mu">viewer : lecture seule · agent : traite les réservations · manager : + flotte, archives, journal · owner : tout (prix, suppression, équipe).</div>
+      <div class="card mu">viewer : lecture seule · partner : suivi partenaire · agent : réservations · manager : + flotte, archives, journal · owner : tout.</div>
       <div class="tw"><table><thead><tr><th>Compte</th><th>Rôle</th><th>Accès</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
     </section>
 
@@ -397,7 +461,16 @@ pre{white-space:pre-wrap;font-size:11.5px;background:var(--ink);color:#f1f5f9;pa
 const SBU="https://tadaqaqvtjcnanspcboj.supabase.co",SBK="sb_publishable_fA2Est6rYrP6Sx1xfyhdOA_IA5TQ6MO",BK="vehicle-images",IMG=SBU+"/storage/v1/object/public/"+BK+"/",FB_IMG=IMG+"47672.png";
 const $=i=>document.getElementById(i),sb=supabase.createClient(SBU,SBK);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const LV={viewer:1,agent:2,manager:3,owner:4},ST=["pending","confirmed","cancellation_requested","cancelled","expired","blocked"];
+const LV={viewer:1,partner:2,agent:2,manager:3,owner:4},ST=["pending","confirmed","cancellation_requested","cancelled","expired","blocked"];
+const FLEET_7=[
+  "Kia Picanto — 261 TUN 9315",
+  "Kia Picanto — 261 TUN 9316",
+  "Kia Picanto — 261 TUN 9317",
+  "Renault Clio 5 — 262 TUN 981",
+  "Renault Clio 5 — 262 TUN 982",
+  "Seat Ibiza — 262 TUN 8439",
+  "Seat Ibiza — 262 TUN 8440"
+];
 const NAV=[
   ["dash","Tableau de bord",1],
   ["book","Réservations",1],
@@ -405,7 +478,7 @@ const NAV=[
   ["fleet","Flotte",1],
   ["cargo","Cargo Pro & IA",1],
   ["gps","Suivi GPS",1],
-  ["visits","Visites site",1],
+  ["visits","Visites & Serveur",1],
   ["logs","Journal",3],
   ["team","Équipe",4],
   ["diag","Diagnostic",2]
@@ -415,56 +488,143 @@ const DEFAULT_GPS={
   2:{label:"BMC Track — Amine Rent A Car",url:"https://gps.bmctrack.com",user:"aminerentcar",pass:"aminerentcar"}
 };
 const GEMINI_KEY_STORAGE="amine_rac_gemini_api_key";
-let me=null,V=[],B=[],L=[],VIS=[],CONTRACTS=[],EXCEL_SUMS=[],batchPhotos=[],activePhotoIdx=-1,errs=[],last=null,cur="dash",publicMode=false,activeGpsSlot=1,showPass=false,partnerView=false;
+const DEVICE_STORAGE="amine_rac_device_label";
+const IDLE_MS=15*60*1000;
+
+let me=null,V=[],B=[],L=[],VIS=[],TELEM=[],CONTRACTS=[],EXCEL_SUMS=[],batchPhotos=[],activePhotoIdx=-1,errs=[],last=null,cur="dash",activeGpsSlot=1,showPass=false,partnerView=false,idleTimer=null,srvState={ok:true,ms:0,err:""};
+
 const lv=()=>LV[me&&me.role]||0;
 const img=v=>!v?FB_IMG:/^(https?:|data:)/.test(v)?v:IMG+encodeURIComponent(String(v).replace(/^\/+/,"").replace(/^vehicle-images\//,""));
 const fmt=d=>d?String(d).slice(0,10):"—",dt=d=>d?new Date(d).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"}):"—";
 const pill=s=>`<span class="pill p-${esc(s)}">${esc(s)}</span>`;
+
+async function pushTelemetry(event_type,details={},status_code=200,latency_ms=null){
+  const dev=localStorage.getItem(DEVICE_STORAGE)||navigator.platform||"Web";
+  try{
+    await sb.from("site_telemetry").insert([{event_type,page:cur,device_label:dev,status_code,latency_ms,details}]);
+  }catch(_){}
+}
+
 const log=async(a,d,l)=>{try{await sb.rpc("log_event",{p_action:a,p_details:d||{},p_level:l||"info"})}catch(_){}};
-addEventListener("error",e=>errs.unshift({t:e.message,w:(e.filename||"").split("/").pop()+":"+e.lineno}));
-addEventListener("unhandledrejection",e=>errs.unshift({t:String(e.reason&&e.reason.message||e.reason),w:"promise"}));
+
+addEventListener("error",e=>{
+  const info={t:e.message,w:(e.filename||"").split("/").pop()+":"+e.lineno};
+  errs.unshift(info);
+  setServerBadge(false,srvState.ms,e.message);
+  pushTelemetry("api_error",info,500,srvState.ms||null);
+});
+addEventListener("unhandledrejection",e=>{
+  const info={t:String(e.reason&&e.reason.message||e.reason),w:"promise"};
+  errs.unshift(info);
+  setServerBadge(false,srvState.ms,info.t);
+  pushTelemetry("api_error",info,500,srvState.ms||null);
+});
+
 function toast(m,t){const b=$("toast");b.textContent=m;b.className="show "+(t||"ok");clearTimeout(b._t);b._t=setTimeout(()=>b.className="",5000)}
 const hint=e=>{const s=(e.code||"")+" "+(e.message||"");return /42501|policy|permission|row-level/i.test(s)?"Droit refusé (RLS) : vérifie ton rôle ou lance admin-setup.sql.":/42703|column/i.test(s)?"Colonne manquante : lance admin-setup.sql.":/PGRST205|PGRST202|does not exist|schema cache/i.test(s)?"Table ou fonction manquante : lance admin-setup.sql.":""};
-const fail=(e,c)=>{toast((c||"Erreur")+" : "+e.message+(hint(e)?"\n"+hint(e):""),"err")};
+const fail=(e,c)=>{
+  const msg=e&&e.message?e.message:String(e);
+  setServerBadge(false,srvState.ms,msg);
+  pushTelemetry("api_error",{context:c||"Erreur",message:msg},400,srvState.ms||null);
+  toast((c||"Erreur")+" : "+msg+(hint(e)?"\n"+hint(e):""),"err");
+};
 const lerr=m=>{$("lerr").textContent=m};
 
-/* ---------- Connexion & rôle ---------- */
+function setServerBadge(ok,ms,err){
+  srvState={ok,ms:ms||0,err:err||""};
+  const dot=$("srvDot"),lbl=$("srvLabel"),msEl=$("srvMs");
+  if(!dot||!lbl||!msEl)return;
+  if(!ok){
+    dot.className="dot bad";lbl.textContent="Erreur Serveur";
+  }else if(ms>1500){
+    dot.className="dot warn";lbl.textContent="Serveur Lent";
+  }else{
+    dot.className="dot";lbl.textContent="Serveur OK";
+  }
+  msEl.textContent=ms?ms+"ms":"—";
+}
+
+async function pingServer(){
+  const t0=performance.now();
+  const r=await sb.from("vehicles").select("id",{head:true,count:"exact"});
+  const ms=Math.round(performance.now()-t0);
+  if(r.error){setServerBadge(false,ms,r.error.message);return {ok:false,ms,err:r.error.message}}
+  setServerBadge(true,ms,"");
+  return {ok:true,ms,err:""};
+}
+
+/* ---------- Connexion obligatoire + Auto-Lock ---------- */
 $("lf").onsubmit=async e=>{
   e.preventDefault();lerr("");$("lbtn").disabled=true;
-  const{error}=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});
+  const em=$("em").value.trim(),pw=$("pw").value,dev=$("deviceTag").value;
+  const{error}=await sb.auth.signInWithPassword({email:em,password:pw});
   $("lbtn").disabled=false;
-  if(error)return lerr("Connexion refusée : "+error.message);
-  publicMode=false;boot();
+  if(error){
+    await pushTelemetry("auth_fail",{email:em,device:dev,reason:error.message},401,null);
+    return lerr("Connexion refusée : "+error.message);
+  }
+  localStorage.setItem(DEVICE_STORAGE,dev);
+  boot();
 };
-$("guestBtn").onclick=()=>{publicMode=true;boot()};
+
+function resetIdleTimer(){
+  if(!me)return;
+  clearTimeout(idleTimer);
+  idleTimer=setTimeout(()=>lockSession(),IDLE_MS);
+}
+function lockSession(){
+  if(!me)return;
+  $("lockEmail").textContent=me.email;
+  $("unlockPw").value="";
+  $("lockErr").textContent="";
+  $("lockScreen").hidden=false;
+}
+$("lockNowBtn").onclick=lockSession;
+$("lockLogoutBtn").onclick=async()=>{await log("logout");await sb.auth.signOut();location.reload()};
+$("unlockBtn").onclick=async()=>{
+  if(!me)return;
+  const pw=$("unlockPw").value;
+  if(!pw)return ($("lockErr").textContent="Saisissez le mot de passe.");
+  const{error}=await sb.auth.signInWithPassword({email:me.email,password:pw});
+  if(error){
+    await pushTelemetry("auth_fail",{email:me.email,reason:"unlock_failed"},401,null);
+    $("lockErr").textContent="Mot de passe incorrect.";
+    return;
+  }
+  $("lockScreen").hidden=true;
+  resetIdleTimer();
+};
+["click","keydown","mousemove","touchstart"].forEach(ev=>addEventListener(ev,resetIdleTimer,{passive:true}));
 
 async function boot(){
   const{data:{session}}=await sb.auth.getSession();
-  if(!session && !publicMode){$("login").hidden=false;$("app").hidden=true;return}
-  if(session){
-    const{data,error}=await sb.from("admin_users").select("role,active").eq("user_id",session.user.id).maybeSingle();
-    if(error && !/PGRST205|does not exist|schema cache/i.test(error.message||"")){
-      await sb.auth.signOut();$("login").hidden=false;$("app").hidden=true;
-      lerr(error.message+" "+hint(error));return;
-    }
-    if(data && !data.active){
-      await sb.auth.signOut();$("login").hidden=false;$("app").hidden=true;
-      lerr("Compte désactivé. Demande l'accès au propriétaire.");return;
-    }
-    me={id:session.user.id,email:session.user.email,role:(data&&data.role)||"owner"};
-  }else{
-    me={id:"public",email:"Mode public (clé anon)",role:"owner"};
+  if(!session){$("login").hidden=false;$("app").hidden=true;return}
+  const{data,error}=await sb.from("admin_users").select("role,active").eq("user_id",session.user.id).maybeSingle();
+  if(error && !/PGRST205|does not exist|schema cache/i.test(error.message||"")){
+    await sb.auth.signOut();$("login").hidden=false;$("app").hidden=true;
+    lerr(error.message+" "+hint(error));return;
   }
+  if(data && !data.active){
+    await sb.auth.signOut();$("login").hidden=false;$("app").hidden=true;
+    lerr("Compte désactivé. Contacte le propriétaire.");return;
+  }
+  const dev=localStorage.getItem(DEVICE_STORAGE)||"Session";
+  me={id:session.user.id,email:session.user.email,role:(data&&data.role)||"owner",device:dev};
   $("login").hidden=true;$("app").hidden=false;
-  $("me").innerHTML=`<b>${esc(me.email)}</b><span class="role r-${me.role}">${me.role}</span><button class="btn ghost" id="out">${session?"Déconnexion":"Connexion"}</button>`;
-  $("out").onclick=async()=>{if(session){await log("logout");await sb.auth.signOut()}publicMode=false;location.reload()};
+  $("me").innerHTML=`<b>${esc(me.email)}</b><div class="mu" style="color:#94a3b8">${esc(me.device)}</div><span class="role r-${me.role}">${me.role}</span><button class="btn ghost" id="out">Déconnexion</button>`;
+  $("out").onclick=async()=>{await log("logout",{device:me.device});await sb.auth.signOut();location.reload()};
   $("nav").innerHTML=NAV.filter(n=>lv()>=n[2]).map(n=>`<button data-t="${n[0]}">${n[1]}<i id="c-${n[0]}"></i></button>`).join("");
   $("nav").onclick=e=>{const b=e.target.closest("button");if(b)go(b.dataset.t)};
   if($("bf").options.length===1)$("bf").innerHTML+=ST.map(s=>`<option>${s}</option>`).join("");
   $("auto").hidden=lv()<3;$("ff").hidden=lv()<3;
   $("geminiKey").value=localStorage.getItem(GEMINI_KEY_STORAGE)||"";
+  initFleet7Chips();
   initGps();
-  log("login");await loadAll();go("dash");
+  resetIdleTimer();
+  await pingServer();
+  await log("login",{device:me.device});
+  await loadAll();
+  go("dash");
 }
 
 async function loadAll(){
@@ -489,7 +649,7 @@ function go(t){
     diag:()=>{if(!last)diag()}
   })[t]();
 }
-$("ref").onclick=async()=>{await loadAll();go(cur)};
+$("ref").onclick=async()=>{await pingServer();await loadAll();go(cur)};
 
 /* ---------- Tableau de bord ---------- */
 function rDash(){
@@ -499,7 +659,7 @@ function rDash(){
     ["Annulation demandée",c.length,"bad"],
     ["Confirmées à venir",up.length,"ok"],
     ["Véhicules visibles",V.filter(v=>v.status==="active").length,""],
-    ["Archives",B.length-act.length,""],
+    ["Serveur",srvState.ok?(srvState.ms+"ms"):"Erreur",srvState.ok?"ok":"bad"],
     ["Santé du système",last?last.score+"%":"—",last?(last.fail?"bad":last.warn?"warn":"ok"):""]
   ];
   $("t-dash").innerHTML=`<h1>Tableau de bord</h1>
@@ -507,7 +667,7 @@ function rDash(){
   <div class="card"><h2>À traiter maintenant</h2>${p.concat(c).slice(0,8).map(b=>`<div class="line"><span><b>${esc(b.guest_name||"Sans nom")}</b> <span class="mu">${fmt(b.start_at)} → ${fmt(b.end_at)}</span></span>${pill(b.status)}</div>`).join("")||'<p class="mu">Rien en attente. Tout est à jour.</p>'}</div>`;
 }
 
-/* ---------- Dossier client (DB + localStorage) ---------- */
+/* ---------- Dossier client ---------- */
 function getDossierObj(b){
   let loc=null;
   try{
@@ -588,7 +748,7 @@ $("auto").onclick=async()=>{
   toast("Archivage exécuté.");await loadAll();rBook();
 };
 
-/* ---------- Flotte ---------- */
+/* ---------- Flotte (sans immatriculation) + Sync Index ---------- */
 function syncFleetPreview(){
   const ext=img($("fim").value.trim());
   const pExt=$("prevExt");
@@ -606,12 +766,11 @@ function rFleet(){
     return `<tr data-id="${esc(v.id)}">
       <td><img class="th" src="${esc(img(v.image_url))}" alt="" onerror="this.onerror=null;this.src='${esc(FB_IMG)}'"></td>
       <td><b>${esc(v.name)}</b> <span class="pill">${esc(v.category||"normal")}</span><div class="mu">${esc([v.transmission,v.fuel,v.seats?v.seats+" places":""].filter(Boolean).join(" · "))}</div></td>
-      <td>${esc(v.plate||"—")}</td>
       <td><b>${esc(v.daily_price_htva??"—")}</b> DT</td>
       <td><span class="pill p-${esc(v.status)}">${esc(v.status)}</span></td>
       <td class="acts">${m?`<button class="btn ghost sm" data-a="edit">Modifier</button><button class="btn ghost sm" data-a="tog">${v.status==="active"?"Masquer":"Activer"}</button><button class="btn ghost sm" data-a="va">Archiver</button>`:""}${lv()>=4?'<button class="btn dark sm" data-a="vdel">Supprimer</button>':""}</td>
     </tr>`;
-  }).join("")||'<tr><td colspan="6">Aucun véhicule.</td></tr>';
+  }).join("")||'<tr><td colspan="5">Aucun véhicule.</td></tr>';
 }
 
 function rf(){$("ff").reset();$("fid").value="";$("fp").disabled=false;$("ft").textContent="Nouveau véhicule";syncFleetPreview()}
@@ -623,13 +782,13 @@ $("fb").onclick=async e=>{
   if(a==="edit"){
     $("fid").value=v.id;$("ft").textContent="Modifier : "+v.name;$("fn").value=v.name||"";
     $("fc").value=v.category||"normal";$("fp").value=v.daily_price_htva??"";$("fp").disabled=lv()<4;
-    $("fpl").value=v.plate||"";$("fst").value=v.status||"active";$("fso").value=v.sort??"";
+    $("fst").value=v.status||"active";$("fso").value=v.sort??"";
     $("ftr").value=v.transmission||"Manuelle";$("ffu").value=v.fuel||"Essence";$("fse").value=v.seats??"";
     $("fim").value=v.image_url||"";$("fint").value=(v.interior_images||[]).join("\n");
     syncFleetPreview();scrollTo({top:0,behavior:"smooth"});return;
   }
   let r;
-  if(a==="tog"||a==="va")r=await sb.from("vehicles").update({status:a==="va"?"archived":v.status==="active"?"hidden":"active"}).eq("id",id).select();
+  if(a==="tog"||a==="va")r=await sb.from("vehicles").update({status:a==="va"?"archived":v.status==="active"?"hidden":"active",plate:null}).eq("id",id).select();
   else{if(!confirm("Supprimer ce véhicule ? Préfère « Archiver » pour garder l'historique."))return;r=await sb.from("vehicles").delete().eq("id",id).select()}
   if(r.error)return fail(r.error);
   if(!r.data||!r.data.length)return toast("Aucune ligne modifiée : droit insuffisant (RLS).","err");
@@ -652,10 +811,8 @@ $("ff").onsubmit=async e=>{
     let im=$("fim").value.trim();const f1=$("ffile").files[0];if(f1)im=await up(f1);
     const ints=$("fint").value.split(/[\r\n,]+/).map(s=>s.trim()).filter(Boolean);
     for(const f of $("fintf").files)ints.push(await up(f));
-    const plate=$("fpl").value.trim(),key=s=>s.replace(/\s+/g,"").toUpperCase();
-    if(plate&&V.some(v=>String(v.id)!==id&&v.plate&&key(v.plate)===key(plate)))throw new Error("Cette immatriculation existe déjà.");
     const o={
-      name,category:$("fc").value,plate:plate||null,status:$("fst").value,
+      name,category:$("fc").value,plate:null,status:$("fst").value,
       sort:$("fso").value===""?999:Number($("fso").value),
       transmission:$("ftr").value,fuel:$("ffu").value,seats:Number($("fse").value)||5,
       image_url:im||null,interior_images:ints
@@ -664,11 +821,31 @@ $("ff").onsubmit=async e=>{
     const r=id?await sb.from("vehicles").update(o).eq("id",id).select():await sb.from("vehicles").insert([o]).select();
     if(r.error)throw r.error;
     if(!r.data||!r.data.length)throw new Error("Aucune ligne modifiée : droit insuffisant (RLS).");
-    toast("Véhicule enregistré.");rf();await loadAll();rFleet();
+    toast("Véhicule enregistré (sans immatriculation).");rf();await loadAll();rFleet();
   }catch(x){fail(x,"Enregistrement")}finally{$("fsv").disabled=false}
 };
 
-/* ---------- Cargo Pro · Contrats, CSV & Vue Partenaire ---------- */
+$("syncIndexBtn").onclick=async()=>{
+  localStorage.setItem("amine_rac_force_sync",String(Date.now()));
+  await log("sync_index_requested",{by:me&&me.email});
+  toast("Signal de mise à jour Index déclenché. Rechargez index.html si le cache navigateur est actif.");
+};
+
+/* ---------- Cargo Pro · 7 Véhicules, Contrats, CSV & Vue Partenaire ---------- */
+function initFleet7Chips(){
+  $("fleet7Chips").innerHTML=FLEET_7.map((label,idx)=>
+    `<button type="button" class="plate-chip" data-f7="${esc(label)}">${idx+1}. ${esc(label)}</button>`
+  ).join("");
+  $("fleet7Chips").onclick=e=>{
+    const btn=e.target.closest("[data-f7]");if(!btn)return;
+    const val=btn.dataset.f7;
+    $("cCar").value=val;
+    document.querySelectorAll("#fleet7Chips .plate-chip").forEach(x=>x.classList.toggle("on",x===btn));
+    $("cargoSearch").value=val.split("—").pop().trim();
+    renderContractsTable();
+  };
+}
+
 $("saveKeyBtn").onclick=()=>{
   const k=$("geminiKey").value.trim();
   if(!k)return toast("Saisissez une clé Gemini API.","err");
@@ -736,7 +913,10 @@ $("analyzePhotoBtn").onclick=async()=>{
     if(p.contract_no)$("cNo").value=p.contract_no;
     if(p.contract_date)$("cDate").value=String(p.contract_date).slice(0,10);
     if(p.client_name)$("cClient").value=p.client_name;
-    if(p.vehicle_name)$("cCar").value=p.vehicle_name;
+    if(p.vehicle_name){
+      const match7=FLEET_7.find(x=>x.toLowerCase().includes(String(p.vehicle_name).toLowerCase()));
+      if(match7)$("cCar").value=match7;
+    }
     if(typeof p.total_amount==="number")$("cTot").value=p.total_amount;
     if(typeof p.advance_amount==="number")$("cAdv").value=p.advance_amount;
     if(p.notes)$("cNotes").value=p.notes;
@@ -753,6 +933,7 @@ function resetContractForm(){
   $("contractForm").reset();
   $("editContractId").value="";
   $("saveContractBtn").textContent="Enregistrer le contrat";
+  document.querySelectorAll("#fleet7Chips .plate-chip").forEach(x=>x.classList.remove("on"));
 }
 $("resetContractBtn").onclick=resetContractForm;
 
@@ -829,7 +1010,7 @@ $("exportCsvBtn").onclick=()=>{
   const csv=[header,...rows].map(line=>line.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(";")).join("\n");
   const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"});
   const a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);a.download="cargo-contrats-partenaire.csv";a.click();
+  a.href=URL.createObjectURL(blob);a.download="cargo-7-vehicules-partenaire.csv";a.click();
   URL.revokeObjectURL(a.href);
 };
 
@@ -870,9 +1051,10 @@ async function rCargo(){
   const rate=tot>0?Math.round((adv/tot)*100):0;
 
   $("cargoKpis").innerHTML=`
+    <div class="kpi"><span>Véhicules contrat</span><b>7</b></div>
     <div class="kpi"><span>Contrats enregistrés</span><b>${CONTRACTS.length}</b></div>
     <div class="kpi ok"><span>Montant total</span><b>${tot.toFixed(3)} DT</b></div>
-    <div class="kpi warn"><span>Avances encaissées (${rate}%)</span><b>${adv.toFixed(3)} DT</b></div>
+    <div class="kpi warn"><span>Avances (${rate}%)</span><b>${adv.toFixed(3)} DT</b></div>
     <div class="kpi bad"><span>Reste à encaisser</span><b>${rem.toFixed(3)} DT</b></div>
   `;
 
@@ -890,7 +1072,7 @@ async function rCargo(){
 }
 $("reloadCargoBtn").onclick=rCargo;
 
-/* ---------- Suivi GPS (2 sites + identifiants) ---------- */
+/* ---------- Suivi GPS ---------- */
 function getGpsCfg(slot){
   const base=DEFAULT_GPS[slot]||DEFAULT_GPS[1];
   try{
@@ -939,24 +1121,50 @@ $("gpsForm").onsubmit=e=>{
   toast("Paramètres GPS "+activeGpsSlot+" enregistrés.");
 };
 
-/* ---------- Visites & Statistiques ---------- */
+/* ---------- Visites & État Serveur ---------- */
+$("pingServerBtn").onclick=async()=>{
+  const res=await pingServer();
+  await pushTelemetry("server_ping",{ok:res.ok,err:res.err},res.ok?200:503,res.ms);
+  toast(res.ok?`Serveur OK (${res.ms} ms)`:"Erreur serveur : "+res.err,res.ok?"ok":"err");
+  await rVisits();
+};
+
 async function rVisits(){
-  VIS=[];
+  VIS=[];TELEM=[];
   try{
     const r=await sb.from("site_visits").select("*").order("created_at",{ascending:false}).limit(200);
     if(!r.error && Array.isArray(r.data))VIS=r.data;
   }catch(_){}
+  try{
+    const t=await sb.from("site_telemetry").select("*").order("created_at",{ascending:false}).limit(100);
+    if(!t.error && Array.isArray(t.data))TELEM=t.data;
+  }catch(_){}
+
   const totalBookings=B.length;
   const activeBookings=B.filter(b=>!isArch(b)).length;
   const visitsCount=VIS.length || Math.max(totalBookings*4,12);
+  const errCount=TELEM.filter(x=>x.event_type==="api_error"||x.event_type==="auth_fail").length + errs.length;
+
   $("visitsSummary").innerHTML=`
     <div class="kpi ok"><span>Visites suivies</span><b>${visitsCount}</b></div>
+    <div class="kpi ${srvState.ok?"ok":"bad"}"><span>État Serveur</span><b>${srvState.ok?(srvState.ms+"ms"):"Erreur"}</b></div>
+    <div class="kpi ${errCount?"bad":"ok"}"><span>Alertes / Erreurs</span><b>${errCount}</b></div>
     <div class="kpi"><span>Total réservations</span><b>${totalBookings}</b></div>
     <div class="kpi warn"><span>Réservations actives</span><b>${activeBookings}</b></div>
   `;
+
+  $("telemetryBody").innerHTML=TELEM.length
+    ? TELEM.map(x=>`<tr>
+        <td>${dt(x.created_at)}</td>
+        <td><span class="pill ${x.event_type==="api_error"||x.event_type==="auth_fail"?"l-error":"l-info"}">${esc(x.event_type)}</span></td>
+        <td>${esc(JSON.stringify(x.details||{}))}${x.latency_ms!=null?` <span class="mu">(${x.latency_ms} ms)</span>`:""}</td>
+        <td class="mu">${esc(x.device_label||"—")} · ${esc(x.page||"—")}</td>
+      </tr>`).join("")
+    : `<tr><td colspan="4" class="mu">Aucune alerte serveur enregistrée.</td></tr>`;
+
   $("visitsBody").innerHTML=VIS.length
     ? VIS.map(v=>`<tr><td>${dt(v.created_at)}</td><td>${esc(v.page||v.path||"/")}</td><td>${esc(v.device||v.lang||"—")}</td><td>${esc(v.referrer||"—")}</td></tr>`).join("")
-    : `<tr><td colspan="4" class="mu">Aucune ligne dans <code>site_visits</code> pour l'instant. Les réservations et activités sont comptabilisées ci-dessus.</td></tr>`;
+    : `<tr><td colspan="4" class="mu">Aucune ligne dans <code>site_visits</code> pour l'instant.</td></tr>`;
 }
 
 /* ---------- Journal ---------- */
@@ -975,7 +1183,7 @@ async function rTeam(){
   if(r.error)return fail(r.error,"Équipe");
   $("tb").innerHTML=(r.data||[]).map(u=>`<tr data-u="${esc(u.user_id||u.id)}">
     <td>${esc(u.email||u.user_id)}</td>
-    <td><select class="in ro">${Object.keys(LV).map(k=>`<option${k===u.role?" selected":""}>${k}</option>`).join("")}</select></td>
+    <td><select class="in ro">${Object.keys(LV).filter((v,i,a)=>a.indexOf(v)===i).map(k=>`<option${k===u.role?" selected":""}>${k}</option>`).join("")}</select></td>
     <td><label><input type="checkbox" class="ac"${(u.active??u.is_active)?" checked":""}> actif</label></td>
     <td><button class="btn sm" data-a="su">Appliquer</button></td>
   </tr>`).join("");
@@ -1001,11 +1209,11 @@ async function diag(){
   const chk=(c,a,l,t,f)=>add(c,a.length?l:"ok",t,a.length?a.length+" : "+a.slice(0,6).map(nm).join(", "):"0 anomalie",a.length?f:"");
   $("rd").disabled=true;$("dr").innerHTML='<p class="mu">Analyse en cours…</p>';
   try{
-    add("Admin","ok","Session",me.email+" · rôle "+me.role);
+    add("Admin","ok","Session",me.email+" · "+me.device+" · rôle "+me.role);
     errs.length?add("Admin","fail",errs.length+" erreur(s) de code",errs.slice(0,5).map(x=>x.t+" ("+x.w+")").join(" | "),"Copie ce texte et envoie-le pour correction."):add("Admin","ok","Code de cette page","Aucune erreur JavaScript détectée");
-    const t0=performance.now(),ping=await sb.from("vehicles").select("id",{count:"exact",head:true}),ms=Math.round(performance.now()-t0);
-    ping.error?add("Supabase","fail","Connexion",ping.error.message,hint(ping.error)):add("Supabase",ms>1500?"warn":"ok","Connexion",ms+" ms");
-    for(const[t,c]of[["vehicles","id,name,category,daily_price_htva,status,sort,plate,image_url,interior_images"],["bookings","id,guest_name,guest_phone,status,start_at,end_at,admin_reply,archived_at"],["audit_logs","id,created_at,action"],["admin_users","id,role"]]){
+    const ping=await pingServer();
+    !ping.ok?add("Supabase","fail","Connexion",ping.err,hint({message:ping.err})):add("Supabase",ping.ms>1500?"warn":"ok","Connexion",ping.ms+" ms");
+    for(const[t,c]of[["vehicles","id,name,category,daily_price_htva,status,sort,image_url,interior_images"],["bookings","id,guest_name,guest_phone,status,start_at,end_at,admin_reply,archived_at"],["audit_logs","id,created_at,action"],["admin_users","id,role"]]){
       const r=await sb.from(t).select(c).limit(1);
       r.error?add("Supabase","fail","Table "+t,r.error.message,hint(r.error)):add("Supabase","ok","Table "+t,"colonnes requises présentes");
     }
@@ -1032,12 +1240,9 @@ async function diag(){
         if(/service_role|sb_secret_/.test(x))add(c,"fail","Clé secrète exposée dans "+f,"service_role ou sb_secret détecté","Retire-la et régénère la clé tout de suite.");
       }catch(e){add(c,"warn",f,"Lecture impossible : "+e.message,"Héberge admin.html dans le même dossier que "+f)}
     }
-    const act=V.filter(v=>v.status==="active"),ba=B.filter(b=>!isArch(b)),now=Date.now(),pc={};
-    V.forEach(v=>{const k=(v.plate||"").replace(/\s+/g,"").toUpperCase();if(k)(pc[k]=pc[k]||[]).push(v)});
+    const act=V.filter(v=>v.status==="active"),ba=B.filter(b=>!isArch(b)),now=Date.now();
     chk("Index",act.filter(v=>!(Number(v.daily_price_htva)>0)),"fail","Véhicules visibles sans prix","Renseigne le prix ou masque-les.");
     chk("Index",act.filter(v=>!v.image_url),"warn","Véhicules visibles sans photo","Ajoute une photo dans Flotte.");
-    chk("Index",Object.values(pc).filter(a=>a.length>1).map(a=>a[0]),"fail","Immatriculations en doublon","Un véhicule physique = une ligne : corrige ou archive le doublon.");
-    chk("Index",V.filter(v=>!v.plate),"warn","Véhicules sans immatriculation","Renseigne la plaque.");
     chk("Compte",ba.filter(b=>!(b.guest_name||"").trim()||!(b.guest_phone||"").trim()),"warn","Demandes sans nom ou téléphone","Contacte le client ou bloque la demande.");
     chk("Compte",ba.filter(b=>b.start_at&&b.end_at&&new Date(b.end_at)<new Date(b.start_at)),"fail","Dates incohérentes (fin avant début)","Corrige ou annule la demande.");
     chk("Compte",ba.filter(b=>b.status==="pending"&&now-new Date(b.created_at)>48*36e5),"warn","Demandes en attente depuis plus de 48 h","Réponds au client.");
@@ -1054,7 +1259,7 @@ async function diag(){
 }
 $("rd").onclick=diag;
 
-sb.auth.onAuthStateChange(ev=>{if(ev==="SIGNED_OUT"&&me&&!publicMode){me=null;location.reload()}});
+sb.auth.onAuthStateChange(ev=>{if(ev==="SIGNED_OUT"&&me){me=null;location.reload()}});
 syncFleetPreview();
 boot();
 })();
