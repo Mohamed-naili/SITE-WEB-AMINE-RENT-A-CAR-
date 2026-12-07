@@ -323,13 +323,14 @@ header.site-hd {
   font-size: 14.5px;
 }
 
-/* Brand Ticker */
+/* Brand Ticker - pauses on hover or press/focus */
 .tick {
   background: var(--ink2);
   color: #eef1f5;
   overflow: hidden;
   border-bottom: 3px solid var(--red);
   direction: ltr;
+  cursor: pointer;
 }
 
 .tick-t {
@@ -343,7 +344,9 @@ header.site-hd {
   will-change: transform;
 }
 
-.tick:hover .tick-t {
+.tick:hover .tick-t,
+.tick:focus-within .tick-t,
+.tick.paused .tick-t {
   animation-play-state: paused;
 }
 
@@ -443,7 +446,6 @@ header.site-hd {
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
-  content-visibility: auto;
 }
 
 .htag {
@@ -654,7 +656,6 @@ section.alt {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  content-visibility: auto;
 }
 
 .tg {
@@ -853,6 +854,22 @@ section.alt {
 .loc p {
   color: var(--mu);
   font-size: 13.5px;
+}
+
+.loc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--red-d);
+  text-decoration: underline;
+}
+
+.loc-link:hover {
+  color: var(--red);
 }
 
 /* Footer */
@@ -1224,7 +1241,7 @@ footer a:hover {
   </div>
 </header>
 
-<div class="tick" aria-label="Marques automobiles">
+<div class="tick" id="tickBox" tabindex="0" aria-label="Marques automobiles">
   <div class="tick-t" id="tick"></div>
 </div>
 
@@ -1327,16 +1344,19 @@ footer a:hover {
           <span class="loc-badge" data-i="hqBadge"></span>
           <h3 data-loc="0"></h3>
           <p data-i="loc0d"></p>
+          <a class="loc-link" href="https://www.google.com/maps/search/?api=1&query=Cit%C3%A9+Ezzouhour+4+Tunis" target="_blank" rel="noopener noreferrer" data-i="mapLink"></a>
         </div>
         <div class="loc">
           <span class="loc-badge" data-i="brBadge"></span>
           <h3 data-loc="1"></h3>
           <p data-i="loc1d"></p>
+          <a class="loc-link" href="https://www.google.com/maps/search/?api=1&query=Le+Bardo+Tunis" target="_blank" rel="noopener noreferrer" data-i="mapLink"></a>
         </div>
         <div class="loc">
           <span class="loc-badge" data-i="apBadge"></span>
           <h3 data-loc="2"></h3>
           <p data-i="loc2d"></p>
+          <a class="loc-link" href="https://www.google.com/maps/search/?api=1&query=A%C3%A9roport+International+Tunis+Carthage" target="_blank" rel="noopener noreferrer" data-i="mapLink"></a>
         </div>
       </div>
     </div>
@@ -1364,7 +1384,11 @@ footer a:hover {
       </div>
       <div>
         <h4 data-i="nBr"></h4>
-        <ul><li data-loc="0"></li><li data-loc="1"></li><li data-loc="2"></li></ul>
+        <ul>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Cit%C3%A9+Ezzouhour+4+Tunis" target="_blank" rel="noopener noreferrer" data-loc="0"></a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Le+Bardo+Tunis" target="_blank" rel="noopener noreferrer" data-loc="1"></a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=A%C3%A9roport+International+Tunis+Carthage" target="_blank" rel="noopener noreferrer" data-loc="2"></a></li>
+        </ul>
       </div>
     </div>
     <div class="ft-note">
@@ -1478,6 +1502,21 @@ footer a:hover {
     { name: "Kia Sportage", brand: "Kia", category: "vip", ttc: 250, file: "kia-sportage-hev-gtl-my26-1920x1080 (1).png", specs: { seats: 5, doors: 5, gearbox: "Automatique", fuel: "Hybride", trunk: "587 L", power: "180 ch" } }
   ];
 
+  const MODEL_FILE_MAP = {
+    "dacia logan": "47672.png",
+    "suzuki swift": "image51.png",
+    "kia picanto": "kia-picanto-my25-gtl-AdventurousGreen.png",
+    "dacia stepway": "47670.png",
+    "renault clio 5": "images (1).jpeg",
+    "renault clio": "images (1).jpeg",
+    "seat ibiza": "images (2).jpeg",
+    "kia stonic": "47738.jpg",
+    "mercedes c200": "mercedes-benz-c200-01.png",
+    "mercedes-benz c200": "mercedes-benz-c200-01.png",
+    "byd": "images (4).jpeg",
+    "kia sportage": "kia-sportage-hev-gtl-my26-1920x1080 (1).png"
+  };
+
   const BRAND_LOGOS = {
     dacia: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/dacia.png",
     suzuki: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/suzuki.png",
@@ -1563,6 +1602,7 @@ footer a:hover {
     hqBadge: ["Siège principal", "المقر الرئيسي", "Headquarters"],
     brBadge: ["Agence", "فرع", "Branch"],
     apBadge: ["Aéroport", "المطار", "Airport"],
+    mapLink: ["Ouvrir la localisation", "فتح الموقع على الخريطة", "Open location"],
     loc0d: ["Accueil administratif et préparation de la flotte à Tunis.", "الاستقبال الإداري وتجهيز المركبات في تونس العاصمة.", "Administrative desk and fleet preparation in Tunis."],
     loc1d: ["Service de proximité et livraison rapide dans le Grand Tunis.", "خدمة قريبة وتسليم سريع في تونس الكبرى.", "Local service and quick delivery in Greater Tunis."],
     loc2d: ["Accueil des voyageurs à l'arrivée et au départ.", "استقبال المسافرين عند الوصول والمغادرة.", "Arrivals and departures service for travelers."],
@@ -1721,30 +1761,16 @@ footer a:hover {
     return list;
   }
 
-  const MODEL_FILE_MAP = {
-    "dacia logan": "47672.png",
-    "suzuki swift": "image51.png",
-    "kia picanto": "kia-picanto-my25-gtl-AdventurousGreen.png",
-    "dacia stepway": "47670.png",
-    "renault clio 5": "images (1).jpeg",
-    "renault clio": "images (1).jpeg",
-    "seat ibiza": "images (2).jpeg",
-    "kia stonic": "47738.jpg",
-    "mercedes c200": "mercedes-benz-c200-01.png",
-    "mercedes-benz c200": "mercedes-benz-c200-01.png",
-    "byd": "images (4).jpeg",
-    "kia sportage": "kia-sportage-hev-gtl-my26-1920x1080 (1).png"
-  };
-
+  // Always match model by name first so every model gets its own exact image file
   function guessImageFile(row, fallbackMeta) {
-    const explicit = row.image_name ?? row.img_name ?? row.image_key ?? row.photo_name ?? row.image_file ?? row.image_url ?? row.image ?? "";
-    if (String(explicit || "").trim()) return String(explicit).trim();
-    if (fallbackMeta && fallbackMeta.file) return fallbackMeta.file;
     const key = String(row.name || "").trim().toLowerCase();
     if (MODEL_FILE_MAP[key]) return MODEL_FILE_MAP[key];
     for (const k of Object.keys(MODEL_FILE_MAP)) {
       if (key.includes(k)) return MODEL_FILE_MAP[k];
     }
+    if (fallbackMeta && fallbackMeta.file) return fallbackMeta.file;
+    const explicit = row.image_name ?? row.img_name ?? row.image_key ?? row.photo_name ?? row.image_file ?? row.image_url ?? row.image ?? "";
+    if (String(explicit || "").trim()) return String(explicit).trim();
     return "47672.png";
   }
 
@@ -1752,7 +1778,7 @@ footer a:hover {
     const brandName = row.brand || (row.name || "").split(" ")[0] || "Vehicle";
     const chosenFile = guessImageFile(row, fallbackMeta);
     const mainImg = resolveVehicleImage(chosenFile, fallbackMeta?.file || "47672.png");
-    const gallery = buildGallery(mainImg, row.images, fallbackMeta?.file || "47672.png");
+    const gallery = buildGallery(mainImg, row.images, chosenFile);
 
     let ttc = Number(row.daily_price_ttc || 0);
     if (!(ttc > 0) && row.daily_price_htva != null && Number(row.daily_price_htva) > 0) {
@@ -1785,8 +1811,25 @@ footer a:hover {
     };
   }
 
+  // Deduplicate vehicles strictly by normalized model name so no model appears more than once
+  function dedupeByModelName(list) {
+    const seen = new Set();
+    const out = [];
+    for (const item of list) {
+      const normKey = String(item.name || "")
+        .trim()
+        .toLowerCase()
+        .replace(/^mercedes-benz\s+/, "mercedes ")
+        .replace(/\s+/g, " ");
+      if (!normKey || seen.has(normKey)) continue;
+      seen.add(normKey);
+      out.push(item);
+    }
+    return out;
+  }
+
   function loadDefaultCatalog() {
-    CARS = OFFICIAL_CATALOG.map((x) => normalizeVehicle({
+    CARS = dedupeByModelName(OFFICIAL_CATALOG.map((x) => normalizeVehicle({
       name: x.name,
       brand: x.brand,
       category: x.category,
@@ -1795,7 +1838,7 @@ footer a:hover {
       image_name: x.file,
       images: [x.file],
       specs: x.specs
-    }, x));
+    }, x)));
     PAYM = [...PAY_LOGOS];
   }
 
@@ -1830,31 +1873,25 @@ footer a:hover {
           return stVal !== "hidden" && stVal !== "inactive" && !/mazda/i.test(r.name || "");
         });
 
-        // Start with DB vehicles (including newly added vehicles like Volkswagen Virtus)
         const dbCars = visibleRows.map((r) => {
           const fb = OFFICIAL_CATALOG.find((x) => x.name.toLowerCase() === String(r.name || "").trim().toLowerCase());
           return normalizeVehicle(r, fb);
         });
 
-        // Also include any default catalog cars not already in DB so none disappear if DB is partial
-        const seenNames = new Set(dbCars.map((c) => c.name.trim().toLowerCase()));
-        OFFICIAL_CATALOG.forEach((fb) => {
-          if (!seenNames.has(fb.name.trim().toLowerCase())) {
-            dbCars.push(normalizeVehicle({
-              name: fb.name,
-              brand: fb.brand,
-              category: fb.category,
-              daily_price_ttc: fb.ttc,
-              status: "active",
-              image_name: fb.file,
-              images: [fb.file],
-              specs: fb.specs
-            }, fb));
-          }
-        });
+        const fallbackCars = OFFICIAL_CATALOG.map((fb) => normalizeVehicle({
+          name: fb.name,
+          brand: fb.brand,
+          category: fb.category,
+          daily_price_ttc: fb.ttc,
+          status: "active",
+          image_name: fb.file,
+          images: [fb.file],
+          specs: fb.specs
+        }, fb));
 
-        if (dbCars.length) {
-          CARS = dbCars;
+        const merged = dedupeByModelName([...dbCars, ...fallbackCars]);
+        if (merged.length) {
+          CARS = merged;
         }
       }
 
@@ -1870,6 +1907,10 @@ footer a:hover {
               logo: safeUrl(r.logo_url) || fbLogo
             };
           });
+        if (!cleanPay.some((x) => /visa/i.test(x.name || ""))) {
+          const visaItem = PAY_LOGOS.find((x) => x.name === "Visa");
+          if (visaItem) cleanPay.splice(1, 0, visaItem);
+        }
         if (cleanPay.length) PAYM = cleanPay;
       }
     } catch (_) {
@@ -1890,7 +1931,7 @@ footer a:hover {
     const html = items.map((it) =>
       `<span class="tick-item"><span class="tick-logo-box">${
         it.logo
-          ? `<img src="${esc(it.logo)}" alt="${esc(it.brand)}" loading="lazy" decoding="async" onerror="this.parentElement.innerHTML='<span class=\\'tick-fb\\'>${esc(it.brand.slice(0, 3).toUpperCase())}</span>'">`
+          ? `<img src="${esc(it.logo)}" alt="${esc(it.brand)}" decoding="async" onerror="this.parentElement.innerHTML='<span class=\\'tick-fb\\'>${esc(it.brand.slice(0, 3).toUpperCase())}</span>'">`
           : `<span class="tick-fb">${esc(it.brand.slice(0, 3).toUpperCase())}</span>`
       }</span><span>${esc(it.brand)}</span></span>`
     ).join("");
@@ -1903,13 +1944,13 @@ footer a:hover {
         return `<div class="pt"><span class="tpe-badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>TPE</span></div>`;
       }
       if (!p.logo) return "";
-      return `<div class="pt"><img src="${esc(p.logo)}" alt="${esc(p.name)}" loading="lazy" decoding="async" onerror="this.closest('.pt').remove()"></div>`;
+      return `<div class="pt"><img src="${esc(p.logo)}" alt="${esc(p.name)}" decoding="async" onerror="this.closest('.pt').remove()"></div>`;
     }).join("");
   }
 
   function renderCars() {
     const days = (st.s && st.e) ? diffDays(st.s, st.e) : 0;
-    const filtered = CARS
+    const filtered = dedupeByModelName(CARS)
       .filter((c) => st.tier === "all" || c.tier === st.tier)
       .sort((a, b) => (st.sort === "a" ? a.ttc - b.ttc : b.ttc - a.ttc));
 
@@ -1927,7 +1968,7 @@ footer a:hover {
 
       return `<article class="car">
         <div class="ci">
-          <img src="${esc(c.img)}" alt="${esc(c.name)}" loading="lazy" decoding="async" onerror="this.src='${esc(ph("47672.png"))}'" />
+          <img src="${esc(c.img)}" alt="${esc(c.name)}" decoding="async" onerror="if(this.dataset.fb)return;this.dataset.fb='1';this.src='${esc(ph("47672.png"))}'" />
           <span class="tg">${esc(TIER[c.tier][L()])}</span>
           <span class="st-chip${c.ok ? "" : " mt"}">${esc(tr(c.ok ? "availOk" : "availMt"))}</span>
         </div>
@@ -2100,6 +2141,11 @@ footer a:hover {
       // Ignore timezone detection issues
     }
   }
+
+  // Ticker pause toggle on click/press as well as hover
+  $("tickBox").addEventListener("click", () => {
+    $("tickBox").classList.toggle("paused");
+  });
 
   $("langSel").addEventListener("change", () => {
     lang = $("langSel").value;
