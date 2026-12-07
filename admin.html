@@ -138,7 +138,7 @@ header.top {
 
 .kpis {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 12px;
   margin-bottom: 18px;
 }
@@ -265,12 +265,15 @@ header.top {
 .table-wrap {
   width: 100%;
   overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--ln);
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
   font-size: 14px;
+  background: #fff;
 }
 
 th, td {
@@ -287,6 +290,8 @@ th {
   color: var(--mu);
   background: #fafbfc;
 }
+
+tr:last-child td { border-bottom: 0; }
 
 .thumb {
   width: 82px;
@@ -307,11 +312,10 @@ th {
 
 .pill-normal { background: #e8eef7; color: #1e3a8a; }
 .pill-vip { background: #fef3c7; color: #92400e; }
-.pill-active { background: #dcfce7; color: #166534; }
-.pill-disabled { background: #fee2e2; color: #991b1b; }
-.pill-archived { background: #fef3c7; color: #92400e; }
+.pill-active, .pill-accepted, .pill-confirmed { background: #dcfce7; color: #166534; }
+.pill-disabled, .pill-refused, .pill-rejected { background: #fee2e2; color: #991b1b; }
+.pill-archived, .pill-pend, .pill-pending { background: #fef3c7; color: #92400e; }
 .pill-hidden { background: #e5e7eb; color: #374151; }
-.pill-pend { background: #fef3c7; color: #92400e; }
 
 .acts { display: flex; gap: 6px; flex-wrap: wrap; }
 
@@ -376,6 +380,7 @@ pre.sql-box {
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <a class="btn b-ln b-sm" href="index.html" target="_blank" rel="noopener">Voir index.html</a>
+      <a class="btn b-ln b-sm" href="compte.html" target="_blank" rel="noopener">Voir compte.html</a>
       <button type="button" class="btn b-ok b-sm" id="btnRunDiag">Diagnostic Complet</button>
       <button type="button" class="btn b-amb b-sm" id="btnRefresh">Actualiser</button>
     </div>
@@ -406,6 +411,7 @@ pre.sql-box {
     <div class="kpi"><b id="kpiNormal">0</b><span>Catégorie normal</span></div>
     <div class="kpi"><b id="kpiVip">0</b><span>Catégorie vip</span></div>
     <div class="kpi"><b id="kpiDupes">0</b><span>Doublons détectés</span></div>
+    <div class="kpi"><b id="kpiBkTotal">0</b><span>Total demandes</span></div>
   </div>
 
   <div class="nav-tabs">
@@ -608,23 +614,35 @@ pre.sql-box {
     </section>
   </div>
 
-  <!-- Bookings Tab -->
+  <!-- Bookings Tab (Compatible avec compte.html sans ref_code) -->
   <div id="tabBookings" hidden>
     <section class="card">
       <div class="toolbar">
-        <h2>Demandes de réservation</h2>
-        <button type="button" class="btn b-ln b-sm" id="btnReloadBookings">Actualiser réservations</button>
+        <div>
+          <h2>Demandes de réservation (<span id="bookCountHeader">0</span>)</h2>
+          <p style="font-size:12.5px;color:#5c6675">Modifier le nom du demandeur, accepter ou refuser, et saisir la réponse visible sur <code>compte.html</code>.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <select id="bkFilterStatus" style="padding:8px 12px;border:1.5px solid #e2e6ec;border-radius:10px;background:#fff">
+            <option value="all">Toutes</option>
+            <option value="pending">En attente</option>
+            <option value="accepted">Acceptées</option>
+            <option value="refused">Refusées</option>
+          </select>
+          <input id="bkSearch" type="search" placeholder="Nom, téléphone..." style="padding:8px 12px;border:1.5px solid #e2e6ec;border-radius:10px;background:#fff" />
+          <button type="button" class="btn b-ln b-sm" id="btnReloadBookings">Actualiser réservations</button>
+        </div>
       </div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>Réf</th>
-              <th>Client</th>
-              <th>Téléphone</th>
-              <th>Lieu</th>
-              <th>Dates</th>
+              <th>Nom demandeur & Téléphone</th>
+              <th>Lieu & Dates</th>
               <th>Statut</th>
+              <th>Réponse Admin</th>
+              <th>Action</th>
             </tr>
           </thead>
           <tbody id="bookingsBody">
@@ -698,6 +716,7 @@ where v.id = r.id
   let rows = [];
   let bookings = [];
   let detectedColumns = new Set();
+  let bookingColumns = new Set();
   let lastWriteError = "";
   let codeErrors = [];
   let accountInfo = { mode: "inconnu", email: "", userId: "", error: "" };
@@ -782,6 +801,13 @@ where v.id = r.id
     return VALID_STATUSES.includes(s) ? s : "active";
   }
 
+  function normBookingStatus(val) {
+    const s = String(val || "pending").trim().toLowerCase();
+    if (["accepted", "confirmed"].includes(s)) return "accepted";
+    if (["refused", "rejected", "cancelled"].includes(s)) return "refused";
+    return "pending";
+  }
+
   function getPriceValue(r) {
     if (!r) return "";
     if (r.daily_price_htva !== undefined && r.daily_price_htva !== null) return r.daily_price_htva;
@@ -852,6 +878,9 @@ where v.id = r.id
       if (cnt > 1) dupes += (cnt - 1);
     });
     $("kpiDupes").textContent = String(dupes);
+    $("kpiBkTotal").textContent = String(bookings.length);
+    $("bookCount").textContent = String(bookings.length);
+    $("bookCountHeader").textContent = String(bookings.length);
   }
 
   function loadCustomNotes() {
@@ -1105,13 +1134,15 @@ where v.id = r.id
 
   async function loadBookings() {
     if (!sb) return;
-    let res = await sb.from("bookings").select("*").order("created_at", { ascending: false }).limit(50);
+    let res = await sb.from("bookings").select("*").order("created_at", { ascending: false }).limit(80);
     if (res.error) {
-      res = await sb.from("bookings").select("*").limit(50);
+      res = await sb.from("bookings").select("*").limit(80);
     }
     if (!res.error && Array.isArray(res.data)) {
       bookings = res.data;
-      $("bookCount").textContent = String(bookings.length);
+      bookingColumns = new Set();
+      bookings.forEach((b) => Object.keys(b || {}).forEach((k) => bookingColumns.add(k)));
+      updateKpis();
       renderBookings();
     } else if (res.error) {
       recordCodeError("Erreur requête Supabase bookings", res.error.message);
@@ -1119,23 +1150,90 @@ where v.id = r.id
   }
 
   function renderBookings() {
-    if (!bookings.length) {
+    const fSt = $("bkFilterStatus") ? $("bkFilterStatus").value : "all";
+    const q = $("bkSearch") ? $("bkSearch").value.trim().toLowerCase() : "";
+
+    const filtered = bookings.filter((b) => {
+      const st = normBookingStatus(b.status);
+      if (fSt !== "all" && st !== fSt) return false;
+      if (!q) return true;
+      return String(b.guest_name || "").toLowerCase().includes(q) ||
+             String(b.guest_phone || "").toLowerCase().includes(q) ||
+             String(b.pickup_text || "").toLowerCase().includes(q) ||
+             String(b.id || "").toLowerCase().includes(q);
+    });
+
+    if (!filtered.length) {
       $("bookingsBody").innerHTML = '<tr><td colspan="6">Aucune réservation trouvée.</td></tr>';
       return;
     }
-    $("bookingsBody").innerHTML = bookings.map((b) => {
+
+    $("bookingsBody").innerHTML = filtered.map((b) => {
+      const id = String(b.id || "");
+      const st = normBookingStatus(b.status);
       const d1 = b.start_at ? String(b.start_at).slice(0, 10) : "—";
       const d2 = b.end_at ? String(b.end_at).slice(0, 10) : "—";
-      return `<tr>
-        <td><strong>#${esc(b.ref_code || String(b.id || "").slice(0, 8))}</strong></td>
-        <td>${esc(b.guest_name || "—")}</td>
-        <td>${esc(b.guest_phone || "—")}</td>
-        <td>${esc(b.pickup_text || "—")}</td>
-        <td>${esc(d1)} → ${esc(d2)}</td>
-        <td><span class="pill pill-pend">${esc(b.status || "pending")}</span></td>
+      const replyVal = b.admin_reply || b.reply || "";
+
+      return `<tr data-bk-id="${esc(id)}">
+        <td><strong>#${esc(id.slice(0, 8))}</strong></td>
+        <td>
+          <input type="text" class="bk-name-inp" value="${esc(b.guest_name || "")}" placeholder="Nom demandeur" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:8px;width:100%;margin-bottom:4px" />
+          <div style="font-size:12px;color:#5c6675" dir="ltr">📞 ${esc(b.guest_phone || "—")}</div>
+        </td>
+        <td style="font-size:12.5px">
+          <div>📍 ${esc(b.pickup_text || "—")}</div>
+          <div style="color:#5c6675">📅 ${esc(d1)} → ${esc(d2)}</div>
+        </td>
+        <td>
+          <select class="bk-status-sel" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:8px;font-weight:800;background:#fff">
+            <option value="pending"${st === "pending" ? " selected" : ""}>En attente</option>
+            <option value="accepted"${st === "accepted" ? " selected" : ""}>Acceptée</option>
+            <option value="refused"${st === "refused" ? " selected" : ""}>Refusée</option>
+          </select>
+        </td>
+        <td>
+          <input type="text" class="bk-reply-inp" value="${esc(replyVal)}" placeholder="Réponse / motif..." style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:8px;width:100%;min-width:165px" />
+        </td>
+        <td>
+          <button type="button" class="btn b-ok b-sm" data-save-bk="${esc(id)}">Enregistrer</button>
+        </td>
       </tr>`;
     }).join("");
   }
+
+  $("bookingsBody").addEventListener("click", async (e) => {
+    const btn = e.target.closest("[data-save-bk]");
+    if (!btn || !sb) return;
+    const id = btn.dataset.saveBk;
+    const trEl = btn.closest("tr");
+    const newName = trEl.querySelector(".bk-name-inp").value.trim();
+    const newStatus = trEl.querySelector(".bk-status-sel").value;
+    const newReply = trEl.querySelector(".bk-reply-inp").value.trim();
+
+    const payload = { status: newStatus };
+    if (newName) payload.guest_name = newName;
+    if (bookingColumns.size === 0 || bookingColumns.has("admin_reply")) {
+      payload.admin_reply = newReply;
+    } else if (bookingColumns.has("reply")) {
+      payload.reply = newReply;
+    }
+
+    const { error } = await sb.from("bookings").update(payload).eq("id", id);
+    if (error) {
+      lastWriteError = error.message;
+      recordCodeError("Erreur mise à jour réservation (Code)", error.message);
+      showStatus("Erreur réservation : " + error.message, "err");
+      renderIssuesPanels();
+      return;
+    }
+    lastWriteError = "";
+    showStatus("Demande mise à jour.", "ok");
+    await loadBookings();
+  });
+
+  if ($("bkFilterStatus")) $("bkFilterStatus").addEventListener("change", renderBookings);
+  if ($("bkSearch")) $("bkSearch").addEventListener("input", renderBookings);
 
   function statusPillClass(stVal) {
     if (stVal === "active") return "pill-active";
