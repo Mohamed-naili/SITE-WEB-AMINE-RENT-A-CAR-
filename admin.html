@@ -259,6 +259,7 @@ header.top {
 
 .tag-index { background: #e0f2fe; color: #075985; }
 .tag-compte { background: #fef3c7; color: #92400e; }
+.tag-code { background: #ede9fe; color: #5b21b6; }
 .tag-db { background: #fee2e2; color: #991b1b; }
 
 .table-wrap {
@@ -307,7 +308,8 @@ th {
 .pill-normal { background: #e8eef7; color: #1e3a8a; }
 .pill-vip { background: #fef3c7; color: #92400e; }
 .pill-active { background: #dcfce7; color: #166534; }
-.pill-maint { background: #fee2e2; color: #991b1b; }
+.pill-disabled { background: #fee2e2; color: #991b1b; }
+.pill-archived { background: #fef3c7; color: #92400e; }
 .pill-hidden { background: #e5e7eb; color: #374151; }
 .pill-pend { background: #fef3c7; color: #92400e; }
 
@@ -370,7 +372,7 @@ pre.sql-box {
   <div class="top-in">
     <div class="brand">
       <span>Amine Rent A Car</span>
-      <span class="badge">ADMIN + INDEX & COMPTE</span>
+      <span class="badge">ADMIN + INDEX, COMPTE & CODE</span>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <a class="btn b-ln b-sm" href="index.html" target="_blank" rel="noopener">Voir index.html</a>
@@ -383,14 +385,17 @@ pre.sql-box {
 <main class="wrap">
   <div id="statusBox" class="status-box" role="alert"></div>
 
-  <!-- Panneau visible des problèmes Index & Compte -->
+  <!-- Panneau visible des problèmes Index, Compte & Code -->
   <section id="issuesBanner" class="issues-banner">
     <div class="toolbar" style="margin-bottom:6px">
       <div>
-        <h2 id="issuesTitle">Problèmes Index & Compte (<span id="issuesCount">0</span>)</h2>
-        <p style="font-size:12.5px;color:#5c6675">Affiche automatiquement les anomalies liées à <strong>index.html</strong> et au <strong>compte</strong>, plus vos notes personnelles.</p>
+        <h2 id="issuesTitle">Problèmes Index, Compte & Code (<span id="issuesCount">0</span>)</h2>
+        <p style="font-size:12.5px;color:#5c6675">Affiche automatiquement les problèmes liées à <strong>index.html</strong>, au <strong>compte</strong>, aux <strong>erreurs code</strong> et vos notes.</p>
       </div>
-      <button type="button" class="btn b-ln b-sm" id="btnGoIssuesTab">Gérer / Ajouter une note</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn b-ln b-sm" id="btnClearCodeErrs">Effacer erreurs code</button>
+        <button type="button" class="btn b-ln b-sm" id="btnGoIssuesTab">Gérer / Ajouter une note</button>
+      </div>
     </div>
     <div id="issuesSummaryList">Chargement des vérifications...</div>
   </section>
@@ -405,7 +410,7 @@ pre.sql-box {
 
   <div class="nav-tabs">
     <button type="button" class="nav-tab on" data-tab="fleet">Flotte & Sync Index</button>
-    <button type="button" class="nav-tab" data-tab="issues">Index & Compte (<span id="issuesTabCount">0</span>)</button>
+    <button type="button" class="nav-tab" data-tab="issues">Index, Compte & Code (<span id="issuesTabCount">0</span>)</button>
     <button type="button" class="nav-tab" data-tab="bookings">Réservations (<span id="bookCount">0</span>)</button>
     <button type="button" class="nav-tab" data-tab="diag">Diagnostic & SQL</button>
   </div>
@@ -448,8 +453,9 @@ pre.sql-box {
             <label for="vStatus">Statut (status)</label>
             <select id="vStatus">
               <option value="active">active (Visible sur index)</option>
-              <option value="maintenance">maintenance</option>
               <option value="hidden">hidden (Masqué sur index)</option>
+              <option value="disabled">disabled (Désactivé)</option>
+              <option value="archived">archived (Archivé)</option>
             </select>
           </div>
 
@@ -534,8 +540,9 @@ pre.sql-box {
           <select id="filterStatus" style="padding:8px 12px;border:1.5px solid #e2e6ec;border-radius:10px;min-height:38px">
             <option value="all">Tous statuts</option>
             <option value="active">active</option>
-            <option value="maintenance">maintenance</option>
             <option value="hidden">hidden</option>
+            <option value="disabled">disabled</option>
+            <option value="archived">archived</option>
           </select>
           <input id="searchInput" type="search" placeholder="Rechercher un modèle ou matricule..." style="padding:8px 12px;border:1.5px solid #e2e6ec;border-radius:10px;min-height:38px" />
           <button type="button" class="btn b-ln b-sm" id="btnCleanDupes">Nettoyer doublons</button>
@@ -563,15 +570,18 @@ pre.sql-box {
     </section>
   </div>
 
-  <!-- Index & Compte Issues Tab -->
+  <!-- Index, Compte & Code Issues Tab -->
   <div id="tabIssues" hidden>
     <section class="card">
       <div class="toolbar">
         <div>
-          <h2>État du Compte & Problèmes liés à index.html</h2>
-          <p style="font-size:12.5px;color:#5c6675">Consultez l'état de votre compte/session et ajoutez tout problème à afficher dans l'admin concernant <strong>index</strong> ou le <strong>compte</strong>.</p>
+          <h2>État du Compte, Problèmes Index & Erreurs Code</h2>
+          <p style="font-size:12.5px;color:#5c6675">Consultez la session compte, les anomalies liées à <strong>index.html</strong>, les <strong>erreurs de code</strong> détectées automatiquement et vos notes.</p>
         </div>
-        <button type="button" class="btn b-ok b-sm" id="btnRefreshIssues">Rafraîchir l'analyse</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn b-ln b-sm" id="btnCopyCodeErrs">Copier erreurs code</button>
+          <button type="button" class="btn b-ok b-sm" id="btnRefreshIssues">Rafraîchir l'analyse</button>
+        </div>
       </div>
 
       <div id="accountBox" class="diag-item" style="margin-bottom:16px">Chargement infos compte...</div>
@@ -582,11 +592,12 @@ pre.sql-box {
           <select id="issueScope">
             <option value="index">index.html</option>
             <option value="compte">compte</option>
+            <option value="code">code</option>
           </select>
         </div>
         <div class="fl" style="grid-column: span 2;">
           <label for="issueText">Description du problème à afficher dans l'admin *</label>
-          <input id="issueText" type="text" placeholder="Ex: Prix ou photo d'une voiture non mis à jour sur index.html / Problème permissions compte" required />
+          <input id="issueText" type="text" placeholder="Ex: Bug affichage carte index.html / Problème code ou compte" required />
         </div>
         <div class="fl">
           <button type="submit" class="btn b-red" style="width:100%">Ajouter au suivi Admin</button>
@@ -640,13 +651,21 @@ pre.sql-box {
 
       <div id="diagResults">Cliquez sur "Diagnostic Complet" pour lancer les tests.</div>
 
-      <h3 style="margin-top:18px">1. SQL optionnel si vous voulez ajouter les colonnes manquantes dans Supabase</h3>
-      <pre class="sql-box">alter table public.vehicles add column if not exists brand text;
-alter table public.vehicles add column if not exists daily_price_ttc numeric;
-alter table public.vehicles add column if not exists image_url text;
-alter table public.vehicles add column if not exists images jsonb default '[]'::jsonb;
-alter table public.vehicles add column if not exists specs jsonb default '{}'::jsonb;
-alter table public.vehicles add column if not exists updated_at timestamptz default now();</pre>
+      <h3 style="margin-top:18px">1. SQL de nettoyage des doublons avec statut 'hidden' (valide dans vehicle_status)</h3>
+      <pre class="sql-box">with ranked as (
+  select
+    id,
+    row_number() over (
+      partition by lower(regexp_replace(trim(name), '\s+', ' ', 'g'))
+      order by created_at desc nulls last, id desc
+    ) as rn
+  from public.vehicles
+)
+update public.vehicles v
+set status = 'hidden'
+from ranked r
+where v.id = r.id
+  and r.rn > 1;</pre>
 
       <h3 style="margin-top:18px">2. Bloc de synchronisation à vérifier / ajouter dans index.html</h3>
       <pre class="sql-box" id="syncSnippetBox">async function fetchLiveFleetFromSupabase() {
@@ -656,7 +675,7 @@ alter table public.vehicles add column if not exists updated_at timestamptz defa
   const { data, error } = await client.from("vehicles").select("*");
   if (error) throw error;
   return (data || [])
-    .filter((v) => String(v.status || "active").toLowerCase() !== "hidden")
+    .filter((v) => String(v.status || "active").toLowerCase() === "active")
     .sort((a, b) => (Number(a.sort ?? 999) - Number(b.sort ?? 999)));
 }</pre>
     </section>
@@ -673,22 +692,71 @@ alter table public.vehicles add column if not exists updated_at timestamptz defa
   const IMG_BASE = SBU + "/storage/v1/object/public/" + BUCKET + "/";
   const FALLBACK_IMG = IMG_BASE + "47672.png";
   const NOTES_STORAGE_KEY = "amine_rac_admin_index_compte_issues_v1";
-
-  const sb = (window.supabase && typeof window.supabase.createClient === "function")
-    ? window.supabase.createClient(SBU, SBK)
-    : null;
+  const VALID_STATUSES = ["active", "disabled", "archived", "hidden"];
 
   const $ = (id) => document.getElementById(id);
   let rows = [];
   let bookings = [];
   let detectedColumns = new Set();
   let lastWriteError = "";
+  let codeErrors = [];
   let accountInfo = { mode: "inconnu", email: "", userId: "", error: "" };
 
   function esc(v) {
     return String(v ?? "").replace(/[&<>"']/g, (c) => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     }[c]));
+  }
+
+  function recordCodeError(title, detail) {
+    const msg = String(title || "Erreur code").trim();
+    const det = String(detail || "").trim();
+    const sig = msg + "||" + det;
+    if (codeErrors.some((e) => e.sig === sig)) return;
+    codeErrors.unshift({
+      id: "code-err-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+      sig,
+      title: msg,
+      detail: det || "Erreur détectée dans le code",
+      time: new Date().toLocaleTimeString()
+    });
+    if (codeErrors.length > 25) codeErrors.length = 25;
+    if (typeof renderIssuesPanels === "function") {
+      renderIssuesPanels();
+    }
+  }
+
+  window.addEventListener("error", (ev) => {
+    const loc = ev.filename ? `${ev.filename.split("/").pop()}:${ev.lineno || 0}` : "script";
+    recordCodeError(
+      `Erreur code (${loc}) : ${ev.message || "Erreur inconnue"}`,
+      ev.error && ev.error.stack ? String(ev.error.stack).slice(0, 300) : `Ligne ${ev.lineno || "?"}`
+    );
+  });
+
+  window.addEventListener("unhandledrejection", (ev) => {
+    const reason = ev.reason && (ev.reason.message || String(ev.reason)) || "Promise rejetée";
+    recordCodeError("Erreur asynchrone non gérée (Code)", reason);
+  });
+
+  const origConsoleError = console.error.bind(console);
+  console.error = function (...args) {
+    origConsoleError(...args);
+    const text = args.map((a) => (typeof a === "object" ? JSON.stringify(a) : String(a))).join(" ");
+    if (text && !/favicon/i.test(text)) {
+      recordCodeError("Console Error (Code)", text.slice(0, 260));
+    }
+  };
+
+  let sb = null;
+  try {
+    if (window.supabase && typeof window.supabase.createClient === "function") {
+      sb = window.supabase.createClient(SBU, SBK);
+    } else {
+      recordCodeError("Supabase SDK non chargé", "window.supabase.createClient est indisponible.");
+    }
+  } catch (err) {
+    recordCodeError("Erreur initialisation Supabase", err.message || String(err));
   }
 
   function showStatus(msg, type = "ok") {
@@ -711,8 +779,7 @@ alter table public.vehicles add column if not exists updated_at timestamptz defa
 
   function normStatus(val) {
     const s = String(val || "active").trim().toLowerCase();
-    if (s === "maintenance" || s === "hidden" || s === "active") return s;
-    return "active";
+    return VALID_STATUSES.includes(s) ? s : "active";
   }
 
   function getPriceValue(r) {
@@ -792,7 +859,8 @@ alter table public.vehicles add column if not exists updated_at timestamptz defa
       const raw = localStorage.getItem(NOTES_STORAGE_KEY);
       const parsed = raw ? JSON.parse(raw) : [];
       return Array.isArray(parsed) ? parsed : [];
-    } catch (_) {
+    } catch (err) {
+      recordCodeError("Erreur lecture localStorage (Code)", err.message || String(err));
       return [];
     }
   }
@@ -800,7 +868,9 @@ alter table public.vehicles add column if not exists updated_at timestamptz defa
   function saveCustomNotes(list) {
     try {
       localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(list));
-    } catch (_) {}
+    } catch (err) {
+      recordCodeError("Erreur sauvegarde localStorage (Code)", err.message || String(err));
+    }
   }
 
   async function inspectAccountSession() {
@@ -835,10 +905,21 @@ alter table public.vehicles add column if not exists updated_at timestamptz defa
     }
   }
 
-  function computeIndexAndAccountIssues() {
+  function computeIndexAccountAndCodeIssues() {
     const issues = [];
 
-    // 1. Account / Auth / Write issues
+    codeErrors.forEach((ce) => {
+      issues.push({
+        id: ce.id,
+        scope: "code",
+        tag: "CODE",
+        tagClass: "tag-code",
+        title: ce.title,
+        detail: `${ce.detail} · ${ce.time}`,
+        removable: true
+      });
+    });
+
     if (accountInfo.error) {
       issues.push({
         id: "auto-acct-err",
@@ -856,7 +937,7 @@ alter table public.vehicles add column if not exists updated_at timestamptz defa
         tag: "COMPTE",
         tagClass: "tag-compte",
         title: "Session active en mode clé publique (anon)",
-        detail: "Aucun utilisateur authentifié n'est connecté ; si les policies RLS exigent un compte connecté ou autorisent anon, vérifiez vos règles Supabase.",
+        detail: "Aucun utilisateur authentifié n'est connecté ; vérifiez les règles d'accès/RLS de votre compte Supabase.",
         removable: false
       });
     }
@@ -873,17 +954,16 @@ alter table public.vehicles add column if not exists updated_at timestamptz defa
       });
     }
 
-    // 2. Index.html issues derived from vehicles data
-    const hiddenOrMaint = rows.filter((r) => normStatus(r.status) !== "active");
-    if (hiddenOrMaint.length > 0) {
-      const names = hiddenOrMaint.slice(0, 6).map((r) => `${r.name || r.id} (${normStatus(r.status)})`).join(", ");
+    const inactiveRows = rows.filter((r) => normStatus(r.status) !== "active");
+    if (inactiveRows.length > 0) {
+      const names = inactiveRows.slice(0, 6).map((r) => `${r.name || r.id} (${normStatus(r.status)})`).join(", ");
       issues.push({
         id: "auto-idx-inactive",
         scope: "index",
         tag: "INDEX",
         tagClass: "tag-index",
-        title: `${hiddenOrMaint.length} véhicule(s) non visible(s) sur index.html (status != active)`,
-        detail: names + (hiddenOrMaint.length > 6 ? " ..." : ""),
+        title: `${inactiveRows.length} véhicule(s) non actif(s) sur index.html (status != active)`,
+        detail: names + (inactiveRows.length > 6 ? " ..." : ""),
         removable: false
       });
     }
@@ -922,15 +1002,16 @@ alter table public.vehicles add column if not exists updated_at timestamptz defa
       });
     }
 
-    // 3. User-added notes for index or compte
     const customNotes = loadCustomNotes();
     customNotes.forEach((n) => {
-      const isCompte = n.scope === "compte";
+      const sc = n.scope === "compte" ? "compte" : (n.scope === "code" ? "code" : "index");
+      const tag = sc === "compte" ? "COMPTE" : (sc === "code" ? "CODE" : "INDEX");
+      const tagClass = sc === "compte" ? "tag-compte" : (sc === "code" ? "tag-code" : "tag-index");
       issues.push({
         id: n.id,
-        scope: isCompte ? "compte" : "index",
-        tag: isCompte ? "COMPTE" : "INDEX",
-        tagClass: isCompte ? "tag-compte" : "tag-index",
+        scope: sc,
+        tag,
+        tagClass,
         title: n.text,
         detail: "Ajouté manuellement dans l'espace admin",
         removable: true
@@ -941,7 +1022,7 @@ alter table public.vehicles add column if not exists updated_at timestamptz defa
   }
 
   function renderIssuesPanels() {
-    const issues = computeIndexAndAccountIssues();
+    const issues = computeIndexAccountAndCodeIssues();
     $("issuesCount").textContent = String(issues.length);
     $("issuesTabCount").textContent = String(issues.length);
 
@@ -951,8 +1032,8 @@ alter table public.vehicles add column if not exists updated_at timestamptz defa
 
     if (issues.length === 0) {
       banner.classList.add("all-clear");
-      $("issuesTitle").innerHTML = 'Problèmes Index & Compte (<span id="issuesCount">0</span>) — Tout est OK';
-      summaryEl.innerHTML = '<div style="font-size:13.5px;color:#12814a;font-weight:700">Aucun problème détecté sur index.html ni sur le compte.</div>';
+      $("issuesTitle").innerHTML = 'Problèmes Index, Compte & Code (<span id="issuesCount">0</span>) — Tout est OK';
+      summaryEl.innerHTML = '<div style="font-size:13.5px;color:#12814a;font-weight:700">Aucun problème détecté sur index.html, le compte ni le code.</div>';
     } else {
       banner.classList.remove("all-clear");
       summaryEl.innerHTML = issues.map((it) => `
@@ -962,7 +1043,7 @@ alter table public.vehicles add column if not exists updated_at timestamptz defa
             <strong>${esc(it.title)}</strong>
             <div style="font-size:12.5px;color:#5c6675;margin-top:2px">${esc(it.detail)}</div>
           </div>
-          ${it.removable ? `<button type="button" class="btn b-ln b-sm" data-del-note="${esc(it.id)}">Retirer</button>` : ""}
+          ${it.removable ? `<button type="button" class="btn b-ln b-sm" data-del-issue="${esc(it.id)}">Retirer</button>` : ""}
         </div>
       `).join("");
     }
@@ -985,15 +1066,16 @@ alter table public.vehicles add column if not exists updated_at timestamptz defa
               <strong>${esc(it.title)}</strong>
               <div style="font-size:12.5px;color:#5c6675;margin-top:2px">${esc(it.detail)}</div>
             </div>
-            ${it.removable ? `<button type="button" class="btn b-ln b-sm" data-del-note="${esc(it.id)}">Retirer</button>` : ""}
+            ${it.removable ? `<button type="button" class="btn b-ln b-sm" data-del-issue="${esc(it.id)}">Retirer</button>` : ""}
           </div>
         `).join("")
-      : '<div style="font-size:13.5px;color:#5c6675">Aucune anomalie active. Vous pouvez ajouter une note ci-dessus si besoin.</div>';
+      : '<div style="font-size:13.5px;color:#5c6675">Aucune anomalie active sur index.html, le compte ou le code.</div>';
   }
 
   async function loadVehicles() {
     if (!sb) {
       showStatus("Supabase non initialisé (vérifier le script CDN).", "err");
+      renderIssuesPanels();
       return;
     }
 
@@ -1006,6 +1088,7 @@ alter table public.vehicles add column if not exists updated_at timestamptz defa
 
     if (res.error) {
       lastWriteError = res.error.message;
+      recordCodeError("Erreur requête Supabase vehicles", res.error.message);
       showStatus("Erreur chargement véhicules : " + res.error.message, "err");
       renderIssuesPanels();
       return;
@@ -1030,6 +1113,8 @@ alter table public.vehicles add column if not exists updated_at timestamptz defa
       bookings = res.data;
       $("bookCount").textContent = String(bookings.length);
       renderBookings();
+    } else if (res.error) {
+      recordCodeError("Erreur requête Supabase bookings", res.error.message);
     }
   }
 
@@ -1050,6 +1135,13 @@ alter table public.vehicles add column if not exists updated_at timestamptz defa
         <td><span class="pill pill-pend">${esc(b.status || "pending")}</span></td>
       </tr>`;
     }).join("");
+  }
+
+  function statusPillClass(stVal) {
+    if (stVal === "active") return "pill-active";
+    if (stVal === "hidden") return "pill-hidden";
+    if (stVal === "archived") return "pill-archived";
+    return "pill-disabled";
   }
 
   function renderTable() {
@@ -1088,8 +1180,7 @@ alter table public.vehicles add column if not exists updated_at timestamptz defa
       const imgRaw = r.image_url || r.image || r.image_name || "";
       const imgSrc = resolveImgUrl(imgRaw);
       const stVal = normStatus(r.status);
-      const nextStatus = stVal === "active" ? "maintenance" : "active";
-      const stClass = stVal === "active" ? "pill-active" : (stVal === "hidden" ? "pill-hidden" : "pill-maint");
+      const nextStatus = stVal === "active" ? "hidden" : "active";
       const priceVal = getPriceValue(r);
       const metaBits = [
         r.transmission || "",
@@ -1102,17 +1193,17 @@ alter table public.vehicles add column if not exists updated_at timestamptz defa
         <td><img class="thumb" src="${esc(imgSrc)}" alt="${esc(r.name)}" onerror="this.onerror=null;this.src='${esc(FALLBACK_IMG)}'" /></td>
         <td>
           <strong>${esc(r.name || "—")}</strong>
-          ${isDupe ? '<span class="pill pill-maint" style="margin-left:6px">Doublon</span>' : ""}
+          ${isDupe ? '<span class="pill pill-disabled" style="margin-left:6px">Doublon</span>' : ""}
           <div style="font-size:11.5px;color:#5c6675">${esc(metaBits)}</div>
         </td>
         <td>${esc(r.plate || "—")}</td>
         <td><span class="pill pill-${cat}">${esc(cat)}</span></td>
         <td><strong>${esc(priceVal !== "" ? priceVal : "—")}</strong> DT</td>
-        <td><span class="pill ${stClass}">${esc(stVal)}</span></td>
+        <td><span class="pill ${statusPillClass(stVal)}">${esc(stVal)}</span></td>
         <td>
           <div class="acts">
             <button type="button" class="btn b-ln b-sm" data-edit="${esc(r.id)}">Modifier</button>
-            <button type="button" class="btn b-ln b-sm" data-toggle="${esc(r.id)}" data-next="${esc(nextStatus)}">${stVal === "active" ? "Maint." : "Activer"}</button>
+            <button type="button" class="btn b-ln b-sm" data-toggle="${esc(r.id)}" data-next="${esc(nextStatus)}">${stVal === "active" ? "Masquer" : "Activer"}</button>
             <button type="button" class="btn b-red b-sm" data-del="${esc(r.id)}">Supprimer</button>
           </div>
         </td>
@@ -1133,7 +1224,6 @@ alter table public.vehicles add column if not exists updated_at timestamptz defa
     return safeName;
   }
 
-  // Only send columns that actually exist in public.vehicles
   function buildPayloadFromForm() {
     const name = $("vName").value.trim();
     const category = normCategory($("vCategory").value);
@@ -1181,6 +1271,7 @@ alter table public.vehicles add column if not exists updated_at timestamptz defa
     }
     if (res.error) {
       lastWriteError = res.error.message;
+      recordCodeError("Erreur écriture Supabase vehicles", res.error.message);
       throw new Error(res.error.message);
     }
     lastWriteError = "";
@@ -1240,6 +1331,7 @@ alter table public.vehicles add column if not exists updated_at timestamptz defa
       resetForm();
       await loadVehicles();
     } catch (err) {
+      recordCodeError("Échec sauvegarde véhicule (Code)", err.message || String(err));
       showStatus(err.message || "Erreur lors de l'enregistrement.", "err");
       renderIssuesPanels();
     } finally {
@@ -1278,6 +1370,7 @@ alter table public.vehicles add column if not exists updated_at timestamptz defa
       const { error } = await sb.from("vehicles").update({ status: nextSt }).eq("id", id);
       if (error) {
         lastWriteError = error.message;
+        recordCodeError("Erreur changement statut (Code)", error.message);
         showStatus("Erreur statut : " + error.message, "err");
         renderIssuesPanels();
         return;
@@ -1295,6 +1388,7 @@ alter table public.vehicles add column if not exists updated_at timestamptz defa
       const { error } = await sb.from("vehicles").delete().eq("id", id);
       if (error) {
         lastWriteError = error.message;
+        recordCodeError("Erreur suppression véhicule (Code)", error.message);
         showStatus("Erreur suppression : " + error.message, "err");
         renderIssuesPanels();
         return;
@@ -1333,6 +1427,7 @@ alter table public.vehicles add column if not exists updated_at timestamptz defa
     const { error } = await sb.from("vehicles").delete().in("id", toDeleteIds);
     if (error) {
       lastWriteError = error.message;
+      recordCodeError("Erreur nettoyage doublons (Code)", error.message);
       showStatus("Erreur nettoyage doublons : " + error.message, "err");
       renderIssuesPanels();
       return;
@@ -1344,7 +1439,8 @@ alter table public.vehicles add column if not exists updated_at timestamptz defa
 
   $("customIssueForm").addEventListener("submit", (e) => {
     e.preventDefault();
-    const scope = $("issueScope").value === "compte" ? "compte" : "index";
+    const rawScope = $("issueScope").value;
+    const scope = rawScope === "compte" ? "compte" : (rawScope === "code" ? "code" : "index");
     const text = $("issueText").value.trim();
     if (!text) return;
     const list = loadCustomNotes();
@@ -1359,12 +1455,36 @@ alter table public.vehicles add column if not exists updated_at timestamptz defa
     renderIssuesPanels();
   });
 
+  $("btnClearCodeErrs").addEventListener("click", () => {
+    codeErrors = [];
+    renderIssuesPanels();
+    showStatus("Erreurs de code effacées.", "ok");
+  });
+
+  $("btnCopyCodeErrs").addEventListener("click", async () => {
+    if (!codeErrors.length) {
+      showStatus("Aucune erreur de code enregistrée.", "ok");
+      return;
+    }
+    const summary = codeErrors.map((e, i) => `${i + 1}. ${e.title} — ${e.detail} (${e.time})`).join("\n");
+    try {
+      await navigator.clipboard.writeText(summary);
+      showStatus("Erreurs de code copiées.", "ok");
+    } catch (_) {
+      showStatus(summary, "err");
+    }
+  });
+
   document.addEventListener("click", (e) => {
-    const delNoteBtn = e.target.closest("[data-del-note]");
-    if (!delNoteBtn) return;
-    const noteId = delNoteBtn.dataset.delNote;
-    const list = loadCustomNotes().filter((n) => n.id !== noteId);
-    saveCustomNotes(list);
+    const delBtn = e.target.closest("[data-del-issue]");
+    if (!delBtn) return;
+    const targetId = delBtn.dataset.delIssue;
+    if (targetId.startsWith("code-err-")) {
+      codeErrors = codeErrors.filter((ce) => ce.id !== targetId);
+    } else {
+      const list = loadCustomNotes().filter((n) => n.id !== targetId);
+      saveCustomNotes(list);
+    }
     renderIssuesPanels();
   });
 
@@ -1402,6 +1522,14 @@ alter table public.vehicles add column if not exists updated_at timestamptz defa
         : `Mode : ${accountInfo.mode}${accountInfo.email ? " (" + accountInfo.email + ")" : ""}`
     });
 
+    checks.push({
+      ok: codeErrors.length === 0,
+      title: "0b. Erreurs Code Détectées",
+      detail: codeErrors.length === 0
+        ? "Aucune erreur runtime/console/promesse détectée."
+        : `${codeErrors.length} erreur(s) code affichée(s) dans le panneau Index, Compte & Code.`
+    });
+
     const vAll = await sb.from("vehicles").select("*").limit(5);
     if (vAll.error) {
       checks.push({ ok: false, title: "1. Lecture table vehicles", detail: vAll.error.message });
@@ -1429,6 +1557,7 @@ alter table public.vehicles add column if not exists updated_at timestamptz defa
         const wRes = await sb.from("vehicles").update({ daily_price_htva: testPrice }).eq("id", sample.id).select();
         if (wRes.error) {
           lastWriteError = wRes.error.message;
+          recordCodeError("Test écriture UPDATE bloqué", wRes.error.message);
           checks.push({
             ok: false,
             title: "3. Test écriture (UPDATE daily_price_htva)",
