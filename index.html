@@ -1153,7 +1153,6 @@ footer a:hover {
   margin: 10px 0 14px;
 }
 
-/* Mobile & Tablet Tuning */
 @media (max-width: 980px) {
   .hg,
   .fg,
@@ -1456,7 +1455,6 @@ footer a:hover {
   </div>
 </footer>
 
-<!-- Vehicle Gallery & Details Modal -->
 <div class="modal" id="mCar" role="dialog" aria-modal="true" aria-labelledby="gTitle">
   <div class="mc">
     <button class="mx" type="button" data-close="mCar" aria-label="Close">&times;</button>
@@ -1468,7 +1466,6 @@ footer a:hover {
   </div>
 </div>
 
-<!-- Booking Modal -->
 <div class="modal" id="mBook" role="dialog" aria-modal="true" aria-labelledby="bModalTitle">
   <div class="mc">
     <button class="mx" type="button" data-close="mBook" aria-label="Close">&times;</button>
@@ -1549,28 +1546,12 @@ footer a:hover {
   const SBU = "https://tadaqaqvtjcnanspcboj.supabase.co";
   const SBK = "sb_publishable_fA2Est6rYrP6Sx1xfyhdOA_IA5TQ6MO";
   const sb = (window.supabase && typeof window.supabase.createClient === "function")
-    ? window.supabase.createClient(SBU, SBK)
+    ? window.supabase.createClient(SBU, SBK, { auth: { persistSession: true, autoRefreshToken: true } })
     : null;
 
   const VEHICLE_IMG_FOLDER = "vehicle-images";
   const IMGB = SBU + "/storage/v1/object/public/" + VEHICLE_IMG_FOLDER + "/";
   const ph = (f) => IMGB + encodeURIComponent(String(f || "").replace(/^vehicle-images\//i, ""));
-
-  const OFFICIAL_CATALOG = [
-    { name: "Dacia Logan", brand: "Dacia", category: "normal", ttc: 92, file: "47672.png", specs: { seats: 5, doors: 4, gearbox: "Manuelle", fuel: "Essence", trunk: "510 L", power: "73 ch" } },
-    { name: "Suzuki Swift", brand: "Suzuki", category: "normal", ttc: 92, file: "image51.png", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "265 L", power: "83 ch" } },
-    { name: "Kia Picanto", brand: "Kia", category: "normal", ttc: 92, file: "kia-picanto-my25-gtl-AdventurousGreen.png", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "255 L", power: "67 ch" } },
-    { name: "Dacia Stepway", brand: "Dacia", category: "normal", ttc: 102, file: "47670.png", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "328 L", power: "91 ch" } },
-    { name: "Renault Clio 5", brand: "Renault", category: "normal", ttc: 102, file: "images (1).jpeg", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "391 L", power: "90 ch" } },
-    { name: "Seat Ibiza", brand: "Seat", category: "normal", ttc: 102, file: "images (2).jpeg", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "355 L", power: "95 ch" } },
-    { name: "Kia Stonic", brand: "Kia", category: "normal", ttc: 102, file: "47738.jpg", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "352 L", power: "100 ch" } },
-    { name: "Mercedes C200", brand: "Mercedes", category: "vip", ttc: 250, file: "mercedes-benz-c200-01.png", specs: { seats: 5, doors: 4, gearbox: "Automatique", fuel: "Essence", trunk: "455 L", power: "204 ch" } },
-    { name: "BYD", brand: "BYD", category: "vip", ttc: 250, file: "images (4).jpeg", specs: { seats: 5, doors: 5, gearbox: "Automatique", fuel: "Électrique", trunk: "440 L", power: "204 ch" } },
-    { name: "Kia Sportage", brand: "Kia", category: "vip", ttc: 250, file: "kia-sportage-hev-gtl-my26-1920x1080 (1).png", specs: { seats: 5, doors: 5, gearbox: "Automatique", fuel: "Hybride", trunk: "587 L", power: "180 ch" } },
-    { name: "Hyundai i20", brand: "Hyundai", category: "normal", ttc: 102, file: "i20-exterior-right-front-three-quarter-13 (1).webp", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "352 L", power: "84 ch" } },
-    { name: "Citroën C3", brand: "Citroën", category: "normal", ttc: 92, file: "C3_Max_trim-card.png", specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "300 L", power: "83 ch" } },
-    { name: "Volkswagen Virtus", brand: "Volkswagen", category: "normal", ttc: 110, file: "46905.jpg", specs: { seats: 5, doors: 4, gearbox: "Automatique", fuel: "Essence", trunk: "521 L", power: "110 ch" } }
-  ];
 
   const MODEL_FILE_MAP = {
     "dacia logan": "47672.png",
@@ -1653,7 +1634,7 @@ footer a:hover {
     s3: ["agences", "فروع ونقاط خدمة", "locations"],
     s4: ["expérience", "سنة خبرة في القطاع", "established"],
     fTitle: ["Notre flotte disponible", "أسطول المركبات المتاحة", "Available fleet"],
-    fDesc: ["Tarif journalier net hors taxe (HT) affiché à titre indicatif ; sélectionnez vos dates pour calculer le montant total toutes taxes comprises (TTC).", "يُعرض السعر اليومي الصافي قبل الضريبة (HT)؛ حدّد التواريخ لاحتساب الإجمالي شامل الضرائب والرسوم (TTC).", "Net daily rate before tax (HT) shown; select dates to calculate the total including taxes and fees (TTC)."],
+    fDesc: ["Tarifs synchronisés en direct avec notre gestion de flotte (HT / TTC).", "الأسعار متزامنة مباشرة مع نظام إدارة الأسطول (HT / TTC).", "Live synced rates from our fleet management system (HT / TTC)."],
     sortA: ["Tarif : croissant", "السعر: من الأقل إلى الأعلى", "Price: low to high"],
     sortD: ["Tarif : décroissant", "السعر: من الأعلى إلى الأقل", "Price: high to low"],
     perDay: ["/ jour (HT)", "/ اليوم (قبل الضريبة)", "/ day (HT)"],
@@ -1751,9 +1732,26 @@ footer a:hover {
 
   const S = { vat: 19, levy: 2, stamp: 1, eur: 3.4, min: 3, wa: WA_DEFAULT };
   let CARS = [];
-  let PAYM = [];
+  let PAYM = [...PAY_LOGOS];
   let currentUser = null;
   const st = { tier: "all", sort: "a", s: "", e: "", carIdx: null };
+
+  async function logSiteTelemetry(event_type, details = {}) {
+    if (!sb) return;
+    try {
+      await sb.from("site_telemetry").insert([{
+        event_type,
+        page: "index.html",
+        device_label: navigator.platform || "Client Web",
+        status_code: event_type === "api_error" ? 500 : 200,
+        details
+      }]);
+    } catch (_) {}
+  }
+
+  addEventListener("error", (e) => {
+    logSiteTelemetry("api_error", { msg: e.message, src: (e.filename || "").split("/").pop() + ":" + e.lineno });
+  });
 
   function utcDay(iso) {
     const p = String(iso || "").split("-").map(Number);
@@ -1794,7 +1792,7 @@ footer a:hover {
 
   function computeQuote(car, days) {
     const dailyTtc = Number(car.ttc);
-    const dailyHt = htvaFromTtc(dailyTtc);
+    const dailyHt = Number(car.price) || htvaFromTtc(dailyTtc);
     const ht0 = Math.round(dailyHt * days * 1000) / 1000;
     const tva = Math.round(ht0 * (S.vat / 100) * 1000) / 1000;
     const lev = Math.round(S.levy * days * 1000) / 1000;
@@ -1813,83 +1811,72 @@ footer a:hover {
     return (Number.isInteger(r) ? r.toLocaleString("fr-FR") : fmt3(r)) + " DT";
   }
 
-  function normalizeCategory(rawCat, fallbackCat) {
-    const v = String(rawCat || fallbackCat || "normal").trim().toLowerCase();
+  function normalizeCategory(rawCat) {
+    const v = String(rawCat || "normal").trim().toLowerCase();
     if (v === "vip" || ["privilege", "privilège", "luxe", "luxury"].includes(v)) return "vip";
-    if (v === "normal" || ["economique", "économie", "economy", "eco", "intermediaire", "intermédiaire", "confort", "comfort", "comf", "moyenne", "standard"].includes(v)) return "normal";
-    return (fallbackCat === "vip") ? "vip" : "normal";
+    return "normal";
   }
 
-  function buildGallery(mainImg, rawImages, fbFile) {
+  function buildGallery(mainImg, rawInterior) {
     const list = [];
     const pushIfValid = (u) => {
       const clean = safeUrl(u);
       if (clean && !list.includes(clean)) list.push(clean);
     };
     pushIfValid(mainImg);
-    if (Array.isArray(rawImages)) {
-      rawImages.forEach((item) => {
-        if (typeof item === "string") pushIfValid(resolveVehicleImage(item, fbFile));
-        else if (item && typeof item.url === "string") pushIfValid(resolveVehicleImage(item.url, fbFile));
+    if (Array.isArray(rawInterior)) {
+      rawInterior.forEach((item) => {
+        if (typeof item === "string") pushIfValid(resolveVehicleImage(item, "47672.png"));
       });
     }
     return list;
   }
 
-  function guessImageFile(row, fallbackMeta) {
-    const explicitCandidates = [
-      row.image_url,
-      row.image,
-      row.image_name,
-      row.img_name,
-      row.image_key,
-      row.photo_name,
-      row.image_file,
-      Array.isArray(row.images) && row.images.length ? (typeof row.images[0] === "string" ? row.images[0] : row.images[0]?.url) : ""
-    ];
-    for (const cand of explicitCandidates) {
-      if (cand != null && String(cand).trim() !== "") {
-        return String(cand).trim();
-      }
+  function guessImageFile(row) {
+    const candidates = [row.image_url, row.image];
+    for (const c of candidates) {
+      if (c != null && String(c).trim() !== "") return String(c).trim();
     }
     const key = String(row.name || "").trim().toLowerCase().replace(/\s+/g, " ");
     if (MODEL_FILE_MAP[key]) return MODEL_FILE_MAP[key];
     for (const k of Object.keys(MODEL_FILE_MAP)) {
       if (key.includes(k)) return MODEL_FILE_MAP[k];
     }
-    if (fallbackMeta && fallbackMeta.file) return fallbackMeta.file;
     return "47672.png";
   }
 
-  function normalizeVehicle(row, fallbackMeta) {
-    const brandName = row.brand || (row.name || "").split(" ")[0] || "Vehicle";
-    const chosenFile = guessImageFile(row, fallbackMeta);
-    const mainImg = resolveVehicleImage(chosenFile, fallbackMeta?.file || "47672.png");
-    const gallery = buildGallery(mainImg, row.images, chosenFile);
+  function normalizeVehicle(row) {
+    const nameStr = String(row.name || "Véhicule").trim();
+    const brandName = row.brand || nameStr.split(" ")[0] || "Vehicle";
+    const chosenFile = guessImageFile(row);
+    const mainImg = resolveVehicleImage(chosenFile, "47672.png");
+    const gallery = buildGallery(mainImg, row.interior_images);
 
+    const htva = Number(row.daily_price_htva || 0);
     let ttc = Number(row.daily_price_ttc || 0);
-    if (!(ttc > 0) && row.daily_price_htva != null && Number(row.daily_price_htva) > 0) {
-      ttc = Math.round(ttcFromHtva(Number(row.daily_price_htva)) * 1000) / 1000;
+    if (htva > 0) {
+      ttc = Math.round(ttcFromHtva(htva) * 1000) / 1000;
+    } else if (!(ttc > 0)) {
+      ttc = 92;
     }
-    if (!(ttc > 0)) {
-      ttc = Number(fallbackMeta?.ttc || 92);
-    }
+    const price = htva > 0 ? htva : htvaFromTtc(ttc);
 
     const specs = {
-      ...(fallbackMeta?.specs || {}),
-      ...(row.specs && typeof row.specs === "object" ? row.specs : {}),
-      ...(row.transmission ? { gearbox: row.transmission } : {}),
-      ...(row.fuel ? { fuel: row.fuel } : {}),
-      ...(row.seats ? { seats: row.seats } : {})
+      seats: row.seats || 5,
+      doors: row.doors || 5,
+      gearbox: row.transmission || "Manuelle",
+      fuel: row.fuel || "Essence",
+      trunk: row.trunk || "—",
+      power: row.power || "—"
     };
 
     return {
       id: row.id || null,
-      name: String(row.name || fallbackMeta?.name || "Véhicule"),
+      name: nameStr,
       brand: String(brandName),
-      tier: normalizeCategory(row.category, fallbackMeta?.category || "normal"),
+      tier: normalizeCategory(row.category),
       ttc,
-      price: htvaFromTtc(ttc),
+      price,
       img: mainImg,
       gallery: gallery.length ? gallery : [mainImg],
       logo: safeUrl(row.brand_logo) || BRAND_LOGOS[String(brandName).toLowerCase()] || "",
@@ -1898,42 +1885,7 @@ footer a:hover {
     };
   }
 
-  function normModelKey(name) {
-    return String(name || "")
-      .trim()
-      .toLowerCase()
-      .replace(/^mercedes-benz\s+/, "mercedes ")
-      .replace(/\s+/g, " ");
-  }
-
-  function dedupeByModelName(list) {
-    const seen = new Set();
-    const out = [];
-    for (const item of list) {
-      const k = normModelKey(item.name);
-      if (!k || seen.has(k)) continue;
-      seen.add(k);
-      out.push(item);
-    }
-    return out;
-  }
-
-  function loadDefaultCatalog() {
-    CARS = dedupeByModelName(OFFICIAL_CATALOG.map((x) => normalizeVehicle({
-      name: x.name,
-      brand: x.brand,
-      category: x.category,
-      daily_price_ttc: x.ttc,
-      status: "active",
-      image_name: x.file,
-      images: [x.file],
-      specs: x.specs
-    }, x)));
-    PAYM = [...PAY_LOGOS];
-  }
-
   async function loadRemoteData() {
-    loadDefaultCatalog();
     if (!sb) return;
     try {
       const [vRes, sRes, pRes] = await Promise.all([
@@ -1957,32 +1909,20 @@ footer a:hover {
         });
       }
 
-      if (vRes.data && Array.isArray(vRes.data) && vRes.data.length) {
-        const activeRows = vRes.data.filter((r) => {
-          const stVal = String(r.status || "").trim().toLowerCase();
-          return stVal === "active" && !/mazda/i.test(r.name || "");
-        });
-
-        const sortedDbRows = [...activeRows].sort((a, b) => {
+      if (!vRes.error && Array.isArray(vRes.data)) {
+        const activeRows = vRes.data.filter((r) => String(r.status || "").trim().toLowerCase() === "active");
+        const sortedRows = [...activeRows].sort((a, b) => {
           const sa = Number(a.sort ?? 999);
           const sbSort = Number(b.sort ?? 999);
           if (sa !== sbSort) return sa - sbSort;
-          const ta = Date.parse(a.updated_at || a.created_at || 0) || 0;
-          const tb = Date.parse(b.updated_at || b.created_at || 0) || 0;
-          return tb - ta;
+          return (Date.parse(b.updated_at || b.created_at || 0) || 0) - (Date.parse(a.updated_at || a.created_at || 0) || 0);
         });
-
-        const dbCars = sortedDbRows.map((r) => {
-          const fb = OFFICIAL_CATALOG.find((x) => normModelKey(x.name) === normModelKey(r.name));
-          return normalizeVehicle(r, fb);
-        });
-
-        CARS = dedupeByModelName(dbCars);
+        CARS = sortedRows.map((r) => normalizeVehicle(r));
       }
 
-      if (pRes.data && Array.isArray(pRes.data) && pRes.data.length) {
+      if (!pRes.error && Array.isArray(pRes.data) && pRes.data.length) {
         const cleanPay = pRes.data
-          .filter((r) => r.active !== false && !/flouci|uib|moneygram/i.test(r.name || ""))
+          .filter((r) => r.active !== false)
           .map((r) => {
             const isTpe = /tpe/i.test(r.name || "");
             const fbItem = PAY_LOGOS.find((x) => x.name.toLowerCase() === String(r.name || "").toLowerCase());
@@ -1994,17 +1934,10 @@ footer a:hover {
               badge: fbItem?.badge || r.name
             };
           });
-        PAY_LOGOS.forEach((reqItem) => {
-          if (["VISA", "BIAT", "BTE", "ATB", "RIA", "Western Union"].includes(reqItem.name)) {
-            if (!cleanPay.some((x) => String(x.name).toLowerCase() === reqItem.name.toLowerCase())) {
-              cleanPay.push(reqItem);
-            }
-          }
-        });
         if (cleanPay.length) PAYM = cleanPay;
       }
-    } catch (_) {
-      // Keep safe defaults on network hiccup
+    } catch (e) {
+      logSiteTelemetry("api_error", { msg: e.message || "loadRemoteData" });
     }
   }
 
@@ -2051,7 +1984,7 @@ footer a:hover {
 
   function renderCars() {
     const days = (st.s && st.e) ? diffDays(st.s, st.e) : 0;
-    const filtered = dedupeByModelName(CARS)
+    const filtered = CARS
       .filter((c) => c.ok && (st.tier === "all" || c.tier === st.tier))
       .sort((a, b) => (st.sort === "a" ? a.ttc - b.ttc : b.ttc - a.ttc));
 
@@ -2213,7 +2146,7 @@ footer a:hover {
       .map(([k, lbl]) => `<button type="button" class="tab${st.tier === k ? " on" : ""}" data-tier="${k}">${esc(lbl)}</button>`)
       .join("");
 
-    const topCar = [...CARS].sort((a, b) => b.ttc - a.ttc)[0];
+    const topCar = [...CARS].sort((a, b) => b.ttc - a.ttc)[0] || CARS[0];
     if (topCar) {
       $("heroImg").src = topCar.img;
       $("heroImg").alt = topCar.name;
@@ -2238,9 +2171,7 @@ footer a:hover {
       } else if (/europe/i.test(tz)) {
         $("locIndicator").textContent = lang === "ar" ? "أوروبا" : (lang === "en" ? "Europe" : "Europe");
       }
-    } catch (_) {
-      // Ignore timezone detection issues
-    }
+    } catch (_) {}
   }
 
   function validateBookingForm() {
@@ -2295,9 +2226,7 @@ footer a:hover {
           refCode = res.data.ref_code || res.data.id || "";
           bookingId = res.data.id || res.data.booking_id || "";
         }
-      } catch (_) {
-        // Fallback when RPC is unavailable
-      }
+      } catch (_) {}
     }
 
     const draftPayload = {
@@ -2317,9 +2246,7 @@ footer a:hover {
     };
     try {
       localStorage.setItem("amine_rac_client_draft_v1", JSON.stringify(draftPayload));
-    } catch (_) {
-      // Ignore storage quota errors
-    }
+    } catch (_) {}
 
     const waText = [
       `Demande de réservation — AMINE RENT A CAR`,
@@ -2355,6 +2282,11 @@ footer a:hover {
     $("rForm").hidden = true;
     $("rOk").hidden = false;
     window.open(waUrl, "_blank", "noopener,noreferrer");
+  }
+
+  async function refreshLiveFleet() {
+    await loadRemoteData();
+    applyLang();
   }
 
   $("tickBox").addEventListener("click", () => {
@@ -2488,33 +2420,35 @@ footer a:hover {
     submitBookingAndGo({ channel: "whatsapp" });
   });
 
-  // Boot
+  addEventListener("pageshow", refreshLiveFleet);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") refreshLiveFleet();
+  });
+  addEventListener("storage", (e) => {
+    if (e.key === "amine_rac_force_sync") refreshLiveFleet();
+  });
+
   $("yr").textContent = String(new Date().getFullYear());
   document.querySelectorAll("#curs button").forEach((b) => b.classList.toggle("on", b.dataset.c === cur));
   detectClientRegion();
 
   (async () => {
-    await loadRemoteData();
-    applyLang();
+    await refreshLiveFleet();
+    logSiteTelemetry("page_view", { lang, cur, ref: document.referrer || "direct" });
     if (sb) {
       try {
         const { data } = await sb.auth.getSession();
         if (data && data.session && data.session.user) {
           currentUser = data.session.user;
         }
-      } catch (_) {
-        // Guest session
-      }
+      } catch (_) {}
       try {
         sb.channel("public-fleet-live")
-          .on("postgres_changes", { event: "*", schema: "public", table: "vehicles" }, async () => {
-            await loadRemoteData();
-            applyLang();
-          })
+          .on("postgres_changes", { event: "*", schema: "public", table: "vehicles" }, refreshLiveFleet)
+          .on("postgres_changes", { event: "*", schema: "public", table: "settings" }, refreshLiveFleet)
           .subscribe();
-      } catch (_) {
-        // Ignore realtime errors if disabled
-      }
+      } catch (_) {}
+      setInterval(refreshLiveFleet, 20000);
     }
   })();
 })();
