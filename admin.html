@@ -614,7 +614,7 @@ pre.sql-box {
     </section>
   </div>
 
-  <!-- Bookings Tab (Compatible avec compte.html sans ref_code) -->
+  <!-- Bookings Tab -->
   <div id="tabBookings" hidden>
     <section class="card">
       <div class="toolbar">
@@ -983,6 +983,32 @@ where v.id = r.id
       });
     }
 
+    const incompleteBk = bookings.filter((b) => !String(b.guest_name || "").trim() || !String(b.guest_phone || "").trim());
+    if (incompleteBk.length > 0) {
+      issues.push({
+        id: "auto-bk-incomplete",
+        scope: "compte",
+        tag: "DEMANDES",
+        tagClass: "tag-compte",
+        title: `${incompleteBk.length} demande(s) sans nom ou téléphone complet`,
+        detail: incompleteBk.slice(0, 5).map((b) => `#${String(b.id || "").slice(0, 8)} (${b.guest_phone || "sans tél"})`).join(", "),
+        removable: false
+      });
+    }
+
+    const refusedWithoutReply = bookings.filter((b) => normBookingStatus(b.status) === "refused" && !String(b.admin_reply || b.reply || "").trim());
+    if (refusedWithoutReply.length > 0) {
+      issues.push({
+        id: "auto-bk-refused-no-reply",
+        scope: "compte",
+        tag: "DEMANDES",
+        tagClass: "tag-compte",
+        title: `${refusedWithoutReply.length} demande(s) refusée(s) sans réponse admin`,
+        detail: "Ajoutez une réponse courte pour expliquer le refus au client.",
+        removable: false
+      });
+    }
+
     const inactiveRows = rows.filter((r) => normStatus(r.status) !== "active");
     if (inactiveRows.length > 0) {
       const names = inactiveRows.slice(0, 6).map((r) => `${r.name || r.id} (${normStatus(r.status)})`).join(", ");
@@ -1144,6 +1170,7 @@ where v.id = r.id
       bookings.forEach((b) => Object.keys(b || {}).forEach((k) => bookingColumns.add(k)));
       updateKpis();
       renderBookings();
+      renderIssuesPanels();
     } else if (res.error) {
       recordCodeError("Erreur requête Supabase bookings", res.error.message);
     }
