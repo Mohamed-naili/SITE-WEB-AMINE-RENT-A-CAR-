@@ -156,6 +156,15 @@ h1, h2, h3, h4 {
   background: var(--cl);
 }
 
+.fast-pill {
+  background: var(--amb);
+  color: var(--ink);
+  font-size: 10.5px;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
 /* Top Utility Bar */
 .util {
   background: var(--ink);
@@ -316,8 +325,8 @@ header.site-hd {
 }
 
 .mob-drawer a {
-  padding: 10px 12px;
-  border-radius: 10px;
+  padding: 11px 13px;
+  border-radius: 11px;
   background: var(--cl);
   font-weight: 800;
   font-size: 14.5px;
@@ -687,10 +696,6 @@ section.alt {
   background: var(--ok);
 }
 
-.st-chip.mt {
-  background: var(--red);
-}
-
 .cb {
   padding: 16px 18px 18px;
   display: flex;
@@ -757,7 +762,7 @@ section.alt {
 /* Payment Strip */
 .pay {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
   gap: 12px;
 }
 
@@ -765,17 +770,37 @@ section.alt {
   background: #ffffff;
   border: 1px solid var(--ln);
   border-radius: 14px;
-  padding: 12px;
+  padding: 12px 14px;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 64px;
+  gap: 6px;
+  min-height: 76px;
+  box-shadow: var(--shadow-sm);
 }
 
 .pt img {
-  max-height: 38px;
-  max-width: 102px;
+  max-height: 34px;
+  max-width: 112px;
   object-fit: contain;
+}
+
+.pt-lbl {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--mu);
+  text-align: center;
+}
+
+.pay-chip {
+  font-size: 12px;
+  font-weight: 900;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--cl);
+  color: var(--ink);
+  border: 1px solid var(--ln);
 }
 
 .tpe-badge {
@@ -785,14 +810,14 @@ section.alt {
   background: var(--ink);
   color: #ffffff;
   border-radius: 8px;
-  padding: 7px 14px;
+  padding: 6px 12px;
   font-weight: 900;
-  font-size: 14px;
+  font-size: 13.5px;
 }
 
 .tpe-badge svg {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
   stroke: var(--amb);
 }
 
@@ -943,7 +968,7 @@ footer a:hover {
   border-radius: 20px;
   padding: 24px;
   width: 100%;
-  max-width: 580px;
+  max-width: 590px;
   max-height: 92vh;
   overflow-y: auto;
   box-shadow: var(--shadow-lg);
@@ -953,8 +978,8 @@ footer a:hover {
   position: absolute;
   top: 12px;
   inset-inline-end: 12px;
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border: 0;
   border-radius: 50%;
   background: var(--cl);
@@ -1081,6 +1106,13 @@ footer a:hover {
   font-weight: 800;
 }
 
+.choice-stack {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
 .f2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1148,17 +1180,17 @@ footer a:hover {
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .wrap {
-    padding-inline: 15px;
+    padding-inline: 14px;
   }
 
   .hero {
-    padding: 36px 0 74px;
+    padding: 32px 0 70px;
   }
 
   .hero h1 {
-    font-size: 32px;
+    font-size: 31px;
   }
 
   .bar {
@@ -1169,17 +1201,35 @@ footer a:hover {
 
   .f2,
   .specs-grid,
-  .steps {
+  .steps,
+  .choice-stack,
+  .car-actions {
     grid-template-columns: 1fr;
   }
 
+  .mc {
+    padding: 18px 15px 24px;
+    border-radius: 18px 18px 0 0;
+    align-self: flex-end;
+    max-height: 94vh;
+  }
+
+  .modal {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .btn {
+    min-height: 44px;
+  }
+
   .nav-c .btn {
-    padding: 8px 11px;
-    font-size: 12.5px;
+    padding: 8px 10px;
+    font-size: 12px;
   }
 
   .brand {
-    font-size: 18px;
+    font-size: 17px;
   }
 }
 </style>
@@ -1244,6 +1294,7 @@ footer a:hover {
     <a href="#flotte" data-i="nFleet"></a>
     <a href="#how" data-i="nHow"></a>
     <a href="#agences" data-i="nBr"></a>
+    <a href="compte.html" data-i="acct"></a>
     <a href="regles-conditions.html" data-i="nRules"></a>
   </div>
 </header>
@@ -1466,16 +1517,25 @@ footer a:hover {
       </div>
       <div class="err" id="rulesErr" data-i="rulesErr"></div>
 
-      <button class="btn b-red" style="width:100%" type="submit" id="rSubmit" data-i="send"></button>
+      <div class="choice-stack">
+        <button class="btn b-red" type="submit" id="btnBookAcct">
+          <span data-i="bookViaAcct"></span>
+          <span class="fast-pill" data-i="fastTag"></span>
+        </button>
+        <button class="btn b-wa" type="button" id="btnBookWa" data-i="bookViaWa"></button>
+      </div>
     </form>
 
     <div id="rOk" hidden>
       <h3 data-i="okT"></h3>
       <p class="hint" id="okRefBox" style="font-weight:900;color:var(--ink)"></p>
-      <div class="acct-notice" id="acctFollowNotice" hidden data-i="acctFollowNotice"></div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <div class="acct-notice" id="acctFollowNotice" data-i="acctFollowNotice"></div>
+      <div class="choice-stack">
+        <a class="btn b-red" id="rAcctLink" href="compte.html">
+          <span data-i="openAcct"></span>
+          <span class="fast-pill" data-i="fastTag"></span>
+        </a>
         <a class="btn b-wa" id="rWa" target="_blank" rel="noopener noreferrer" data-i="sWa"></a>
-        <a class="btn b-ln" href="compte.html" id="rAcctLink" hidden data-i="openAcct"></a>
       </div>
     </div>
   </div>
@@ -1545,14 +1605,16 @@ footer a:hover {
   };
 
   const PAY_LOGOS = [
-    { name: "TPE", type: "tpe" },
-    { name: "Visa", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/330px-Visa_Inc._logo.svg.png" },
-    { name: "Mastercard", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/330px-Mastercard-logo.svg.png" },
-    { name: "MoneyGram", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/MoneyGram_Logo.svg/330px-MoneyGram_Logo.svg.png" },
-    { name: "D17", logo: "https://play-lh.googleusercontent.com/eKwfMMr86vhBxUG6cGGVwXYR_fZqzLIJCTFXTI_JDD6VsBfYvvUHSuz-M9BC8Oy1cU5AXq4PkLre0bre3rmY" },
-    { name: "STB", logo: "https://upload.wikimedia.org/wikipedia/commons/0/06/Logo_STB.png" },
-    { name: "BIAT", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Logo_BIAT.svg/320px-Logo_BIAT.svg.png" },
-    { name: "UIB", logo: "https://b2b.tn/files/2022/06/UIB.jpg" }
+    { name: "TPE", type: "tpe", label: "Terminal TPE" },
+    { name: "VISA", type: "logo", label: "Carte VISA", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/330px-Visa_Inc._logo.svg.png" },
+    { name: "Mastercard", type: "logo", label: "Mastercard", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/330px-Mastercard-logo.svg.png" },
+    { name: "BIAT", type: "logo", label: "Banque BIAT", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Logo_BIAT.svg/320px-Logo_BIAT.svg.png" },
+    { name: "BTE", type: "chip", label: "Banque BTE", badge: "BTE · Banque" },
+    { name: "ATB", type: "chip", label: "Banque ATB", badge: "ATB · Banque" },
+    { name: "RIA", type: "chip", label: "Transfert RIA", badge: "RIA Transfer" },
+    { name: "Western Union", type: "logo", label: "Western Union", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Western_Union_logo.svg/320px-Western_Union_logo.svg.png" },
+    { name: "D17", type: "logo", label: "D17 Poste", logo: "https://play-lh.googleusercontent.com/eKwfMMr86vhBxUG6cGGVwXYR_fZqzLIJCTFXTI_JDD6VsBfYvvUHSuz-M9BC8Oy1cU5AXq4PkLre0bre3rmY" },
+    { name: "STB", type: "logo", label: "Banque STB", logo: "https://upload.wikimedia.org/wikipedia/commons/0/06/Logo_STB.png" }
   ];
 
   const LOCS = [
@@ -1573,7 +1635,7 @@ footer a:hover {
     nHow: ["Procédure", "آلية الحجز", "How it works"],
     nBr: ["Agences", "الفروع", "Branches"],
     nRules: ["Règles & Conditions", "القواعد والشروط", "Rules & Conditions"],
-    acct: ["Mon compte", "حسابي", "My account"],
+    acct: ["Espace client", "فضاء الحريف", "Client space"],
     book: ["Réserver", "احجز", "Book"],
     h1: ["Location automobile fiable en Tunisie.", "تأجير سيارات موثوق في تونس.", "Reliable car rental in Tunisia."],
     lede: ["Plus de 150 véhicules entretenus et 3 points de service à Tunis et à l'aéroport.", "أكثر من 150 مركبة مُصانة و3 نقاط خدمة في تونس العاصمة والمطار.", "Over 150 well-maintained vehicles and 3 service points in Tunis and the airport."],
@@ -1601,14 +1663,13 @@ footer a:hover {
     bk: ["Réserver", "حجز المركبة", "Book"],
     details: ["Aperçu & photos", "صور وتفاصيل", "Photos & specs"],
     availOk: ["Disponible", "متاحة", "Available"],
-    availMt: ["Maintenance", "صيانة", "Maintenance"],
-    payT: ["Moyens de paiement & TPE", "وسائل الدفع وجهاز TPE", "Payment methods & TPE"],
-    payD: ["Paiement sur terminal TPE, cartes bancaires et virements.", "الدفع عبر جهاز TPE والبطاقات البنكية والتحويلات المعتمدة.", "Payment via TPE terminal, bank cards, and transfers."],
+    payT: ["Moyens de paiement & transferts", "وسائل الدفع والتحويلات المعتمدة", "Payment methods & transfers"],
+    payD: ["Carte VISA, TPE, banques BIAT, BTE, ATB, STB et transferts RIA & Western Union.", "بطاقة فيزا، جهاز TPE، بنوك BIAT وBTE وATB وSTB وتحويلات RIA وWestern Union.", "VISA card, TPE, BIAT, BTE, ATB, STB banks and RIA & Western Union transfers."],
     hT: ["Étapes de réservation", "خطوات إتمام الحجز", "Booking steps"],
     st1t: ["Sélection", "اختيار المركبة", "Selection"],
     st1p: ["Choisissez la catégorie, la période et le lieu.", "حدّد الفئة والمدة الزمنية وموقع الاستلام.", "Choose category, dates, and location."],
     st2t: ["Demande", "إرسال الطلب", "Request"],
-    st2p: ["Enregistrement immédiat avec blocage temporaire.", "تسجيل فوري للطلب مع حجز مؤقت للمركبة.", "Immediate submission with temporary hold."],
+    st2p: ["Enregistrement via Espace Client (plus rapide) ou WhatsApp.", "إرسال سريع عبر فضاء الحريف أو واتساب.", "Fast booking via Client Space or WhatsApp."],
     st3t: ["Prise en charge", "استلام المركبة", "Pickup"],
     st3p: ["Remise en agence ou à l'aéroport selon votre choix.", "التسليم في الفرع أو المطار حسب رغبتك.", "Handover at branch or airport."],
     st4t: ["Restitution", "إعادة المركبة", "Return"],
@@ -1621,7 +1682,6 @@ footer a:hover {
     loc0d: ["Accueil administratif et préparation de la flotte à Tunis.", "الاستقبال الإداري وتجهيز المركبات في تونس العاصمة.", "Administrative desk and fleet preparation in Tunis."],
     loc1d: ["Service de proximité et livraison rapide dans le Grand Tunis.", "خدمة قريبة وتسليم سريع في تونس الكبرى.", "Local service and quick delivery in Greater Tunis."],
     loc2d: ["Accueil des voyageurs à l'arrivée et au départ.", "استقبال المسافرين عند الوصول والمغادرة.", "Arrivals and departures service for travelers."],
-    nRulesShort: ["Règles & Conditions", "القواعد والشروط", "Rules & Conditions"],
     rT: ["Demande de réservation", "طلب حجز مركبة", "Booking request"],
     name: ["Nom complet", "الاسم الكامل", "Full name"],
     phone: ["Numéro de téléphone", "رقم الهاتف", "Phone number"],
@@ -1630,11 +1690,13 @@ footer a:hover {
     dErr: ["La durée minimale de location est de 3 jours.", "الحد الأدنى لمدة التأجير هو 3 أيام.", "Minimum rental duration is 3 days."],
     rulesErr: ["Vous devez accepter les règles et conditions de location.", "يجب الموافقة على قواعد وشروط التأجير للمتابعة.", "You must accept the rental rules and conditions."],
     acceptPrefix: ["J'ai lu et j'accepte les", "لقد قرأت وأوافق على", "I have read and agree to the"],
-    send: ["Valider la demande", "تأكيد إرسال الطلب", "Submit request"],
+    bookViaAcct: ["Réserver via Espace Client", "حجز عبر فضاء الحريف", "Book via Client Space"],
+    bookViaWa: ["Réserver via WhatsApp", "حجز عبر واتساب", "Book via WhatsApp"],
+    fastTag: ["PLUS RAPIDE", "الأسرع", "FASTEST"],
     okT: ["Demande enregistrée avec succès", "تم تسجيل طلب الحجز بنجاح", "Booking request recorded"],
-    acctFollowNotice: ["Votre demande est enregistrée dans le système. Pour suivre les détails et l'évolution de votre dossier, veuillez créer ou ouvrir votre compte client.", "تم تسجيل طلبك في النظام. لمتابعة تفاصيل الحجز وتطوراته، يُرجى فتح حساب عميل أو تسجيل الدخول إليه.", "Your request is recorded in the system. To track booking details and updates, please open or create your client account."],
-    openAcct: ["Accéder à mon compte", "الانتقال إلى حسابي", "Go to my account"],
-    sWa: ["Confirmer via WhatsApp", "إرسال عبر واتساب", "Send on WhatsApp"],
+    acctFollowNotice: ["Vos coordonnées sont conservées. Ouvrez votre Espace Client pour finaliser l'acompte, les pièces et suivre votre dossier.", "تم حفظ بياناتك. افتح فضاء الحريف لإتمام الدفعة والوثائق ومتابعة ملفك.", "Your details are saved. Open Client Space to complete deposit, documents, and track your booking."],
+    openAcct: ["Continuer sur Espace Client", "متابعة في فضاء الحريف", "Continue to Client Space"],
+    sWa: ["Envoyer sur WhatsApp", "إرسال عبر واتساب", "Send on WhatsApp"],
     tHt: ["Base location HT ({d} j)", "قيمة التأجير قبل الضريبة ({d} أيام)", "Base rental HT ({d} d)"],
     tTva: ["TVA 19%", "ضريبة القيمة المضافة 19%", "VAT 19%"],
     tLev: ["Taxe de séjour / location ({d} j × 2 DT)", "رسم التأجير ({d} أيام × 2 د.ت)", "Rental levy ({d} d × 2 DT)"],
@@ -1896,7 +1958,6 @@ footer a:hover {
       }
 
       if (vRes.data && Array.isArray(vRes.data) && vRes.data.length) {
-        // Strict active-only rule: only vehicles with status === "active" are shown on index.html
         const activeRows = vRes.data.filter((r) => {
           const stVal = String(r.status || "").trim().toLowerCase();
           return stVal === "active" && !/mazda/i.test(r.name || "");
@@ -1921,20 +1982,25 @@ footer a:hover {
 
       if (pRes.data && Array.isArray(pRes.data) && pRes.data.length) {
         const cleanPay = pRes.data
-          .filter((r) => r.active !== false && !/flouci/i.test(r.name || ""))
+          .filter((r) => r.active !== false && !/flouci|uib|moneygram/i.test(r.name || ""))
           .map((r) => {
             const isTpe = /tpe/i.test(r.name || "");
-            const fbLogo = PAY_LOGOS.find((x) => x.name.toLowerCase() === String(r.name || "").toLowerCase())?.logo || "";
+            const fbItem = PAY_LOGOS.find((x) => x.name.toLowerCase() === String(r.name || "").toLowerCase());
             return {
               name: r.name,
-              type: isTpe ? "tpe" : "logo",
-              logo: safeUrl(r.logo_url) || fbLogo
+              label: fbItem?.label || r.name,
+              type: isTpe ? "tpe" : (safeUrl(r.logo_url) || fbItem?.logo ? "logo" : "chip"),
+              logo: safeUrl(r.logo_url) || fbItem?.logo || "",
+              badge: fbItem?.badge || r.name
             };
           });
-        if (!cleanPay.some((x) => /visa/i.test(x.name || ""))) {
-          const visaItem = PAY_LOGOS.find((x) => x.name === "Visa");
-          if (visaItem) cleanPay.splice(1, 0, visaItem);
-        }
+        PAY_LOGOS.forEach((reqItem) => {
+          if (["VISA", "BIAT", "BTE", "ATB", "RIA", "Western Union"].includes(reqItem.name)) {
+            if (!cleanPay.some((x) => String(x.name).toLowerCase() === reqItem.name.toLowerCase())) {
+              cleanPay.push(reqItem);
+            }
+          }
+        });
         if (cleanPay.length) PAYM = cleanPay;
       }
     } catch (_) {
@@ -1965,10 +2031,21 @@ footer a:hover {
   function renderPayments() {
     $("pay").innerHTML = PAYM.map((p) => {
       if (p.type === "tpe") {
-        return `<div class="pt"><span class="tpe-badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>TPE</span></div>`;
+        return `<div class="pt" title="${esc(p.label || p.name)}">
+          <span class="tpe-badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>TPE</span>
+          <span class="pt-lbl">${esc(p.label || p.name)}</span>
+        </div>`;
       }
-      if (!p.logo) return "";
-      return `<div class="pt"><img src="${esc(p.logo)}" alt="${esc(p.name)}" decoding="async" onerror="this.closest('.pt').remove()"></div>`;
+      if (p.logo) {
+        return `<div class="pt" title="${esc(p.label || p.name)}">
+          <img src="${esc(p.logo)}" alt="${esc(p.name)}" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'pay-chip',textContent:'${esc(p.name)}'}))">
+          <span class="pt-lbl">${esc(p.label || p.name)}</span>
+        </div>`;
+      }
+      return `<div class="pt" title="${esc(p.label || p.name)}">
+        <span class="pay-chip">${esc(p.badge || p.name)}</span>
+        <span class="pt-lbl">${esc(p.label || p.name)}</span>
+      </div>`;
     }).join("");
   }
 
@@ -2166,6 +2243,120 @@ footer a:hover {
     }
   }
 
+  function validateBookingForm() {
+    const c = CARS[st.carIdx];
+    if (!c) return null;
+
+    const fullName = $("rName").value.trim();
+    const rawPhone = $("rPhone").value.replace(/\s+/g, "");
+    const digits = rawPhone.replace(/^\+?216/, "");
+    const s = $("rS").value;
+    const en = $("rE").value;
+    const loc = $("rLoc").value;
+    const accepted = $("rAcceptRules").checked;
+
+    const nameOk = fullName.length >= 2;
+    const phoneOk = /^[2459][0-9]{7}$/.test(digits);
+    const days = (s && en) ? diffDays(s, en) : 0;
+    const datesOk = days >= S.min;
+
+    $("nErr").classList.toggle("show", !nameOk);
+    $("pErr").classList.toggle("show", !phoneOk);
+    $("dErr").textContent = tr("dErr");
+    $("dErr").classList.toggle("show", !datesOk);
+    $("rulesErr").classList.toggle("show", !accepted);
+
+    if (!nameOk || !phoneOk || !datesOk || !accepted) return null;
+
+    const q = computeQuote(c, days);
+    return { c, fullName, digits, s, en, loc, days, q };
+  }
+
+  async function submitBookingAndGo({ channel }) {
+    const formData = validateBookingForm();
+    if (!formData) return;
+    const { c, fullName, digits, s, en, loc, days, q } = formData;
+
+    let refCode = "";
+    let bookingId = "";
+
+    if (sb && c.id) {
+      try {
+        const res = await sb.rpc("create_booking", {
+          p_vehicle_id: c.id,
+          p_guest_name: fullName,
+          p_guest_phone: digits,
+          p_pickup_text: loc,
+          p_dropoff_text: loc,
+          p_start_at: new Date(s + "T10:00:00").toISOString(),
+          p_end_at: new Date(en + "T10:00:00").toISOString()
+        });
+        if (res.data) {
+          refCode = res.data.ref_code || res.data.id || "";
+          bookingId = res.data.id || res.data.booking_id || "";
+        }
+      } catch (_) {
+        // Fallback when RPC is unavailable
+      }
+    }
+
+    const draftPayload = {
+      bookingId,
+      refCode,
+      vehicleId: c.id || "",
+      vehicleName: c.name,
+      guestName: fullName,
+      guestPhone: digits,
+      pickupText: loc,
+      startDate: s,
+      endDate: en,
+      days,
+      totalTtc: q.tot,
+      channel,
+      savedAt: new Date().toISOString()
+    };
+    try {
+      localStorage.setItem("amine_rac_client_draft_v1", JSON.stringify(draftPayload));
+    } catch (_) {
+      // Ignore storage quota errors
+    }
+
+    const waText = [
+      `Demande de réservation — AMINE RENT A CAR`,
+      refCode ? `Réf: #${refCode}` : "",
+      `Véhicule: ${c.name}`,
+      `Client: ${fullName} (${digits})`,
+      `Lieu: ${loc}`,
+      `Période: ${s} -> ${en} (${days} j)`,
+      `Total TTC: ${q.tot} DT`
+    ].filter(Boolean).join("\n");
+    const waUrl = `https://wa.me/${encodeURIComponent(S.wa)}?text=${encodeURIComponent(waText)}`;
+
+    const params = new URLSearchParams({
+      car: c.name,
+      name: fullName,
+      phone: digits,
+      loc: loc,
+      start: s,
+      end: en,
+      total: String(q.tot)
+    });
+    if (refCode) params.set("ref", String(refCode));
+    const acctUrl = `compte.html?${params.toString()}`;
+
+    if (channel === "account") {
+      window.location.href = acctUrl;
+      return;
+    }
+
+    $("okRefBox").textContent = refCode ? `#${refCode} · ${c.name} (${s} → ${en})` : `${c.name} (${s} → ${en})`;
+    $("rAcctLink").href = acctUrl;
+    $("rWa").href = waUrl;
+    $("rForm").hidden = true;
+    $("rOk").hidden = false;
+    window.open(waUrl, "_blank", "noopener,noreferrer");
+  }
+
   $("tickBox").addEventListener("click", () => {
     $("tickBox").classList.toggle("paused");
   });
@@ -2288,71 +2479,13 @@ footer a:hover {
     if (d >= S.min) $("rBd").innerHTML = breakdownHtml(computeQuote(c, d));
   });
 
-  $("rForm").addEventListener("submit", async (e) => {
+  $("rForm").addEventListener("submit", (e) => {
     e.preventDefault();
-    const c = CARS[st.carIdx];
-    if (!c) return;
+    submitBookingAndGo({ channel: "account" });
+  });
 
-    const fullName = $("rName").value.trim();
-    const rawPhone = $("rPhone").value.replace(/\s+/g, "");
-    const digits = rawPhone.replace(/^\+?216/, "");
-    const s = $("rS").value;
-    const en = $("rE").value;
-    const loc = $("rLoc").value;
-    const accepted = $("rAcceptRules").checked;
-
-    const nameOk = fullName.length >= 2;
-    const phoneOk = /^[2459][0-9]{7}$/.test(digits);
-    const days = (s && en) ? diffDays(s, en) : 0;
-    const datesOk = days >= S.min;
-
-    $("nErr").classList.toggle("show", !nameOk);
-    $("pErr").classList.toggle("show", !phoneOk);
-    $("dErr").textContent = tr("dErr");
-    $("dErr").classList.toggle("show", !datesOk);
-    $("rulesErr").classList.toggle("show", !accepted);
-
-    if (!nameOk || !phoneOk || !datesOk || !accepted) return;
-
-    const q = computeQuote(c, days);
-    let refCode = "";
-
-    if (sb && c.id) {
-      try {
-        const res = await sb.rpc("create_booking", {
-          p_vehicle_id: c.id,
-          p_guest_name: fullName,
-          p_guest_phone: digits,
-          p_pickup_text: loc,
-          p_dropoff_text: loc,
-          p_start_at: new Date(s + "T10:00:00").toISOString(),
-          p_end_at: new Date(en + "T10:00:00").toISOString()
-        });
-        if (res.data && res.data.ok) {
-          refCode = res.data.ref_code || "";
-        }
-      } catch (_) {
-        // Fallback to WhatsApp confirmation path
-      }
-    }
-
-    $("okRefBox").textContent = refCode ? `#${refCode} · ${c.name} (${s} → ${en})` : `${c.name} (${s} → ${en})`;
-    $("acctFollowNotice").hidden = Boolean(currentUser);
-    $("rAcctLink").hidden = Boolean(currentUser);
-
-    const waText = [
-      `Demande de réservation — AMINE RENT A CAR`,
-      refCode ? `Réf: #${refCode}` : "",
-      `Véhicule: ${c.name}`,
-      `Client: ${fullName} (${digits})`,
-      `Lieu: ${loc}`,
-      `Période: ${s} -> ${en} (${days} j)`,
-      `Total TTC: ${q.tot} DT`
-    ].filter(Boolean).join("\n");
-
-    $("rWa").href = `https://wa.me/${encodeURIComponent(S.wa)}?text=${encodeURIComponent(waText)}`;
-    $("rForm").hidden = true;
-    $("rOk").hidden = false;
+  $("btnBookWa").addEventListener("click", () => {
+    submitBookingAndGo({ channel: "whatsapp" });
   });
 
   // Boot
