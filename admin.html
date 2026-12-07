@@ -36,7 +36,7 @@ body {
 }
 
 .wrap {
-  max-width: 1180px;
+  max-width: 1220px;
   margin: 0 auto;
   padding: 20px;
 }
@@ -52,7 +52,7 @@ header.top {
 }
 
 .top-in {
-  max-width: 1180px;
+  max-width: 1220px;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -78,6 +78,30 @@ header.top {
   border-radius: 999px;
 }
 
+.nav-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.nav-tab {
+  border: 1.5px solid var(--ln);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-weight: 800;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+.nav-tab.on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -101,7 +125,7 @@ header.top {
 .b-amb { background: var(--amb); color: var(--ink); }
 .b-ok { background: var(--ok); }
 .b-ln { background: #fff; color: var(--ink); border: 1.5px solid var(--ln); }
-.b-sm { padding: 7px 12px; font-size: 12.5px; border-radius: 9px; }
+.b-sm { padding: 7px 11px; font-size: 12.5px; border-radius: 9px; }
 
 .card {
   background: var(--card);
@@ -112,9 +136,35 @@ header.top {
   margin-bottom: 18px;
 }
 
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.kpi {
+  background: #fff;
+  border: 1px solid var(--ln);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.kpi b {
+  display: block;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.kpi span {
+  font-size: 12px;
+  color: var(--mu);
+  font-weight: 700;
+}
+
 .grid-form {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 12px;
   align-items: end;
 }
@@ -192,8 +242,8 @@ th {
 }
 
 .thumb {
-  width: 74px;
-  height: 46px;
+  width: 78px;
+  height: 48px;
   object-fit: cover;
   border-radius: 8px;
   background: #eef1f5;
@@ -212,6 +262,7 @@ th {
 .pill-vip { background: #fef3c7; color: #92400e; }
 .pill-active { background: #dcfce7; color: #166534; }
 .pill-maint { background: #fee2e2; color: #991b1b; }
+.pill-pend { background: #fef3c7; color: #92400e; }
 
 .acts { display: flex; gap: 6px; flex-wrap: wrap; }
 
@@ -227,8 +278,8 @@ th {
 }
 
 .preview-box img {
-  width: 96px;
-  height: 60px;
+  width: 104px;
+  height: 64px;
   object-fit: cover;
   border-radius: 8px;
   background: #eef1f5;
@@ -241,7 +292,7 @@ th {
   <div class="top-in">
     <div class="brand">
       <span>Amine Rent A Car</span>
-      <span class="badge">ADMIN FLEET</span>
+      <span class="badge">ADMIN</span>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <a class="btn b-ln b-sm" href="index.html">Voir le site</a>
@@ -253,123 +304,174 @@ th {
 <main class="wrap">
   <div id="statusBox" class="status-box" role="alert"></div>
 
-  <!-- Add / Edit Vehicle Form -->
-  <section class="card">
-    <div class="toolbar">
-      <h2 id="formTitle">Ajouter un véhicule</h2>
-      <button type="button" class="btn b-ln b-sm" id="btnReset" hidden>Annuler la modification</button>
-    </div>
+  <div class="kpis">
+    <div class="kpi"><b id="kpiTotal">0</b><span>Total véhicules</span></div>
+    <div class="kpi"><b id="kpiNormal">0</b><span>Catégorie normal</span></div>
+    <div class="kpi"><b id="kpiVip">0</b><span>Catégorie vip</span></div>
+    <div class="kpi"><b id="kpiDupes">0</b><span>Doublons détectés</span></div>
+  </div>
 
-    <form id="vehicleForm" novalidate>
-      <input type="hidden" id="editId" />
-      <div class="grid-form">
-        <div class="fl">
-          <label for="vName">Modèle / Nom *</label>
-          <input id="vName" type="text" placeholder="Ex: Kia Sportage" required />
+  <div class="nav-tabs">
+    <button type="button" class="nav-tab on" data-tab="fleet">Flotte & Véhicules</button>
+    <button type="button" class="nav-tab" data-tab="bookings">Réservations (<span id="bookCount">0</span>)</button>
+  </div>
+
+  <div id="tabFleet">
+    <!-- Add / Edit Vehicle Form -->
+    <section class="card">
+      <div class="toolbar">
+        <h2 id="formTitle">Ajouter un véhicule</h2>
+        <button type="button" class="btn b-ln b-sm" id="btnReset" hidden>Annuler la modification</button>
+      </div>
+
+      <form id="vehicleForm" novalidate>
+        <input type="hidden" id="editId" />
+        <div class="grid-form">
+          <div class="fl">
+            <label for="vName">Modèle / Nom *</label>
+            <input id="vName" type="text" placeholder="Ex: Kia Sportage" required />
+          </div>
+
+          <div class="fl">
+            <label for="vBrand">Marque *</label>
+            <input id="vBrand" type="text" placeholder="Ex: Kia" required />
+          </div>
+
+          <div class="fl">
+            <label for="vCategory">Catégorie (Enum Supabase) *</label>
+            <select id="vCategory">
+              <option value="normal">normal</option>
+              <option value="vip">vip</option>
+            </select>
+          </div>
+
+          <div class="fl">
+            <label for="vPrice">Prix / jour TTC (DT) *</label>
+            <input id="vPrice" type="number" step="0.001" min="1" placeholder="Ex: 102" required />
+          </div>
+
+          <div class="fl">
+            <label for="vStatus">Statut</label>
+            <select id="vStatus">
+              <option value="active">active (Disponible)</option>
+              <option value="maintenance">maintenance</option>
+              <option value="hidden">hidden</option>
+            </select>
+          </div>
+
+          <div class="fl">
+            <label for="vImageName">Nom fichier image / URL</label>
+            <input id="vImageName" type="text" placeholder="Ex: 47672.png ou https://..." />
+          </div>
+
+          <div class="fl">
+            <label for="vFileUpload">Ou uploader photo (vehicle-images)</label>
+            <input id="vFileUpload" type="file" accept="image/*" />
+          </div>
+
+          <div class="fl">
+            <label for="vGearbox">Boîte de vitesse</label>
+            <select id="vGearbox">
+              <option value="Manuelle">Manuelle</option>
+              <option value="Automatique">Automatique</option>
+            </select>
+          </div>
+
+          <div class="fl">
+            <label for="vFuel">Énergie</label>
+            <select id="vFuel">
+              <option value="Essence">Essence</option>
+              <option value="Diesel">Diesel</option>
+              <option value="Hybride">Hybride</option>
+              <option value="Électrique">Électrique</option>
+            </select>
+          </div>
+
+          <div class="fl">
+            <label for="vSeats">Places / Coffre</label>
+            <input id="vSeats" type="text" placeholder="Ex: 5 places · 450 L" />
+          </div>
         </div>
 
-        <div class="fl">
-          <label for="vBrand">Marque *</label>
-          <input id="vBrand" type="text" placeholder="Ex: Kia" required />
+        <div class="preview-box">
+          <img id="imgPreview" src="https://tadaqaqvtjcnanspcboj.supabase.co/storage/v1/object/public/vehicle-images/47672.png" alt="Aperçu" onerror="this.src='https://tadaqaqvtjcnanspcboj.supabase.co/storage/v1/object/public/vehicle-images/47672.png'" />
+          <div>
+            <div style="font-weight:800;font-size:13px">Aperçu de l'image enregistrée</div>
+            <div id="imgPreviewUrl" style="font-size:12px;color:#5c6675;word-break:break-all"></div>
+          </div>
         </div>
 
-        <div class="fl">
-          <label for="vCategory">Catégorie (Enum Supabase) *</label>
-          <select id="vCategory">
+        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+          <button type="submit" class="btn b-red" id="btnSave">Enregistrer dans Supabase</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Fleet List -->
+    <section class="card">
+      <div class="toolbar">
+        <div>
+          <h2>Véhicules enregistrés (<span id="countBadge">0</span>)</h2>
+          <p style="font-size:12.5px;color:#5c6675">Les doublons du même modèle sont signalés clairement.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <select id="filterCat" style="padding:8px 12px;border:1.5px solid #e2e6ec;border-radius:10px;min-height:38px">
+            <option value="all">Toutes catégories</option>
             <option value="normal">normal</option>
             <option value="vip">vip</option>
           </select>
-        </div>
-
-        <div class="fl">
-          <label for="vPrice">Prix / jour TTC (DT) *</label>
-          <input id="vPrice" type="number" step="0.001" min="1" placeholder="Ex: 102" required />
-        </div>
-
-        <div class="fl">
-          <label for="vStatus">Statut</label>
-          <select id="vStatus">
-            <option value="active">active (Disponible)</option>
-            <option value="maintenance">maintenance</option>
-            <option value="hidden">hidden</option>
-          </select>
-        </div>
-
-        <div class="fl">
-          <label for="vImageName">Nom fichier image / URL</label>
-          <input id="vImageName" type="text" placeholder="Ex: 47672.png ou https://..." />
-        </div>
-
-        <div class="fl">
-          <label for="vFileUpload">Ou uploader photo (bucket vehicle-images)</label>
-          <input id="vFileUpload" type="file" accept="image/*" />
-        </div>
-
-        <div class="fl">
-          <label for="vGearbox">Boîte de vitesse</label>
-          <select id="vGearbox">
-            <option value="Manuelle">Manuelle</option>
-            <option value="Automatique">Automatique</option>
-          </select>
-        </div>
-
-        <div class="fl">
-          <label for="vFuel">Énergie</label>
-          <select id="vFuel">
-            <option value="Essence">Essence</option>
-            <option value="Diesel">Diesel</option>
-            <option value="Hybride">Hybride</option>
-            <option value="Électrique">Électrique</option>
-          </select>
+          <input id="searchInput" type="search" placeholder="Rechercher un modèle..." style="padding:8px 12px;border:1.5px solid #e2e6ec;border-radius:10px;min-height:38px" />
+          <button type="button" class="btn b-ln b-sm" id="btnCleanDupes">Nettoyer doublons</button>
         </div>
       </div>
 
-      <div class="preview-box">
-        <img id="imgPreview" src="https://tadaqaqvtjcnanspcboj.supabase.co/storage/v1/object/public/vehicle-images/47672.png" alt="Aperçu" onerror="this.src='https://tadaqaqvtjcnanspcboj.supabase.co/storage/v1/object/public/vehicle-images/47672.png'" />
-        <div>
-          <div style="font-weight:800;font-size:13px">Aperçu de l'image enregistrée</div>
-          <div id="imgPreviewUrl" style="font-size:12px;color:#5c6675;word-break:break-all"></div>
-        </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Photo</th>
+              <th>Modèle</th>
+              <th>Marque</th>
+              <th>Catégorie</th>
+              <th>Prix TTC</th>
+              <th>Statut</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="fleetBody">
+            <tr><td colspan="7">Chargement...</td></tr>
+          </tbody>
+        </table>
       </div>
+    </section>
+  </div>
 
-      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
-        <button type="submit" class="btn b-red" id="btnSave">Enregistrer dans Supabase</button>
+  <!-- Bookings Tab -->
+  <div id="tabBookings" hidden>
+    <section class="card">
+      <div class="toolbar">
+        <h2>Demandes de réservation</h2>
+        <button type="button" class="btn b-ln b-sm" id="btnReloadBookings">Actualiser réservations</button>
       </div>
-    </form>
-  </section>
-
-  <!-- Fleet List with Duplicate Detection & Clean Actions -->
-  <section class="card">
-    <div class="toolbar">
-      <div>
-        <h2>Véhicules enregistrés (<span id="countBadge">0</span>)</h2>
-        <p style="font-size:12.5px;color:#5c6675">Les doublons du même modèle sont signalés pour éviter les répétitions.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Réf</th>
+              <th>Client</th>
+              <th>Téléphone</th>
+              <th>Lieu</th>
+              <th>Dates</th>
+              <th>Statut</th>
+            </tr>
+          </thead>
+          <tbody id="bookingsBody">
+            <tr><td colspan="6">Chargement...</td></tr>
+          </tbody>
+        </table>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <input id="searchInput" type="search" placeholder="Rechercher un modèle..." style="padding:8px 12px;border:1.5px solid #e2e6ec;border-radius:10px;min-height:38px" />
-        <button type="button" class="btn b-ln b-sm" id="btnCleanDupes">Nettoyer doublons (garder récent)</button>
-      </div>
-    </div>
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Photo</th>
-            <th>Modèle</th>
-            <th>Marque</th>
-            <th>Catégorie</th>
-            <th>Prix TTC</th>
-            <th>Statut</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody id="fleetBody">
-          <tr><td colspan="7">Chargement...</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+    </section>
+  </div>
 </main>
 
 <script>
@@ -388,6 +490,7 @@ th {
 
   const $ = (id) => document.getElementById(id);
   let rows = [];
+  let bookings = [];
 
   function esc(v) {
     return String(v ?? "").replace(/[&<>"']/g, (c) => ({
@@ -407,6 +510,10 @@ th {
       .toLowerCase()
       .replace(/^mercedes-benz\s+/, "mercedes ")
       .replace(/\s+/g, " ");
+  }
+
+  function normCategory(val) {
+    return (String(val || "normal").trim().toLowerCase() === "vip") ? "vip" : "normal";
   }
 
   function resolveImgUrl(val) {
@@ -433,6 +540,23 @@ th {
     updatePreview();
   }
 
+  function updateKpis() {
+    $("kpiTotal").textContent = String(rows.length);
+    $("kpiNormal").textContent = String(rows.filter((r) => normCategory(r.category) === "normal").length);
+    $("kpiVip").textContent = String(rows.filter((r) => normCategory(r.category) === "vip").length);
+
+    const counts = new Map();
+    rows.forEach((r) => {
+      const k = normModelKey(r.name);
+      if (k) counts.set(k, (counts.get(k) || 0) + 1);
+    });
+    let dupes = 0;
+    counts.forEach((cnt) => {
+      if (cnt > 1) dupes += (cnt - 1);
+    });
+    $("kpiDupes").textContent = String(dupes);
+  }
+
   async function loadVehicles() {
     if (!sb) {
       showStatus("Supabase non initialisé.", "err");
@@ -448,11 +572,48 @@ th {
       return;
     }
     rows = Array.isArray(data) ? data : [];
+    updateKpis();
     renderTable();
+  }
+
+  async function loadBookings() {
+    if (!sb) return;
+    const { data, error } = await sb
+      .from("bookings")
+      .select("*")
+      .order("created_at", { ascending: false })
+      .limit(50);
+
+    if (!error && Array.isArray(data)) {
+      bookings = data;
+      $("bookCount").textContent = String(bookings.length);
+      renderBookings();
+    }
+  }
+
+  function renderBookings() {
+    if (!bookings.length) {
+      $("bookingsBody").innerHTML = '<tr><td colspan="6">Aucune réservation trouvée.</td></tr>';
+      return;
+    }
+    $("bookingsBody").innerHTML = bookings.map((b) => {
+      const d1 = b.start_at ? String(b.start_at).slice(0, 10) : "—";
+      const d2 = b.end_at ? String(b.end_at).slice(0, 10) : "—";
+      return `<tr>
+        <td><strong>#${esc(b.ref_code || String(b.id || "").slice(0, 8))}</strong></td>
+        <td>${esc(b.guest_name || "—")}</td>
+        <td>${esc(b.guest_phone || "—")}</td>
+        <td>${esc(b.pickup_text || "—")}</td>
+        <td>${esc(d1)} → ${esc(d2)}</td>
+        <td><span class="pill pill-pend">${esc(b.status || "pending")}</span></td>
+      </tr>`;
+    }).join("");
   }
 
   function renderTable() {
     const q = $("searchInput").value.trim().toLowerCase();
+    const catFilter = $("filterCat").value;
+
     const counts = new Map();
     rows.forEach((r) => {
       const k = normModelKey(r.name);
@@ -460,6 +621,8 @@ th {
     });
 
     const filtered = rows.filter((r) => {
+      const cat = normCategory(r.category);
+      if (catFilter !== "all" && cat !== catFilter) return false;
       if (!q) return true;
       return String(r.name || "").toLowerCase().includes(q) ||
              String(r.brand || "").toLowerCase().includes(q);
@@ -475,10 +638,11 @@ th {
     $("fleetBody").innerHTML = filtered.map((r) => {
       const k = normModelKey(r.name);
       const isDupe = (counts.get(k) || 0) > 1;
-      const cat = (String(r.category || "normal").toLowerCase() === "vip") ? "vip" : "normal";
+      const cat = normCategory(r.category);
       const imgRaw = r.image_url || r.image || r.image_name || "";
       const imgSrc = resolveImgUrl(imgRaw);
       const stVal = String(r.status || "active").toLowerCase();
+      const nextStatus = stVal === "active" ? "maintenance" : "active";
 
       return `<tr>
         <td><img class="thumb" src="${esc(imgSrc)}" alt="${esc(r.name)}" onerror="this.src='${esc(FALLBACK_IMG)}'" /></td>
@@ -494,6 +658,7 @@ th {
         <td>
           <div class="acts">
             <button type="button" class="btn b-ln b-sm" data-edit="${esc(r.id)}">Modifier</button>
+            <button type="button" class="btn b-ln b-sm" data-toggle="${esc(r.id)}" data-next="${esc(nextStatus)}">${stVal === "active" ? "Maint." : "Activer"}</button>
             <button type="button" class="btn b-red b-sm" data-del="${esc(r.id)}">Supprimer</button>
           </div>
         </td>
@@ -523,7 +688,7 @@ th {
 
     const name = $("vName").value.trim();
     const brand = $("vBrand").value.trim() || (name.split(" ")[0] || "Vehicle");
-    const category = ($("vCategory").value === "vip") ? "vip" : "normal";
+    const category = normCategory($("vCategory").value);
     const priceTtc = Number($("vPrice").value);
     const status = $("vStatus").value || "active";
 
@@ -554,7 +719,8 @@ th {
         image_url: finalImgName ? resolveImgUrl(finalImgName) : null,
         specs: {
           gearbox: $("vGearbox").value,
-          fuel: $("vFuel").value
+          fuel: $("vFuel").value,
+          ...( $("vSeats").value.trim() ? { trunk: $("vSeats").value.trim() } : {} )
         },
         updated_at: new Date().toISOString()
       };
@@ -565,11 +731,18 @@ th {
         if (error) throw new Error(error.message);
         showStatus("Véhicule mis à jour avec succès.", "ok");
       } else {
-        // Avoid accidental duplicate on exact same model + same price if already added just now
-        payload.created_at = new Date().toISOString();
-        const { error } = await sb.from("vehicles").insert([payload]);
-        if (error) throw new Error(error.message);
-        showStatus("Véhicule ajouté avec succès (" + category + ").", "ok");
+        // If same model already exists, update the existing one instead of creating a duplicate
+        const existing = rows.find((r) => normModelKey(r.name) === normModelKey(name));
+        if (existing && existing.id) {
+          const { error } = await sb.from("vehicles").update(payload).eq("id", existing.id);
+          if (error) throw new Error(error.message);
+          showStatus("Modèle déjà présent : mis à jour sans créer de doublon.", "ok");
+        } else {
+          payload.created_at = new Date().toISOString();
+          const { error } = await sb.from("vehicles").insert([payload]);
+          if (error) throw new Error(error.message);
+          showStatus("Véhicule ajouté avec succès (" + category + ").", "ok");
+        }
       }
 
       resetForm();
@@ -592,14 +765,29 @@ th {
       $("btnReset").hidden = false;
       $("vName").value = item.name || "";
       $("vBrand").value = item.brand || "";
-      $("vCategory").value = (String(item.category || "normal").toLowerCase() === "vip") ? "vip" : "normal";
+      $("vCategory").value = normCategory(item.category);
       $("vPrice").value = item.daily_price_ttc ?? "";
       $("vStatus").value = item.status || "active";
       $("vImageName").value = item.image_name || item.image_url || item.image || "";
       $("vGearbox").value = item.specs?.gearbox || "Manuelle";
       $("vFuel").value = item.specs?.fuel || "Essence";
+      $("vSeats").value = item.specs?.trunk || "";
       updatePreview();
       window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    const togBtn = e.target.closest("[data-toggle]");
+    if (togBtn && sb) {
+      const id = togBtn.dataset.toggle;
+      const nextSt = togBtn.dataset.next || "active";
+      const { error } = await sb.from("vehicles").update({ status: nextSt, updated_at: new Date().toISOString() }).eq("id", id);
+      if (error) {
+        showStatus("Erreur statut : " + error.message, "err");
+        return;
+      }
+      showStatus("Statut mis à jour : " + nextSt, "ok");
+      await loadVehicles();
       return;
     }
 
@@ -651,13 +839,29 @@ th {
     await loadVehicles();
   });
 
+  document.querySelectorAll(".nav-tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".nav-tab").forEach((b) => b.classList.toggle("on", b === btn));
+      const tab = btn.dataset.tab;
+      $("tabFleet").hidden = tab !== "fleet";
+      $("tabBookings").hidden = tab !== "bookings";
+      if (tab === "bookings") loadBookings();
+    });
+  });
+
   $("vImageName").addEventListener("input", updatePreview);
   $("searchInput").addEventListener("input", renderTable);
+  $("filterCat").addEventListener("change", renderTable);
   $("btnReset").addEventListener("click", resetForm);
-  $("btnRefresh").addEventListener("click", loadVehicles);
+  $("btnRefresh").addEventListener("click", async () => {
+    await loadVehicles();
+    await loadBookings();
+  });
+  $("btnReloadBookings").addEventListener("click", loadBookings);
 
   updatePreview();
   loadVehicles();
+  loadBookings();
 })();
 </script>
 </body>
