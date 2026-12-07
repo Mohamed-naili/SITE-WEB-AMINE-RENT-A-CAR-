@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Admin — Amine Rent A Car</title>
+<title>Admin — Amine Rent A Car & Cargo</title>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
@@ -20,7 +20,7 @@ h1{font-size:24px;font-weight:900;margin-bottom:16px}
 h2{font-size:16px;font-weight:800;margin-bottom:10px}
 .mu{color:var(--mu);font-size:12.5px}
 
-.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
 aside{
   background:var(--ink);color:#cbd5e1;padding:20px 12px;
   position:sticky;top:0;height:100vh;display:flex;flex-direction:column;
@@ -53,11 +53,11 @@ nav i:empty{display:none}
 .role{align-self:flex-start;border-radius:99px;padding:2px 10px;font-weight:800;font-size:11px;color:var(--ink);background:#94a3b8}
 .r-owner{background:var(--amb)}.r-manager{background:#7dd3fc}.r-agent{background:#86efac}
 
-main{padding:28px;max-width:1360px;width:100%}
+main{padding:28px;max-width:1380px;width:100%}
 .card{background:var(--card);border:1px solid var(--ln);border-radius:var(--r);padding:20px;margin-bottom:20px;box-shadow:var(--shadow)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-bottom:20px}
 .kpi{background:var(--card);border:1px solid var(--ln);border-left:5px solid var(--ln);border-radius:12px;padding:14px 16px;font-weight:600;color:var(--mu);font-size:12.5px;box-shadow:0 3px 12px rgba(15,23,42,.03)}
-.kpi b{display:block;font-size:28px;color:var(--ink);font-weight:900}
+.kpi b{display:block;font-size:26px;color:var(--ink);font-weight:900}
 .kpi.a{border-left-color:var(--amb)}.kpi.r{border-left-color:var(--red)}.kpi.g{border-left-color:var(--ok)}
 .line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln)}
 .line:last-child{border:0}
@@ -109,14 +109,19 @@ tr:last-child td{border:0}
 
 .gps-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .gps-tabs button.on{background:var(--ink);color:#fff}
-.gps-card{border:1px solid var(--ln);border-radius:14px;padding:16px;background:var(--soft);margin-bottom:14px}
-.cred-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
-.cred-chip{background:#fff;border:1px solid var(--ln);border-radius:8px;padding:6px 10px;font-size:12.5px;display:inline-flex;align-items:center;gap:6px}
+.cred-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.cred-chip{background:var(--soft);border:1px solid var(--ln);border-radius:8px;padding:6px 10px;font-size:12.5px;display:inline-flex;align-items:center;gap:6px}
 .gps-frame-wrap{
   margin-top:12px;border:1px solid var(--ln);border-radius:12px;
   overflow:hidden;background:var(--ink2);min-height:480px;position:relative
 }
 .gps-frame-wrap iframe{width:100%;height:540px;border:0;display:block;background:#fff}
+
+.partner-banner{
+  background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;
+  border-radius:14px;padding:16px 20px;margin-bottom:16px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px
+}
 
 pre{white-space:pre-wrap;font-size:11.5px;background:var(--ink);color:#f1f5f9;padding:10px;border-radius:8px;margin-top:6px;max-width:440px}
 .dg{border:1px solid var(--ln);border-left:5px solid var(--ok);border-radius:10px;padding:11px 14px;margin-bottom:8px;background:#fff}
@@ -165,7 +170,7 @@ pre{white-space:pre-wrap;font-size:11.5px;background:var(--ink);color:#f1f5f9;pa
   <aside>
     <div class="brand-box">
       <div class="brand-mark">AR</div>
-      <div class="logo">Amine Rent A Car<small>Administration & Flotte</small></div>
+      <div class="logo">Amine Rent A Car<small>Admin · Cargo · GPS</small></div>
     </div>
     <nav id="nav"></nav>
     <button class="btn g" id="ref">Actualiser</button>
@@ -220,14 +225,106 @@ pre{white-space:pre-wrap;font-size:11.5px;background:var(--ink);color:#f1f5f9;pa
       <div class="tw"><table><thead><tr><th></th><th>Modèle</th><th>Plaque</th><th>Prix HTVA</th><th>Statut</th><th></th></tr></thead><tbody id="fb"></tbody></table></div>
     </section>
 
+    <section id="t-cargo" hidden>
+      <div class="partner-banner">
+        <div>
+          <h1 style="margin:0;color:#fff">Agent IA · Contrats Cargo & Fichiers Excel</h1>
+          <div style="color:#cbd5e1;font-size:13px">Lecture photo de contrat, analyse CSV/Excel, ordre automatique, totaux financiers & vue organisée pour le partenaire.</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn ok sm" id="partnerModeBtn">Basculer Vue Partenaire</button>
+          <button type="button" class="btn g sm" id="reloadCargoBtn">Actualiser Contrats</button>
+        </div>
+      </div>
+
+      <div id="cargoKpis" class="kpis"></div>
+
+      <div id="cargoBuilderArea">
+        <div class="card">
+          <h2>Clé Gemini API (Gratuit / Free Tier — stockée localement)</h2>
+          <div class="grid">
+            <div class="fl"><label for="geminiKey">Clé API Gemini</label><input id="geminiKey" type="password" placeholder="AIza..."></div>
+            <div style="display:flex;align-items:flex-end;gap:8px">
+              <button type="button" class="btn d" id="saveKeyBtn">Enregistrer clé</button>
+              <button type="button" class="btn g" id="clearKeyBtn">Effacer</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>1. Scanner / Lire une photo de contrat papier par IA</h2>
+          <div class="grid">
+            <div class="fl"><label for="contractPhoto">Photo du contrat</label><input id="contractPhoto" type="file" accept="image/*" capture="environment"></div>
+            <div class="fl"><label for="photoUrlInput">Lien ou nom photo (optionnel)</label><input id="photoUrlInput" type="text" placeholder="https://... ou nom_fichier.jpg"></div>
+          </div>
+          <img id="photoPreview" style="max-height:200px;border-radius:10px;border:1px solid var(--ln);margin-top:10px;display:none" alt="Aperçu contrat">
+          <div class="acts" style="margin-top:10px">
+            <button type="button" class="btn d" id="analyzePhotoBtn">Analyser le contrat par IA</button>
+          </div>
+          <p class="mu" id="aiStatus" style="margin-top:8px">Sélectionnez une photo de contrat puis cliquez sur « Analyser le contrat par IA ».</p>
+
+          <form id="contractForm" style="margin-top:14px">
+            <div class="grid">
+              <div class="fl"><label for="cNo">N° Contrat</label><input id="cNo" placeholder="Ex: C-2026-01"></div>
+              <div class="fl"><label for="cDate">Date contrat</label><input id="cDate" type="date"></div>
+              <div class="fl"><label for="cClient">Client *</label><input id="cClient" required placeholder="Nom du client"></div>
+              <div class="fl"><label for="cCar">Véhicule *</label><input id="cCar" required placeholder="Modèle / Immatriculation"></div>
+              <div class="fl"><label for="cTot">Montant total (DT)</label><input id="cTot" type="number" step="0.001" value="0"></div>
+              <div class="fl"><label for="cAdv">Avance / Acompte (DT)</label><input id="cAdv" type="number" step="0.001" value="0"></div>
+              <div class="fl"><label for="cOrder">Ordre (par ordre)</label><input id="cOrder" type="number" value="1"></div>
+              <div class="fl"><label for="cNotes">Notes / Lisibilité</label><input id="cNotes" placeholder="Remarque ou état du document"></div>
+            </div>
+            <div class="acts" style="margin-top:12px">
+              <button type="submit" class="btn">Enregistrer le contrat</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>2. Importer & Résumer un fichier Excel (exporté en CSV)</h2>
+          <div class="grid">
+            <div class="fl"><label for="csvInput">Fichier CSV (Excel)</label><input id="csvInput" type="file" accept=".csv,text/csv"></div>
+            <div class="fl"><label for="csvPeriod">Période / Libellé</label><input id="csvPeriod" type="text" placeholder="Ex: Décembre 2026 - Caisse & Frais"></div>
+          </div>
+          <p class="mu" id="csvResult" style="margin-top:10px">Aucun fichier CSV importé.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3. Contrats Cargo classés par ordre & Sommes</h2>
+        <div class="tw">
+          <table>
+            <thead>
+              <tr><th>Ordre</th><th>N° Contrat</th><th>Date</th><th>Client</th><th>Véhicule</th><th>Total</th><th>Avance</th><th>Reste</th><th>Notes</th></tr>
+            </thead>
+            <tbody id="contractsTbody">
+              <tr><td colspan="9" class="mu">Chargement...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>4. Résumés des fichiers Excel / CSV</h2>
+        <div class="tw">
+          <table>
+            <thead>
+              <tr><th>Date</th><th>Fichier / Période</th><th>Lignes</th><th>Total détecté</th><th>Notes</th></tr>
+            </thead>
+            <tbody id="excelTbody">
+              <tr><td colspan="5" class="mu">Aucun résumé enregistré.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <section id="t-gps" hidden>
       <h1>Suivi GPS des Véhicules (2 Plateformes)</h1>
-
       <div class="gps-tabs" id="gpsTabs">
         <button type="button" class="btn g on" data-gps="1">GPS 1 — Traci (Cargo)</button>
         <button type="button" class="btn g" data-gps="2">GPS 2 — BMC Track</button>
       </div>
-
       <form class="card" id="gpsForm">
         <h2 id="gpsFormTitle">Paramètres — GPS 1</h2>
         <div class="grid">
@@ -236,7 +333,6 @@ pre{white-space:pre-wrap;font-size:11.5px;background:var(--ink);color:#f1f5f9;pa
           <div class="fl"><label for="gpsUserInput">Utilisateur / Email</label><input id="gpsUserInput" type="text"></div>
           <div class="fl"><label for="gpsPassInput">Mot de passe</label><input id="gpsPassInput" type="password"></div>
         </div>
-
         <div class="cred-row">
           <span class="cred-chip">User: <b id="chipUser">—</b></span>
           <span class="cred-chip">Pass: <b id="chipPass">••••••</b></span>
@@ -247,7 +343,6 @@ pre{white-space:pre-wrap;font-size:11.5px;background:var(--ink);color:#f1f5f9;pa
           <a class="btn ok sm" id="gpsExtLink" href="#" target="_blank" rel="noopener noreferrer">Ouvrir dans un nouvel onglet</a>
         </div>
       </form>
-
       <div class="card">
         <h2 id="gpsViewTitle">Affichage direct</h2>
         <p class="mu">Si la plateforme autorise l'intégration, elle apparaît ci-dessous. Sinon, cliquez sur « Ouvrir dans un nouvel onglet » puis utilisez les boutons Copier User / Copier Pass.</p>
@@ -306,6 +401,7 @@ const NAV=[
   ["book","Réservations",1],
   ["arch","Archives",1],
   ["fleet","Flotte",1],
+  ["cargo","Agent IA & Cargo",1],
   ["gps","Suivi GPS",1],
   ["visits","Visites site",1],
   ["logs","Journal",3],
@@ -316,7 +412,8 @@ const DEFAULT_GPS={
   1:{label:"Traci — Cargo",url:"https://traci.tn/#/signin",user:"cargo",pass:"salem123"},
   2:{label:"BMC Track — Amine Rent A Car",url:"https://gps.bmctrack.com",user:"aminerentcar",pass:"aminerentcar"}
 };
-let me=null,V=[],B=[],L=[],VIS=[],errs=[],last=null,cur="dash",publicMode=false,activeGpsSlot=1,showPass=false;
+const GEMINI_KEY_STORAGE="amine_rac_gemini_api_key";
+let me=null,V=[],B=[],L=[],VIS=[],CONTRACTS=[],EXCEL_SUMS=[],errs=[],last=null,cur="dash",publicMode=false,activeGpsSlot=1,showPass=false,partnerView=false,photoB64="",photoMime="image/jpeg";
 const lv=()=>LV[me&&me.role]||0;
 const img=v=>!v?FB_IMG:/^(https?:|data:)/.test(v)?v:IMG+encodeURIComponent(String(v).replace(/^\/+/,"").replace(/^vehicle-images\//,""));
 const fmt=d=>d?String(d).slice(0,10):"—",dt=d=>d?new Date(d).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"}):"—";
@@ -363,6 +460,7 @@ async function boot(){
   $("nav").onclick=e=>{const b=e.target.closest("button");if(b)go(b.dataset.t)};
   if($("bf").options.length===1)$("bf").innerHTML+=ST.map(s=>`<option>${s}</option>`).join("");
   $("auto").hidden=lv()<3;$("ff").hidden=lv()<3;
+  $("geminiKey").value=localStorage.getItem(GEMINI_KEY_STORAGE)||"";
   initGps();
   log("login");await loadAll();go("dash");
 }
@@ -385,7 +483,7 @@ function go(t){
   document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
   ({
     dash:rDash,book:rBook,arch:rArch,fleet:rFleet,
-    gps:initGps,visits:rVisits,logs:rLogs,team:rTeam,
+    cargo:rCargo,gps:initGps,visits:rVisits,logs:rLogs,team:rTeam,
     diag:()=>{if(!last)diag()}
   })[t]();
 }
@@ -568,6 +666,161 @@ $("ff").onsubmit=async e=>{
   }catch(x){fail(x,"Enregistrement")}finally{$("fsv").disabled=false}
 };
 
+/* ---------- Agent IA · Contrats Cargo & Excel & Vue Partenaire ---------- */
+$("saveKeyBtn").onclick=()=>{
+  const k=$("geminiKey").value.trim();
+  if(!k)return toast("Saisissez une clé Gemini API.","err");
+  localStorage.setItem(GEMINI_KEY_STORAGE,k);
+  toast("Clé Gemini enregistrée localement.");
+};
+$("clearKeyBtn").onclick=()=>{
+  localStorage.removeItem(GEMINI_KEY_STORAGE);
+  $("geminiKey").value="";
+  toast("Clé Gemini effacée.");
+};
+$("partnerModeBtn").onclick=()=>{
+  partnerView=!partnerView;
+  $("cargoBuilderArea").hidden=partnerView;
+  $("partnerModeBtn").textContent=partnerView?"Mode Édition Admin":"Basculer Vue Partenaire";
+  toast(partnerView?"Vue Partenaire activée.":"Mode Édition Admin activé.");
+};
+
+$("contractPhoto").onchange=e=>{
+  const f=e.target.files&&e.target.files[0];
+  if(!f)return;
+  photoMime=f.type||"image/jpeg";
+  const rd=new FileReader();
+  rd.onload=()=>{
+    const u=String(rd.result||"");
+    $("photoPreview").src=u;$("photoPreview").style.display="block";
+    photoB64=u.includes(",")?u.split(",")[1]:"";
+  };
+  rd.readAsDataURL(f);
+};
+
+$("analyzePhotoBtn").onclick=async()=>{
+  const k=($("geminiKey").value||localStorage.getItem(GEMINI_KEY_STORAGE)||"").trim();
+  if(!k)return toast("Ajoutez d'abord votre clé Gemini API.","err");
+  if(!photoB64)return toast("Choisissez d'abord une photo de contrat.","err");
+  $("analyzePhotoBtn").disabled=true;
+  $("aiStatus").textContent="Analyse IA en cours...";
+  try{
+    const prompt=`Extrais les informations de ce contrat de location de voiture et retourne uniquement un objet JSON valide avec ces clés :
+{"contract_no":string|null,"contract_date":"YYYY-MM-DD"|null,"client_name":string|null,"vehicle_name":string|null,"total_amount":number,"advance_amount":number,"notes":string|null}`;
+    const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(k)}`,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({contents:[{parts:[{text:prompt},{inline_data:{mime_type:photoMime,data:photoB64}}]}]})
+    });
+    const d=await res.json();
+    if(!res.ok)throw new Error(d?.error?.message||"Erreur Gemini");
+    const txt=d?.candidates?.[0]?.content?.parts?.[0]?.text||"";
+    const m=txt.match(/\{[\s\S]*\}/);
+    if(!m)throw new Error("Réponse IA non structurée");
+    const p=JSON.parse(m[0]);
+    if(p.contract_no)$("cNo").value=p.contract_no;
+    if(p.contract_date)$("cDate").value=String(p.contract_date).slice(0,10);
+    if(p.client_name)$("cClient").value=p.client_name;
+    if(p.vehicle_name)$("cCar").value=p.vehicle_name;
+    if(typeof p.total_amount==="number")$("cTot").value=p.total_amount;
+    if(typeof p.advance_amount==="number")$("cAdv").value=p.advance_amount;
+    if(p.notes)$("cNotes").value=p.notes;
+    $("aiStatus").textContent="Données extraites. Vérifiez puis cliquez sur « Enregistrer le contrat ».";
+  }catch(err){
+    $("aiStatus").textContent="Erreur IA : "+err.message;
+    fail(err,"Analyse IA");
+  }finally{
+    $("analyzePhotoBtn").disabled=false;
+  }
+};
+
+$("contractForm").onsubmit=async e=>{
+  e.preventDefault();
+  const tot=Number($("cTot").value||0),adv=Number($("cAdv").value||0);
+  const rem=Math.max(0,Math.round((tot-adv)*1000)/1000);
+  const payload={
+    contract_no:$("cNo").value.trim()||null,
+    contract_date:$("cDate").value||null,
+    client_name:$("cClient").value.trim(),
+    vehicle_name:$("cCar").value.trim(),
+    total_amount:tot,advance_amount:adv,remaining_amount:rem,
+    photo_url:$("photoUrlInput").value.trim()||null,
+    notes:$("cNotes").value.trim()||null,
+    sort_order:Number($("cOrder").value||999)
+  };
+  const{error}=await sb.from("cargo_contracts").insert([payload]);
+  if(error)return fail(error,"Enregistrement contrat");
+  toast("Contrat Cargo enregistré et classé.");
+  e.target.reset();$("photoPreview").style.display="none";photoB64="";
+  await rCargo();
+};
+
+$("csvInput").onchange=async e=>{
+  const f=e.target.files&&e.target.files[0];
+  if(!f)return;
+  const txt=await f.text();
+  const lines=txt.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  const rowsCount=Math.max(0,lines.length-1);
+  let sum=0;
+  for(const l of lines.slice(1)){
+    for(const cell of l.split(/[;,]/)){
+      const num=Number(cell.replace(/\s+/g,"").replace(",",".").replace(/[^\d.-]/g,""));
+      if(!Number.isNaN(num)&&Math.abs(num)>0)sum+=num;
+    }
+  }
+  const period=$("csvPeriod").value.trim()||f.name;
+  $("csvResult").textContent=`Fichier « ${f.name} » : ${rowsCount} ligne(s), total détecté : ${sum.toFixed(3)} DT.`;
+  const{error}=await sb.from("excel_summaries").insert([{sheet_title:f.name,period_label:period,rows_count:rowsCount,total_income:sum,net_balance:sum,summary_notes:"Import CSV"}]);
+  if(error)fail(error,"Résumé CSV");
+  else{toast("Résumé Excel enregistré.");await rCargo()}
+};
+
+async function rCargo(){
+  const[cRes,eRes]=await Promise.all([
+    sb.from("cargo_contracts").select("*").order("sort_order",{ascending:true}).order("contract_date",{ascending:true}).order("created_at",{ascending:false}),
+    sb.from("excel_summaries").select("*").order("created_at",{ascending:false}).limit(50)
+  ]);
+  if(cRes.error)fail(cRes.error,"Contrats Cargo");
+  CONTRACTS=cRes.data||[];
+  EXCEL_SUMS=eRes.error?[]:(eRes.data||[]);
+
+  const tot=CONTRACTS.reduce((s,r)=>s+Number(r.total_amount||0),0);
+  const adv=CONTRACTS.reduce((s,r)=>s+Number(r.advance_amount||0),0);
+  const rem=CONTRACTS.reduce((s,r)=>s+Number(r.remaining_amount||0),0);
+
+  $("cargoKpis").innerHTML=`
+    <div class="kpi"><b>${CONTRACTS.length}</b>Contrats Cargo</div>
+    <div class="kpi g"><b>${tot.toFixed(3)} DT</b>Montant total</div>
+    <div class="kpi a"><b>${adv.toFixed(3)} DT</b>Avances perçues</div>
+    <div class="kpi r"><b>${rem.toFixed(3)} DT</b>Reste à encaisser</div>
+  `;
+
+  $("contractsTbody").innerHTML=CONTRACTS.length
+    ? CONTRACTS.map(r=>`<tr>
+        <td><b>#${esc(r.sort_order??"—")}</b></td>
+        <td>${esc(r.contract_no||"—")}</td>
+        <td>${esc(fmt(r.contract_date))}</td>
+        <td><b>${esc(r.client_name||"—")}</b></td>
+        <td>${esc(r.vehicle_name||"—")}</td>
+        <td>${Number(r.total_amount||0).toFixed(3)}</td>
+        <td>${Number(r.advance_amount||0).toFixed(3)}</td>
+        <td><b>${Number(r.remaining_amount||0).toFixed(3)}</b></td>
+        <td class="mu">${esc(r.notes||"—")}</td>
+      </tr>`).join("")
+    : `<tr><td colspan="9" class="mu">Aucun contrat Cargo enregistré.</td></tr>`;
+
+  $("excelTbody").innerHTML=EXCEL_SUMS.length
+    ? EXCEL_SUMS.map(x=>`<tr>
+        <td>${dt(x.created_at)}</td>
+        <td><b>${esc(x.period_label||x.sheet_title||"—")}</b></td>
+        <td>${esc(x.rows_count??0)}</td>
+        <td><b>${Number(x.total_income||0).toFixed(3)} DT</b></td>
+        <td class="mu">${esc(x.summary_notes||"—")}</td>
+      </tr>`).join("")
+    : `<tr><td colspan="5" class="mu">Aucun résumé Excel enregistré.</td></tr>`;
+}
+$("reloadCargoBtn").onclick=rCargo;
+
 /* ---------- Suivi GPS (2 sites + identifiants) ---------- */
 function getGpsCfg(slot){
   const base=DEFAULT_GPS[slot]||DEFAULT_GPS[1];
@@ -585,11 +838,9 @@ function getGpsCfg(slot){
     return {...base};
   }
 }
-
 function saveGpsCfg(slot,cfg){
   localStorage.setItem("amine_rac_gps_slot_"+slot,JSON.stringify(cfg));
 }
-
 function initGps(){
   document.querySelectorAll("#gpsTabs button").forEach(b=>b.classList.toggle("on",Number(b.dataset.gps)===activeGpsSlot));
   const cfg=getGpsCfg(activeGpsSlot);
@@ -606,38 +857,15 @@ function initGps(){
   $("gpsExtLink").href=clean||"#";
   $("gpsFrame").src=clean||"about:blank";
 }
-
-$("gpsTabs").onclick=e=>{
-  const b=e.target.closest("[data-gps]");if(!b)return;
-  activeGpsSlot=Number(b.dataset.gps)||1;
-  initGps();
-};
-
-$("togglePassBtn").onclick=()=>{
-  showPass=!showPass;
-  initGps();
-};
-
-$("copyUserBtn").onclick=async()=>{
-  const u=$("gpsUserInput").value;
-  try{await navigator.clipboard.writeText(u);toast("Utilisateur copié : "+u)}catch(_){toast("User : "+u)}
-};
-
-$("copyPassBtn").onclick=async()=>{
-  const p=$("gpsPassInput").value;
-  try{await navigator.clipboard.writeText(p);toast("Mot de passe copié.")}catch(_){toast("Mot de passe : "+p)}
-};
-
+$("gpsTabs").onclick=e=>{const b=e.target.closest("[data-gps]");if(!b)return;activeGpsSlot=Number(b.dataset.gps)||1;initGps()};
+$("togglePassBtn").onclick=()=>{showPass=!showPass;initGps()};
+$("copyUserBtn").onclick=async()=>{const u=$("gpsUserInput").value;try{await navigator.clipboard.writeText(u);toast("Utilisateur copié : "+u)}catch(_){toast("User : "+u)}};
+$("copyPassBtn").onclick=async()=>{const p=$("gpsPassInput").value;try{await navigator.clipboard.writeText(p);toast("Mot de passe copié.")}catch(_){toast("Mot de passe : "+p)}};
 $("gpsForm").onsubmit=e=>{
   e.preventDefault();
   const u=$("gpsUrlInput").value.trim();
   if(u && !/^https?:\/\//i.test(u))return toast("Le lien doit commencer par http:// ou https://","err");
-  saveGpsCfg(activeGpsSlot,{
-    label:$("gpsLabelInput").value.trim()||("GPS "+activeGpsSlot),
-    url:u,
-    user:$("gpsUserInput").value.trim(),
-    pass:$("gpsPassInput").value
-  });
+  saveGpsCfg(activeGpsSlot,{label:$("gpsLabelInput").value.trim()||("GPS "+activeGpsSlot),url:u,user:$("gpsUserInput").value.trim(),pass:$("gpsPassInput").value});
   initGps();
   toast("Paramètres GPS "+activeGpsSlot+" enregistrés.");
 };
