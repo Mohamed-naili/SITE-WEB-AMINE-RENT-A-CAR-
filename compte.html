@@ -758,23 +758,28 @@ header.site-hd {
               </select>
             </div>
             <div class="fl">
-              <label for="clientName" data-i="lblName"></label>
-              <input type="text" id="clientName" required />
+              <label for="acompteSel" data-i="lblAcompteChoice"></label>
+              <select id="acompteSel" aria-label="Acompte de 0% à 50%"></select>
             </div>
           </div>
 
           <div class="f2">
             <div class="fl">
+              <label for="clientName" data-i="lblName"></label>
+              <input type="text" id="clientName" required />
+            </div>
+            <div class="fl">
               <label for="clientPhone" data-i="lblPhone"></label>
               <input type="tel" id="clientPhone" dir="ltr" required />
             </div>
-            <div class="fl">
-              <label for="clientEmail" data-i="lblEmail"></label>
-              <input type="email" id="clientEmail" dir="ltr" />
-            </div>
           </div>
 
-          <!-- Petite facture compacte placée juste à côté / au-dessus du bouton d'envoi -->
+          <div class="fl">
+            <label for="clientEmail" data-i="lblEmail"></label>
+            <input type="email" id="clientEmail" dir="ltr" />
+          </div>
+
+          <!-- Petite facture compacte placée juste au-dessus du bouton d'envoi -->
           <div class="mini-invoice" id="miniInvoice"></div>
 
           <button class="btn b-red" style="width:100%" type="submit" id="btnSubmitBook" data-i="btnSubmitBook"></button>
@@ -943,6 +948,9 @@ header.site-hd {
     lblStart: ["Date de départ", "تاريخ الانطلاق", "Pick-up date"],
     lblEnd: ["Date de retour", "تاريخ العودة", "Return date"],
     lblPickup: ["Lieu de prise en charge", "مكان الاستلام", "Pick-up location"],
+    lblAcompteChoice: ["Acompte choisi (0% à 50%)", "نسبة التسبقة المختارة (0% إلى 50%)", "Chosen deposit (0% to 50%)"],
+    acompteZero: ["0% (Sans acompte)", "0% (بدون تسبقة)", "0% (No deposit)"],
+    acompteSuffix: ["% d'acompte", "% تسبقة", "% deposit"],
     locAirport: ["Aéroport Tunis-Carthage", "مطار تونس قرطاج", "Tunis-Carthage Airport"],
     locEzzouhour: ["Cité Ezzouhour 4 (Tunis)", "الزهور 4 (تونس)", "Cité Ezzouhour 4 (Tunis)"],
     locBardo: ["Le Bardo (Tunis)", "باردو (تونس)", "Le Bardo (Tunis)"],
@@ -971,14 +979,15 @@ header.site-hd {
     lblDaily: ["Tarif journalier TTC", "السعر اليومي TTC", "Daily rate TTC"],
     lblStamp: ["Timbre fiscal", "معلوم الطابع الجبائي", "Stamp duty"],
     lblTotal: ["Total estimé", "المجموع التقديري", "Estimated total"],
-    lblDeposit: ["Acompte suggéré (30%)", "التسبقة المقترحة (30%)", "Suggested deposit (30%)"],
+    lblDeposit: ["Acompte à payer", "التسبقة الواجب دفعها", "Deposit to pay"],
+    lblRemaining: ["Reste à payer", "المتبقي للدفع", "Remaining balance"],
     daysUnit: ["jours", "أيام", "days"],
     msgSent: ["Demande envoyée avec succès. Votre QR code est prêt.", "تم إرسال الطلب بنجاح. رمز QR الخاص بك جاهز."],
     msgNotFound: ["Aucune réservation trouvée pour ces informations.", "لم يتم العثور على أي حجز بهذه البيانات."],
     msgAcceptedDocs: ["Demande acceptée : veuillez renseigner votre CIN/Passeport, votre permis et votre acompte.", "تم قبول الطلب: يرجى إدخال رقم بطاقة التعريف أو الجواز والرخصة والتسبقة."],
     lblIdDoc: ["CIN ou Passeport", "بطاقة التعريف أو الجواز", "ID / Passport"],
     lblLicense: ["Numéro du permis de conduire", "رقم رخصة السياقة", "Driver's license number"],
-    lblDepositPct: ["Acompte à verser (20% à 100%)", "نسبة التسبقة (20% إلى 100%)", "Deposit percentage (20% to 100%)"],
+    lblDepositPct: ["Acompte à verser (0% à 50%)", "نسبة التسبقة (0% إلى 50%)", "Deposit percentage (0% to 50%)"],
     lblProofRef: ["Référence ou preuve de paiement", "مرجع أو إثبات الدفع", "Payment reference or proof"],
     btnSaveDocs: ["Enregistrer dossier & acompte", "حفظ الملف والتسبقة", "Save documents & deposit"],
     msgDocsSaved: ["Documents et acompte enregistrés pour le dossier.", "تم حفظ الوثائق والتسبقة للملف."]
@@ -1007,6 +1016,17 @@ header.site-hd {
     if (cur === "EUR") return "≈ " + Math.round(Number(n) / S.eur).toLocaleString("fr-FR") + " €";
     const r = Math.round(Number(n) * 1000) / 1000;
     return (Number.isInteger(r) ? r.toLocaleString("fr-FR") : fmt3(r)) + " DT";
+  }
+
+  function populateAcompteSelect() {
+    const prevPct = Math.min(50, Math.max(0, Number($("acompteSel").value || 0)));
+    let html = "";
+    for (let pct = 0; pct <= 50; pct++) {
+      const label = pct === 0 ? tr("acompteZero") : `${pct}${tr("acompteSuffix")}`;
+      html += `<option value="${pct}">${esc(label)}</option>`;
+    }
+    $("acompteSel").innerHTML = html;
+    $("acompteSel").value = String(prevPct);
   }
 
   function setActiveMode(mode) {
@@ -1101,8 +1121,10 @@ header.site-hd {
     const eVal = $("endDate").value;
     const vRes = validateDatePair(sVal, eVal);
     const days = vRes.ok ? vRes.days : Math.max(S.min, diff(sVal || today(), eVal || addD(today(), S.min)) || S.min);
+    const pct = Math.min(50, Math.max(0, Number($("acompteSel").value || 0)));
     const total = car.ttc * days + S.stamp;
-    const dep30 = total * 0.3;
+    const deposit = (total * pct) / 100;
+    const remaining = Math.max(0, total - deposit);
 
     $("startHint").textContent = getClosedReason(sVal) || "";
     $("startHint").className = "date-hint" + (getClosedReason(sVal) ? " warn" : "");
@@ -1116,7 +1138,8 @@ header.site-hd {
       </div>
       <div class="mini-inv-row"><span>${esc(tr("lblDaily"))} × ${days} ${esc(tr("daysUnit"))}</span><strong>${esc(money(car.ttc * days))}</strong></div>
       <div class="mini-inv-row"><span>${esc(tr("lblStamp"))}</span><strong>${esc(money(S.stamp))}</strong></div>
-      <div class="mini-inv-row"><span>${esc(tr("lblDeposit"))}</span><strong>${esc(money(dep30))}</strong></div>
+      <div class="mini-inv-row"><span>${esc(tr("lblDeposit"))} (${pct}%)</span><strong>${esc(money(deposit))}</strong></div>
+      <div class="mini-inv-row"><span>${esc(tr("lblRemaining"))}</span><strong>${esc(money(remaining))}</strong></div>
       <div class="mini-inv-row tot"><span>${esc(tr("lblTotal"))}</span><span>${esc(money(total))}</span></div>
     `;
 
@@ -1130,13 +1153,16 @@ header.site-hd {
       start: sVal,
       end: eVal,
       pickup: $("pickupLoc").value,
+      depositPct: pct,
+      depositTnd: Number(deposit.toFixed(3)),
+      remainingTnd: Number(remaining.toFixed(3)),
       totalTnd: Number(total.toFixed(3))
     });
 
     if (window.QRCode && typeof window.QRCode.toCanvas === "function") {
       window.QRCode.toCanvas($("qrCanvas"), qrPayload, { width: 180, margin: 1 }, () => {});
     }
-    $("qrSummaryText").textContent = `${car.name} • ${sVal} → ${eVal} • ${money(total)}`;
+    $("qrSummaryText").textContent = `${car.name} • ${pct}% (${money(deposit)}) • ${money(total)}`;
   }
 
   function applyLang() {
@@ -1149,6 +1175,7 @@ header.site-hd {
     document.querySelectorAll("#curs button").forEach((b) => {
       b.classList.toggle("on", b.dataset.c === cur);
     });
+    populateAcompteSelect();
     renderTickPay();
     populateCarsSelect();
     updateSummaryAndQr();
@@ -1207,8 +1234,13 @@ header.site-hd {
     const statusKey = String(rec.status || "pending").toLowerCase();
     const badgeClass = statusKey.includes("accept") ? "accepted" : (statusKey.includes("reject") || statusKey.includes("refus") ? "rejected" : "pending");
     const isAccepted = badgeClass === "accepted";
+    const pct = Math.min(50, Math.max(0, Number(rec.deposit_pct ?? 0)));
+    const totalVal = Number(rec.total_tnd || 0);
+    const depositVal = Number(rec.deposit_tnd ?? ((totalVal * pct) / 100));
+    const remainingVal = Math.max(0, totalVal - depositVal);
 
     $("qrRefCode").textContent = rec.code || "—";
+    $("acompteSel").value = String(pct);
     updateSummaryAndQr();
 
     const docsHtml = isAccepted ? `
@@ -1227,7 +1259,7 @@ header.site-hd {
         <div class="f2">
           <div class="fl">
             <label for="docDepositPct">${esc(tr("lblDepositPct"))}</label>
-            <input type="number" id="docDepositPct" min="20" max="100" step="5" value="${esc(rec.deposit_pct || 30)}" required />
+            <input type="number" id="docDepositPct" min="0" max="50" step="1" value="${esc(pct)}" required />
           </div>
           <div class="fl">
             <label for="docProofRef">${esc(tr("lblProofRef"))}</label>
@@ -1248,7 +1280,7 @@ header.site-hd {
         <div style="margin-top:8px;font-size:13.5px">
           <div><strong>${esc(rec.vehicle_name)}</strong> • ${esc(rec.start_date)} → ${esc(rec.end_date)}</div>
           <div style="color:var(--mu)">${esc(rec.client_name)} • ${esc(rec.client_phone)} • ${esc(rec.pickup_location)}</div>
-          <div style="margin-top:4px;font-weight:800">${esc(money(rec.total_tnd || 0))}</div>
+          <div style="margin-top:4px;font-weight:800">${esc(tr("lblTotal"))}: ${esc(money(totalVal))} • ${esc(tr("lblDeposit"))} (${pct}%): ${esc(money(depositVal))} • ${esc(tr("lblRemaining"))}: ${esc(money(remainingVal))}</div>
         </div>
         ${docsHtml}
       </div>
@@ -1259,15 +1291,19 @@ header.site-hd {
       saveBtn.onclick = async () => {
         const idNum = $("docIdNumber").value.trim();
         const licNum = $("docLicenseNumber").value.trim();
-        const depPct = Math.min(100, Math.max(20, Number($("docDepositPct").value || 30)));
+        const depPct = Math.min(50, Math.max(0, Number($("docDepositPct").value || 0)));
         const proof = $("docProofRef").value.trim();
         if (!idNum || !licNum || !proof) {
           $("docsFeedback").innerHTML = `<div class="alert err">${esc(tr("msgAcceptedDocs"))}</div>`;
           return;
         }
+        const depTnd = Number(((totalVal * depPct) / 100).toFixed(3));
+        const remTnd = Number(Math.max(0, totalVal - depTnd).toFixed(3));
         rec.id_number = idNum;
         rec.license_number = licNum;
         rec.deposit_pct = depPct;
+        rec.deposit_tnd = depTnd;
+        rec.remaining_tnd = remTnd;
         rec.payment_proof = proof;
 
         const all = loadLocalBookings().map((item) => item.code === rec.code ? rec : item);
@@ -1279,6 +1315,8 @@ header.site-hd {
               id_number: idNum,
               license_number: licNum,
               deposit_pct: depPct,
+              deposit_tnd: depTnd,
+              remaining_tnd: remTnd,
               payment_proof: proof
             }).eq("code", rec.code);
           } catch (_) {}
@@ -1395,7 +1433,7 @@ header.site-hd {
   $("tabBook").onclick = () => setActiveMode("book");
   $("tabTrack").onclick = () => setActiveMode("track");
 
-  ["carSel", "startDate", "endDate", "pickupLoc"].forEach((id) => {
+  ["carSel", "startDate", "endDate", "pickupLoc", "acompteSel"].forEach((id) => {
     $(id).addEventListener("change", () => {
       if (id === "startDate") {
         const floorDay = today();
@@ -1431,7 +1469,10 @@ header.site-hd {
 
     const idx = Number($("carSel").value || 0);
     const car = CARS[idx] || OFFICIAL[0];
+    const pct = Math.min(50, Math.max(0, Number($("acompteSel").value || 0)));
     const total = car.ttc * vRes.days + S.stamp;
+    const deposit = (total * pct) / 100;
+    const remaining = Math.max(0, total - deposit);
     const code = "ARC-" + Math.random().toString(36).slice(2, 8).toUpperCase();
 
     const payload = {
@@ -1443,6 +1484,9 @@ header.site-hd {
       client_name: nameVal,
       client_phone: phoneVal,
       client_email: $("clientEmail").value.trim(),
+      deposit_pct: pct,
+      deposit_tnd: Number(deposit.toFixed(3)),
+      remaining_tnd: Number(remaining.toFixed(3)),
       total_tnd: Number(total.toFixed(3)),
       status: "pending",
       created_at: new Date().toISOString()
@@ -1461,7 +1505,7 @@ header.site-hd {
     $("qrRefCode").textContent = code;
     $("trackCode").value = code;
     updateSummaryAndQr();
-    $("bookFeedback").innerHTML = `<div class="alert ok">${esc(tr("msgSent"))} <strong>${esc(code)}</strong></div>`;
+    $("bookFeedback").innerHTML = `<div class="alert ok">${esc(tr("msgSent"))} <strong>${esc(code)}</strong> (${pct}%)</div>`;
   };
 
   $("btnTrack").onclick = async () => {
