@@ -28,7 +28,6 @@
   --ok: #12814a;
   --r: 18px;
   --sh-sm: 0 4px 16px rgba(11, 15, 20, 0.05);
-  --sh-md: 0 14px 36px rgba(11, 15, 20, 0.12);
 }
 
 *, *::before, *::after {
@@ -310,11 +309,11 @@ header.site-hd {
 .page-hd {
   background: linear-gradient(125deg, var(--ink) 55%, #1c2636 100%);
   color: #ffffff;
-  padding: 28px 0;
+  padding: 26px 0;
 }
 
 .page-hd h1 {
-  font-size: clamp(24px, 3.6vw, 36px);
+  font-size: clamp(24px, 3.6vw, 35px);
 }
 
 .page-hd p {
@@ -323,11 +322,58 @@ header.site-hd {
   max-width: 64ch;
 }
 
-.grid-main {
+.mode-switch-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.mode-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-radius: 15px;
+  border: 2px solid var(--ln);
+  background: #ffffff;
+  color: var(--ink);
+  font-weight: 900;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: var(--sh-sm);
+  transition: all 0.16s ease;
+}
+
+.mode-tab.active {
+  background: var(--ink);
+  color: #ffffff;
+  border-color: var(--ink);
+}
+
+.mode-tab.active .mode-pill {
+  background: var(--amb);
+  color: var(--ink);
+}
+
+.mode-pill {
+  background: #eef1f5;
+  color: var(--ink2);
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.section-zone {
+  margin: 20px 0 38px;
+}
+
+.booking-layout {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
-  gap: 22px;
-  margin: 26px 0 38px;
+  gap: 20px;
   align-items: start;
 }
 
@@ -380,12 +426,6 @@ header.site-hd {
   gap: 12px;
 }
 
-.f3 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-
 .date-hint {
   font-size: 12px;
   font-weight: 700;
@@ -397,28 +437,43 @@ header.site-hd {
   color: var(--red);
 }
 
-.sum-box {
+.mini-invoice {
   background: #f8f9fb;
-  border: 1px solid var(--ln);
+  border: 1.5px solid var(--ln);
   border-radius: 14px;
-  padding: 14px;
-  margin: 14px 0;
+  padding: 12px 14px;
+  margin: 12px 0 14px;
+  max-width: 440px;
 }
 
-.sum-row {
+.mini-inv-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
-  padding-block: 5px;
-  font-size: 13.5px;
+  font-size: 11.5px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--mu);
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+  border-bottom: 1px dashed var(--ln);
 }
 
-.sum-row.tot {
+.mini-inv-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-block: 3px;
+  font-size: 12.5px;
+}
+
+.mini-inv-row.tot {
   border-top: 1px solid var(--ln);
-  margin-top: 6px;
-  padding-top: 10px;
-  font-size: 17px;
+  margin-top: 5px;
+  padding-top: 7px;
+  font-size: 14.5px;
   font-weight: 900;
 }
 
@@ -443,7 +498,7 @@ header.site-hd {
 }
 
 .qr-panel {
-  margin-top: 16px;
+  margin-top: 12px;
   padding: 16px;
   border: 1.5px dashed var(--ln);
   border-radius: 16px;
@@ -460,10 +515,17 @@ header.site-hd {
   margin: 10px auto;
 }
 
+.track-card {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
 .qr-scanner {
   margin-top: 14px;
-  padding-top: 14px;
-  border-top: 1px solid var(--ln);
+  padding: 14px;
+  border: 1px solid var(--ln);
+  border-radius: 14px;
+  background: #f8f9fb;
 }
 
 .qr-video {
@@ -475,18 +537,12 @@ header.site-hd {
   margin-top: 10px;
 }
 
-.track-box {
-  margin-top: 14px;
-  padding-top: 14px;
-  border-top: 1px solid var(--ln);
-}
-
 .res-card {
   background: #f8f9fb;
   border: 1px solid var(--ln);
   border-radius: 14px;
   padding: 14px;
-  margin-top: 12px;
+  margin-top: 14px;
 }
 
 .badge {
@@ -572,7 +628,7 @@ header.site-hd {
 }
 
 @media (max-width: 900px) {
-  .grid-main {
+  .booking-layout {
     grid-template-columns: 1fr;
   }
 }
@@ -587,8 +643,8 @@ header.site-hd {
     border-radius: 15px;
   }
 
-  .f2,
-  .f3 {
+  .mode-switch-bar,
+  .f2 {
     grid-template-columns: 1fr;
   }
 
@@ -656,114 +712,134 @@ header.site-hd {
 </section>
 
 <main class="wrap">
-  <div class="grid-main">
-    <section class="card">
-      <h2 data-i="bookHeading"></h2>
-      <form id="bookingForm" novalidate>
-        <div class="fl">
-          <label for="carSel" data-i="lblCar"></label>
-          <select id="carSel"></select>
-        </div>
+  <!-- Deux espaces séparés : 1) Faire une demande / 2) Suivre une réservation -->
+  <div class="mode-switch-bar" role="tablist">
+    <button type="button" class="mode-tab active" id="tabBook" role="tab" aria-selected="true">
+      <span data-i="tabBookLabel"></span>
+      <span class="mode-pill" data-i="tabBookPill"></span>
+    </button>
+    <button type="button" class="mode-tab" id="tabTrack" role="tab" aria-selected="false">
+      <span data-i="tabTrackLabel"></span>
+      <span class="mode-pill" data-i="tabTrackPill"></span>
+    </button>
+  </div>
 
-        <div class="f2">
+  <!-- ZONE 1 : DEMANDE DE LOCATION -->
+  <section class="section-zone" id="zoneBooking">
+    <div class="booking-layout">
+      <div class="card">
+        <h2 data-i="bookHeading"></h2>
+        <form id="bookingForm" novalidate>
           <div class="fl">
-            <label for="startDate" data-i="lblStart"></label>
-            <input type="date" id="startDate" required />
-            <div class="date-hint" id="startHint"></div>
+            <label for="carSel" data-i="lblCar"></label>
+            <select id="carSel"></select>
           </div>
-          <div class="fl">
-            <label for="endDate" data-i="lblEnd"></label>
-            <input type="date" id="endDate" required />
-            <div class="date-hint" id="endHint"></div>
-          </div>
-        </div>
 
-        <div class="f2">
-          <div class="fl">
-            <label for="pickupLoc" data-i="lblPickup"></label>
-            <select id="pickupLoc">
-              <option value="Aéroport Tunis-Carthage" data-i="locAirport"></option>
-              <option value="Cité Ezzouhour 4 (Tunis)" data-i="locEzzouhour"></option>
-              <option value="Le Bardo (Tunis)" data-i="locBardo"></option>
-            </select>
-          </div>
-          <div class="fl">
-            <label for="clientName" data-i="lblName"></label>
-            <input type="text" id="clientName" required />
-          </div>
-        </div>
-
-        <div class="f2">
-          <div class="fl">
-            <label for="clientPhone" data-i="lblPhone"></label>
-            <input type="tel" id="clientPhone" dir="ltr" required />
-          </div>
-          <div class="fl">
-            <label for="clientEmail" data-i="lblEmail"></label>
-            <input type="email" id="clientEmail" dir="ltr" />
-          </div>
-        </div>
-
-        <!-- Section de suivi placée directement après le champ téléphone -->
-        <div class="track-box" id="trackSection">
-          <h3 style="font-size:16px;margin-bottom:8px" data-i="trackHeading"></h3>
-          <p style="font-size:13px;color:var(--mu);margin-bottom:10px" data-i="trackDesc"></p>
           <div class="f2">
-            <div class="fl" style="margin-bottom:0">
-              <label for="trackCode" data-i="lblTrackCode"></label>
-              <input type="text" id="trackCode" dir="ltr" placeholder="ARC-..." />
+            <div class="fl">
+              <label for="startDate" data-i="lblStart"></label>
+              <input type="date" id="startDate" required />
+              <div class="date-hint" id="startHint"></div>
             </div>
-            <div class="fl" style="margin-bottom:0">
-              <label for="trackPhone" data-i="lblTrackPhone"></label>
-              <input type="tel" id="trackPhone" dir="ltr" />
+            <div class="fl">
+              <label for="endDate" data-i="lblEnd"></label>
+              <input type="date" id="endDate" required />
+              <div class="date-hint" id="endHint"></div>
             </div>
-          </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
-            <button class="btn b-amb b-sm" type="button" id="btnTrack" data-i="btnTrack"></button>
-            <button class="btn b-ln b-sm" type="button" id="btnToggleScan" data-i="btnScanQr"></button>
           </div>
 
-          <div class="qr-scanner" id="qrScannerBox" hidden>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button class="btn b-sm" type="button" id="btnStartCam" data-i="btnStartCam"></button>
-              <button class="btn b-ln b-sm" type="button" id="btnStopCam" data-i="btnStopCam"></button>
-              <label class="btn b-ln b-sm" style="cursor:pointer">
-                <span data-i="btnUploadQr"></span>
-                <input type="file" id="qrFileInput" accept="image/*" hidden />
-              </label>
+          <div class="f2">
+            <div class="fl">
+              <label for="pickupLoc" data-i="lblPickup"></label>
+              <select id="pickupLoc">
+                <option value="Aéroport Tunis-Carthage" data-i="locAirport"></option>
+                <option value="Cité Ezzouhour 4 (Tunis)" data-i="locEzzouhour"></option>
+                <option value="Le Bardo (Tunis)" data-i="locBardo"></option>
+              </select>
             </div>
-            <video id="qrVideo" class="qr-video" playsinline muted hidden></video>
-            <div class="date-hint" id="scanStatus"></div>
+            <div class="fl">
+              <label for="clientName" data-i="lblName"></label>
+              <input type="text" id="clientName" required />
+            </div>
           </div>
 
-          <div id="trackResult"></div>
+          <div class="f2">
+            <div class="fl">
+              <label for="clientPhone" data-i="lblPhone"></label>
+              <input type="tel" id="clientPhone" dir="ltr" required />
+            </div>
+            <div class="fl">
+              <label for="clientEmail" data-i="lblEmail"></label>
+              <input type="email" id="clientEmail" dir="ltr" />
+            </div>
+          </div>
+
+          <!-- Petite facture compacte placée juste à côté / au-dessus du bouton d'envoi -->
+          <div class="mini-invoice" id="miniInvoice"></div>
+
+          <button class="btn b-red" style="width:100%" type="submit" id="btnSubmitBook" data-i="btnSubmitBook"></button>
+          <div id="bookFeedback"></div>
+        </form>
+      </div>
+
+      <aside class="card" id="qrPanel">
+        <h2 data-i="qrHeading"></h2>
+        <p style="font-size:13.5px;color:var(--mu)" data-i="qrSub"></p>
+
+        <div class="qr-panel">
+          <div style="font-weight:800;font-size:13px;color:var(--mu)" data-i="qrRefLabel"></div>
+          <div id="qrRefCode" style="font-size:18px;font-weight:900;letter-spacing:0.04em;margin-top:2px">—</div>
+          <div class="qr-canvas-wrap">
+            <canvas id="qrCanvas" width="180" height="180"></canvas>
+          </div>
+          <div id="qrSummaryText" style="font-size:13px;font-weight:700;color:var(--ink2)"></div>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px">
+            <button class="btn b-ln b-sm" type="button" id="btnDownloadQr" data-i="btnDownloadQr"></button>
+            <button class="btn b-amb b-sm" type="button" id="btnCopyRef" data-i="btnCopyRef"></button>
+          </div>
         </div>
+      </aside>
+    </div>
+  </section>
 
-        <div class="sum-box" id="priceSummary"></div>
+  <!-- ZONE 2 : SUIVI DE RÉSERVATION SÉPARÉ -->
+  <section class="section-zone" id="zoneTracking" hidden>
+    <div class="card track-card">
+      <h2 data-i="trackHeading"></h2>
+      <p style="font-size:13.5px;color:var(--mu);margin-bottom:14px" data-i="trackDesc"></p>
 
-        <button class="btn b-red" style="width:100%" type="submit" id="btnSubmitBook" data-i="btnSubmitBook"></button>
-        <div id="bookFeedback"></div>
-      </form>
-    </section>
-
-    <aside class="card" id="qrPanel">
-      <h2 data-i="qrHeading"></h2>
-      <p style="font-size:13.5px;color:var(--mu)" data-i="qrSub"></p>
-
-      <div class="qr-panel">
-        <div style="font-weight:800;font-size:13px;color:var(--mu)" data-i="qrRefLabel"></div>
-        <div id="qrRefCode" style="font-size:18px;font-weight:900;letter-spacing:0.04em;margin-top:2px">—</div>
-        <div class="qr-canvas-wrap">
-          <canvas id="qrCanvas" width="180" height="180"></canvas>
+      <div class="f2">
+        <div class="fl">
+          <label for="trackCode" data-i="lblTrackCode"></label>
+          <input type="text" id="trackCode" dir="ltr" placeholder="ARC-..." />
         </div>
-        <div id="qrSummaryText" style="font-size:13px;font-weight:700;color:var(--ink2)"></div>
-        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px">
-          <button class="btn b-ln b-sm" type="button" id="btnDownloadQr" data-i="btnDownloadQr"></button>
-          <button class="btn b-amb b-sm" type="button" id="btnCopyRef" data-i="btnCopyRef"></button>
+        <div class="fl">
+          <label for="trackPhone" data-i="lblTrackPhone"></label>
+          <input type="tel" id="trackPhone" dir="ltr" />
         </div>
       </div>
-    </aside>
-  </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn b-amb b-sm" type="button" id="btnTrack" data-i="btnTrack"></button>
+        <button class="btn b-ln b-sm" type="button" id="btnToggleScan" data-i="btnScanQr"></button>
+      </div>
+
+      <div class="qr-scanner" id="qrScannerBox" hidden>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn b-sm" type="button" id="btnStartCam" data-i="btnStartCam"></button>
+          <button class="btn b-ln b-sm" type="button" id="btnStopCam" data-i="btnStopCam"></button>
+          <label class="btn b-ln b-sm" style="cursor:pointer">
+            <span data-i="btnUploadQr"></span>
+            <input type="file" id="qrFileInput" accept="image/*" hidden />
+          </label>
+        </div>
+        <video id="qrVideo" class="qr-video" playsinline muted hidden></video>
+        <div class="date-hint warn" id="scanStatus"></div>
+      </div>
+
+      <div id="trackResult"></div>
+    </div>
+  </section>
 </main>
 
 <div class="pay-strip">
@@ -826,7 +902,6 @@ header.site-hd {
     { name: "Kia Sportage", brand: "Kia", ttc: 250 }
   ];
 
-  // Jours fériés officiels de Tunisie & périodes de vacances scolaires (2025-2027)
   const TUNISIA_CLOSED_DATES = new Map([
     ["2026-01-01", "Jour de l'an / رأس السنة الإدارية"],
     ["2026-01-14", "Fête de la Révolution et de la Jeunesse / عيد الثورة والشباب"],
@@ -857,9 +932,13 @@ header.site-hd {
     uTop: ["Location de voitures à Tunis", "كراء السيارات في تونس", "Car rental in Tunis"],
     homeBtn: ["Accueil", "الرئيسية", "Home"],
     condBtn: ["Règles & Conditions", "القواعد والشروط", "Rules & Terms"],
-    pageTitle: ["Réservation & Suivi de Demande", "الحجز ومتابعة الطلب", "Booking & Request Tracking"],
-    pageSub: ["Calculez votre tarif en temps réel, générez le QR code de votre réservation, suivez votre dossier et complétez vos documents après acceptation.", "احسب السعر فورياً، أنشئ رمز QR لحجزك، تابع حالة طلبك وأكمل وثائقك بعد القبول."],
-    bookHeading: ["Nouvelle demande de location", "طلب كراء جديد", "New rental request"],
+    pageTitle: ["Espace Client — Demande & Suivi", "فضاء الحريف — طلب الكراء والمتابعة", "Client Area — Request & Tracking"],
+    pageSub: ["Deux espaces séparés : faites votre demande de location avec mini-facture et QR code, ou suivez une réservation existante.", "قسمان منفصلان: قدّم طلب الكراء مع فاتورة مصغرة ورمز QR، أو تابع حجزاً موجوداً."],
+    tabBookLabel: ["Faire une demande", "تقديم طلب كراء", "Make a request"],
+    tabBookPill: ["Devis & QR", "عرض و QR", "Quote & QR"],
+    tabTrackLabel: ["Suivre une réservation", "متابعة حجز", "Track booking"],
+    tabTrackPill: ["Code / QR", "رمز / QR", "Code / QR"],
+    bookHeading: ["1. Nouvelle demande de location", "1. طلب كراء جديد", "1. New rental request"],
     lblCar: ["Véhicule", "السيارة", "Vehicle"],
     lblStart: ["Date de départ", "تاريخ الانطلاق", "Pick-up date"],
     lblEnd: ["Date de retour", "تاريخ العودة", "Return date"],
@@ -870,8 +949,15 @@ header.site-hd {
     lblName: ["Nom complet", "الاسم الكامل", "Full name"],
     lblPhone: ["Téléphone", "رقم الهاتف", "Phone number"],
     lblEmail: ["E-mail (optionnel)", "البريد الإلكتروني (اختياري)", "Email (optional)"],
-    trackHeading: ["Suivi de réservation & QR code", "متابعة الحجز ورمز QR", "Booking tracking & QR code"],
-    trackDesc: ["Vérifiez l'état de votre demande par code ou téléphone, ou scannez un QR code.", "تحقق من حالة طلبك عبر الرمز أو الهاتف، أو امسح رمز QR."],
+    invMiniTitle: ["Mini-facture estimée", "فاتورة تقديرية مصغرة", "Mini estimated invoice"],
+    btnSubmitBook: ["Envoyer la demande", "إرسال الطلب", "Submit request"],
+    qrHeading: ["QR Code de la demande", "رمز QR للطلب", "Request QR Code"],
+    qrSub: ["Présentez ce QR code à l'agence ou à l'aéroport Tunis-Carthage.", "اعرض رمز QR هذا في الوكالة أو في مطار تونس قرطاج."],
+    qrRefLabel: ["Référence de réservation", "مرجع الحجز", "Booking reference"],
+    btnDownloadQr: ["Télécharger QR", "تحميل QR", "Download QR"],
+    btnCopyRef: ["Copier le code", "نسخ الرمز", "Copy code"],
+    trackHeading: ["2. Suivi de réservation", "2. متابعة الحجز", "2. Booking tracking"],
+    trackDesc: ["Saisissez le code de réservation et/ou le téléphone, ou utilisez le scan QR.", "أدخل رمز الحجز و/أو رقم الهاتف، أو استعمل مسح رمز QR."],
     lblTrackCode: ["Code de réservation", "رمز الحجز", "Booking code"],
     lblTrackPhone: ["Téléphone associé", "رقم الهاتف المرتبط", "Associated phone"],
     btnTrack: ["Suivre la demande", "متابعة الطلب", "Track request"],
@@ -879,12 +965,7 @@ header.site-hd {
     btnStartCam: ["Activer caméra", "تشغيل الكاميرا", "Start camera"],
     btnStopCam: ["Arrêter caméra", "إيقاف الكاميرا", "Stop camera"],
     btnUploadQr: ["Importer image QR", "تحميل صورة QR", "Upload QR image"],
-    btnSubmitBook: ["Envoyer la demande", "إرسال الطلب", "Submit request"],
-    qrHeading: ["QR Code de réservation", "رمز QR للحجز", "Booking QR Code"],
-    qrSub: ["Présentez ce QR code à l'agence ou à l'aéroport Tunis-Carthage.", "اعرض رمز QR هذا في الوكالة أو في مطار تونس قرطاج."],
-    qrRefLabel: ["Référence de réservation", "مرجع الحجز", "Booking reference"],
-    btnDownloadQr: ["Télécharger QR", "تحميل QR", "Download QR"],
-    btnCopyRef: ["Copier le code", "نسخ الرمز", "Copy code"],
+    camUnavailable: ["Caméra indisponible sur cet appareil ou navigateur.", "الكاميرا غير متوفرة على هذا الجهاز أو المتصفح.", "Camera unavailable on this device or browser."],
     payTitle: ["Moyens de paiement acceptés", "وسائل الدفع المعتمدة", "Accepted payment methods"],
     lblDays: ["Durée", "المدة", "Duration"],
     lblDaily: ["Tarif journalier TTC", "السعر اليومي TTC", "Daily rate TTC"],
@@ -926,6 +1007,17 @@ header.site-hd {
     if (cur === "EUR") return "≈ " + Math.round(Number(n) / S.eur).toLocaleString("fr-FR") + " €";
     const r = Math.round(Number(n) * 1000) / 1000;
     return (Number.isInteger(r) ? r.toLocaleString("fr-FR") : fmt3(r)) + " DT";
+  }
+
+  function setActiveMode(mode) {
+    const isBook = mode === "book";
+    $("tabBook").classList.toggle("active", isBook);
+    $("tabTrack").classList.toggle("active", !isBook);
+    $("tabBook").setAttribute("aria-selected", String(isBook));
+    $("tabTrack").setAttribute("aria-selected", String(!isBook));
+    $("zoneBooking").hidden = !isBook;
+    $("zoneTracking").hidden = isBook;
+    if (isBook) stopCameraScanner();
   }
 
   function getClosedReason(dateStr) {
@@ -1017,13 +1109,15 @@ header.site-hd {
     $("endHint").textContent = getClosedReason(eVal) || vRes.msg || "";
     $("endHint").className = "date-hint" + ((getClosedReason(eVal) || vRes.msg) ? " warn" : "");
 
-    $("priceSummary").innerHTML = `
-      <div class="sum-row"><span>${esc(tr("lblCar"))}</span><strong>${esc(car.name)}</strong></div>
-      <div class="sum-row"><span>${esc(tr("lblDaily"))}</span><strong>${esc(money(car.ttc))}</strong></div>
-      <div class="sum-row"><span>${esc(tr("lblDays"))}</span><strong>${days} ${esc(tr("daysUnit"))} (${esc(sVal)} → ${esc(eVal)})</strong></div>
-      <div class="sum-row"><span>${esc(tr("lblStamp"))}</span><strong>${esc(money(S.stamp))}</strong></div>
-      <div class="sum-row tot"><span>${esc(tr("lblTotal"))}</span><span>${esc(money(total))}</span></div>
-      <div class="sum-row" style="color:var(--mu)"><span>${esc(tr("lblDeposit"))}</span><strong>${esc(money(dep30))}</strong></div>
+    $("miniInvoice").innerHTML = `
+      <div class="mini-inv-head">
+        <span>${esc(tr("invMiniTitle"))}</span>
+        <span>${esc(car.name)}</span>
+      </div>
+      <div class="mini-inv-row"><span>${esc(tr("lblDaily"))} × ${days} ${esc(tr("daysUnit"))}</span><strong>${esc(money(car.ttc * days))}</strong></div>
+      <div class="mini-inv-row"><span>${esc(tr("lblStamp"))}</span><strong>${esc(money(S.stamp))}</strong></div>
+      <div class="mini-inv-row"><span>${esc(tr("lblDeposit"))}</span><strong>${esc(money(dep30))}</strong></div>
+      <div class="mini-inv-row tot"><span>${esc(tr("lblTotal"))}</span><span>${esc(money(total))}</span></div>
     `;
 
     const refCode = ($("qrRefCode").textContent && $("qrRefCode").textContent !== "—")
@@ -1254,14 +1348,18 @@ header.site-hd {
   }
 
   async function startCameraScanner() {
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
     stopCameraScanner();
+    if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
+      $("scanStatus").textContent = tr("camUnavailable");
+      return;
+    }
     try {
       camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
       const video = $("qrVideo");
       video.srcObject = camStream;
       video.hidden = false;
       await video.play();
+      $("scanStatus").textContent = "";
 
       const tempCanvas = document.createElement("canvas");
       const tempCtx = tempCanvas.getContext("2d", { willReadFrequently: true });
@@ -1283,7 +1381,8 @@ header.site-hd {
       };
       camRafId = requestAnimationFrame(tickScan);
     } catch (_) {
-      $("scanStatus").textContent = "Caméra indisponible";
+      $("qrVideo").hidden = true;
+      $("scanStatus").textContent = tr("camUnavailable");
     }
   }
 
@@ -1292,6 +1391,9 @@ header.site-hd {
   $("startDate").value = minToday;
   $("endDate").min = addD(minToday, S.min);
   $("endDate").value = addD(minToday, S.min);
+
+  $("tabBook").onclick = () => setActiveMode("book");
+  $("tabTrack").onclick = () => setActiveMode("track");
 
   ["carSel", "startDate", "endDate", "pickupLoc"].forEach((id) => {
     $(id).addEventListener("change", () => {
@@ -1371,11 +1473,18 @@ header.site-hd {
     const box = $("qrScannerBox");
     const nextHidden = !box.hidden;
     box.hidden = nextHidden;
-    if (nextHidden) stopCameraScanner();
+    if (nextHidden) {
+      stopCameraScanner();
+    } else {
+      startCameraScanner();
+    }
   };
 
   $("btnStartCam").onclick = startCameraScanner;
-  $("btnStopCam").onclick = stopCameraScanner;
+  $("btnStopCam").onclick = () => {
+    stopCameraScanner();
+    $("scanStatus").textContent = "";
+  };
 
   $("qrFileInput").onchange = (ev) => {
     const file = ev.target.files && ev.target.files[0];
