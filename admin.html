@@ -999,14 +999,35 @@ async function boot(){
   go("dash");
 }
 
+function normalizeReservationRow(r, sourceTable){
+  return {
+    ...r,
+    _sourceTable: sourceTable,
+    guest_name: r.guest_name || r.client_name || "Sans nom",
+    guest_phone: r.guest_phone || r.client_phone || "",
+    pickup_text: r.pickup_text || r.vehicle_name || r.pickup_location || "",
+    start_at: r.start_at || r.pickup_date || "",
+    end_at: r.end_at || r.return_date || "",
+    total_amount: r.total_amount ?? r.total_tnd ?? 0,
+    advance_amount: r.advance_amount ?? r.deposit_tnd ?? 0,
+    remaining_amount: r.remaining_amount ?? r.remaining_tnd ?? 0,
+    advance_pct: r.advance_pct ?? r.deposit_pct ?? 0,
+    booking_code: r.booking_code || ""
+  };
+}
+
 async function loadAll(){
-  const[a,b]=await Promise.all([
+  const[a,b,resQ]=await Promise.all([
     sb.from("vehicles").select("*").order("sort",{ascending:true}),
-    sb.from("bookings").select("*").order("created_at",{ascending:false}).limit(500)
+    sb.from("bookings").select("*").order("created_at",{ascending:false}).limit(500),
+    sb.from("reservations").select("*").order("created_at",{ascending:false}).limit(500)
   ]);
   if(a.error)fail(a.error,"Véhicules");
-  if(b.error)fail(b.error,"Réservations");
-  V=a.data||[];B=b.data||[];
+  if(b.error)fail(b.error,"Réservations (bookings)");
+  V=a.data||[];
+  const bRows=(b.data||[]).map(x=>normalizeReservationRow(x,"bookings"));
+  const rRows=(!resQ.error && Array.isArray(resQ.data)) ? resQ.data.map(x=>normalizeReservationRow(x,"reservations")) : [];
+  B=[...rRows, ...bRows];
   const p=B.filter(x=>!x.archived_at&&!x.archived&&(x.status==="pending"||x.status==="cancellation_requested")).length;
   if($("c-book"))$("c-book").textContent=p||"";
 }
@@ -1055,10 +1076,10 @@ function getDossierObj(b){
   const pctRaw=b.advance_pct ?? b.deposit_pct ?? loc?.pct ?? 0;
   const pct=clampAcomptePct(pctRaw);
   const total=Number(b.total_amount ?? b.total_tnd ?? loc?.totalTnd ?? 0) || 0;
-  const adv=b.advance_amount ?? b.paid_amount ?? b.deposit_amount ?? loc?.advAmt ?? (total>0 ? Number(((total*pct)/100).toFixed(3)) : "");
+  const adv=b.advance_amount ?? b.paid_amount ?? b.deposit_amount ?? b.deposit_tnd ?? loc?.advAmt ?? (total>0 ? Number(((total*pct)/100).toFixed(3)) : "");
   const rem=b.remaining_amount ?? b.remaining_tnd ?? loc?.remAmt ?? (total>0 ? Number(Math.max(0,total-(Number(adv)||0)).toFixed(3)) : "");
   const method=b.payment_method||loc?.payMethod||"";
-  const ref=b.payment_ref||b.payment_proof_ref||loc?.proofRef||"";
+  const ref=b.payment_ref||b.payment_proof_ref||b.booking_code||loc?.proofRef||"";
   const proofImg=b.payment_proof_url||loc?.proofDataUrl||"";
   return {cin,permit,permitDate,pct,adv,rem,total,method,ref,proofImg};
 }
@@ -1072,6 +1093,7 @@ function dossier(b){
     ["Acompte",d.pct+"%"],
     ["Payé / Acompte",d.adv!==""?d.adv+" DT":""],
     ["Reste",d.rem!==""?d.rem+" DT":""],
+    ["Total",d.total>0?d.total+" DT":""],
     ["Mode",d.method],
     ["Réf paiement",d.ref]
   ].filter(a=>a[1]!=="");
@@ -1088,15 +1110,17 @@ function row(b,arch){
   const ed=lv()>=2&&!arch,m=canManageFleet();
   const d=getDossierObj(b);
   const pctOpts=[0,10,20,30,40,50].map(p=>`<option value="${p}"${p===d.pct?" selected":""}>${p}%</option>`).join("");
-  return `<tr data-id="${esc(b.id)}">
-    <td><b>#${esc(String(b.id).slice(0,8))}</b><div class="mu">${esc(dt(b.created_at))}</div></td>
+  const tbl=b._sourceTable||"bookings";
+  const codeLabel=b.booking_code?esc(b.booking_code):("#"+esc(String(b.id).slice(0,8)));
+  return `<tr data-id="${esc(b.id)}" data-tbl="${esc(tbl)}">
+    <td><b>${codeLabel}</b><div class="mu">${esc(tbl)} · ${esc(dt(b.created_at))}</div></td>
     <td>${ed?`<input class="in n" value="${esc(b.guest_name)}">`:`<b>${esc(b.guest_name||"—")}</b>`}<div class="mu" dir="ltr">${esc(b.guest_phone||"—")}</div>${dossier(b)}</td>
     <td>${esc(b.pickup_text||"—")}<div class="mu">${esc(fmt(b.start_at))} → ${esc(fmt(b.end_at))}</div></td>
     <td>
       ${ed?`<select class="in s">${ST.map(s=>`<option value="${esc(s)}"${s===b.status?" selected":""}>${esc(s)}</option>`).join("")}</select>`:pill(b.status)}
       ${ed?`<div style="margin-top:6px"><label class="mu" style="display:block;font-size:11px;font-weight:700">Acompte (0%–50%)</label><select class="in ac-sel" style="padding:5px 8px;min-width:86px">${pctOpts}</select></div>`:""}
     </td>
-    <td>${ed?`<input class="in r" value="${esc(b.admin_reply)}" placeholder="Message au client">`:esc(b.admin_reply||"—")}</td>
+    <td>${ed?`<input class="in r" value="${esc(b.admin_reply||b.notes||"")}" placeholder="Message au client">`:esc(b.admin_reply||b.notes||"—")}</td>
     <td class="acts">${ed?'<button class="btn ok sm" data-a="save">Enregistrer</button>':""}${m?(arch?'<button class="btn ghost sm" data-a="restore">Restaurer</button>':'<button class="btn ghost sm" data-a="arch">Archiver</button>'):""}${arch&&lv()>=4?'<button class="btn dark sm" data-a="del">Supprimer</button>':""}</td>
   </tr>`;
 }
@@ -1104,7 +1128,7 @@ function row(b,arch){
 const match=(b,q)=>{
   if(!q)return true;
   const d=getDossierObj(b);
-  return [b.guest_name,b.guest_phone,b.pickup_text,b.id,d.cin,d.permit,d.ref,d.method,d.pct+"%"]
+  return [b.guest_name,b.guest_phone,b.pickup_text,b.id,b.booking_code,d.cin,d.permit,d.ref,d.method,d.pct+"%"]
     .some(x=>String(x||"").toLowerCase().includes(q));
 };
 const isArch=b=>Boolean(b.archived_at || b.archived);
@@ -1121,27 +1145,39 @@ function rArch(){
 
 async function onBk(e){
   const btn=e.target.closest("[data-a]");if(!btn)return;
-  const tr=btn.closest("tr"),id=tr.dataset.id,a=btn.dataset.a,t=sb.from("bookings");
+  const tr=btn.closest("tr"),id=tr.dataset.id,tbl=tr.dataset.tbl||"bookings",a=btn.dataset.a,t=sb.from(tbl);
   const curBk=B.find(x=>String(x.id)===String(id))||{};
   let r;
   if(a==="save"){
     const newPct=clampAcomptePct(tr.querySelector(".ac-sel")?.value ?? 0);
     const total=Number(curBk.total_amount ?? curBk.total_tnd ?? 0) || 0;
-    const advAmt=total>0 ? Number(((total*newPct)/100).toFixed(3)) : Number(curBk.advance_amount ?? curBk.deposit_amount ?? 0);
+    const advAmt=total>0 ? Number(((total*newPct)/100).toFixed(3)) : Number(curBk.advance_amount ?? curBk.deposit_tnd ?? 0);
     const remAmt=total>0 ? Number(Math.max(0,total-advAmt).toFixed(3)) : Number(curBk.remaining_amount ?? curBk.remaining_tnd ?? 0);
-    const updObj={
-      status:tr.querySelector(".s").value,
-      guest_name:tr.querySelector(".n").value.trim(),
-      admin_reply:tr.querySelector(".r").value.trim(),
-      advance_pct:newPct,
-      deposit_pct:newPct,
-      advance_amount:advAmt,
-      deposit_amount:advAmt,
-      remaining_amount:remAmt
-    };
+    const gName=tr.querySelector(".n").value.trim();
+    const gReply=tr.querySelector(".r").value.trim();
+    const gStatus=tr.querySelector(".s").value;
+    const updObj = tbl==="reservations"
+      ? {status:gStatus,client_name:gName,notes:gReply,deposit_pct:newPct,deposit_tnd:advAmt,remaining_tnd:remAmt}
+      : {status:gStatus,guest_name:gName,admin_reply:gReply,advance_pct:newPct,deposit_pct:newPct,advance_amount:advAmt,deposit_amount:advAmt,remaining_amount:remAmt};
     r=await t.update(updObj).eq("id",id).select();
     if(!r.error){
-      await log("booking_acompte_update",{booking_id:id,guest_name:updObj.guest_name,status:updObj.status,deposit_pct:newPct,deposit_amount:advAmt,remaining_amount:remAmt},"info");
+      try{
+        await sb.from("reservation_logs").insert([{
+          reservation_id: tbl==="reservations" ? id : null,
+          booking_code: curBk.booking_code || ("#"+String(id).slice(0,8)),
+          action_type: "ADMIN_UPDATE",
+          client_name: gName,
+          client_phone: curBk.guest_phone || curBk.client_phone || "",
+          vehicle_name: curBk.pickup_text || curBk.vehicle_name || "",
+          deposit_pct: newPct,
+          total_tnd: total,
+          deposit_tnd: advAmt,
+          remaining_tnd: remAmt,
+          status: gStatus,
+          details: {reply:gReply,table:tbl}
+        }]);
+      }catch(_){}
+      await log("booking_acompte_update",{booking_id:id,table:tbl,guest_name:gName,status:gStatus,deposit_pct:newPct,deposit_amount:advAmt,remaining_amount:remAmt},"info");
     }
   }
   else if(a==="arch")r=await t.update({archived:true,archived_at:new Date().toISOString()}).eq("id",id).select();
@@ -1741,13 +1777,12 @@ async function loadAcompteLogs(){
     }
   }catch(_){}
 
-  // Fallback direct depuis bookings si reservation_logs n'a pas encore de lignes
   ACOMPTE_LOGS=B.slice(0,50).map(b=>{
     const d=getDossierObj(b);
     return {
       created_at:b.created_at,
-      booking_code:"#"+String(b.id||"").slice(0,8),
-      action_type:"BOOKING",
+      booking_code:b.booking_code || ("#"+String(b.id||"").slice(0,8)),
+      action_type:b._sourceTable==="reservations"?"RESERVATION":"BOOKING",
       client_name:b.guest_name||"—",
       client_phone:b.guest_phone||"",
       vehicle_name:b.pickup_text||"—",
