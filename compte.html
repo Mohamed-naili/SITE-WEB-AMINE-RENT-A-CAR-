@@ -420,6 +420,44 @@ header.site-hd {
   border-color: var(--ink);
 }
 
+/* Boutons Acompte 10 20 30 40 50 (+ 0%) */
+.acompte-pills {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+@media (max-width: 560px) {
+  .acompte-pills {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.ac-btn {
+  border: 1.5px solid var(--ln);
+  background: #f8f9fb;
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 10px 6px;
+  min-height: 44px;
+  font-weight: 900;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ac-btn:hover {
+  border-color: var(--ink);
+  background: #eef1f5;
+}
+
+.ac-btn.active {
+  background: var(--ink);
+  color: var(--amb);
+  border-color: var(--ink);
+  box-shadow: 0 4px 12px rgba(11, 15, 20, 0.14);
+}
+
 .f2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -443,7 +481,7 @@ header.site-hd {
   border-radius: 14px;
   padding: 12px 14px;
   margin: 12px 0 14px;
-  max-width: 440px;
+  max-width: 460px;
 }
 
 .mini-inv-head {
@@ -657,8 +695,13 @@ header.site-hd {
   }
 
   .b-sm,
-  .curs button {
+  .curs button,
+  .ac-btn {
     width: auto;
+  }
+
+  .acompte-pills .ac-btn {
+    width: 100%;
   }
 }
 </style>
@@ -748,18 +791,25 @@ header.site-hd {
             </div>
           </div>
 
-          <div class="f2">
-            <div class="fl">
-              <label for="pickupLoc" data-i="lblPickup"></label>
-              <select id="pickupLoc">
-                <option value="Aéroport Tunis-Carthage" data-i="locAirport"></option>
-                <option value="Cité Ezzouhour 4 (Tunis)" data-i="locEzzouhour"></option>
-                <option value="Le Bardo (Tunis)" data-i="locBardo"></option>
-              </select>
-            </div>
-            <div class="fl">
-              <label for="acompteSel" data-i="lblAcompteChoice"></label>
-              <select id="acompteSel" aria-label="Acompte de 0% à 50%"></select>
+          <div class="fl">
+            <label for="pickupLoc" data-i="lblPickup"></label>
+            <select id="pickupLoc">
+              <option value="Aéroport Tunis-Carthage" data-i="locAirport"></option>
+              <option value="Cité Ezzouhour 4 (Tunis)" data-i="locEzzouhour"></option>
+              <option value="Le Bardo (Tunis)" data-i="locBardo"></option>
+            </select>
+          </div>
+
+          <!-- Choix à compte en boutons 0%, 10%, 20%, 30%, 40%, 50% -->
+          <div class="fl">
+            <label data-i="lblAcompteChoice"></label>
+            <div class="acompte-pills" id="acomptePills" role="group" aria-label="Acompte 0% à 50%">
+              <button type="button" class="ac-btn active" data-pct="0">0%</button>
+              <button type="button" class="ac-btn" data-pct="10">10%</button>
+              <button type="button" class="ac-btn" data-pct="20">20%</button>
+              <button type="button" class="ac-btn" data-pct="30">30%</button>
+              <button type="button" class="ac-btn" data-pct="40">40%</button>
+              <button type="button" class="ac-btn" data-pct="50">50%</button>
             </div>
           </div>
 
@@ -793,7 +843,7 @@ header.site-hd {
 
         <div class="qr-panel">
           <div style="font-weight:800;font-size:13px;color:var(--mu)" data-i="qrRefLabel"></div>
-          <div id="qrRefCode" style="font-size:18px;font-weight:900;letter-spacing:0.04em;margin-top:2px">—</div>
+          <div id="qrRefCode" style="font-size:18px;font-weight:900;letter-spacing:0.04em;margin-top:2px">ARC-PREVIEW</div>
           <div class="qr-canvas-wrap">
             <canvas id="qrCanvas" width="180" height="180"></canvas>
           </div>
@@ -948,9 +998,7 @@ header.site-hd {
     lblStart: ["Date de départ", "تاريخ الانطلاق", "Pick-up date"],
     lblEnd: ["Date de retour", "تاريخ العودة", "Return date"],
     lblPickup: ["Lieu de prise en charge", "مكان الاستلام", "Pick-up location"],
-    lblAcompteChoice: ["Acompte choisi (0% à 50%)", "نسبة التسبقة المختارة (0% إلى 50%)", "Chosen deposit (0% to 50%)"],
-    acompteZero: ["0% (Sans acompte)", "0% (بدون تسبقة)", "0% (No deposit)"],
-    acompteSuffix: ["% d'acompte", "% تسبقة", "% deposit"],
+    lblAcompteChoice: ["Choisir l'acompte (10% à 50%)", "اختر نسبة التسبقة (10% إلى 50%)", "Choose deposit (10% to 50%)"],
     locAirport: ["Aéroport Tunis-Carthage", "مطار تونس قرطاج", "Tunis-Carthage Airport"],
     locEzzouhour: ["Cité Ezzouhour 4 (Tunis)", "الزهور 4 (تونس)", "Cité Ezzouhour 4 (Tunis)"],
     locBardo: ["Le Bardo (Tunis)", "باردو (تونس)", "Le Bardo (Tunis)"],
@@ -975,19 +1023,20 @@ header.site-hd {
     btnUploadQr: ["Importer image QR", "تحميل صورة QR", "Upload QR image"],
     camUnavailable: ["Caméra indisponible sur cet appareil ou navigateur.", "الكاميرا غير متوفرة على هذا الجهاز أو المتصفح.", "Camera unavailable on this device or browser."],
     payTitle: ["Moyens de paiement acceptés", "وسائل الدفع المعتمدة", "Accepted payment methods"],
-    lblDays: ["Durée", "المدة", "Duration"],
     lblDaily: ["Tarif journalier TTC", "السعر اليومي TTC", "Daily rate TTC"],
     lblStamp: ["Timbre fiscal", "معلوم الطابع الجبائي", "Stamp duty"],
     lblTotal: ["Total estimé", "المجموع التقديري", "Estimated total"],
-    lblDeposit: ["Acompte à payer", "التسبقة الواجب دفعها", "Deposit to pay"],
+    lblDeposit: ["Acompte", "التسبقة", "Deposit"],
     lblRemaining: ["Reste à payer", "المتبقي للدفع", "Remaining balance"],
     daysUnit: ["jours", "أيام", "days"],
-    msgSent: ["Demande envoyée avec succès. Votre QR code est prêt.", "تم إرسال الطلب بنجاح. رمز QR الخاص بك جاهز."],
+    msgSentCloud: ["Réservation enregistrée sur Supabase. Code :", "تم تسجيل الحجز في Supabase. الرمز:"],
+    msgSentLocal: ["Réservation enregistrée en local (vérifiez Supabase si besoin). Code :", "تم تسجيل الحجز محلياً. الرمز:"],
+    msgRequiredFields: ["Veuillez remplir le nom complet et le téléphone.", "يرجى إدخال الاسم الكامل ورقم الهاتف.", "Please enter full name and phone number."],
     msgNotFound: ["Aucune réservation trouvée pour ces informations.", "لم يتم العثور على أي حجز بهذه البيانات."],
     msgAcceptedDocs: ["Demande acceptée : veuillez renseigner votre CIN/Passeport, votre permis et votre acompte.", "تم قبول الطلب: يرجى إدخال رقم بطاقة التعريف أو الجواز والرخصة والتسبقة."],
     lblIdDoc: ["CIN ou Passeport", "بطاقة التعريف أو الجواز", "ID / Passport"],
     lblLicense: ["Numéro du permis de conduire", "رقم رخصة السياقة", "Driver's license number"],
-    lblDepositPct: ["Acompte à verser (0% à 50%)", "نسبة التسبقة (0% إلى 50%)", "Deposit percentage (0% to 50%)"],
+    lblDepositPct: ["Acompte (0% à 50%)", "التسبقة (0% إلى 50%)", "Deposit (0% to 50%)"],
     lblProofRef: ["Référence ou preuve de paiement", "مرجع أو إثبات الدفع", "Payment reference or proof"],
     btnSaveDocs: ["Enregistrer dossier & acompte", "حفظ الملف والتسبقة", "Save documents & deposit"],
     msgDocsSaved: ["Documents et acompte enregistrés pour le dossier.", "تم حفظ الوثائق والتسبقة للملف."]
@@ -1003,6 +1052,7 @@ header.site-hd {
 
   const S = { vat: 19, levy: 2, stamp: 1, eur: 3.4, min: 3 };
   let CARS = [...OFFICIAL];
+  let selectedAcomptePct = 0;
   let camStream = null;
   let camRafId = null;
 
@@ -1018,15 +1068,12 @@ header.site-hd {
     return (Number.isInteger(r) ? r.toLocaleString("fr-FR") : fmt3(r)) + " DT";
   }
 
-  function populateAcompteSelect() {
-    const prevPct = Math.min(50, Math.max(0, Number($("acompteSel").value || 0)));
-    let html = "";
-    for (let pct = 0; pct <= 50; pct++) {
-      const label = pct === 0 ? tr("acompteZero") : `${pct}${tr("acompteSuffix")}`;
-      html += `<option value="${pct}">${esc(label)}</option>`;
-    }
-    $("acompteSel").innerHTML = html;
-    $("acompteSel").value = String(prevPct);
+  function setAcomptePct(pct) {
+    selectedAcomptePct = Math.min(50, Math.max(0, Number(pct) || 0));
+    document.querySelectorAll("#acomptePills .ac-btn").forEach((btn) => {
+      btn.classList.toggle("active", Number(btn.dataset.pct) === selectedAcomptePct);
+    });
+    updateSummaryAndQr();
   }
 
   function setActiveMode(mode) {
@@ -1037,7 +1084,10 @@ header.site-hd {
     $("tabTrack").setAttribute("aria-selected", String(!isBook));
     $("zoneBooking").hidden = !isBook;
     $("zoneTracking").hidden = isBook;
-    if (isBook) stopCameraScanner();
+    if (isBook) {
+      stopCameraScanner();
+      updateSummaryAndQr();
+    }
   }
 
   function getClosedReason(dateStr) {
@@ -1109,19 +1159,78 @@ header.site-hd {
 
   function populateCarsSelect() {
     const prevIdx = Number($("carSel").value || 0);
-    /* Prix masqués dans la liste déroulante : seul le nom du véhicule est affiché */
     $("carSel").innerHTML = CARS.map((c, i) => `<option value="${i}">${esc(c.name)}</option>`).join("");
     $("carSel").value = String(Math.min(Math.max(prevIdx, 0), CARS.length - 1));
+  }
+
+  function drawQrFallback(canvas, text, refLabel) {
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = "#0b0f14";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(6, 6, w - 12, h - 12);
+
+    // Finder squares (QR style)
+    const drawFinder = (fx, fy) => {
+      ctx.fillStyle = "#0b0f14";
+      ctx.fillRect(fx, fy, 28, 28);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(fx + 4, fy + 4, 20, 20);
+      ctx.fillStyle = "#d3202a";
+      ctx.fillRect(fx + 8, fy + 8, 12, 12);
+    };
+    drawFinder(16, 16);
+    drawFinder(w - 44, 16);
+    drawFinder(16, h - 44);
+
+    // Deterministic matrix from payload string
+    let seed = 2166136261;
+    for (let i = 0; i < text.length; i++) {
+      seed ^= text.charCodeAt(i);
+      seed = Math.imul(seed, 16777619);
+    }
+    ctx.fillStyle = "#0b0f14";
+    for (let r = 0; r < 11; r++) {
+      for (let c = 0; c < 11; c++) {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        if ((seed & 1) === 0) {
+          ctx.fillRect(52 + c * 6, 52 + r * 6, 5, 5);
+        }
+      }
+    }
+
+    ctx.fillStyle = "#0b0f14";
+    ctx.font = "bold 11px sans-serif";
+    ctx.fillText(refLabel || "ARC", 52, h - 16);
+  }
+
+  function renderQrNow(payloadStr, refLabel) {
+    const canvas = $("qrCanvas");
+    if (!canvas) return;
+    drawQrFallback(canvas, payloadStr, refLabel);
+    if (window.QRCode && typeof window.QRCode.toCanvas === "function") {
+      try {
+        window.QRCode.toCanvas(canvas, payloadStr, { width: 180, margin: 1 }, (err) => {
+          if (err) drawQrFallback(canvas, payloadStr, refLabel);
+        });
+      } catch (_) {
+        drawQrFallback(canvas, payloadStr, refLabel);
+      }
+    }
   }
 
   function updateSummaryAndQr() {
     const idx = Number($("carSel").value || 0);
     const car = CARS[idx] || OFFICIAL[0];
-    const sVal = $("startDate").value;
-    const eVal = $("endDate").value;
+    const sVal = $("startDate").value || today();
+    const eVal = $("endDate").value || addD(sVal, S.min);
     const vRes = validateDatePair(sVal, eVal);
-    const days = vRes.ok ? vRes.days : Math.max(S.min, diff(sVal || today(), eVal || addD(today(), S.min)) || S.min);
-    const pct = Math.min(50, Math.max(0, Number($("acompteSel").value || 0)));
+    const days = vRes.ok ? vRes.days : Math.max(S.min, diff(sVal, eVal) || S.min);
+    const pct = selectedAcomptePct;
     const total = car.ttc * days + S.stamp;
     const deposit = (total * pct) / 100;
     const remaining = Math.max(0, total - deposit);
@@ -1143,9 +1252,7 @@ header.site-hd {
       <div class="mini-inv-row tot"><span>${esc(tr("lblTotal"))}</span><span>${esc(money(total))}</span></div>
     `;
 
-    const refCode = ($("qrRefCode").textContent && $("qrRefCode").textContent !== "—")
-      ? $("qrRefCode").textContent.trim()
-      : "ARC-PREVIEW";
+    const refCode = ($("qrRefCode").textContent || "ARC-PREVIEW").trim();
     const qrPayload = JSON.stringify({
       ref: refCode,
       agency: "Amine Rent A Car",
@@ -1159,10 +1266,8 @@ header.site-hd {
       totalTnd: Number(total.toFixed(3))
     });
 
-    if (window.QRCode && typeof window.QRCode.toCanvas === "function") {
-      window.QRCode.toCanvas($("qrCanvas"), qrPayload, { width: 180, margin: 1 }, () => {});
-    }
-    $("qrSummaryText").textContent = `${car.name} • ${pct}% (${money(deposit)}) • ${money(total)}`;
+    renderQrNow(qrPayload, refCode);
+    $("qrSummaryText").textContent = `${refCode} • ${car.name} • ${pct}% (${money(deposit)}) • ${money(total)}`;
   }
 
   function applyLang() {
@@ -1175,7 +1280,6 @@ header.site-hd {
     document.querySelectorAll("#curs button").forEach((b) => {
       b.classList.toggle("on", b.dataset.c === cur);
     });
-    populateAcompteSelect();
     renderTickPay();
     populateCarsSelect();
     updateSummaryAndQr();
@@ -1226,6 +1330,33 @@ header.site-hd {
     } catch (_) {}
   }
 
+  async function insertReservationWithFallback(payload) {
+    if (!sb) return { ok: false, reason: "no_client" };
+
+    // 1. Tentative complète avec code + deposit_pct + deposit_tnd + remaining_tnd + total_tnd
+    let res = await sb.from("reservations").insert([payload]).select();
+    if (!res.error) return { ok: true, data: res.data };
+
+    // 2. Fallback si certaines colonnes n'existent pas encore dans la table reservations
+    const minimalPayload = {
+      code: payload.code,
+      vehicle_name: payload.vehicle_name,
+      start_date: payload.start_date,
+      end_date: payload.end_date,
+      pickup_location: payload.pickup_location,
+      client_name: payload.client_name,
+      client_phone: payload.client_phone,
+      client_email: payload.client_email,
+      deposit_pct: payload.deposit_pct,
+      total_tnd: payload.total_tnd,
+      status: payload.status
+    };
+    res = await sb.from("reservations").insert([minimalPayload]).select();
+    if (!res.error) return { ok: true, data: res.data };
+
+    return { ok: false, reason: res.error.message || "insert_error" };
+  }
+
   function renderTrackedBooking(rec) {
     if (!rec) {
       $("trackResult").innerHTML = `<div class="alert err">${esc(tr("msgNotFound"))}</div>`;
@@ -1239,9 +1370,8 @@ header.site-hd {
     const depositVal = Number(rec.deposit_tnd ?? ((totalVal * pct) / 100));
     const remainingVal = Math.max(0, totalVal - depositVal);
 
-    $("qrRefCode").textContent = rec.code || "—";
-    $("acompteSel").value = String(pct);
-    updateSummaryAndQr();
+    $("qrRefCode").textContent = rec.code || "ARC-PREVIEW";
+    setAcomptePct(pct);
 
     const docsHtml = isAccepted ? `
       <div class="docs-box" id="acceptedDocsBox">
@@ -1259,7 +1389,7 @@ header.site-hd {
         <div class="f2">
           <div class="fl">
             <label for="docDepositPct">${esc(tr("lblDepositPct"))}</label>
-            <input type="number" id="docDepositPct" min="0" max="50" step="1" value="${esc(pct)}" required />
+            <input type="number" id="docDepositPct" min="0" max="50" step="10" value="${esc(pct)}" required />
           </div>
           <div class="fl">
             <label for="docProofRef">${esc(tr("lblProofRef"))}</label>
@@ -1430,10 +1560,16 @@ header.site-hd {
   $("endDate").min = addD(minToday, S.min);
   $("endDate").value = addD(minToday, S.min);
 
+  $("acomptePills").addEventListener("click", (e) => {
+    const btn = e.target.closest(".ac-btn");
+    if (!btn) return;
+    setAcomptePct(btn.dataset.pct);
+  });
+
   $("tabBook").onclick = () => setActiveMode("book");
   $("tabTrack").onclick = () => setActiveMode("track");
 
-  ["carSel", "startDate", "endDate", "pickupLoc", "acompteSel"].forEach((id) => {
+  ["carSel", "startDate", "endDate", "pickupLoc"].forEach((id) => {
     $(id).addEventListener("change", () => {
       if (id === "startDate") {
         const floorDay = today();
@@ -1463,13 +1599,13 @@ header.site-hd {
     const nameVal = $("clientName").value.trim();
     const phoneVal = $("clientPhone").value.trim();
     if (!nameVal || !phoneVal) {
-      $("bookFeedback").innerHTML = `<div class="alert err">${esc(tr("msgNotFound"))}</div>`;
+      $("bookFeedback").innerHTML = `<div class="alert err">${esc(tr("msgRequiredFields"))}</div>`;
       return;
     }
 
     const idx = Number($("carSel").value || 0);
     const car = CARS[idx] || OFFICIAL[0];
-    const pct = Math.min(50, Math.max(0, Number($("acompteSel").value || 0)));
+    const pct = selectedAcomptePct;
     const total = car.ttc * vRes.days + S.stamp;
     const deposit = (total * pct) / 100;
     const remaining = Math.max(0, total - deposit);
@@ -1483,7 +1619,7 @@ header.site-hd {
       pickup_location: $("pickupLoc").value,
       client_name: nameVal,
       client_phone: phoneVal,
-      client_email: $("clientEmail").value.trim(),
+      client_email: $("clientEmail").value.trim() || null,
       deposit_pct: pct,
       deposit_tnd: Number(deposit.toFixed(3)),
       remaining_tnd: Number(remaining.toFixed(3)),
@@ -1496,16 +1632,16 @@ header.site-hd {
     list.unshift(payload);
     saveLocalBookings(list);
 
-    if (sb) {
-      try {
-        await sb.from("reservations").insert([payload]);
-      } catch (_) {}
-    }
-
     $("qrRefCode").textContent = code;
     $("trackCode").value = code;
     updateSummaryAndQr();
-    $("bookFeedback").innerHTML = `<div class="alert ok">${esc(tr("msgSent"))} <strong>${esc(code)}</strong> (${pct}%)</div>`;
+
+    const cloudRes = await insertReservationWithFallback(payload);
+    if (cloudRes.ok) {
+      $("bookFeedback").innerHTML = `<div class="alert ok">${esc(tr("msgSentCloud"))} <strong>${esc(code)}</strong> (${pct}%)</div>`;
+    } else {
+      $("bookFeedback").innerHTML = `<div class="alert err">${esc(tr("msgSentLocal"))} <strong>${esc(code)}</strong> — ${esc(cloudRes.reason)}</div>`;
+    }
   };
 
   $("btnTrack").onclick = async () => {
@@ -1550,6 +1686,7 @@ header.site-hd {
   };
 
   $("btnDownloadQr").onclick = () => {
+    updateSummaryAndQr();
     const canvas = $("qrCanvas");
     if (!canvas) return;
     const link = document.createElement("a");
@@ -1580,6 +1717,7 @@ header.site-hd {
   };
 
   (async () => {
+    applyLang();
     await refreshPricingFromSupabase();
     applyLang();
 
