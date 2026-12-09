@@ -490,7 +490,7 @@ pre{
 
       <div id="cargoBuilderArea">
         <div class="card">
-          <h2>Configuration IA (Gemini — stockage local)</h2>
+          <h2>Configuration IA (clé temporaire — migration serveur requise)</h2>
           <div class="grid">
             <div class="fl"><label for="geminiKey">Clé API Gemini</label><input id="geminiKey" type="password" placeholder="AIza..."></div>
             <div style="display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap">
@@ -737,7 +737,16 @@ const safeUrl=u=>{
 };
 
 const normRole=r=>String(r||"").trim().toLowerCase();
-const LV={viewer:1,partner:2,agent:2,staff:2,manager:3,admin:4,owner:4};
+const LV={viewer:1,partner:2,agent:2,staff:2,manager:3,admin:4,owner:5};
+const VALID_ROLES=new Set(Object.keys(LV));
+const ROLE_NAV={
+  owner:["dash","book","arch","fleet","cargo","gps","visits","logs","team","diag"],
+  admin:["dash","book","arch","fleet","cargo","gps","visits","logs","team","diag"],
+  manager:["dash","book","arch","fleet","cargo","gps","visits","logs","diag"],
+  agent:["dash","book","arch"],
+  partner:["dash","cargo"],
+  viewer:["dash"]
+};
 const ST=["pending","confirmed","cancellation_requested","cancelled","expired","blocked"];
 const CATEGORIES=["normal","vip"];
 
@@ -764,10 +773,13 @@ const NAV=[
   ["diag","Diagnostic",2]
 ];
 
+// Aucun identifiant GPS par défaut : les secrets ne doivent pas être livrés dans le HTML.
 const DEFAULT_GPS={
-  1:{label:"Traci — Cargo",url:"https://traci.tn/#/signin",user:"cargo",pass:"salem123"},
-  2:{label:"BMC Track — Amine Rent A Car",url:"https://gps.bmctrack.com",user:"aminerentcar",pass:"aminerentcar"}
+  1:{label:"Traci — Cargo",url:"https://traci.tn/#/signin",user:"",pass:""},
+  2:{label:"BMC Track — Amine Rent A Car",url:"https://gps.bmctrack.com",user:"",pass:""}
 };
+const gpsCfgCache={};
+let geminiSessionKey="";
 
 const GEMINI_MODELS_CHAIN=[
   "gemini-3.5-flash-lite",
@@ -775,7 +787,6 @@ const GEMINI_MODELS_CHAIN=[
   "gemini-3.1-flash-lite"
 ];
 
-const GEMINI_KEY_STORAGE="amine_rac_gemini_api_key";
 const DEVICE_STORAGE="amine_rac_device_label";
 const IDLE_MS=15*60*1000;
 
@@ -784,9 +795,13 @@ let batchPhotos=[],activePhotoIdx=-1,errs=[],last=null,cur="dash";
 let activeGpsSlot=1,showPass=false,partnerView=false,idleTimer=null;
 let srvState={ok:true,ms:0,err:""};
 
-const lv=()=>LV[normRole(me&&me.role)]||0;
-const canEditPrices=()=>lv()>=3;
-const canManageFleet=()=>lv()>=3;
+const role=()=>normRole(me&&me.role);
+const lv=()=>LV[role()]||0;
+const canEditBookings=()=>["agent","manager","admin","owner"].includes(role());
+const canEditPrices=()=>["manager","admin","owner"].includes(role());
+const canManageFleet=()=>["manager","admin","owner"].includes(role());
+const canManageCargo=()=>["manager","admin","owner"].includes(role());
+const canManageTeam=()=>["admin","owner"].includes(role());
 
 const fmt=d=>d?String(d).slice(0,10):"—";
 const dt=d=>d?new Date(d).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"}):"—";
@@ -894,38 +909,31 @@ async function pingServer(){
 
 async function resolveUserRole(session){
   const uid=session.user.id;
-  let role="";
+  // admin_users est la source d'autorité, car c'est la table modifiée par l'écran Équipe.
   try{
-    const {data:prof,error:pErr}=await sb
-      .from("profiles")
-      .select("role")
-      .eq("id",uid)
-      .maybeSingle();
-    if(!pErr && prof && prof.role){
-      role=normRole(prof.role);
+    const {data:adm,error:aErr}=await sb.from("admin_users")
+      .select("role,active").eq("user_id",uid).maybeSingle();
+    if(aErr)throw aErr;
+    if(adm){
+      if(adm.active===false)return {blocked:true,role:""};
+      const r=normRole(adm.role);
+      return VALID_ROLES.has(r)?{blocked:false,role:r}:{blocked:true,role:""};
     }
-  }catch(_){}
-
-  try{
-    const {data:adm,error:aErr}=await sb
-      .from("admin_users")
-      .select("role,active")
-      .eq("user_id",uid)
-      .maybeSingle();
-    if(!aErr && adm){
-      if(adm.active===false){
-        return {blocked:true,role:""};
-      }
-      if(!role && adm.role){
-        role=normRole(adm.role);
-      }
-    }
-  }catch(_){}
-
-  if(!role){
-    role=normRole(session.user.user_metadata?.role||session.user.app_metadata?.role||"admin");
+  }catch(e){
+    console.error("Role lookup admin_users failed",e);
+    return {blocked:true,role:""};
   }
-  return {blocked:false,role:role||"admin"};
+  // Compatibilité contrôlée avec profiles : aucun rôle n'est déduit des metadata.
+  try{
+    const {data:prof,error:pErr}=await sb.from("profiles")
+      .select("role").eq("id",uid).maybeSingle();
+    if(pErr)throw pErr;
+    const r=normRole(prof?.role);
+    return VALID_ROLES.has(r)?{blocked:false,role:r}:{blocked:true,role:""};
+  }catch(e){
+    console.error("Role lookup profiles failed",e);
+    return {blocked:true,role:""};
+  }
 }
 
 /* ---------- Connexion obligatoire + Auto-Lock ---------- */
@@ -943,7 +951,7 @@ $("lf").onsubmit=async e=>{
 };
 
 function resetIdleTimer(){
-  if(!me)return;
+  if(!me||!( $("lockScreen").hidden ))return;
   clearTimeout(idleTimer);
   idleTimer=setTimeout(()=>lockSession(),IDLE_MS);
 }
@@ -952,6 +960,8 @@ function lockSession(){
   $("lockEmail").textContent=me.email;
   $("unlockPw").value="";
   $("lockErr").textContent="";
+  clearTimeout(idleTimer);
+  $("app").inert=true;
   $("lockScreen").hidden=false;
 }
 $("lockNowBtn").onclick=lockSession;
@@ -967,6 +977,7 @@ $("unlockBtn").onclick=async()=>{
     return;
   }
   $("lockScreen").hidden=true;
+  $("app").inert=false;
   resetIdleTimer();
 };
 ["click","keydown","mousemove","touchstart"].forEach(ev=>addEventListener(ev,resetIdleTimer,{passive:true}));
@@ -984,12 +995,14 @@ async function boot(){
   $("login").hidden=true;$("app").hidden=false;
   $("me").innerHTML=`<b>${esc(me.email)}</b><div class="mu" style="color:#94a3b8">${esc(me.device)}</div><span class="role r-${esc(me.role)}">${esc(me.role)}</span><button class="btn ghost sm" id="out">Déconnexion</button>`;
   $("out").onclick=async()=>{await log("logout",{device:me.device});await sb.auth.signOut();location.reload()};
-  $("nav").innerHTML=NAV.filter(n=>lv()>=n[2]).map(n=>`<button data-t="${esc(n[0])}">${esc(n[1])}<i id="c-${esc(n[0])}"></i></button>`).join("");
+  $("nav").innerHTML=NAV.filter(n=>(ROLE_NAV[me.role]||[]).includes(n[0])).map(n=>`<button data-t="${esc(n[0])}">${esc(n[1])}<i id="c-${esc(n[0])}"></i></button>`).join("");
   $("nav").onclick=e=>{const b=e.target.closest("button");if(b)go(b.dataset.t)};
   if($("bf").options.length===1)$("bf").innerHTML+=ST.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join("");
   $("auto").hidden=!canManageFleet();
   $("ff").hidden=!canManageFleet();
-  $("geminiKey").value=localStorage.getItem(GEMINI_KEY_STORAGE)||"";
+  $("geminiKey").value="";
+  geminiSessionKey="";
+  if(role()==="partner"){partnerView=true;$("cargoBuilderArea").hidden=true;$("partnerModeBtn").hidden=true;}else{$("partnerModeBtn").hidden=false;}
   initFleet7Chips();
   initGps();
   resetIdleTimer();
@@ -1067,7 +1080,7 @@ function rDash(){
 function getDossierObj(b){
   let loc=null;
   try{
-    const raw=localStorage.getItem("amine_rac_post_accept_"+String(b.id||"")) || localStorage.getItem("amine_rac_post_accept_latest");
+    const raw=b.id?localStorage.getItem("amine_rac_post_accept_"+String(b.id)):null;
     loc=raw?JSON.parse(raw):null;
   }catch(_){}
   const cin=b.client_cin||b.cin_or_passport||b.id_number||loc?.cin||"";
@@ -1107,7 +1120,7 @@ function dossier(b){
 }
 
 function row(b,arch){
-  const ed=lv()>=2&&!arch,m=canManageFleet();
+  const ed=canEditBookings()&&!arch,m=canManageFleet();
   const d=getDossierObj(b);
   const pctOpts=[0,10,20,30,40,50].map(p=>`<option value="${p}"${p===d.pct?" selected":""}>${p}%</option>`).join("");
   const tbl=b._sourceTable||"bookings";
@@ -1147,6 +1160,9 @@ async function onBk(e){
   const btn=e.target.closest("[data-a]");if(!btn)return;
   const tr=btn.closest("tr"),id=tr.dataset.id,tbl=tr.dataset.tbl||"bookings",a=btn.dataset.a,t=sb.from(tbl);
   const curBk=B.find(x=>String(x.id)===String(id))||{};
+  if(a==="save"&&!canEditBookings())return toast("Accès refusé : modification des réservations.","err");
+  if(["arch","restore"].includes(a)&&!canManageFleet())return toast("Accès refusé : gestion des archives.","err");
+  if(a==="del"&&!(role()==="admin"||role()==="owner"))return toast("Accès refusé : suppression réservée à la direction.","err");
   let r;
   if(a==="save"){
     const newPct=clampAcomptePct(tr.querySelector(".ac-sel")?.value ?? 0);
@@ -1162,7 +1178,7 @@ async function onBk(e){
     r=await t.update(updObj).eq("id",id).select();
     if(!r.error){
       try{
-        await sb.from("reservation_logs").insert([{
+        const auditInsert=await sb.from("reservation_logs").insert([{
           reservation_id: tbl==="reservations" ? id : null,
           booking_code: curBk.booking_code || ("#"+String(id).slice(0,8)),
           action_type: "ADMIN_UPDATE",
@@ -1176,7 +1192,10 @@ async function onBk(e){
           status: gStatus,
           details: {reply:gReply,table:tbl}
         }]);
-      }catch(_){}
+        if(auditInsert.error)toast("Réservation modifiée, mais journal non enregistré : "+auditInsert.error.message,"err");
+      }catch(logErr){
+        toast("Réservation modifiée, mais le journal reservation_logs n’a pas été enregistré : "+(logErr?.message||"erreur inconnue"),"err");
+      }
       await log("booking_acompte_update",{booking_id:id,table:tbl,guest_name:gName,status:gStatus,deposit_pct:newPct,deposit_amount:advAmt,remaining_amount:remAmt},"info");
     }
   }
@@ -1410,17 +1429,21 @@ $("clearCargoFilterBtn").onclick=()=>{
 $("printCargoBtn").onclick=()=>window.print();
 
 $("saveKeyBtn").onclick=()=>{
+  if(!canManageCargo())return toast("Accès refusé.","err");
   const k=$("geminiKey").value.trim();
   if(!k)return toast("Saisissez une clé Gemini API.","err");
-  localStorage.setItem(GEMINI_KEY_STORAGE,k);
-  toast("Clé Gemini enregistrée localement.");
+  // Mémoire de la page uniquement. La solution définitive est une Edge Function côté serveur.
+  geminiSessionKey=k;
+  toast("Clé gardée en mémoire pour cette session uniquement. Elle reste visible côté navigateur : migration serveur requise.","warn");
 };
 $("clearKeyBtn").onclick=()=>{
-  localStorage.removeItem(GEMINI_KEY_STORAGE);
+  geminiSessionKey="";
   $("geminiKey").value="";
-  toast("Clé Gemini effacée.");
+  toast("Clé Gemini effacée de la session.");
 };
 $("partnerModeBtn").onclick=()=>{
+  if(!["partner","manager","admin","owner"].includes(role()))return toast("Accès refusé.","err");
+  if(role()==="partner")return;
   partnerView=!partnerView;
   $("cargoBuilderArea").hidden=partnerView;
   $("partnerModeBtn").textContent=partnerView?"Mode Édition":"Vue Partenaire";
@@ -1454,7 +1477,8 @@ $("batchThumbs").onclick=e=>{
 };
 
 $("analyzePhotoBtn").onclick=async()=>{
-  const k=($("geminiKey").value||localStorage.getItem(GEMINI_KEY_STORAGE)||"").trim();
+  if(!canManageCargo())return toast("Accès refusé.","err");
+  const k=($("geminiKey").value||geminiSessionKey||"").trim();
   if(!k)return toast("Ajoutez d'abord votre clé Gemini API.","err");
   const item=batchPhotos[activePhotoIdx];
   if(!item||!item.b64)return toast("Sélectionnez d'abord une photo chargée.","err");
@@ -1506,10 +1530,13 @@ $("resetContractBtn").onclick=resetContractForm;
 
 $("contractForm").onsubmit=async e=>{
   e.preventDefault();
+  if(!canManageCargo())return toast("Accès refusé : gestion des contrats.","err");
   const id=$("editContractId").value.trim();
   const tot=parseNum($("cTot").value,true)??0;
   const adv=parseNum($("cAdv").value,true)??0;
-  const rem=Math.max(0,Math.round((tot-adv)*1000)/1000);
+  if(!Number.isFinite(tot)||!Number.isFinite(adv)||tot<0||adv<0||adv>tot)return toast("Montants invalides : l’avance doit être comprise entre 0 et le total.","err");
+  if(tot<=0)return toast("Le montant total doit être supérieur à zéro.","err");
+  const rem=Math.round((tot-adv)*1000)/1000;
   const payload={
     contract_no:$("cNo").value.trim()||null,
     contract_date:$("cDate").value||null,
@@ -1529,6 +1556,7 @@ $("contractForm").onsubmit=async e=>{
 };
 
 $("contractsTbody").onclick=async e=>{
+  if(!canManageCargo())return;
   const btn=e.target.closest("[data-cact]");if(!btn)return;
   const id=btn.dataset.id,act=btn.dataset.cact,c=CONTRACTS.find(x=>String(x.id)===String(id));
   if(!c)return;
@@ -1555,18 +1583,36 @@ $("csvInput").onchange=async e=>{
   const f=e.target.files&&e.target.files[0];
   if(!f)return;
   const txt=await f.text();
-  const lines=txt.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  const rowsCount=Math.max(0,lines.length-1);
-  let sum=0;
-  for(const l of lines.slice(1)){
-    for(const cell of l.split(/[;,]/)){
-      const num=Number(cell.replace(/\s+/g,"").replace(",",".").replace(/[^\d.-]/g,""));
-      if(!Number.isNaN(num)&&Math.abs(num)>0)sum+=num;
+  // Parse CSV avec prise en charge des guillemets et séparateurs ; aucun cumul de colonnes arbitraires.
+  const parseCsv=(text,delimiter)=>{
+    const out=[];let row=[],cell="",quoted=false;
+    for(let i=0;i<text.length;i++){
+      const ch=text[i];
+      if(ch==='"'&&quoted&&text[i+1]==='"'){cell+='"';i++;}
+      else if(ch==='"'){quoted=!quoted;}
+      else if(ch===delimiter&&!quoted){row.push(cell.trim());cell="";}
+      else if((ch==='\n'||ch==='\r')&&!quoted){if(ch==='\r'&&text[i+1]==='\n')i++;row.push(cell.trim());if(row.some(v=>v!==""))out.push(row);row=[];cell="";}
+      else cell+=ch;
+    }
+    row.push(cell.trim());if(row.some(v=>v!==""))out.push(row);return out;
+  };
+  const firstLine=(txt.split(/\r?\n/,1)[0]||"");
+  const delimiter=firstLine.includes(";")?";":",";
+  const rows=parseCsv(txt,delimiter);
+  const headers=(rows[0]||[]).map(x=>x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"_"));
+  const amountIdx=headers.findIndex(h=>/(^|_)(total_income|revenu|recette|encaissement|montant_total|montant_ttc|montant_dt|total_ttc|total_dt|montant)(_|$)/.test(h));
+  const rowsCount=Math.max(0,rows.length-1);
+  let sum=0;let validAmounts=0;
+  if(amountIdx>=0){
+    for(const row of rows.slice(1)){
+      const raw=String(row[amountIdx]??"").replace(/\s/g,"").replace(/[^0-9,.-]/g,"").replace(",",".");
+      const num=Number(raw);if(raw!==""&&Number.isFinite(num)){sum+=num;validAmounts++;}
     }
   }
   const period=$("csvPeriod").value.trim()||f.name;
-  $("csvResult").textContent=`Fichier « ${f.name} » : ${rowsCount} ligne(s), cumul numérique : ${sum.toFixed(3)} DT.`;
-  const{error}=await sb.from("excel_summaries").insert([{sheet_title:f.name,period_label:period,rows_count:rowsCount,total_income:sum,net_balance:sum,summary_notes:"Analyse CSV"}]);
+  if(amountIdx<0){$("csvResult").textContent=`Fichier « ${f.name} » : ${rowsCount} ligne(s). Aucune colonne de recettes reconnue : aucun montant n’a été calculé ni enregistré.`;return;}
+  $("csvResult").textContent=`Fichier « ${f.name} » : ${rowsCount} ligne(s), ${validAmounts} montant(s) lus dans « ${rows[0][amountIdx]} » : ${sum.toFixed(3)} DT.`;
+  const{error}=await sb.from("excel_summaries").insert([{sheet_title:f.name,period_label:period,rows_count:rowsCount,total_income:sum,net_balance:sum,summary_notes:`Somme de la colonne ${rows[0][amountIdx]} (CSV)`}]);
   if(error)fail(error,"Résumé CSV");
   else{toast("Résumé Excel enregistré.");await rCargo()}
 };
@@ -1598,7 +1644,7 @@ function renderContractsTable(){
         <td>${Number(r.advance_amount||0).toFixed(3)}</td>
         <td><b>${Number(r.remaining_amount||0).toFixed(3)}</b></td>
         <td class="mu">${esc(r.notes||"—")}</td>
-        <td class="acts">${partnerView?"":`<button type="button" class="btn ghost sm" data-id="${esc(r.id)}" data-cact="edit">Modifier</button><button type="button" class="btn dark sm" data-id="${esc(r.id)}" data-cact="del">Supprimer</button>`}</td>
+        <td class="acts">${canManageCargo()?`<button type="button" class="btn ghost sm" data-id="${esc(r.id)}" data-cact="edit">Modifier</button><button type="button" class="btn dark sm" data-id="${esc(r.id)}" data-cact="del">Supprimer</button>`:""}</td>
       </tr>`).join("")
     : `<tr><td colspan="10" class="mu">Aucun contrat trouvé.</td></tr>`;
 }
@@ -1643,22 +1689,12 @@ $("reloadCargoBtn").onclick=rCargo;
 /* ---------- Suivi GPS ---------- */
 function getGpsCfg(slot){
   const base=DEFAULT_GPS[slot]||DEFAULT_GPS[1];
-  try{
-    const raw=localStorage.getItem("amine_rac_gps_slot_"+slot);
-    if(!raw)return {...base};
-    const parsed=JSON.parse(raw);
-    return {
-      label:parsed.label||base.label,
-      url:parsed.url||base.url,
-      user:parsed.user??base.user,
-      pass:parsed.pass??base.pass
-    };
-  }catch(_){
-    return {...base};
-  }
+  const cached=gpsCfgCache[slot];
+  return cached?{...base,...cached}:{...base};
 }
 function saveGpsCfg(slot,cfg){
-  localStorage.setItem("amine_rac_gps_slot_"+slot,JSON.stringify(cfg));
+  // Pas de mot de passe GPS persistant dans localStorage.
+  gpsCfgCache[slot]={...cfg};
 }
 function initGps(){
   document.querySelectorAll("#gpsTabs button").forEach(b=>b.classList.toggle("on",Number(b.dataset.gps)===activeGpsSlot));
@@ -1710,7 +1746,7 @@ async function rVisits(){
 
   const totalBookings=B.length;
   const activeBookings=B.filter(b=>!isArch(b)).length;
-  const visitsCount=VIS.length || Math.max(totalBookings*4,12);
+  const visitsCount=VIS.length;
   const errCount=TELEM.filter(x=>x.event_type==="api_error"||x.event_type==="auth_fail").length + errs.length;
 
   $("visitsSummary").innerHTML=`
@@ -1813,6 +1849,7 @@ if($("refreshLogsBtn"))$("refreshLogsBtn").onclick=rLogs;
 
 /* ---------- Équipe ---------- */
 async function rTeam(){
+  if(!canManageTeam())return toast("Accès réservé à l’owner/admin.","err");
   const r=await sb.from("admin_users").select("*").order("created_at");
   if(r.error)return fail(r.error,"Équipe");
   const roleOptions=["viewer","agent","partner","manager","admin","owner"];
@@ -1828,6 +1865,7 @@ async function rTeam(){
   }).join("");
 }
 $("tb").onclick=async e=>{
+  if(!canManageTeam())return toast("Accès refusé.","err");
   const b=e.target.closest("[data-a]");if(!b)return;
   const tr=b.closest("tr"),u=tr.dataset.u,rowId=tr.dataset.rowId,role=normRole(tr.querySelector(".ro").value),active=tr.querySelector(".ac").checked;
   if(u===me.id&&(lv()<4||!active))return toast("Tu ne peux pas retirer ton propre accès admin/owner.","err");
@@ -1837,6 +1875,7 @@ $("tb").onclick=async e=>{
 };
 $("sf").onsubmit=async e=>{
   e.preventDefault();
+  if(!canManageTeam())return toast("Accès refusé.","err");
   const r=await sb.rpc("add_staff",{p_email:$("se").value.trim(),p_role:$("sr").value});
   if(r.error)return fail(r.error);
   toast("Accès accordé.");$("se").value="";rTeam();
