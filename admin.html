@@ -239,6 +239,19 @@ main{padding:28px 34px;max-width:1480px;width:100%}
 }
 .line:last-child{border:0;padding-bottom:0}
 
+.msg-row{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);
+  margin-bottom:10px;
+}
+.msg-row:last-child{margin-bottom:0}
+.msg-row.today{border-left:4px solid var(--info);background:#f0f9ff}
+.msg-row.tomorrow{border-left:4px solid var(--warn);background:#fffbeb}
+.msg-row.past{border-left:4px solid var(--ok);background:#ecfdf5}
+.msg-row.depart{border-left:4px solid var(--accent);background:#fef2f2}
+.msg-main{font-size:14px;font-weight:700;color:var(--ink)}
+.msg-sub{font-size:12px;color:var(--muted);margin-top:3px}
+
 .btn{
   border:1px solid transparent;border-radius:var(--r-sm);
   padding:10px 16px;font:600 13px "Inter",sans-serif;
@@ -588,8 +601,8 @@ pre{
         <div class="hero-logo-left">
           <div class="big-logo">X2</div>
           <div>
-            <h1 style="margin:0;color:#fff">Parc X2 · Contrats (`En cours` vs `Rja3 / Clôturé`)</h1>
-            <p>Tous les contrats restent dans Supabase · Date F passée = Rja3 / Clôturé · Bilan &amp; Export dans compta.html</p>
+            <h1 style="margin:0;color:#fff">Parc X2 · Contrats</h1>
+            <p>7 véhicules Parc X2 · Liste des contrats · Bilan &amp; Export dans compta.html</p>
           </div>
         </div>
         <div class="acts">
@@ -604,8 +617,8 @@ pre{
 
       <div class="card">
         <div class="page-head" style="margin-bottom:12px">
-          <h2 style="margin:0">Parc X2 — Cliquez sur un véhicule pour afficher ses contrats</h2>
-          <button type="button" class="btn ghost sm" id="resetCarFilterBtn">Tous les véhicules</button>
+          <h2 style="margin:0">Parc X2 (7 véhicules) — Cliquez sur un véhicule pour filtrer ses contrats</h2>
+          <button type="button" class="btn ghost sm" id="resetCarFilterBtn">Tous les 7 véhicules</button>
         </div>
         <div class="x2-grid" id="carTabsBar"></div>
       </div>
@@ -620,7 +633,7 @@ pre{
             </div>
           </div>
 
-          <h2>Nouveau Contrat (Enregistré dans Supabase · Si Date F passée = Clôturé / Rja3)</h2>
+          <h2>Nouveau Contrat</h2>
           <form id="contractForm">
             <input type="hidden" id="editContractId">
             <div class="grid">
@@ -640,7 +653,7 @@ pre{
                 <input id="cStart" type="text" inputmode="numeric" maxlength="10" placeholder="Ex: 09/12/2026">
               </div>
               <div class="fl">
-                <label for="cEnd">Date F (JJ/MM/AAAA · passée = Rja3)</label>
+                <label for="cEnd">Date F / Retour (JJ/MM/AAAA)</label>
                 <input id="cEnd" type="text" inputmode="numeric" maxlength="10" placeholder="Ex: 14/12/2026">
               </div>
               <div class="fl">
@@ -656,9 +669,9 @@ pre{
                 <input id="cClient" placeholder="Facultatif">
               </div>
               <div class="fl">
-                <label for="cCar">Véhicule Parc X2</label>
+                <label for="cCar">Véhicule Parc X2 (optionnel)</label>
                 <select id="cCar">
-                  <option value="">— Choisir un véhicule X2 —</option>
+                  <option value="">— Sans voiture (optionnel) —</option>
                   <option value="Kia Picanto — 261 TUN 9315">Kia Picanto — 261 TUN 9315</option>
                   <option value="Kia Picanto — 261 TUN 9316">Kia Picanto — 261 TUN 9316</option>
                   <option value="Kia Picanto — 261 TUN 9317">Kia Picanto — 261 TUN 9317</option>
@@ -737,13 +750,8 @@ pre{
 
       <div class="card">
         <div class="page-head" style="margin-bottom:12px">
-          <h2 id="contractsListTitle" style="margin:0">Contrats En cours (hors Date F passée)</h2>
+          <h2 id="contractsListTitle" style="margin:0">Liste des Contrats (wahda wahda)</h2>
           <div class="acts">
-            <div class="quick-chips" id="contractStateChips" style="margin:0">
-              <button type="button" class="chip-btn on" data-cstate="active">En cours</button>
-              <button type="button" class="chip-btn" data-cstate="closed">Rja3 / Clôturés</button>
-              <button type="button" class="chip-btn" data-cstate="all">Tous (Supabase)</button>
-            </div>
             <select class="in" id="cargoTypeFilter" style="min-width:130px">
               <option value="ALL">Tous types</option>
               <option value="AN">Contrat Sana (AN)</option>
@@ -758,12 +766,11 @@ pre{
             <thead>
               <tr>
                 <th>N° Contrat</th>
-                <th>État</th>
                 <th>Type</th>
                 <th>Client</th>
                 <th>Véhicule</th>
                 <th>Date D</th>
-                <th>Date F</th>
+                <th>Date F (Retour)</th>
                 <th class="num">N Jours</th>
                 <th class="num">Prix/J</th>
                 <th class="num">Total HT</th>
@@ -773,7 +780,7 @@ pre{
               </tr>
             </thead>
             <tbody id="contractsTbody">
-              <tr><td colspan="13" class="mu">Chargement...</td></tr>
+              <tr><td colspan="12" class="mu">Chargement...</td></tr>
             </tbody>
           </table>
         </div>
@@ -860,53 +867,33 @@ pre{
         <div class="hero-logo-left">
           <div class="big-logo">AR</div>
           <div>
-            <div class="hero-brand-title">Alerte Durée · Khedmet el Youm</div>
-            <div class="hero-brand-sub" id="alertsTodaySub">Retours d'aujourd'hui, retours en retard, départs &amp; fins de contrat proches</div>
+            <div class="hero-brand-title">Retours &amp; Départs (Date Retour)</div>
+            <div class="hero-brand-sub" id="alertsTodaySub">Lyoum, ghodwa, wala date mte3ha fatet (ray raja3at)</div>
           </div>
         </div>
-        <button type="button" class="btn ok" id="refreshAlertsBtn">Actualiser les alertes</button>
+        <button type="button" class="btn ok" id="refreshAlertsBtn">Actualiser</button>
       </div>
 
       <div id="alertsKpis" class="kpis"></div>
 
       <div class="card">
-        <h2>1. Retours prévus Aujourd'hui</h2>
-        <div class="tw">
-          <table>
-            <thead><tr><th>Contrat / Réf</th><th>Véhicule</th><th>Client</th><th>Date F</th><th class="num">Total</th><th>Statut</th></tr></thead>
-            <tbody id="dueTodayBody"></tbody>
-          </table>
-        </div>
+        <h2>Retours Aujourd'hui (Tarja3 Lyoum)</h2>
+        <div id="dueTodayList"></div>
       </div>
 
       <div class="card">
-        <h2>2. Retours En Retard (Date F dépassée)</h2>
-        <div class="tw">
-          <table>
-            <thead><tr><th>Contrat / Réf</th><th>Véhicule</th><th>Client</th><th>Date F</th><th class="num">Total</th><th>Statut</th></tr></thead>
-            <tbody id="overdueBody"></tbody>
-          </table>
-        </div>
+        <h2>Retours Ghedwa (Tarja3 Ghodwa)</h2>
+        <div id="dueTomorrowList"></div>
       </div>
 
       <div class="card">
-        <h2>3. Départs prévus Aujourd'hui (Date D)</h2>
-        <div class="tw">
-          <table>
-            <thead><tr><th>Contrat / Réf</th><th>Véhicule</th><th>Client</th><th>Date D</th><th class="num">Total</th><th>Statut</th></tr></thead>
-            <tbody id="departTodayBody"></tbody>
-          </table>
-        </div>
+        <h2>Date Retour Fatet (Ray Raja3at)</h2>
+        <div id="returnedPastList"></div>
       </div>
 
       <div class="card">
-        <h2>4. Fins de contrat proches (dans les 48h)</h2>
-        <div class="tw">
-          <table>
-            <thead><tr><th>Contrat / Réf</th><th>Véhicule</th><th>Client</th><th>Date F</th><th class="num">Total</th><th>Statut</th></tr></thead>
-            <tbody id="soonEndBody"></tbody>
-          </table>
-        </div>
+        <h2>Départs Aujourd'hui (Date D)</h2>
+        <div id="departTodayList"></div>
       </div>
     </section>
 
@@ -1016,6 +1003,7 @@ const ROLE_NAV={
 const ST=["pending","confirmed","cancellation_requested","cancelled","expired","blocked"];
 const CATEGORIES=["normal","vip"];
 
+/* 7 Kraheb akhw mta3 Parc X2 */
 const FLEET_7=[
   "Kia Picanto — 261 TUN 9315",
   "Kia Picanto — 261 TUN 9316",
@@ -1033,7 +1021,7 @@ const NAV=[
   ["fleet","Flotte (Index)",1],
   ["cargo","Parc X2 Contrats",1],
   ["gps","Suivi GPS",1],
-  ["alerts","Alerte Durée",1],
+  ["alerts","Retours & Départs",1],
   ["logs","Journal & Acomptes",3],
   ["team","Équipe",4],
   ["diag","Diagnostic Live",2]
@@ -1058,7 +1046,7 @@ const IDLE_MS=15*60*1000;
 let me=null,V=[],B=[],L=[],ACOMPTE_LOGS=[],CONTRACTS=[],DELETED_CONTRACTS=[],EXCEL_SUMS=[];
 let batchPhotos=[],activePhotoIdx=-1,errs=[],last=null,cur="dash";
 let activeGpsSlot=1,showPass=false,partnerView=false,idleTimer=null;
-let selectedCarTab="ALL",selectedTypeFilter="ALL",contractStateFilter="active",selectedBatchNum=null;
+let selectedCarTab="ALL",selectedTypeFilter="ALL",selectedBatchNum=null;
 let srvState={ok:true,ms:0,err:""};
 
 const role=()=>normRole(me&&me.role);
@@ -1087,10 +1075,13 @@ function getTodayIsoLocal(){
   return `${y}-${m}-${d}`;
 }
 
-function isContractClosed(r){
-  const eIso=fmt(r.end_date);
-  if(!eIso||eIso==="—")return false;
-  return eIso < getTodayIsoLocal();
+function getTomorrowIsoLocal(){
+  const now=new Date();
+  now.setDate(now.getDate()+1);
+  const y=now.getFullYear();
+  const m=String(now.getMonth()+1).padStart(2,"0");
+  const d=String(now.getDate()).padStart(2,"0");
+  return `${y}-${m}-${d}`;
 }
 
 function recordLiveError(source,msg){
@@ -1391,12 +1382,11 @@ function rDash(){
   const p=act.filter(b=>b.status==="pending");
   const c=act.filter(b=>b.status==="cancellation_requested");
   const up=act.filter(b=>b.status==="confirmed"&&b.start_at&&new Date(b.start_at)>=new Date());
-  const activeContracts=CONTRACTS.filter(x=>!isContractClosed(x)).length;
   const k=[
     ["En attente",p.length,"warn"],
     ["Annulation demandée",c.length,"bad"],
     ["Confirmées à venir",up.length,"ok"],
-    ["Contrats En cours",activeContracts,"info"],
+    ["Contrats enregistrés",CONTRACTS.length,"info"],
     ["Véhicules visibles (Index)",V.filter(v=>v.status==="active").length,"info"],
     ["Erreurs Live",errs.length,errs.length?"bad":"ok"]
   ];
@@ -1406,7 +1396,7 @@ function rDash(){
       <div class="big-logo">AR</div>
       <div>
         <div class="hero-brand-title">Amine Rent A Car</div>
-        <div class="hero-brand-sub">Tableau de bord Direction · Réservations, Flotte, Parc X2 &amp; Alerte Durée</div>
+        <div class="hero-brand-sub">Tableau de bord Direction · Réservations, Flotte, Parc X2 &amp; Retours</div>
       </div>
     </div>
     <a href="compta.html" class="btn ok">Comptabilité &amp; Export (compta.html) →</a>
@@ -1768,7 +1758,7 @@ async function callGeminiWithFallback({apiKey,prompt,base64="",mimeType="image/j
   throw lastErr||new Error("Tous les modèles Gemini ont échoué.");
 }
 
-/* ---------- Parc X2 Contrats (`En cours` vs `Rja3 / Clôturé`) ---------- */
+/* ---------- Parc X2 Contrats (wahda wahda · 7 kraheb · bla Etat) ---------- */
 function parseTypedDateToIso(raw){
   const s=String(raw||"").trim();
   if(!s)return "";
@@ -2008,23 +1998,24 @@ function unpackContractMeta(r){
 }
 
 function getContractVehicleLabel(r){
-  return [r.vehicle_model,r.matricule].filter(Boolean).join(" — ")||r.vehicle_name||"Sans véhicule";
+  const lbl=[r.vehicle_model,r.matricule].filter(Boolean).join(" — ")||r.vehicle_name||"";
+  return lbl;
 }
 
+/* 7 Kraheb akhw mta3 Parc X2 */
 function renderCarPacks(){
   const carStats=new Map();
   for(const c of FLEET_7){
-    carStats.set(c,{car:c,total:0,days:0,anCount:0,activeCount:0,totalCount:0});
+    carStats.set(c,{car:c,total:0,days:0,anCount:0,totalCount:0});
   }
   for(const r of CONTRACTS){
     const car=getContractVehicleLabel(r);
+    if(!car || !carStats.has(car))continue;
     const m=unpackContractMeta(r);
-    if(!carStats.has(car))carStats.set(car,{car,total:0,days:0,anCount:0,activeCount:0,totalCount:0});
     const st=carStats.get(car);
     st.total+=m.ttc;
     st.days+=m.days;
     st.totalCount+=1;
-    if(!isContractClosed(r))st.activeCount+=1;
     if(m.contractType==="AN")st.anCount+=1;
   }
   $("carTabsBar").innerHTML=[...carStats.values()].map(st=>{
@@ -2032,7 +2023,7 @@ function renderCarPacks(){
     return `<button type="button" class="x2-pack${isSel?" on":""}" data-cartab="${esc(st.car)}">
       <span class="car-title">${esc(st.car)}</span>
       <span class="car-money">${st.total.toFixed(3)} DT</span>
-      <span class="car-days">${st.activeCount} en cours / ${st.totalCount} total · ${st.days} j</span>
+      <span class="car-days">${st.totalCount} contrat(s) · ${st.days} j</span>
       ${st.anCount?`<span class="car-an">${st.anCount} Contrat Sana (AN)</span>`:`<span class="car-days">Aucun contrat AN</span>`}
     </button>`;
   }).join("");
@@ -2058,14 +2049,6 @@ $("carTabsBar").onclick=e=>{
 $("resetCarFilterBtn").onclick=()=>{
   selectedCarTab="ALL";
   renderCarPacks();
-  renderContractsTable();
-};
-
-$("contractStateChips").onclick=e=>{
-  const btn=e.target.closest("[data-cstate]");
-  if(!btn)return;
-  contractStateFilter=btn.dataset.cstate;
-  document.querySelectorAll("#contractStateChips .chip-btn").forEach(b=>b.classList.toggle("on",b.dataset.cstate===contractStateFilter));
   renderContractsTable();
 };
 
@@ -2101,7 +2084,7 @@ function renderDeletedArchive(){
       <td><b>${esc(r.contract_no||"—")}</b></td>
       <td>${esc(m.contractType||"—")}</td>
       <td>${esc(r.client_name||"—")}</td>
-      <td>${esc(getContractVehicleLabel(r))}</td>
+      <td>${esc(getContractVehicleLabel(r)||"—")}</td>
       <td class="num">${m.days} j</td>
       <td class="num"><b>${Number(r.total_amount||m.ttc||0).toFixed(3)} DT</b></td>
       <td class="mu">${esc(dt(item.deleted_at))}</td>
@@ -2145,8 +2128,6 @@ $("clearCargoFilterBtn").onclick=()=>{
   $("cargoSearch").value="";
   selectedCarTab="ALL";
   selectedTypeFilter="ALL";
-  contractStateFilter="active";
-  document.querySelectorAll("#contractStateChips .chip-btn").forEach(b=>b.classList.toggle("on",b.dataset.cstate==="active"));
   if($("cargoTypeFilter"))$("cargoTypeFilter").value="ALL";
   renderCarPacks();
   renderContractsTable();
@@ -2507,19 +2488,17 @@ function renderBatchDetailPanel(sortedGroups){
       <table>
         <thead>
           <tr>
-            <th>N°</th><th>État</th><th>Type</th><th>Client</th><th>Véhicule</th><th>Dates</th><th class="num">Jours</th><th class="num">HT</th><th class="num">Taxe</th><th class="num">Total</th>
+            <th>N°</th><th>Type</th><th>Client</th><th>Véhicule</th><th>Dates</th><th class="num">Jours</th><th class="num">HT</th><th class="num">Taxe</th><th class="num">Total</th>
           </tr>
         </thead>
         <tbody>
           ${grp.items.map(r=>{
             const m=unpackContractMeta(r);
-            const closed=isContractClosed(r);
             return `<tr>
               <td><b>${esc(r.contract_no||"—")}</b></td>
-              <td>${closed?`<span class="pill p-warn">Rja3 / Clôturé</span>`:`<span class="pill p-active">En cours</span>`}</td>
               <td>${m.contractType?`<span class="pill ${m.contractType==="AN"?"l-info":"l-warn"}">${esc(m.contractType)}</span>`:`<span class="mu">—</span>`}</td>
               <td>${esc(r.client_name||"—")}</td>
-              <td>${esc(getContractVehicleLabel(r))}</td>
+              <td>${esc(getContractVehicleLabel(r)||"—")}</td>
               <td>${esc(fmtFr(r.start_date))} → ${esc(fmtFr(r.end_date))}</td>
               <td class="num">${m.days} j</td>
               <td class="num">${m.ht.toFixed(3)}</td>
@@ -2541,8 +2520,6 @@ function renderContractsTable(){
   const sorted=getSortedContractsDesc();
 
   let list=sorted;
-  if(contractStateFilter==="active")list=list.filter(r=>!isContractClosed(r));
-  else if(contractStateFilter==="closed")list=list.filter(r=>isContractClosed(r));
   if(selectedCarTab!=="ALL"){
     list=list.filter(r=>getContractVehicleLabel(r).toLowerCase()===selectedCarTab.toLowerCase());
   }
@@ -2554,12 +2531,7 @@ function renderContractsTable(){
       .some(x=>String(x||"").toLowerCase().includes(q)));
   }
 
-  const stateLabels={
-    active:"Contrats En cours",
-    closed:"Contrats Rja3 / Clôturés (Date F passée)",
-    all:"Tous les Contrats (Supabase)"
-  };
-  $("contractsListTitle").textContent=`${stateLabels[contractStateFilter]||"Contrats"} (${list.length})`;
+  $("contractsListTitle").textContent=`Liste des Contrats (${list.length})`;
 
   const grouped=new Map();
   sorted.forEach((r,i)=>{
@@ -2589,15 +2561,13 @@ function renderContractsTable(){
 
   $("contractsTbody").innerHTML=list.length?list.map(r=>{
     const m=unpackContractMeta(r);
-    const closed=isContractClosed(r);
     return `<tr>
       <td><b style="font-size:14px;color:var(--accent)">${esc(r.contract_no||"—")}</b></td>
-      <td>${closed?`<span class="pill p-warn">Rja3 / Clôturé</span>`:`<span class="pill p-active">En cours</span>`}</td>
       <td>${m.contractType?`<span class="pill ${m.contractType==="AN"?"l-info":"l-warn"}">${esc(m.contractType==="AN"?"AN (Sana)":m.contractType)}</span>`:`<span class="mu">—</span>`}</td>
       <td><b>${esc(r.client_name||"—")}</b>${m.cleanNotes?`<div class="mu">${esc(m.cleanNotes)}</div>`:""}</td>
-      <td>${esc(getContractVehicleLabel(r))}</td>
+      <td>${esc(getContractVehicleLabel(r)||"—")}</td>
       <td>${esc(fmtFr(r.start_date))}</td>
-      <td>${esc(fmtFr(r.end_date))}</td>
+      <td><b>${esc(fmtFr(r.end_date))}</b></td>
       <td class="num"><b>${m.days} j</b></td>
       <td class="num">${m.dayPrice.toFixed(3)}</td>
       <td class="num">${m.ht.toFixed(3)}</td>
@@ -2605,7 +2575,7 @@ function renderContractsTable(){
       <td class="num" style="color:var(--ok);font-weight:800">${m.ttc.toFixed(3)} DT</td>
       <td class="acts">${canManageCargo()?`<button type="button" class="btn ghost sm" data-id="${esc(r.id)}" data-cact="edit">Modifier</button><button type="button" class="btn dark sm" data-id="${esc(r.id)}" data-cact="del">Supprimer</button>`:""}</td>
     </tr>`;
-  }).join(""):`<tr><td colspan="13" class="mu">Aucun contrat dans cette vue.</td></tr>`;
+  }).join(""):`<tr><td colspan="12" class="mu">Aucun contrat.</td></tr>`;
 }
 
 $("contractBatchSummary").onclick=e=>{
@@ -2632,19 +2602,18 @@ async function rCargo(){
   DELETED_CONTRACTS=readDeletedContracts();
   updateAlertBadge();
 
-  let activeCount=0,closedCount=0,anCount=0;
+  let anCount=0,persoCount=0;
   for(const r of CONTRACTS){
     const m=unpackContractMeta(r);
-    if(isContractClosed(r))closedCount+=1;
-    else activeCount+=1;
     if(m.contractType==="AN")anCount+=1;
+    else if(m.contractType==="Perso")persoCount+=1;
   }
 
   $("cargoKpis").innerHTML=`
-    <div class="kpi ok"><span>En cours</span><b>${activeCount}</b><small>Véhicules non clôturés</small></div>
-    <div class="kpi warn"><span>Rja3 / Clôturés</span><b>${closedCount}</b><small>Date F passée</small></div>
-    <div class="kpi info"><span>Contrats Sana (AN)</span><b>${anCount}</b><small>Sur ${CONTRACTS.length} au total</small></div>
-    <div class="kpi"><span>Total dans Supabase</span><b>${CONTRACTS.length}</b><small>Tous conservés</small></div>
+    <div class="kpi info"><span>Contrats enregistrés</span><b>${CONTRACTS.length}</b><small>Liste complète</small></div>
+    <div class="kpi ok"><span>Parc X2</span><b>${FLEET_7.length}</b><small>Véhicules X2</small></div>
+    <div class="kpi warn"><span>Contrats Sana (AN)</span><b>${anCount}</b><small>Année</small></div>
+    <div class="kpi"><span>Perso</span><b>${persoCount}</b><small>Personnels</small></div>
   `;
 
   checkContractDraftBanner();
@@ -2705,14 +2674,14 @@ $("gpsForm").onsubmit=e=>{
   toast("Paramètres GPS "+activeGpsSlot+" enregistrés.");
 };
 
-/* ---------- Alerte Durée / Khedmet el Youm ---------- */
+/* ---------- Retours & Départs (Date Retour) ---------- */
 function computeAlertGroups(){
   const today=getTodayIsoLocal();
-  const todayMs=new Date(today+"T00:00:00Z").getTime();
+  const tomorrow=getTomorrowIsoLocal();
   const dueToday=[];
-  const overdue=[];
+  const dueTomorrow=[];
+  const returnedPast=[];
   const departToday=[];
-  const soonEnd=[];
 
   for(const r of CONTRACTS){
     const sIso=fmt(r.start_date);
@@ -2720,36 +2689,40 @@ function computeAlertGroups(){
     if(sIso===today)departToday.push(r);
     if(eIso && eIso!=="—"){
       if(eIso===today)dueToday.push(r);
-      else if(eIso<today)overdue.push(r);
-      else{
-        const eMs=new Date(eIso+"T00:00:00Z").getTime();
-        const diffDays=Math.round((eMs-todayMs)/86400000);
-        if(diffDays>0 && diffDays<=2)soonEnd.push(r);
-      }
+      else if(eIso===tomorrow)dueTomorrow.push(r);
+      else if(eIso<today)returnedPast.push(r);
     }
   }
-  return {today,dueToday,overdue,departToday,soonEnd};
+  return {today,tomorrow,dueToday,dueTomorrow,returnedPast,departToday};
 }
 
 function updateAlertBadge(){
   if(!$("c-alerts"))return;
   const g=computeAlertGroups();
-  const totalAlerts=g.dueToday.length+g.overdue.length;
-  $("c-alerts").textContent=totalAlerts||"";
+  const count=g.dueToday.length+g.dueTomorrow.length;
+  $("c-alerts").textContent=count||"";
 }
 
-function renderAlertRows(list, emptyMsg){
-  if(!list.length)return `<tr><td colspan="6" class="mu">${esc(emptyMsg)}</td></tr>`;
+function renderPlainMessageList(list, mode, emptyText){
+  if(!list.length)return `<p class="mu">${esc(emptyText)}</p>`;
   return list.map(r=>{
-    const m=unpackContractMeta(r);
-    return `<tr>
-      <td><b>N° ${esc(r.contract_no||"—")}</b>${m.contractType?` <span class="pill l-info">${esc(m.contractType)}</span>`:""}</td>
-      <td><b>${esc(getContractVehicleLabel(r))}</b></td>
-      <td>${esc(r.client_name||"—")}</td>
-      <td><b>${esc(fmtFr(r.end_date||r.start_date))}</b></td>
-      <td class="num"><b>${Number(r.total_amount||m.ttc||0).toFixed(3)} DT</b></td>
-      <td><span class="pill l-warn">${esc(m.days)} j</span></td>
-    </tr>`;
+    const car=getContractVehicleLabel(r)||"Véhicule non précisé";
+    const cNo=r.contract_no||"—";
+    const client=(r.client_name&&r.client_name!=="—")?` · Client : ${r.client_name}`:"";
+    const retDate=fmtFr(r.end_date);
+    let phrase="";
+    if(mode==="today")phrase=`Raw el karhba hedi (${car}) tarja3 lyoum — Contrat N° ${cNo}${client} (Date retour : ${retDate})`;
+    else if(mode==="tomorrow")phrase=`Raw el karhba hedi (${car}) tarja3 ghodwa — Contrat N° ${cNo}${client} (Date retour : ${retDate})`;
+    else if(mode==="past")phrase=`Raw el karhba hedi (${car}) date retour mte3ha fatet (${retDate}) ma3neha ray raja3at — Contrat N° ${cNo}${client}`;
+    else if(mode==="depart")phrase=`Raw el karhba hedi (${car}) tekhroj lyoum — Contrat N° ${cNo}${client} (Date départ : ${fmtFr(r.start_date)})`;
+
+    return `<div class="msg-row ${esc(mode)}">
+      <div>
+        <div class="msg-main">${esc(phrase)}</div>
+        <div class="msg-sub">Contrat N° ${esc(cNo)} · ${esc(car)}${esc(client)}</div>
+      </div>
+      <span class="pill ${mode==="past"?"p-active":mode==="tomorrow"?"p-pending":mode==="depart"?"p-cancelled":"l-info"}">${mode==="today"?"Lyoum":mode==="tomorrow"?"Ghodwa":mode==="past"?"Ray raja3at":"Départ lyoum"}</span>
+    </div>`;
   }).join("");
 }
 
@@ -2759,27 +2732,27 @@ async function rAlerts(){
     if(!cRes.error && Array.isArray(cRes.data))CONTRACTS=cRes.data;
   }
   const g=computeAlertGroups();
-  $("alertsTodaySub").textContent=`Date d'aujourd'hui : ${fmtFr(g.today)} · Retours, retards, départs et fins de contrat proches`;
+  $("alertsTodaySub").textContent=`Lyoum : ${fmtFr(g.today)} · Ghodwa : ${fmtFr(g.tomorrow)}`;
 
   $("alertsKpis").innerHTML=`
-    <div class="kpi info"><span>Retours Aujourd'hui</span><b>${g.dueToday.length}</b><small>Date F = ${fmtFr(g.today)}</small></div>
-    <div class="kpi bad"><span>Retours En Retard</span><b>${g.overdue.length}</b><small>Date F dépassée</small></div>
-    <div class="kpi ok"><span>Départs Aujourd'hui</span><b>${g.departToday.length}</b><small>Date D = ${fmtFr(g.today)}</small></div>
-    <div class="kpi warn"><span>Fin dans 48h</span><b>${g.soonEnd.length}</b><small>À anticiper</small></div>
+    <div class="kpi info"><span>Tarja3 Lyoum</span><b>${g.dueToday.length}</b><small>Date retour = ${fmtFr(g.today)}</small></div>
+    <div class="kpi warn"><span>Tarja3 Ghodwa</span><b>${g.dueTomorrow.length}</b><small>Date retour = ${fmtFr(g.tomorrow)}</small></div>
+    <div class="kpi ok"><span>Ray Raja3at</span><b>${g.returnedPast.length}</b><small>Date retour fatet</small></div>
+    <div class="kpi bad"><span>Départs Lyoum</span><b>${g.departToday.length}</b><small>Date D = ${fmtFr(g.today)}</small></div>
   `;
 
-  $("dueTodayBody").innerHTML=renderAlertRows(g.dueToday,"Aucun retour prévu aujourd'hui.");
-  $("overdueBody").innerHTML=renderAlertRows(g.overdue,"Aucun retour en retard.");
-  $("departTodayBody").innerHTML=renderAlertRows(g.departToday,"Aucun départ prévu aujourd'hui.");
-  $("soonEndBody").innerHTML=renderAlertRows(g.soonEnd,"Aucune fin de contrat dans les 48 prochaines heures.");
+  $("dueTodayList").innerHTML=renderPlainMessageList(g.dueToday,"today","Ma fama 7atta karhba tarja3 lyoum.");
+  $("dueTomorrowList").innerHTML=renderPlainMessageList(g.dueTomorrow,"tomorrow","Ma fama 7atta karhba tarja3 ghodwa.");
+  $("returnedPastList").innerHTML=renderPlainMessageList(g.returnedPast,"past","Ma fama 7atta karhba fatet date retour mte3ha.");
+  $("departTodayList").innerHTML=renderPlainMessageList(g.departToday,"depart","Ma fama 7atta départ lyoum.");
   updateAlertBadge();
 }
 
 $("refreshAlertsBtn").onclick=async()=>{
   const cRes=await sb.from("cargo_contracts").select("*").order("created_at",{ascending:false});
-  if(cRes.error)return fail(cRes.error,"Actualisation alertes");
+  if(cRes.error)return fail(cRes.error,"Actualisation retours");
   CONTRACTS=cRes.data||[];
-  toast("Alertes actualisées.");
+  toast("Liste des retours actualisée.");
   rAlerts();
 };
 
