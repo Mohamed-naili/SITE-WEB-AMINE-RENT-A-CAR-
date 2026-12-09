@@ -111,14 +111,14 @@ aside{
 .live-err-banner b{color:#fff;display:block;margin-bottom:3px}
 
 nav{display:flex;flex-direction:column;gap:4px;flex:1}
-nav button{
+nav button,nav a.nav-link{
   background:transparent;border:0;color:#94a3b8;text-align:left;
   padding:11px 12px;border-radius:10px;
   font:600 13px "Inter",sans-serif;
   cursor:pointer;display:flex;justify-content:space-between;align-items:center;
-  transition:all .15s ease;
+  transition:all .15s ease;text-decoration:none;
 }
-nav button:hover{background:rgba(255,255,255,.06);color:#f8fafc}
+nav button:hover,nav a.nav-link:hover{background:rgba(255,255,255,.06);color:#f8fafc}
 nav button.on{
   background:linear-gradient(90deg,rgba(220,38,38,.18),rgba(220,38,38,.06));
   color:#fff;font-weight:700;
@@ -433,7 +433,7 @@ pre{
   .app{display:block}
   aside{position:static;height:auto;border-right:0;border-bottom:1px solid #1e293b;padding:14px}
   nav{flex-direction:row;overflow-x:auto;flex:none;padding-bottom:4px}
-  nav button{white-space:nowrap}
+  nav button,nav a.nav-link{white-space:nowrap}
   main{padding:18px 16px}
 }
 @media print{
@@ -588,14 +588,14 @@ pre{
         <div class="hero-logo-left">
           <div class="big-logo">X2</div>
           <div>
-            <h1 style="margin:0;color:#fff">Parc X2 · Contrats, Flous Entrées &amp; Dépenses</h1>
-            <p>7 véhicules X2 · Clic sur voiture = tous ses contrats · Contrat Sana (AN) / Perso · Bilan par mois.</p>
+            <h1 style="margin:0;color:#fff">Parc X2 · Contrats (`En cours` vs `Rja3 / Clôturé`)</h1>
+            <p>Tous les contrats restent dans Supabase · Date F passée = Rja3 / Clôturé · Bilan &amp; Export dans compta.html</p>
           </div>
         </div>
         <div class="acts">
-          <button type="button" class="btn ok sm" id="partnerModeBtn">Vue Partenaire</button>
-          <button type="button" class="btn ghost sm" id="exportCsvBtn">Exporter CSV</button>
-          <button type="button" class="btn ghost sm" id="printCargoBtn">Imprimer / Bilan</button>
+          <a href="compta.html" class="btn ok sm">Comptabilité &amp; Export (compta.html) →</a>
+          <button type="button" class="btn ghost sm" id="partnerModeBtn">Vue Partenaire</button>
+          <button type="button" class="btn ghost sm" id="printCargoBtn">Imprimer</button>
           <button type="button" class="btn ghost sm" id="reloadCargoBtn">Actualiser</button>
         </div>
       </div>
@@ -603,26 +603,8 @@ pre{
       <div id="cargoKpis" class="kpis"></div>
 
       <div class="card">
-        <h2>Bilan des Flous Entrées &amp; Dépenses par Mois</h2>
-        <div class="tw">
-          <table>
-            <thead>
-              <tr>
-                <th>Mois</th>
-                <th class="num">Contrats</th>
-                <th class="num">Flous Entrées (TTC)</th>
-                <th class="num">Dépenses</th>
-                <th class="num">Net</th>
-              </tr>
-            </thead>
-            <tbody id="monthlyBalanceTbody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="card">
         <div class="page-head" style="margin-bottom:12px">
-          <h2 style="margin:0">Parc X2 — Cliquez sur un véhicule pour afficher tous ses contrats</h2>
+          <h2 style="margin:0">Parc X2 — Cliquez sur un véhicule pour afficher ses contrats</h2>
           <button type="button" class="btn ghost sm" id="resetCarFilterBtn">Tous les véhicules</button>
         </div>
         <div class="x2-grid" id="carTabsBar"></div>
@@ -638,7 +620,7 @@ pre{
             </div>
           </div>
 
-          <h2>Nouveau Contrat (N° unique · AN = Contrat Sana / Perso · Date &amp; Prix facultatifs)</h2>
+          <h2>Nouveau Contrat (Enregistré dans Supabase · Si Date F passée = Clôturé / Rja3)</h2>
           <form id="contractForm">
             <input type="hidden" id="editContractId">
             <div class="grid">
@@ -654,20 +636,20 @@ pre{
                 </div>
               </div>
               <div class="fl">
-                <label for="cStart">Date D (JJ/MM/AAAA · optionnel)</label>
-                <input id="cStart" type="text" inputmode="numeric" maxlength="10" placeholder="Optionnel (ex: 09/12/2026)">
+                <label for="cStart">Date D (JJ/MM/AAAA)</label>
+                <input id="cStart" type="text" inputmode="numeric" maxlength="10" placeholder="Ex: 09/12/2026">
               </div>
               <div class="fl">
-                <label for="cEnd">Date F (JJ/MM/AAAA · optionnel)</label>
-                <input id="cEnd" type="text" inputmode="numeric" maxlength="10" placeholder="Optionnel (ex: 14/12/2026)">
+                <label for="cEnd">Date F (JJ/MM/AAAA · passée = Rja3)</label>
+                <input id="cEnd" type="text" inputmode="numeric" maxlength="10" placeholder="Ex: 14/12/2026">
               </div>
               <div class="fl">
-                <label for="cDays">N de jours (optionnel)</label>
-                <input id="cDays" type="number" min="0" step="1" placeholder="Optionnel">
+                <label for="cDays">N de jours</label>
+                <input id="cDays" type="number" min="0" step="1" placeholder="Ex: 5">
               </div>
               <div class="fl">
-                <label for="cDayPrice">Prix de jour HT (DT · optionnel)</label>
-                <input id="cDayPrice" type="number" step="0.001" min="0" placeholder="Optionnel (0 si vide)">
+                <label for="cDayPrice">Prix de jour HT (DT)</label>
+                <input id="cDayPrice" type="number" step="0.001" min="0" placeholder="Ex: 85.000">
               </div>
               <div class="fl">
                 <label for="cClient">Client / Société (AN)</label>
@@ -716,48 +698,10 @@ pre{
             </div>
 
             <div class="acts" style="margin-top:14px">
-              <button type="submit" class="btn" id="saveContractBtn">Enregistrer le contrat</button>
+              <button type="submit" class="btn" id="saveContractBtn">Enregistrer dans Supabase</button>
               <button type="button" class="btn ghost" id="resetContractBtn">Réinitialiser</button>
             </div>
           </form>
-        </div>
-
-        <div class="card">
-          <h2>Ajouter une Dépense (Clic rapide ou saisie manuelle)</h2>
-          <div class="quick-chips" id="quickExpenseChips">
-            <button type="button" class="chip-btn" data-exptitle="Vidange">Vidange</button>
-            <button type="button" class="chip-btn" data-exptitle="Assurance">Assurance</button>
-            <button type="button" class="chip-btn" data-exptitle="Pneu">Pneu</button>
-            <button type="button" class="chip-btn" data-exptitle="Lavage">Lavage</button>
-            <button type="button" class="chip-btn" data-exptitle="Entretien">Entretien</button>
-          </div>
-          <form id="expenseForm" class="grid">
-            <div class="fl">
-              <label for="expTitle">Libellé dépense *</label>
-              <input id="expTitle" placeholder="Ex: Vidange, assurance, entretien..." required>
-            </div>
-            <div class="fl">
-              <label for="expAmount">Montant (DT) *</label>
-              <input id="expAmount" type="number" step="0.001" min="0.001" placeholder="Ex: 120.000" required>
-            </div>
-            <div class="fl">
-              <label for="expCar">Véhicule / Parc X2</label>
-              <select id="expCar">
-                <option value="Parc X2 — Général">Parc X2 — Général</option>
-                <option value="Kia Picanto — 261 TUN 9315">Kia Picanto — 261 TUN 9315</option>
-                <option value="Kia Picanto — 261 TUN 9316">Kia Picanto — 261 TUN 9316</option>
-                <option value="Kia Picanto — 261 TUN 9317">Kia Picanto — 261 TUN 9317</option>
-                <option value="Renault Clio 5 — 262 TUN 981">Renault Clio 5 — 262 TUN 981</option>
-                <option value="Renault Clio 5 — 262 TUN 982">Renault Clio 5 — 262 TUN 982</option>
-                <option value="Seat Ibiza — 262 TUN 8439">Seat Ibiza — 262 TUN 8439</option>
-                <option value="Seat Ibiza — 262 TUN 8440">Seat Ibiza — 262 TUN 8440</option>
-              </select>
-            </div>
-            <div class="fl" style="align-self:end">
-              <button type="submit" class="btn dark" style="width:100%">Enregistrer dépense</button>
-            </div>
-          </form>
-          <div id="recentExpensesList" style="margin-top:12px"></div>
         </div>
 
         <details class="card" style="cursor:pointer">
@@ -793,15 +737,19 @@ pre{
 
       <div class="card">
         <div class="page-head" style="margin-bottom:12px">
-          <h2 id="contractsListTitle" style="margin:0">Liste des Contrats (Dernier N° en haut · 3 derniers)</h2>
+          <h2 id="contractsListTitle" style="margin:0">Contrats En cours (hors Date F passée)</h2>
           <div class="acts">
-            <select class="in" id="cargoTypeFilter" style="min-width:140px">
+            <div class="quick-chips" id="contractStateChips" style="margin:0">
+              <button type="button" class="chip-btn on" data-cstate="active">En cours</button>
+              <button type="button" class="chip-btn" data-cstate="closed">Rja3 / Clôturés</button>
+              <button type="button" class="chip-btn" data-cstate="all">Tous (Supabase)</button>
+            </div>
+            <select class="in" id="cargoTypeFilter" style="min-width:130px">
               <option value="ALL">Tous types</option>
               <option value="AN">Contrat Sana (AN)</option>
               <option value="Perso">Perso</option>
             </select>
-            <input class="in" id="cargoSearch" type="search" placeholder="N° contrat, client, véhicule, AN, Perso…">
-            <button type="button" class="btn ghost sm" id="toggleAllContractsBtn">Tout afficher</button>
+            <input class="in" id="cargoSearch" type="search" placeholder="N°, client, voiture, AN, Perso…">
             <button type="button" class="btn ghost sm" id="clearCargoFilterBtn">Réinitialiser</button>
           </div>
         </div>
@@ -810,6 +758,7 @@ pre{
             <thead>
               <tr>
                 <th>N° Contrat</th>
+                <th>État</th>
                 <th>Type</th>
                 <th>Client</th>
                 <th>Véhicule</th>
@@ -824,7 +773,7 @@ pre{
               </tr>
             </thead>
             <tbody id="contractsTbody">
-              <tr><td colspan="12" class="mu">Chargement...</td></tr>
+              <tr><td colspan="13" class="mu">Chargement...</td></tr>
             </tbody>
           </table>
         </div>
@@ -1035,7 +984,6 @@ const SBK="sb_publishable_fA2Est6rYrP6Sx1xfyhdOA_IA5TQ6MO";
 const BK="vehicle-images";
 const IMG=SBU+"/storage/v1/object/public/"+BK+"/";
 const FB_IMG=IMG+"47672.png";
-const EXP_STORAGE="amine_rac_local_expenses_v1";
 const DEL_CONTRACTS_STORAGE="amine_rac_deleted_contracts_v1";
 const DRAFT_CONTRACT_STORAGE="amine_rac_contract_draft_v1";
 
@@ -1107,10 +1055,10 @@ const GEMINI_MODELS_CHAIN=[
 const DEVICE_STORAGE="amine_rac_device_label";
 const IDLE_MS=15*60*1000;
 
-let me=null,V=[],B=[],L=[],ACOMPTE_LOGS=[],CONTRACTS=[],DELETED_CONTRACTS=[],EXPENSES=[],EXCEL_SUMS=[];
+let me=null,V=[],B=[],L=[],ACOMPTE_LOGS=[],CONTRACTS=[],DELETED_CONTRACTS=[],EXCEL_SUMS=[];
 let batchPhotos=[],activePhotoIdx=-1,errs=[],last=null,cur="dash";
 let activeGpsSlot=1,showPass=false,partnerView=false,idleTimer=null;
-let selectedCarTab="ALL",selectedTypeFilter="ALL",showAllContracts=false,selectedBatchNum=null;
+let selectedCarTab="ALL",selectedTypeFilter="ALL",contractStateFilter="active",selectedBatchNum=null;
 let srvState={ok:true,ms:0,err:""};
 
 const role=()=>normRole(me&&me.role);
@@ -1137,6 +1085,12 @@ function getTodayIsoLocal(){
   const m=String(now.getMonth()+1).padStart(2,"0");
   const d=String(now.getDate()).padStart(2,"0");
   return `${y}-${m}-${d}`;
+}
+
+function isContractClosed(r){
+  const eIso=fmt(r.end_date);
+  if(!eIso||eIso==="—")return false;
+  return eIso < getTodayIsoLocal();
 }
 
 function recordLiveError(source,msg){
@@ -1298,7 +1252,6 @@ async function resolveUserRole(session){
   }
 }
 
-/* ---------- Connexion obligatoire + Auto-Lock ---------- */
 $("lf").onsubmit=async e=>{
   e.preventDefault();lerr("");$("lbtn").disabled=true;
   const em=$("em").value.trim(),pw=$("pw").value,dev=$("deviceTag").value;
@@ -1359,7 +1312,7 @@ async function boot(){
   $("login").hidden=true;$("app").hidden=false;
   $("me").innerHTML=`<b>${esc(me.email)}</b><div class="mu" style="color:#94a3b8">${esc(me.device)}</div><span class="role r-${esc(me.role)}">${esc(me.role)}</span><button class="btn ghost sm" style="background:rgba(255,255,255,.06);color:#f8fafc;border-color:rgba(255,255,255,.12)" id="out">Déconnexion</button>`;
   $("out").onclick=async()=>{await log("logout",{device:me.device});await sb.auth.signOut();location.reload()};
-  $("nav").innerHTML=NAV.filter(n=>(ROLE_NAV[me.role]||[]).includes(n[0])).map(n=>`<button data-t="${esc(n[0])}">${esc(n[1])}<i id="c-${esc(n[0])}"></i></button>`).join("");
+  $("nav").innerHTML=NAV.filter(n=>(ROLE_NAV[me.role]||[]).includes(n[0])).map(n=>`<button data-t="${esc(n[0])}">${esc(n[1])}<i id="c-${esc(n[0])}"></i></button>`).join("")+`<a class="nav-link" href="compta.html">Comptabilité &amp; Export →</a>`;
   $("nav").onclick=e=>{const b=e.target.closest("button");if(b)go(b.dataset.t)};
   if($("bf").options.length===1)$("bf").innerHTML+=ST.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join("");
   $("auto").hidden=!canManageFleet();
@@ -1438,13 +1391,12 @@ function rDash(){
   const p=act.filter(b=>b.status==="pending");
   const c=act.filter(b=>b.status==="cancellation_requested");
   const up=act.filter(b=>b.status==="confirmed"&&b.start_at&&new Date(b.start_at)>=new Date());
-  const today=getTodayIsoLocal();
-  const dueToday=CONTRACTS.filter(x=>fmt(x.end_date)===today).length;
+  const activeContracts=CONTRACTS.filter(x=>!isContractClosed(x)).length;
   const k=[
     ["En attente",p.length,"warn"],
     ["Annulation demandée",c.length,"bad"],
     ["Confirmées à venir",up.length,"ok"],
-    ["Retours Aujourd'hui",dueToday,"info"],
+    ["Contrats En cours",activeContracts,"info"],
     ["Véhicules visibles (Index)",V.filter(v=>v.status==="active").length,"info"],
     ["Erreurs Live",errs.length,errs.length?"bad":"ok"]
   ];
@@ -1457,6 +1409,7 @@ function rDash(){
         <div class="hero-brand-sub">Tableau de bord Direction · Réservations, Flotte, Parc X2 &amp; Alerte Durée</div>
       </div>
     </div>
+    <a href="compta.html" class="btn ok">Comptabilité &amp; Export (compta.html) →</a>
   </div>
   <div class="kpis">${k.map(x=>`<div class="kpi ${x[2]}"><span>${esc(x[0])}</span><b>${esc(x[1])}</b></div>`).join("")}</div>
   <div class="card"><h2>À traiter maintenant</h2>${p.concat(c).slice(0,8).map(b=>`<div class="line"><span><b>${esc(b.guest_name||"Sans nom")}</b> <span class="mu">${esc(fmt(b.start_at))} → ${esc(fmt(b.end_at))}</span></span>${pill(b.status)}</div>`).join("")||'<p class="mu">Rien en attente. Tout est à jour.</p>'}</div>`;
@@ -1815,7 +1768,7 @@ async function callGeminiWithFallback({apiKey,prompt,base64="",mimeType="image/j
   throw lastErr||new Error("Tous les modèles Gemini ont échoué.");
 }
 
-/* ---------- Parc X2 Contrats · Brouillon Local · Bilan Mois · Clic Voiture & AN ---------- */
+/* ---------- Parc X2 Contrats (`En cours` vs `Rja3 / Clôturé`) ---------- */
 function parseTypedDateToIso(raw){
   const s=String(raw||"").trim();
   if(!s)return "";
@@ -2061,16 +2014,17 @@ function getContractVehicleLabel(r){
 function renderCarPacks(){
   const carStats=new Map();
   for(const c of FLEET_7){
-    carStats.set(c,{car:c,total:0,days:0,anCount:0,totalCount:0});
+    carStats.set(c,{car:c,total:0,days:0,anCount:0,activeCount:0,totalCount:0});
   }
   for(const r of CONTRACTS){
     const car=getContractVehicleLabel(r);
     const m=unpackContractMeta(r);
-    if(!carStats.has(car))carStats.set(car,{car,total:0,days:0,anCount:0,totalCount:0});
+    if(!carStats.has(car))carStats.set(car,{car,total:0,days:0,anCount:0,activeCount:0,totalCount:0});
     const st=carStats.get(car);
     st.total+=m.ttc;
     st.days+=m.days;
     st.totalCount+=1;
+    if(!isContractClosed(r))st.activeCount+=1;
     if(m.contractType==="AN")st.anCount+=1;
   }
   $("carTabsBar").innerHTML=[...carStats.values()].map(st=>{
@@ -2078,7 +2032,7 @@ function renderCarPacks(){
     return `<button type="button" class="x2-pack${isSel?" on":""}" data-cartab="${esc(st.car)}">
       <span class="car-title">${esc(st.car)}</span>
       <span class="car-money">${st.total.toFixed(3)} DT</span>
-      <span class="car-days">${st.totalCount} contrat(s) · ${st.days} j</span>
+      <span class="car-days">${st.activeCount} en cours / ${st.totalCount} total · ${st.days} j</span>
       ${st.anCount?`<span class="car-an">${st.anCount} Contrat Sana (AN)</span>`:`<span class="car-days">Aucun contrat AN</span>`}
     </button>`;
   }).join("");
@@ -2107,126 +2061,12 @@ $("resetCarFilterBtn").onclick=()=>{
   renderContractsTable();
 };
 
-function readLocalExpenses(){
-  try{
-    const raw=localStorage.getItem(EXP_STORAGE);
-    const arr=raw?JSON.parse(raw):[];
-    return Array.isArray(arr)?arr:[];
-  }catch(_){return []}
-}
-function writeLocalExpenses(arr){
-  try{localStorage.setItem(EXP_STORAGE,JSON.stringify(arr))}catch(_){}
-}
-
-async function loadExpenses(){
-  const localArr=readLocalExpenses();
-  try{
-    const {data,error}=await sb.from("cargo_expenses").select("*").order("created_at",{ascending:false}).limit(200);
-    if(!error && Array.isArray(data)){
-      EXPENSES=data.length ? data : localArr;
-      return;
-    }
-  }catch(_){}
-  EXPENSES=localArr;
-}
-
-$("quickExpenseChips").onclick=e=>{
-  const btn=e.target.closest("[data-exptitle]");
+$("contractStateChips").onclick=e=>{
+  const btn=e.target.closest("[data-cstate]");
   if(!btn)return;
-  $("expTitle").value=btn.dataset.exptitle;
-  $("expAmount").focus();
-};
-
-function renderRecentExpenses(){
-  const box=$("recentExpensesList");
-  if(!box)return;
-  if(!EXPENSES.length){
-    box.innerHTML=`<span class="mu">Aucune dépense enregistrée.</span>`;
-    return;
-  }
-  box.innerHTML=EXPENSES.slice(0,5).map(x=>`
-    <div class="line">
-      <span><b>${esc(x.title||x.label||"Dépense")}</b> <span class="mu">· ${esc(x.vehicle_name||"Parc X2 — Général")} · ${esc(fmtFr(x.created_at))}</span></span>
-      <b style="color:var(--accent)">-${Number(x.amount||0).toFixed(3)} DT</b>
-    </div>
-  `).join("");
-}
-
-function renderMonthlyBalance(){
-  const tb=$("monthlyBalanceTbody");
-  if(!tb)return;
-  const map=new Map();
-  const ensureMonth=ym=>{
-    if(!map.has(ym))map.set(ym,{ym,count:0,income:0,expense:0});
-    return map.get(ym);
-  };
-  for(const r of CONTRACTS){
-    const rawDate=r.start_date||r.created_at||"";
-    const ym=String(rawDate).slice(0,7);
-    if(!/^\d{4}-\d{2}$/.test(ym))continue;
-    const m=unpackContractMeta(r);
-    const st=ensureMonth(ym);
-    st.count+=1;
-    st.income+=m.ttc;
-  }
-  for(const x of EXPENSES){
-    const rawDate=x.created_at||"";
-    const ym=String(rawDate).slice(0,7);
-    if(!/^\d{4}-\d{2}$/.test(ym))continue;
-    const st=ensureMonth(ym);
-    st.expense+=Number(x.amount)||0;
-  }
-  const rows=[...map.values()].sort((a,b)=>b.ym.localeCompare(a.ym));
-  if(!rows.length){
-    tb.innerHTML=`<tr><td colspan="5" class="mu">Aucune donnée mensuelle enregistrée.</td></tr>`;
-    return;
-  }
-  tb.innerHTML=rows.map(r=>{
-    const net=r.income-r.expense;
-    return `<tr>
-      <td><b>${esc(r.ym)}</b></td>
-      <td class="num">${r.count}</td>
-      <td class="num" style="color:var(--ok);font-weight:700">${r.income.toFixed(3)} DT</td>
-      <td class="num" style="color:var(--accent);font-weight:700">${r.expense.toFixed(3)} DT</td>
-      <td class="num"><b style="color:${net>=0?"var(--ok)":"var(--accent)"}">${net.toFixed(3)} DT</b></td>
-    </tr>`;
-  }).join("");
-}
-
-$("expenseForm").onsubmit=async e=>{
-  e.preventDefault();
-  if(!canManageCargo())return toast("Accès refusé : gestion des dépenses.","err");
-  const title=$("expTitle").value.trim();
-  const amount=parseNum($("expAmount").value,false);
-  const car=$("expCar").value||"Parc X2 — Général";
-  if(!title)return toast("Saisissez un libellé de dépense.","err");
-  if(amount===null)return toast("Saisissez un montant valide supérieur à 0.","err");
-
-  const item={
-    id:String(Date.now()),
-    title,
-    amount,
-    vehicle_name:car,
-    created_at:new Date().toISOString()
-  };
-
-  try{
-    const {data,error}=await sb.from("cargo_expenses").insert([{
-      title,
-      amount,
-      vehicle_name:car
-    }]).select();
-    if(!error && data && data[0]){
-      item.id=data[0].id;
-    }
-  }catch(_){}
-
-  const nextLocal=[item,...readLocalExpenses()];
-  writeLocalExpenses(nextLocal);
-  $("expTitle").value="";
-  $("expAmount").value="";
-  toast("Dépense enregistrée ("+amount.toFixed(3)+" DT).");
-  await rCargo();
+  contractStateFilter=btn.dataset.cstate;
+  document.querySelectorAll("#contractStateChips .chip-btn").forEach(b=>b.classList.toggle("on",b.dataset.cstate===contractStateFilter));
+  renderContractsTable();
 };
 
 function readDeletedContracts(){
@@ -2301,19 +2141,13 @@ $("deletedContractsTbody").onclick=async e=>{
   }
 };
 
-$("toggleAllContractsBtn").onclick=()=>{
-  showAllContracts=!showAllContracts;
-  $("toggleAllContractsBtn").textContent=showAllContracts?"Afficher 3 derniers":"Tout afficher";
-  renderContractsTable();
-};
-
 $("clearCargoFilterBtn").onclick=()=>{
   $("cargoSearch").value="";
   selectedCarTab="ALL";
   selectedTypeFilter="ALL";
+  contractStateFilter="active";
+  document.querySelectorAll("#contractStateChips .chip-btn").forEach(b=>b.classList.toggle("on",b.dataset.cstate==="active"));
   if($("cargoTypeFilter"))$("cargoTypeFilter").value="ALL";
-  showAllContracts=false;
-  $("toggleAllContractsBtn").textContent="Tout afficher";
   renderCarPacks();
   renderContractsTable();
 };
@@ -2416,7 +2250,7 @@ function resetContractForm(){
   $("contractForm").reset();
   $("editContractId").value="";
   setSelectedTickType("");
-  $("saveContractBtn").textContent="Enregistrer le contrat";
+  $("saveContractBtn").textContent="Enregistrer dans Supabase";
   try{localStorage.removeItem(DRAFT_CONTRACT_STORAGE)}catch(_){}
   if($("contractDraftBanner"))$("contractDraftBanner").hidden=true;
   recalcContractNumbers();
@@ -2461,7 +2295,7 @@ $("contractForm").onsubmit=async e=>{
   if(!cNo)return toast("Le N° de contrat est obligatoire.","err");
 
   if(isDuplicateContractNo(cNo,id)){
-    return toast("Numéro de contrat déjà existant (raw mawjoud) : "+cNo,"err");
+    return toast("Numéro de contrat déjà existant : "+cNo,"err");
   }
 
   const startRaw=$("cStart").value.trim();
@@ -2495,7 +2329,7 @@ $("contractForm").onsubmit=async e=>{
   btn.disabled=true;
   try{
     await saveContractWithRetry(id,payload);
-    toast(id?"Contrat mis à jour.":"Contrat N° "+cNo+" enregistré.");
+    toast(id?"Contrat mis à jour dans Supabase.":"Contrat N° "+cNo+" enregistré dans Supabase.");
     resetContractForm();
     await rCargo();
   }catch(err){
@@ -2629,34 +2463,6 @@ function getSortedContractsDesc(){
   });
 }
 
-$("exportCsvBtn").onclick=()=>{
-  const sorted=getSortedContractsDesc();
-  if(!sorted.length)return toast("Aucun contrat à exporter.","err");
-  const header=["N_Contrat","Type","Client","Vehicule","Date_D","Date_F","N_Jours","Prix_Jour_HT","Total_HT","Taxe_N2_Plus_1","Total","Notes"];
-  const rows=sorted.map(r=>{
-    const m=unpackContractMeta(r);
-    return [
-      r.contract_no||"",
-      m.contractType||"",
-      r.client_name||"—",
-      getContractVehicleLabel(r),
-      fmtFr(r.start_date),
-      fmtFr(r.end_date),
-      m.days,
-      m.dayPrice.toFixed(3),
-      m.ht.toFixed(3),
-      m.tax.toFixed(3),
-      m.ttc.toFixed(3),
-      m.cleanNotes
-    ];
-  });
-  const csv=[header,...rows].map(line=>line.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(";")).join("\n");
-  const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"});
-  const a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);a.download="contrats-x2.csv";a.click();
-  URL.revokeObjectURL(a.href);
-};
-
 function renderBatchDetailPanel(sortedGroups){
   const panel=$("batchDetailPanel");
   if(!panel)return;
@@ -2701,14 +2507,16 @@ function renderBatchDetailPanel(sortedGroups){
       <table>
         <thead>
           <tr>
-            <th>N°</th><th>Type</th><th>Client</th><th>Véhicule</th><th>Dates</th><th class="num">Jours</th><th class="num">HT</th><th class="num">Taxe</th><th class="num">Total</th>
+            <th>N°</th><th>État</th><th>Type</th><th>Client</th><th>Véhicule</th><th>Dates</th><th class="num">Jours</th><th class="num">HT</th><th class="num">Taxe</th><th class="num">Total</th>
           </tr>
         </thead>
         <tbody>
           ${grp.items.map(r=>{
             const m=unpackContractMeta(r);
+            const closed=isContractClosed(r);
             return `<tr>
               <td><b>${esc(r.contract_no||"—")}</b></td>
+              <td>${closed?`<span class="pill p-warn">Rja3 / Clôturé</span>`:`<span class="pill p-active">En cours</span>`}</td>
               <td>${m.contractType?`<span class="pill ${m.contractType==="AN"?"l-info":"l-warn"}">${esc(m.contractType)}</span>`:`<span class="mu">—</span>`}</td>
               <td>${esc(r.client_name||"—")}</td>
               <td>${esc(getContractVehicleLabel(r))}</td>
@@ -2733,6 +2541,8 @@ function renderContractsTable(){
   const sorted=getSortedContractsDesc();
 
   let list=sorted;
+  if(contractStateFilter==="active")list=list.filter(r=>!isContractClosed(r));
+  else if(contractStateFilter==="closed")list=list.filter(r=>isContractClosed(r));
   if(selectedCarTab!=="ALL"){
     list=list.filter(r=>getContractVehicleLabel(r).toLowerCase()===selectedCarTab.toLowerCase());
   }
@@ -2744,19 +2554,12 @@ function renderContractsTable(){
       .some(x=>String(x||"").toLowerCase().includes(q)));
   }
 
-  const hasFilter=Boolean(q)||(selectedCarTab!=="ALL")||(typeSel!=="ALL");
-  const displayed=(showAllContracts||hasFilter)?list:list.slice(0,3);
-
-  if(selectedCarTab!=="ALL"){
-    const carTotal=list.reduce((acc,r)=>acc+unpackContractMeta(r).ttc,0);
-    $("contractsListTitle").textContent=`Contrats de « ${selectedCarTab} » (${list.length} contrat(s) · Total ${carTotal.toFixed(3)} DT)`;
-  }else if(typeSel!=="ALL"){
-    $("contractsListTitle").textContent=`Contrats ${typeSel} (${list.length} trouvé(s))`;
-  }else{
-    $("contractsListTitle").textContent=(showAllContracts||hasFilter)
-      ? `Liste des Contrats (Dernier N° en haut · ${list.length} affiché(s))`
-      : `Liste des Contrats (Dernier N° en haut · 3 derniers sur ${sorted.length})`;
-  }
+  const stateLabels={
+    active:"Contrats En cours",
+    closed:"Contrats Rja3 / Clôturés (Date F passée)",
+    all:"Tous les Contrats (Supabase)"
+  };
+  $("contractsListTitle").textContent=`${stateLabels[contractStateFilter]||"Contrats"} (${list.length})`;
 
   const grouped=new Map();
   sorted.forEach((r,i)=>{
@@ -2784,10 +2587,12 @@ function renderContractsTable(){
 
   renderBatchDetailPanel(sortedGroups);
 
-  $("contractsTbody").innerHTML=displayed.length?displayed.map(r=>{
+  $("contractsTbody").innerHTML=list.length?list.map(r=>{
     const m=unpackContractMeta(r);
+    const closed=isContractClosed(r);
     return `<tr>
       <td><b style="font-size:14px;color:var(--accent)">${esc(r.contract_no||"—")}</b></td>
+      <td>${closed?`<span class="pill p-warn">Rja3 / Clôturé</span>`:`<span class="pill p-active">En cours</span>`}</td>
       <td>${m.contractType?`<span class="pill ${m.contractType==="AN"?"l-info":"l-warn"}">${esc(m.contractType==="AN"?"AN (Sana)":m.contractType)}</span>`:`<span class="mu">—</span>`}</td>
       <td><b>${esc(r.client_name||"—")}</b>${m.cleanNotes?`<div class="mu">${esc(m.cleanNotes)}</div>`:""}</td>
       <td>${esc(getContractVehicleLabel(r))}</td>
@@ -2800,7 +2605,7 @@ function renderContractsTable(){
       <td class="num" style="color:var(--ok);font-weight:800">${m.ttc.toFixed(3)} DT</td>
       <td class="acts">${canManageCargo()?`<button type="button" class="btn ghost sm" data-id="${esc(r.id)}" data-cact="edit">Modifier</button><button type="button" class="btn dark sm" data-id="${esc(r.id)}" data-cact="del">Supprimer</button>`:""}</td>
     </tr>`;
-  }).join(""):`<tr><td colspan="12" class="mu">Aucun contrat trouvé.</td></tr>`;
+  }).join(""):`<tr><td colspan="13" class="mu">Aucun contrat dans cette vue.</td></tr>`;
 }
 
 $("contractBatchSummary").onclick=e=>{
@@ -2824,32 +2629,26 @@ async function rCargo(){
   if(cRes.error)fail(cRes.error,"Contrats Cargo");
   CONTRACTS=cRes.data||[];
   EXCEL_SUMS=eRes.error?[]:(eRes.data||[]);
-  await loadExpenses();
   DELETED_CONTRACTS=readDeletedContracts();
   updateAlertBadge();
 
-  let sumHt=0,sumTax=0,sumTtc=0,anCount=0;
+  let activeCount=0,closedCount=0,anCount=0;
   for(const r of CONTRACTS){
     const m=unpackContractMeta(r);
-    sumHt+=m.ht;
-    sumTax+=m.tax;
-    sumTtc+=m.ttc;
+    if(isContractClosed(r))closedCount+=1;
+    else activeCount+=1;
     if(m.contractType==="AN")anCount+=1;
   }
-  const sumExpenses=EXPENSES.reduce((acc,x)=>acc+(Number(x.amount)||0),0);
-  const netEncaisse=sumTtc-sumExpenses;
 
   $("cargoKpis").innerHTML=`
-    <div class="kpi"><span>Total contrats</span><b>${CONTRACTS.length}</b><small>${anCount} contrat(s) Sana (AN)</small></div>
-    <div class="kpi ok"><span>Total flous entrées</span><b>${sumTtc.toFixed(3)} DT</b><small>HT ${sumHt.toFixed(3)} · Taxe ${sumTax.toFixed(3)}</small></div>
-    <div class="kpi bad"><span>Total dépenses</span><b>${sumExpenses.toFixed(3)} DT</b><small>${EXPENSES.length} dépense(s)</small></div>
-    <div class="kpi ${netEncaisse>=0?"info":"warn"}"><span>Encaisse − Dépenses</span><b>${netEncaisse.toFixed(3)} DT</b><small>Net disponible</small></div>
+    <div class="kpi ok"><span>En cours</span><b>${activeCount}</b><small>Véhicules non clôturés</small></div>
+    <div class="kpi warn"><span>Rja3 / Clôturés</span><b>${closedCount}</b><small>Date F passée</small></div>
+    <div class="kpi info"><span>Contrats Sana (AN)</span><b>${anCount}</b><small>Sur ${CONTRACTS.length} au total</small></div>
+    <div class="kpi"><span>Total dans Supabase</span><b>${CONTRACTS.length}</b><small>Tous conservés</small></div>
   `;
 
   checkContractDraftBanner();
-  renderMonthlyBalance();
   renderCarPacks();
-  renderRecentExpenses();
   renderContractsTable();
   renderDeletedArchive();
 
@@ -3119,12 +2918,12 @@ async function diag(){
     if(s.error)add("Sécurité","fail","Audit des policies",s.error.message,hint(s.error)||"Réservé aux rôles autorisés.");
     else add("Sécurité","ok","Audit sécurité","Fonction security_audit exécutée avec succès");
 
-    for(const[f,m,c]of[["index.html",["supabase","vehicles"],"Index"],["compte.html",["supabase","bookings"],"Compte"]]){
+    for(const[f,m,c]of[["index.html",["supabase","vehicles"],"Index"],["compte.html",["supabase","bookings"],"Compte"],["compta.html",["supabase","cargo_contracts"],"Comptabilité"]]){
       try{
         const r=await fetch(f,{cache:"no-store"});
         if(!r.ok){
           recordLiveError("Site/"+f,"HTTP "+r.status);
-          add(c,"fail",f+" inaccessible ou n'atteint plus Supabase","HTTP "+r.status,"Vérifie que "+f+" est déployé sur GitHub/hébergeur à côté de admin.html.");
+          add(c,"fail",f+" inaccessible ou n'atteint plus Supabase","HTTP "+r.status,"Vérifie que "+f+" est déployé à côté de admin.html.");
           continue;
         }
         const x=await r.text(),miss=m.filter(k=>!x.includes(k));
@@ -3141,7 +2940,7 @@ async function diag(){
         }
       }catch(e){
         recordLiveError("Fetch "+f,e.message);
-        add(c,"warn",f+" : vérification site impossible",e.message,"Ouvre admin.html depuis le même domaine/dossier GitHub que "+f+".");
+        add(c,"warn",f+" : vérification site impossible",e.message,"Ouvre admin.html depuis le même domaine/dossier que "+f+".");
       }
     }
 
