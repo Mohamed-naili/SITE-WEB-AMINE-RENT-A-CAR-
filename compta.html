@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comptabilité Cargo Rent A Car — Bilan, TVA 19% &amp; Export</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+:root{
+  --bg:#eef2f7;--surface:#fff;--surface-2:#f8fafc;--ink:#0f172a;--ink-2:#334155;
+  --muted:#64748b;--line:#e2e8f0;--line-strong:#cbd5e1;--navy:#090e1a;--navy-2:#162033;
+  --accent:#dc2626;--ok:#059669;--ok-bg:#ecfdf5;--warn:#d97706;--warn-bg:#fffbeb;
+  --info:#0284c7;--info-bg:#f0f9ff;--r:16px;--r-sm:11px;
+  --shadow:0 2px 6px rgba(15,23,42,.04),0 10px 24px -6px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.55 "Inter","Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:24px}
+.wrap{max-width:1360px;margin:0 auto}
+.top-hero{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
+  background:linear-gradient(125deg,var(--navy) 0%,var(--navy-2) 65%,#7f1d1d 100%);
+  color:#fff;padding:24px 28px;border-radius:var(--r);margin-bottom:20px;box-shadow:var(--shadow);
+}
+.brand-box{display:flex;align-items:center;gap:16px}
+.cargo-logo{
+  width:64px;height:64px;border-radius:16px;
+  background:linear-gradient(135deg,#ef4444 0%,#b91c1c 100%);
+  color:#fff;font:800 22px "Plus Jakarta Sans",sans-serif;
+  display:grid;place-items:center;border:2px solid rgba(255,255,255,.22);
+  box-shadow:0 10px 24px -6px rgba(239,68,68,.55);letter-spacing:.03em;
+}
+.top-hero h1{font:800 22px/1.2 "Plus Jakarta Sans",sans-serif;color:#fff}
+.top-hero p{color:#cbd5e1;font-size:12.5px;margin-top:4px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{
+  border:1px solid transparent;border-radius:var(--r-sm);padding:10px 15px;
+  font:600 13px "Inter",sans-serif;background:var(--accent);color:#fff;cursor:pointer;
+  text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:.15s;
+}
+.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn.dark{background:var(--ink)}
+.btn.ok{background:var(--ok)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line-strong)}
+.btn.ghost-dark{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.18)}
+.btn.sm{padding:7px 12px;font-size:12px;border-radius:9px}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:14px;margin-bottom:20px}
+.kpi{
+  background:var(--surface);border:1px solid var(--line);border-radius:13px;
+  padding:16px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.kpi::after{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--line-strong)}
+.kpi.ok::after{background:var(--ok)}.kpi.warn::after{background:var(--warn)}
+.kpi.bad::after{background:var(--accent)}.kpi.info::after{background:var(--info)}
+.kpi span{display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.kpi b{font:800 20px "Plus Jakarta Sans",sans-serif;display:block}
+.kpi small{display:block;margin-top:4px;font-size:11.5px;color:var(--muted)}
+.kpi.ok b{color:var(--ok)}.kpi.warn b{color:var(--warn)}.kpi.bad b{color:var(--accent)}.kpi.info b{color:var(--info)}
+
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:22px 24px;margin-bottom:20px;box-shadow:var(--shadow);
+}
+.card h2{font:700 16px/1.3 "Plus Jakarta Sans",sans-serif;margin-bottom:12px}
+.mu{color:var(--muted);font-size:12.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.fl label{display:block;font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:5px}
+.in,.fl input,.fl select{
+  width:100%;padding:10px 13px;border:1px solid var(--line-strong);border-radius:var(--r-sm);
+  font:inherit;background:#fff;color:var(--ink);
+}
+.quick-chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.chip-btn{
+  border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink-2);
+  border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;
+}
+.chip-btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+table{width:100%;border-collapse:collapse}
+th,td{padding:11px 13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:11px;font-weight:700;color:var(--muted);background:var(--surface-2);text-transform:uppercase;letter-spacing:.04em}
+tr:last-child td{border:0}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;padding:3px 9px;border-radius:6px;font-size:11px;font-weight:700}
+.p-ok{background:var(--ok-bg);color:var(--ok)}
+.p-warn{background:var(--warn-bg);color:var(--warn)}
+.p-bad{background:#fef2f2;color:var(--accent)}
+
+.diag-item{
+  border:1px solid var(--line);border-left:4px solid var(--warn);background:var(--surface-2);
+  border-radius:11px;padding:14px 16px;margin-bottom:10px;
+}
+.diag-item.low{border-left-color:var(--accent);background:#fef2f2}
+.diag-item.good{border-left-color:var(--ok);background:#ecfdf5}
+.diag-item b{font-size:14px;display:block;margin-bottom:4px}
+.diag-item .sol{margin-top:6px;font-size:12.5px;color:var(--ink-2);font-weight:600}
+
+.print-header{display:none}
+@media print{
+  body{background:#fff;padding:0}
+  .no-print{display:none!important}
+  .print-header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0f172a;padding-bottom:12px;margin-bottom:16px}
+  .card,.kpi{box-shadow:none;border:1px solid #cbd5e1}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="print-header">
+    <div class="brand-box">
+      <div class="cargo-logo">CG</div>
+      <div>
+        <strong style="font-size:18px">CARGO RENT A CAR — Rapport Comptable Officiel</strong>
+        <div class="mu" id="printDateMeta"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="top-hero no-print">
+    <div class="brand-box">
+      <div class="cargo-logo">CG</div>
+      <div>
+        <h1>Cargo Rent A Car · Comptabilité, TVA 19% &amp; Export</h1>
+        <p>Extraction HT hors TVA 19% · Taxe contrat (N×2+1) · Bilan mensuel · Analyse rendement véhicules &amp; solutions</p>
+      </div>
+    </div>
+    <div class="acts">
+      <a href="admin.html" class="btn ghost-dark sm">← Retour Admin</a>
+      <button type="button" class="btn ok sm" id="exportCsvFullBtn">Exporter CSV Comptable</button>
+      <button type="button" class="btn ghost-dark sm" id="printReportBtn">Imprimer / PDF Officiel</button>
+      <button type="button" class="btn ghost-dark sm" id="refreshComptaBtn">Actualiser</button>
+    </div>
+  </div>
+
+  <div class="card no-print">
+    <h2>Simulateur / Calcul Prix de Jour : Retirer TVA 19% &amp; Taxe État (N × 2 + 1)</h2>
+    <div class="grid">
+      <div class="fl">
+        <label for="simDayPrice">Prix de jour affiché / encaissé (DT)</label>
+        <input id="simDayPrice" type="number" step="0.001" min="0" placeholder="Ex: 119.000">
+      </div>
+      <div class="fl">
+        <label for="simDays">Nombre de jours (N)</label>
+        <input id="simDays" type="number" step="1" min="0" placeholder="Ex: 5">
+      </div>
+      <div class="fl">
+        <label for="simTvaRate">Taux TVA (%)</label>
+        <input id="simTvaRate" type="number" step="0.1" min="0" max="100" value="19">
+      </div>
+    </div>
+    <div id="simResultBox" class="mu" style="margin-top:12px;font-size:13px"></div>
+  </div>
+
+  <div id="comptaKpis" class="kpis"></div>
+
+  <div class="card">
+    <h2>Bilan Mensuel (Recettes TTC, Base HT hors TVA 19%, Taxe État, Dépenses &amp; Net)</h2>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr>
+            <th>Mois</th>
+            <th class="num">Contrats</th>
+            <th class="num">Recettes TTC</th>
+            <th class="num">Base HT (-TVA 19%)</th>
+            <th class="num">TVA 19%</th>
+            <th class="num">Taxe (N×2+1)</th>
+            <th class="num">Dépenses</th>
+            <th class="num">Net</th>
+          </tr>
+        </thead>
+        <tbody id="comptaMonthBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card no-print">
+    <h2>Ajouter une Dépense Cargo</h2>
+    <div class="quick-chips" id="expChips">
+      <button type="button" class="chip-btn" data-t="Vidange">Vidange</button>
+      <button type="button" class="chip-btn" data-t="Assurance">Assurance</button>
+      <button type="button" class="chip-btn" data-t="Pneu">Pneu</button>
+      <button type="button" class="chip-btn" data-t="Lavage">Lavage</button>
+      <button type="button" class="chip-btn" data-t="Entretien">Entretien</button>
+      <button type="button" class="chip-btn" data-t="Taxe / Vignette">Taxe / Vignette</button>
+    </div>
+    <form id="expForm" class="grid">
+      <div class="fl"><label for="expLabel">Libellé *</label><input id="expLabel" required placeholder="Ex: Vidange, assurance..."></div>
+      <div class="fl"><label for="expVal">Montant (DT) *</label><input id="expVal" type="number" step="0.001" min="0.001" required></div>
+      <div class="fl"><label for="expVeh">Véhicule concerné</label><input id="expVeh" placeholder="Ex: Kia Picanto — 261 TUN 9315 ou Général"></div>
+      <div class="fl" style="align-self:end"><button type="submit" class="btn dark" style="width:100%">Ajouter la dépense</button></div>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Analyse des Véhicules : Chnia el Karhba li Mouch Kaada Tkhdem Mlih &amp; L'7ouloul</h2>
+    <p class="mu" style="margin-bottom:12px">Basée sur le nombre de contrats, les jours loués et le revenu généré dans Supabase pour chaque voiture.</p>
+    <div id="vehicleSolutionsBox"></div>
+  </div>
+
+  <div class="card">
+    <h2>Détail Comptable des Contrats (HT sans TVA 19% + Taxe N×2+1)</h2>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr>
+            <th>N°</th>
+            <th>Véhicule</th>
+            <th>Client</th>
+            <th>Période</th>
+            <th class="num">Jours</th>
+            <th class="num">Prix/J HT (19%)</th>
+            <th class="num">Total HT</th>
+            <th class="num">Taxe (N×2+1)</th>
+            <th class="num">Total TTC</th>
+          </tr>
+        </thead>
+        <tbody id="comptaContractsBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+(()=>{"use strict";
+const SBU="https://tadaqaqvtjcnanspcboj.supabase.co";
+const SBK="sb_publishable_fA2Est6rYrP6Sx1xfyhdOA_IA5TQ6MO";
+const EXP_STORAGE="amine_rac_local_expenses_v1";
+const FLEET_7=[
+  "Kia Picanto — 261 TUN 9315",
+  "Kia Picanto — 261 TUN 9316",
+  "Kia Picanto — 261 TUN 9317",
+  "Renault Clio 5 — 262 TUN 981",
+  "Renault Clio 5 — 262 TUN 982",
+  "Seat Ibiza — 262 TUN 8439",
+  "Seat Ibiza — 262 TUN 8440"
+];
+const $=id=>document.getElementById(id);
+const sb=supabase.createClient(SBU,SBK);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=d=>d?String(d).slice(0,10):"—";
+const fmtFr=d=>{if(!d)return "—";const s=String(d).slice(0,10);const m=s.match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?`${m[3]}/${m[2]}/${m[1]}`:s};
+
+let CONTRACTS=[],EXPENSES=[];
+
+function diffDaysIso(a,b){
+  if(!a||!b)return 0;
+  const d1=new Date(a+"T00:00:00Z"),d2=new Date(b+"T00:00:00Z");
+  if(isNaN(d1)||isNaN(d2))return 0;
+  return Math.max(0,Math.round((d2-d1)/86400000));
+}
+
+function unpackMeta(r){
+  const raw=String(r.notes||"");
+  const m=raw.match(/\[TAX_META:days=([0-9.]+);rate=([0-9.]+);ht=([0-9.]+);tax=([0-9.]+)\]/);
+  const diff=(r.start_date&&r.end_date)?Math.max(1,diffDaysIso(fmt(r.start_date),fmt(r.end_date))):0;
+  const days=m?(Number(m[1])||0):(Number(r.days_count)||diff);
+  const ttc=Number(r.total_amount||0);
+  const tax=m?(Number(m[4])||0):(days>0?(days*2)+1:0);
+  const htRaw=m?(Number(m[3])||0):Math.max(0,Math.round((ttc-tax)*1000)/1000);
+  const dayPriceRaw=m?(Number(m[2])||0):(days>0?Math.round((htRaw/days)*1000)/1000:0);
+  return {days,dayPriceRaw,htRaw,tax,ttc};
+}
+
+function computeTvaAndTax(ttcAmount,days,tvaRate=19){
+  const rate=Math.max(0,Number(tvaRate)||19);
+  const divisor=1+(rate/100);
+  const htWithoutTva=Math.round((Number(ttcAmount||0)/divisor)*1000)/1000;
+  const tvaAmount=Math.round((Number(ttcAmount||0)-htWithoutTva)*1000)/1000;
+  const stateTax=days>0?Math.round(((days*2)+1)*1000)/1000:0;
+  return {htWithoutTva,tvaAmount,stateTax};
+}
+
+function updateSimulator(){
+  const rawPrice=Number($("simDayPrice").value||0);
+  const days=Math.max(0,Math.floor(Number($("simDays").value||0)));
+  const tvaRate=Math.max(0,Number($("simTvaRate").value||19));
+  const divisor=1+(tvaRate/100);
+  const dayHt=Math.round((rawPrice/divisor)*1000)/1000;
+  const dayTva=Math.round((rawPrice-dayHt)*1000)/1000;
+  const totalHt=Math.round((dayHt*days)*1000)/1000;
+  const stateTax=days>0?Math.round(((days*2)+1)*1000)/1000:0;
+  $("simResultBox").innerHTML=`
+    Prix/jour sans TVA (${tvaRate}%) : <b>${dayHt.toFixed(3)} DT</b> (TVA : <b>${dayTva.toFixed(3)} DT</b>)
+    · Sur <b>${days} j</b> : Base HT = <b>${totalHt.toFixed(3)} DT</b>
+    · Taxe État (N×2+1) = <b style="color:var(--warn)">${stateTax.toFixed(3)} DT</b>
+  `;
+}
+["simDayPrice","simDays","simTvaRate"].forEach(id=>$(id).addEventListener("input",updateSimulator));
+updateSimulator();
+
+function readLocalExp(){
+  try{const arr=JSON.parse(localStorage.getItem(EXP_STORAGE)||"[]");return Array.isArray(arr)?arr:[];}catch(_){return []}
+}
+function writeLocalExp(arr){
+  try{localStorage.setItem(EXP_STORAGE,JSON.stringify(arr))}catch(_){}
+}
+
+async function loadData(){
+  const [cRes,eRes]=await Promise.all([
+    sb.from("cargo_contracts").select("*").order("created_at",{ascending:false}),
+    sb.from("cargo_expenses").select("*").order("created_at",{ascending:false}).limit(200)
+  ]);
+  CONTRACTS=cRes.data||[];
+  const loc=readLocalExp();
+  EXPENSES=(!eRes.error && Array.isArray(eRes.data) && eRes.data.length)?eRes.data:loc;
+  renderAll();
+}
+
+function renderAll(){
+  $("printDateMeta").textContent="Édité le : "+new Date().toLocaleString("fr-FR");
+  let sumTtc=0,sumHt19=0,sumTva19=0,sumTax=0;
+  for(const r of CONTRACTS){
+    const m=unpackMeta(r);
+    const calc=computeTvaAndTax(m.ttc,m.days,19);
+    sumTtc+=m.ttc;
+    sumHt19+=calc.htWithoutTva;
+    sumTva19+=calc.tvaAmount;
+    sumTax+=calc.stateTax;
+  }
+  const sumExp=EXPENSES.reduce((a,x)=>a+(Number(x.amount)||0),0);
+  const netAfterExp=sumTtc-sumExp;
+
+  $("comptaKpis").innerHTML=`
+    <div class="kpi ok"><span>Recettes Contrats (TTC)</span><b>${sumTtc.toFixed(3)} DT</b><small>${CONTRACTS.length} contrat(s)</small></div>
+    <div class="kpi info"><span>Base HT (hors TVA 19%)</span><b>${sumHt19.toFixed(3)} DT</b><small>TVA 19% : ${sumTva19.toFixed(3)} DT</small></div>
+    <div class="kpi warn"><span>Taxe État (N×2+1)</span><b>${sumTax.toFixed(3)} DT</b><small>Calculée par durée</small></div>
+    <div class="kpi bad"><span>Dépenses Cargo</span><b>${sumExp.toFixed(3)} DT</b><small>${EXPENSES.length} dépense(s)</small></div>
+    <div class="kpi ${netAfterExp>=0?"ok":"bad"}"><span>Net (Recettes − Dépenses)</span><b>${netAfterExp.toFixed(3)} DT</b><small>Solde comptable</small></div>
+  `;
+
+  // Bilan mensuel
+  const mMap=new Map();
+  const ensure=ym=>{if(!mMap.has(ym))mMap.set(ym,{ym,cnt:0,ttc:0,ht19:0,tva19:0,tax:0,exp:0});return mMap.get(ym);};
+  for(const r of CONTRACTS){
+    const ym=String(r.start_date||r.created_at||"").slice(0,7);
+    if(!/^\d{4}-\d{2}$/.test(ym))continue;
+    const m=unpackMeta(r);
+    const calc=computeTvaAndTax(m.ttc,m.days,19);
+    const st=ensure(ym);
+    st.cnt+=1;st.ttc+=m.ttc;st.ht19+=calc.htWithoutTva;st.tva19+=calc.tvaAmount;st.tax+=calc.stateTax;
+  }
+  for(const x of EXPENSES){
+    const ym=String(x.created_at||"").slice(0,7);
+    if(!/^\d{4}-\d{2}$/.test(ym))continue;
+    ensure(ym).exp+=Number(x.amount)||0;
+  }
+  const mRows=[...mMap.values()].sort((a,b)=>b.ym.localeCompare(a.ym));
+  $("comptaMonthBody").innerHTML=mRows.length?mRows.map(st=>{
+    const net=st.ttc-st.exp;
+    return `<tr>
+      <td><b>${esc(st.ym)}</b></td>
+      <td class="num">${st.cnt}</td>
+      <td class="num"><b>${st.ttc.toFixed(3)} DT</b></td>
+      <td class="num">${st.ht19.toFixed(3)} DT</td>
+      <td class="num">${st.tva19.toFixed(3)} DT</td>
+      <td class="num" style="color:var(--warn);font-weight:700">${st.tax.toFixed(3)} DT</td>
+      <td class="num" style="color:var(--accent);font-weight:700">${st.exp.toFixed(3)} DT</td>
+      <td class="num"><b style="color:${net>=0?"var(--ok)":"var(--accent)"}">${net.toFixed(3)} DT</b></td>
+    </tr>`;
+  }).join(""):`<tr><td colspan="8" class="mu">Aucune donnée mensuelle.</td></tr>`;
+
+  // Tableau contrats
+  $("comptaContractsBody").innerHTML=CONTRACTS.length?CONTRACTS.map(r=>{
+    const m=unpackMeta(r);
+    const calc=computeTvaAndTax(m.ttc,m.days,19);
+    const dayHt19=m.days>0?(calc.htWithoutTva/m.days):0;
+    const car=[r.vehicle_model,r.matricule].filter(Boolean).join(" — ")||r.vehicle_name||"—";
+    return `<tr>
+      <td><b>${esc(r.contract_no||"—")}</b></td>
+      <td>${esc(car)}</td>
+      <td>${esc(r.client_name||"—")}</td>
+      <td>${esc(fmtFr(r.start_date))} → ${esc(fmtFr(r.end_date))}</td>
+      <td class="num">${m.days} j</td>
+      <td class="num">${dayHt19.toFixed(3)} DT</td>
+      <td class="num">${calc.htWithoutTva.toFixed(3)} DT</td>
+      <td class="num" style="color:var(--warn);font-weight:700">${calc.stateTax.toFixed(3)} DT</td>
+      <td class="num"><b>${m.ttc.toFixed(3)} DT</b></td>
+    </tr>`;
+  }).join(""):`<tr><td colspan="9" class="mu">Aucun contrat.</td></tr>`;
+
+  // Analyse véhicules + solutions
+  const statsMap=new Map();
+  for(const v of FLEET_7)statsMap.set(v,{car:v,count:0,days:0,rev:0});
+  for(const r of CONTRACTS){
+    const car=[r.vehicle_model,r.matricule].filter(Boolean).join(" — ")||r.vehicle_name||"Autre véhicule";
+    const m=unpackMeta(r);
+    if(!statsMap.has(car))statsMap.set(car,{car,count:0,days:0,rev:0});
+    const st=statsMap.get(car);
+    st.count+=1;st.days+=m.days;st.rev+=m.ttc;
+  }
+  const allCars=[...statsMap.values()].sort((a,b)=>a.rev-b.rev);
+  $("vehicleSolutionsBox").innerHTML=allCars.map(st=>{
+    if(st.count===0){
+      return `<div class="diag-item low">
+        <b>${esc(st.car)} — 0 contrat enregistré (Revenu : 0.000 DT)</b>
+        <div class="mu">Karhba ma andhech contrats fi liste taw (wela b matricule / nom mouch kifkif fel saisie).</div>
+        <div class="sol">Al 7all : Thabbet ken famma contrats mta3ha b nom/matricule ekher, wela habbet tarif promo / pack 7+ jours wela aaradh'ha lel location longue durée / société (AN).</div>
+      </div>`;
+    }
+    if(st.count===1 || st.rev<300){
+      return `<div class="diag-item">
+        <b>${esc(st.car)} — ${st.count} contrat(s) · ${st.days} j · ${st.rev.toFixed(3)} DT (Rendement faible)</b>
+        <div class="mu">Tkhdem b chwaya mqarana bel baqi.</div>
+        <div class="sol">Al 7all : Rakkaz aal contrats mensuels / AN, wela baad'ha aal pannes / entretiens rakkebha fi location directe (aéroport / clients fidèles).</div>
+      </div>`;
+    }
+    return `<div class="diag-item good">
+      <b>${esc(st.car)} — ${st.count} contrat(s) · ${st.days} j · ${st.rev.toFixed(3)} DT (Actif)</b>
+      <div class="sol">Al 7all : Hafedh aal entretien régulier (vidange / pneus) bach ma toq3odch waqfa fi waqt el pic.</div>
+    </div>`;
+  }).join("");
+}
+
+$("expChips").onclick=e=>{
+  const b=e.target.closest("[data-t]");
+  if(!b)return;
+  $("expLabel").value=b.dataset.t;
+  $("expVal").focus();
+};
+
+$("expForm").onsubmit=async e=>{
+  e.preventDefault();
+  const title=$("expLabel").value.trim();
+  const amount=Number($("expVal").value||0);
+  const veh=$("expVeh").value.trim()||"Cargo — Général";
+  if(!title||amount<=0)return;
+  const item={id:String(Date.now()),title,amount,vehicle_name:veh,created_at:new Date().toISOString()};
+  try{
+    const {data,error}=await sb.from("cargo_expenses").insert([{title,amount,vehicle_name:veh}]).select();
+    if(!error&&data&&data[0])item.id=data[0].id;
+  }catch(_){}
+  const next=[item,...readLocalExp()];
+  writeLocalExp(next);
+  $("expLabel").value="";$("expVal").value="";
+  await loadData();
+};
+
+$("exportCsvFullBtn").onclick=()=>{
+  if(!CONTRACTS.length)return alert("Aucun contrat à exporter.");
+  const head=["N_Contrat","Vehicule","Client","Date_D","Date_F","Jours","Prix_Jour_HT_19","Total_HT_19","TVA_19","Taxe_N2_Plus_1","Total_TTC"];
+  const rows=CONTRACTS.map(r=>{
+    const m=unpackMeta(r);
+    const calc=computeTvaAndTax(m.ttc,m.days,19);
+    const dayHt19=m.days>0?(calc.htWithoutTva/m.days):0;
+    return [r.contract_no||"",[r.vehicle_model,r.matricule].filter(Boolean).join(" — ")||r.vehicle_name||"",r.client_name||"",fmtFr(r.start_date),fmtFr(r.end_date),m.days,dayHt19.toFixed(3),calc.htWithoutTva.toFixed(3),calc.tvaAmount.toFixed(3),calc.stateTax.toFixed(3),m.ttc.toFixed(3)];
+  });
+  const csv=[head,...rows].map(line=>line.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(";")).join("\n");
+  const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="cargo-comptabilite.csv";a.click();URL.revokeObjectURL(a.href);
+};
+$("printReportBtn").onclick=()=>window.print();
+$("refreshComptaBtn").onclick=loadData;
+
+loadData();
+})();
+</script>
+</body>
+</html>
