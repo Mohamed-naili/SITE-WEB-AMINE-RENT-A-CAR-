@@ -53,7 +53,6 @@ h1{font:800 22px/1.25 "Plus Jakarta Sans","Inter",sans-serif;letter-spacing:-.02
 h2{font:700 14.5px/1.3 "Plus Jakarta Sans","Inter",sans-serif;letter-spacing:-.01em;color:var(--ink);margin-bottom:10px}
 .mu{color:var(--muted);font-size:12px}
 
-/* Enterprise App Shell */
 .app{display:grid;grid-template-columns:268px minmax(0,1fr);min-height:100vh}
 
 aside{
@@ -86,6 +85,13 @@ aside{
 .dot{width:8px;height:8px;border-radius:999px;background:#10b981;display:inline-block;flex-shrink:0;box-shadow:0 0 0 3px rgba(16,185,129,.22)}
 .dot.warn{background:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.22)}
 .dot.bad{background:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.22)}
+
+.live-err-banner{
+  margin:0 4px;padding:10px 12px;border-radius:10px;
+  background:rgba(220,38,38,.16);border:1px solid rgba(248,113,113,.45);
+  color:#fecaca;font-size:11.5px;line-height:1.4;
+}
+.live-err-banner b{color:#fff;display:block;margin-bottom:3px}
 
 nav{display:flex;flex-direction:column;gap:3px;flex:1}
 nav button{
@@ -138,7 +144,7 @@ main{padding:26px 32px;max-width:1480px;width:100%}
   box-shadow:var(--shadow);
 }
 
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:13px;margin-bottom:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:13px;margin-bottom:18px}
 .kpi{
   background:var(--surface);border:1px solid var(--line);
   border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);
@@ -152,7 +158,7 @@ main{padding:26px 32px;max-width:1480px;width:100%}
 .kpi.bad::after{background:var(--accent)}
 .kpi.info::after{background:var(--info)}
 .kpi span{display:block;font-size:11.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px}
-.kpi b{font:800 22px "Plus Jakarta Sans",sans-serif;color:var(--ink);letter-spacing:-.02em;display:block}
+.kpi b{font:800 21px "Plus Jakarta Sans",sans-serif;color:var(--ink);letter-spacing:-.02em;display:block}
 .kpi small{display:block;margin-top:4px;font-size:11.5px;color:var(--muted)}
 .kpi.ok b{color:var(--ok)}.kpi.warn b{color:var(--warn)}.kpi.bad b{color:var(--accent)}.kpi.info b{color:var(--info)}
 
@@ -192,13 +198,11 @@ main{padding:26px 32px;max-width:1480px;width:100%}
   outline:none;border-color:var(--ink);
   box-shadow:0 0 0 3px rgba(15,23,42,.08);
 }
-.fl input[readonly]{background:var(--surface-2);color:var(--ink-2);font-weight:600}
 .fl label{display:block;font-size:11.5px;font-weight:700;color:var(--ink-2);margin-bottom:5px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:14px}
 .bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
 .bar .in{width:auto;min-width:200px}
 
-/* Live Tax & Totals Executive Panel */
 .calc-strip{
   margin-top:16px;padding:16px 18px;border-radius:12px;
   background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);
@@ -240,6 +244,35 @@ tr:last-child td{border:0}
 .p-cancelled,.p-disabled,.l-error{background:#fee2e2;color:#991b1b;border:1px solid #fecaca}
 .p-blocked,.p-hidden,.p-archived{background:#1e293b;color:#f8fafc}
 .l-info{background:var(--info-bg);color:var(--info);border:1px solid #bae6fd}
+
+.car-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.car-tab{
+  padding:8px 13px;border-radius:10px;border:1px solid var(--line-strong);
+  background:var(--surface);color:var(--ink);font:600 12px "Inter",sans-serif;
+  cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.14s;
+}
+.car-tab:hover{border-color:var(--ink);background:var(--surface-2)}
+.car-tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.car-tab small{font-weight:700;opacity:.82}
+
+.batch-btn{
+  text-align:left;cursor:pointer;transition:.15s;border:1px solid var(--line);
+}
+.batch-btn:hover{border-color:var(--ink);transform:translateY(-1px)}
+.batch-btn.on{border-color:var(--accent);box-shadow:0 0 0 2px rgba(220,38,38,.18)}
+
+.batch-detail-box{
+  margin-top:14px;padding:16px;border-radius:12px;
+  background:var(--surface-2);border:1px solid var(--line-strong);
+}
+.missing-alert{
+  padding:10px 14px;border-radius:9px;margin-bottom:12px;
+  background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-weight:700;font-size:12.5px;
+}
+.missing-ok{
+  padding:10px 14px;border-radius:9px;margin-bottom:12px;
+  background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-weight:700;font-size:12.5px;
+}
 
 .dos{
   margin-top:8px;padding:9px 11px;border-radius:9px;
@@ -410,6 +443,11 @@ pre{
       <span class="srv-left"><i class="dot" id="srvDot"></i> <b id="srvLabel" style="color:#f8fafc">Serveur OK</b></span>
       <span id="srvMs" class="mu" style="color:#94a3b8">—</span>
     </div>
+    <div class="live-err-banner" id="liveErrBox" hidden>
+      <b>Erreur Live détectée</b>
+      <div id="liveErrText"></div>
+      <button type="button" class="btn ghost sm" id="openDiagFromBannerBtn" style="margin-top:6px;padding:4px 9px;font-size:11px">Ouvrir Diagnostic</button>
+    </div>
     <nav id="nav" aria-label="Navigation principale"></nav>
     <div class="side-actions">
       <button class="btn ghost sm" style="flex:1;background:rgba(255,255,255,.06);color:#f8fafc;border-color:rgba(255,255,255,.12)" id="ref">Actualiser</button>
@@ -506,8 +544,40 @@ pre{
       <div id="cargoKpis" class="kpis"></div>
 
       <div class="card">
-        <h2>Les 7 matricules de suivi (clic pour filtrer ou sélectionner)</h2>
-        <div class="fleet-7-bar" id="fleet7Chips"></div>
+        <h2>Onglets par Voiture (Total encaissé &amp; Total jours loués)</h2>
+        <div class="car-tabs" id="carTabsBar"></div>
+        <div id="selectedCarSummary" class="mu">Toutes les voitures sélectionnées.</div>
+      </div>
+
+      <div class="card">
+        <h2>Ajouter une Dépense (Enregistrement direct)</h2>
+        <form id="expenseForm" class="grid">
+          <div class="fl">
+            <label for="expTitle">Libellé dépense *</label>
+            <input id="expTitle" placeholder="Ex: Vidange, assurance, lavage, pneu..." required>
+          </div>
+          <div class="fl">
+            <label for="expAmount">Montant (DT) *</label>
+            <input id="expAmount" type="number" step="0.001" min="0.001" placeholder="Ex: 120.000" required>
+          </div>
+          <div class="fl">
+            <label for="expCar">Voiture concernée</label>
+            <select id="expCar">
+              <option value="Général / Agence">Général / Agence</option>
+              <option value="Kia Picanto — 261 TUN 9315">Kia Picanto — 261 TUN 9315</option>
+              <option value="Kia Picanto — 261 TUN 9316">Kia Picanto — 261 TUN 9316</option>
+              <option value="Kia Picanto — 261 TUN 9317">Kia Picanto — 261 TUN 9317</option>
+              <option value="Renault Clio 5 — 262 TUN 981">Renault Clio 5 — 262 TUN 981</option>
+              <option value="Renault Clio 5 — 262 TUN 982">Renault Clio 5 — 262 TUN 982</option>
+              <option value="Seat Ibiza — 262 TUN 8439">Seat Ibiza — 262 TUN 8439</option>
+              <option value="Seat Ibiza — 262 TUN 8440">Seat Ibiza — 262 TUN 8440</option>
+            </select>
+          </div>
+          <div class="fl" style="align-self:end">
+            <button type="submit" class="btn dark" style="width:100%">Enregistrer dépense</button>
+          </div>
+        </form>
+        <div id="recentExpensesList" style="margin-top:12px"></div>
       </div>
 
       <div id="cargoBuilderArea">
@@ -519,6 +589,13 @@ pre{
               <div class="fl">
                 <label for="cNo">N° de contrat * (Ordre auto)</label>
                 <input id="cNo" placeholder="Ex: 1, 2, 105 ou C-105" required>
+              </div>
+              <div class="fl">
+                <label for="cType">Type de contrat</label>
+                <select id="cType">
+                  <option value="Personnelle">Personnelle</option>
+                  <option value="Annuelle">Annuelle</option>
+                </select>
               </div>
               <div class="fl">
                 <label for="cStart">Date D (JJ/MM/AAAA)</label>
@@ -554,10 +631,6 @@ pre{
                 </select>
               </div>
               <div class="fl">
-                <label for="cAdv">Avance encaissée (DT)</label>
-                <input id="cAdv" type="number" step="0.001" min="0" value="0">
-              </div>
-              <div class="fl">
                 <label for="cNotes">Notes</label>
                 <input id="cNotes" placeholder="Optionnel">
               </div>
@@ -580,9 +653,9 @@ pre{
                 <small id="liveTaxFormula">2 DT/jour + 1 DT contrat</small>
               </div>
               <div class="calc-item ttc">
-                <span>Total Kamel (TTC)</span>
+                <span>Total</span>
                 <b id="liveTtc">0.000 DT</b>
-                <small id="liveRem">Reste : 0.000 DT</small>
+                <small id="liveTypeBadge">Type : Personnelle</small>
               </div>
             </div>
 
@@ -626,10 +699,11 @@ pre{
 
       <div class="card">
         <div class="page-head" style="margin-bottom:12px">
-          <h2 style="margin:0">Liste des Contrats (Dernier N° en haut · HT / Taxe / Total Kamel)</h2>
+          <h2 id="contractsListTitle" style="margin:0">Liste des Contrats (Dernier N° en haut · 3 derniers affichés)</h2>
           <div class="acts">
             <input class="in" id="cargoSearch" type="search" placeholder="Filtrer par n° contrat, client, véhicule…">
-            <button type="button" class="btn ghost sm" id="clearCargoFilterBtn">Tout afficher</button>
+            <button type="button" class="btn ghost sm" id="toggleAllContractsBtn">Voir tous les contrats</button>
+            <button type="button" class="btn ghost sm" id="clearCargoFilterBtn">Réinitialiser</button>
           </div>
         </div>
         <div class="tw">
@@ -637,6 +711,7 @@ pre{
             <thead>
               <tr>
                 <th>N° Contrat</th>
+                <th>Type</th>
                 <th>Client</th>
                 <th>Véhicule</th>
                 <th>Date D</th>
@@ -645,22 +720,21 @@ pre{
                 <th class="num">Prix/J</th>
                 <th class="num">Total HT</th>
                 <th class="num">Taxe (N×2+1)</th>
-                <th class="num">Total Kamel</th>
-                <th class="num">Avance</th>
-                <th class="num">Reste</th>
+                <th class="num">Total</th>
                 <th></th>
               </tr>
             </thead>
             <tbody id="contractsTbody">
-              <tr><td colspan="13" class="mu">Chargement...</td></tr>
+              <tr><td colspan="12" class="mu">Chargement...</td></tr>
             </tbody>
           </table>
         </div>
       </div>
 
       <div class="card">
-        <h2>Groupes financiers (par tranche de 10 contrats)</h2>
+        <h2>Pages de 10 Contrats (Cliquez sur un groupe pour voir les 10 détails, le total &amp; les N° manquants)</h2>
         <div id="contractBatchSummary" class="kpis"><div class="mu">Chargement…</div></div>
+        <div id="batchDetailPanel" class="batch-detail-box" hidden></div>
       </div>
 
       <div class="card" id="excelHistCard" hidden>
@@ -788,9 +862,12 @@ pre{
     </section>
 
     <section id="t-diag" hidden>
-      <h1>Diagnostic &amp; Audit Complet (Index, Compte &amp; Supabase)</h1>
-      <div class="bar"><button class="btn" id="rd">Lancer le diagnostic complet</button></div>
-      <div id="dr" class="mu">Vérifie Supabase, la sécurité, index.html, compte.html, les données et le code de cette page.</div>
+      <h1>Diagnostic Live &amp; Audit Complet (GitHub, Site, Compte &amp; Supabase)</h1>
+      <div class="bar">
+        <button class="btn" id="rd">Lancer le diagnostic complet</button>
+        <button type="button" class="btn ghost" id="clearLiveErrsBtn">Effacer les erreurs live</button>
+      </div>
+      <div id="dr" class="mu">Vérifie GitHub/fichiers du site, la liaison Supabase, les erreurs live, index.html, compte.html et les données.</div>
     </section>
   </main>
 </div>
@@ -804,6 +881,7 @@ const SBK="sb_publishable_fA2Est6rYrP6Sx1xfyhdOA_IA5TQ6MO";
 const BK="vehicle-images";
 const IMG=SBU+"/storage/v1/object/public/"+BK+"/";
 const FB_IMG=IMG+"47672.png";
+const EXP_STORAGE="amine_rac_local_expenses_v1";
 
 const $=id=>document.getElementById(id);
 const sb=supabase.createClient(SBU,SBK);
@@ -854,7 +932,7 @@ const NAV=[
   ["visits","Visites & Serveur",1],
   ["logs","Journal & Acomptes",3],
   ["team","Équipe",4],
-  ["diag","Diagnostic",2]
+  ["diag","Diagnostic Live",2]
 ];
 
 const DEFAULT_GPS={
@@ -873,10 +951,11 @@ const GEMINI_MODELS_CHAIN=[
 const DEVICE_STORAGE="amine_rac_device_label";
 const IDLE_MS=15*60*1000;
 
-let me=null,V=[],B=[],L=[],ACOMPTE_LOGS=[],VIS=[],TELEM=[],CONTRACTS=[],EXCEL_SUMS=[];
+let me=null,V=[],B=[],L=[],ACOMPTE_LOGS=[],VIS=[],TELEM=[],CONTRACTS=[],EXPENSES=[],EXCEL_SUMS=[];
 let batchPhotos=[],activePhotoIdx=-1,errs=[],last=null,cur="dash";
 let activeGpsSlot=1,showPass=false,partnerView=false,idleTimer=null;
-let srvState={ok:true,ms:0,err:""};
+let selectedCarTab="ALL",showAllContracts=false,selectedBatchNum=null;
+let srvState={ok:true,ms:0,err:"",siteReachable:true,siteNote:""};
 
 const role=()=>normRole(me&&me.role);
 const lv=()=>LV[role()]||0;
@@ -895,6 +974,24 @@ const fmtFr=d=>{
 };
 const dt=d=>d?new Date(d).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"}):"—";
 const pill=s=>`<span class="pill p-${esc(s)}">${esc(s)}</span>`;
+
+function recordLiveError(source,msg){
+  const clean=String(msg||"Erreur inconnue");
+  errs.unshift({t:clean,w:source,at:new Date().toISOString()});
+  errs=errs.slice(0,50);
+  const box=$("liveErrBox"),txt=$("liveErrText");
+  if(box&&txt){
+    box.hidden=false;
+    txt.textContent=`[${source}] ${clean}`;
+  }
+}
+$("openDiagFromBannerBtn").onclick=()=>go("diag");
+$("clearLiveErrsBtn").onclick=()=>{
+  errs=[];
+  const box=$("liveErrBox");
+  if(box)box.hidden=true;
+  if(last)diag();
+};
 
 function sanitizeCategory(raw,fallback="normal"){
   const v=String(raw||"").trim().toLowerCase();
@@ -936,16 +1033,16 @@ const log=async(a,d,l)=>{
 };
 
 addEventListener("error",e=>{
-  const info={t:e.message,w:(e.filename||"").split("/").pop()+":"+e.lineno};
-  errs.unshift(info);
+  const loc=(e.filename||"").split("/").pop()+":"+e.lineno;
+  recordLiveError("JS/"+loc,e.message);
   setServerBadge(false,srvState.ms,e.message);
-  pushTelemetry("api_error",info,500,srvState.ms||null);
+  pushTelemetry("api_error",{t:e.message,w:loc},500,srvState.ms||null);
 });
 addEventListener("unhandledrejection",e=>{
-  const info={t:String(e.reason&&e.reason.message||e.reason),w:"promise"};
-  errs.unshift(info);
-  setServerBadge(false,srvState.ms,info.t);
-  pushTelemetry("api_error",info,500,srvState.ms||null);
+  const msg=String(e.reason&&e.reason.message||e.reason);
+  recordLiveError("Promise",msg);
+  setServerBadge(false,srvState.ms,msg);
+  pushTelemetry("api_error",{t:msg,w:"promise"},500,srvState.ms||null);
 });
 
 function toast(m,t){
@@ -967,6 +1064,7 @@ const hint=e=>{
 
 const fail=(e,c)=>{
   const msg=e&&e.message?e.message:String(e);
+  recordLiveError(c||"Supabase",msg);
   setServerBadge(false,srvState.ms,msg);
   pushTelemetry("api_error",{context:c||"Erreur",message:msg},400,srvState.ms||null);
   toast((c||"Erreur")+" : "+msg+(hint(e)?"\n"+hint(e):""),"err");
@@ -974,7 +1072,7 @@ const fail=(e,c)=>{
 const lerr=m=>{$("lerr").textContent=m};
 
 function setServerBadge(ok,ms,err){
-  srvState={ok,ms:ms||0,err:err||""};
+  srvState={...srvState,ok,ms:ms||0,err:err||""};
   const dot=$("srvDot"),lbl=$("srvLabel"),msEl=$("srvMs");
   if(!dot||!lbl||!msEl)return;
   if(!ok){
@@ -989,11 +1087,23 @@ function setServerBadge(ok,ms,err){
 
 async function pingServer(){
   const t0=performance.now();
-  const r=await sb.from("vehicles").select("id",{head:true,count:"exact"});
-  const ms=Math.round(performance.now()-t0);
-  if(r.error){setServerBadge(false,ms,r.error.message);return {ok:false,ms,err:r.error.message}}
-  setServerBadge(true,ms,"");
-  return {ok:true,ms,err:""};
+  try{
+    const r=await sb.from("vehicles").select("id",{head:true,count:"exact"});
+    const ms=Math.round(performance.now()-t0);
+    if(r.error){
+      recordLiveError("Supabase Ping",r.error.message);
+      setServerBadge(false,ms,r.error.message);
+      return {ok:false,ms,err:r.error.message};
+    }
+    setServerBadge(true,ms,"");
+    return {ok:true,ms,err:""};
+  }catch(err){
+    const ms=Math.round(performance.now()-t0);
+    const msg=err&&err.message?err.message:String(err);
+    recordLiveError("Réseau Supabase",msg);
+    setServerBadge(false,ms,msg);
+    return {ok:false,ms,err:msg};
+  }
 }
 
 async function resolveUserRole(session){
@@ -1008,7 +1118,7 @@ async function resolveUserRole(session){
       return VALID_ROLES.has(r)?{blocked:false,role:r}:{blocked:true,role:""};
     }
   }catch(e){
-    console.error("Role lookup admin_users failed",e);
+    recordLiveError("admin_users",e.message||String(e));
     return {blocked:true,role:""};
   }
   try{
@@ -1018,7 +1128,7 @@ async function resolveUserRole(session){
     const r=normRole(prof?.role);
     return VALID_ROLES.has(r)?{blocked:false,role:r}:{blocked:true,role:""};
   }catch(e){
-    console.error("Role lookup profiles failed",e);
+    recordLiveError("profiles",e.message||String(e));
     return {blocked:true,role:""};
   }
 }
@@ -1030,6 +1140,7 @@ $("lf").onsubmit=async e=>{
   const{error}=await sb.auth.signInWithPassword({email:em,password:pw});
   $("lbtn").disabled=false;
   if(error){
+    recordLiveError("Connexion",error.message);
     await pushTelemetry("auth_fail",{email:em,device:dev,reason:error.message},401,null);
     return lerr("Connexion refusée : "+error.message);
   }
@@ -1059,6 +1170,7 @@ $("unlockBtn").onclick=async()=>{
   if(!pw)return ($("lockErr").textContent="Saisissez le mot de passe.");
   const{error}=await sb.auth.signInWithPassword({email:me.email,password:pw});
   if(error){
+    recordLiveError("Déverrouillage",error.message);
     await pushTelemetry("auth_fail",{email:me.email,reason:"unlock_failed"},401,null);
     $("lockErr").textContent="Mot de passe incorrect.";
     return;
@@ -1090,7 +1202,6 @@ async function boot(){
   $("geminiKey").value="";
   geminiSessionKey="";
   if(role()==="partner"){partnerView=true;$("cargoBuilderArea").hidden=true;$("partnerModeBtn").hidden=true;}else{$("partnerModeBtn").hidden=false;}
-  initFleet7Chips();
   initGps();
   recalcContractNumbers();
   resetIdleTimer();
@@ -1148,7 +1259,7 @@ function go(t){
   ({
     dash:rDash,book:rBook,arch:rArch,fleet:rFleet,
     cargo:rCargo,gps:initGps,visits:rVisits,logs:rLogs,team:rTeam,
-    diag:()=>{if(!last)diag()}
+    diag:()=>diag()
   })[t]();
 }
 $("ref").onclick=async()=>{await pingServer();await loadAll();go(cur)};
@@ -1165,7 +1276,7 @@ function rDash(){
     ["Confirmées à venir",up.length,"ok"],
     ["Véhicules visibles (Index)",V.filter(v=>v.status==="active").length,"info"],
     ["Serveur",srvState.ok?(srvState.ms+"ms"):"Erreur",srvState.ok?"ok":"bad"],
-    ["Santé du système",last?last.score+"%":"—",last?(last.fail?"bad":last.warn?"warn":"ok"):""]
+    ["Erreurs Live",errs.length,errs.length?"bad":"ok"]
   ];
   $("t-dash").innerHTML=`<h1>Tableau de bord</h1>
   <div class="kpis">${k.map(x=>`<div class="kpi ${x[2]}"><span>${esc(x[0])}</span><b>${esc(x[1])}</b></div>`).join("")}</div>
@@ -1493,8 +1604,7 @@ async function callGeminiWithFallback({apiKey,prompt,base64="",mimeType="image/j
   throw lastErr||new Error("Tous les modèles Gemini ont échoué.");
 }
 
-/* ---------- Cargo Pro · Dates Clavier JJ/MM/AAAA + Tri N° Contrat + Taxe (N×2+1) ---------- */
-// Parse clavier : accepte "09/12/2026", "09-12-2026", "09.12.2026", "09122026", ou "2026-12-09" -> retourne "YYYY-MM-DD" ou ""
+/* ---------- Cargo Pro · Dates Clavier JJ/MM/AAAA + Tri N° Contrat + Taxe (N×2+1) + Type + Dépenses ---------- */
 function parseTypedDateToIso(raw){
   const s=String(raw||"").trim();
   if(!s)return "";
@@ -1527,7 +1637,6 @@ function isoToTypedDate(iso){
   return m?`${m[3]}/${m[2]}/${m[1]}`:"";
 }
 
-// Auto-formatage rapide au clavier : 09122026 -> 09/12/2026
 function autoFormatDateInput(el){
   const digits=el.value.replace(/\D/g,"").slice(0,8);
   if(digits.length<=2)el.value=digits;
@@ -1535,7 +1644,6 @@ function autoFormatDateInput(el){
   else el.value=digits.slice(0,2)+"/"+digits.slice(2,4)+"/"+digits.slice(4);
 }
 
-// Extraction automatique du numéro d'ordre depuis N° de contrat (ex: "105" -> 105, "C-2026-105" -> 105)
 function extractContractOrderNum(contractNo){
   const s=String(contractNo||"").trim();
   if(!s)return 0;
@@ -1560,16 +1668,13 @@ function diffDaysIso(startIso,endIso){
   return Math.round((e-s)/86400000);
 }
 
-function computeContractFinancials(daysRaw,dayPriceRaw,advRaw=0){
+function computeContractFinancials(daysRaw,dayPriceRaw){
   const days=Math.max(0,Math.floor(Number(daysRaw)||0));
   const dayPrice=Math.max(0,Number(dayPriceRaw)||0);
   const ht=Math.round(days*dayPrice*1000)/1000;
-  // Taxe : 2 DT pour chaque jour + 1 DT pour le contrat => N × 2 + 1
   const tax=days>0 ? Math.round(((days*2)+1)*1000)/1000 : 0;
   const ttc=Math.round((ht+tax)*1000)/1000;
-  const adv=Math.max(0,Number(advRaw)||0);
-  const rem=Math.max(0,Math.round((ttc-adv)*1000)/1000);
-  return {days,dayPrice,ht,tax,ttc,adv,rem};
+  return {days,dayPrice,ht,tax,ttc};
 }
 
 function recalcContractNumbers(sourceField=""){
@@ -1602,8 +1707,8 @@ function recalcContractNumbers(sourceField=""){
 
   const finalDays=Math.max(0,parseInt(daysEl.value,10)||0);
   const dayPrice=parseNum($("cDayPrice").value,true)??0;
-  const adv=parseNum($("cAdv").value,true)??0;
-  const f=computeContractFinancials(finalDays,dayPrice,adv);
+  const cType=$("cType").value||"Personnelle";
+  const f=computeContractFinancials(finalDays,dayPrice);
 
   $("liveDays").textContent=f.days+" j";
   $("liveRate").textContent=f.dayPrice.toFixed(3)+" DT / jour";
@@ -1611,7 +1716,7 @@ function recalcContractNumbers(sourceField=""){
   $("liveTax").textContent=f.tax.toFixed(3)+" DT";
   $("liveTaxFormula").textContent=f.days>0?`(${f.days} × 2 DT) + 1 DT contrat`:"2 DT/jour + 1 DT contrat";
   $("liveTtc").textContent=f.ttc.toFixed(3)+" DT";
-  $("liveRem").textContent="Reste : "+f.rem.toFixed(3)+" DT";
+  $("liveTypeBadge").textContent="Type : "+cType;
   return f;
 }
 
@@ -1619,25 +1724,34 @@ $("cStart").addEventListener("input",e=>{autoFormatDateInput(e.target);recalcCon
 $("cEnd").addEventListener("input",e=>{autoFormatDateInput(e.target);recalcContractNumbers("end")});
 $("cDays").addEventListener("input",()=>recalcContractNumbers("days"));
 $("cDayPrice").addEventListener("input",()=>recalcContractNumbers("price"));
-$("cAdv").addEventListener("input",()=>recalcContractNumbers("adv"));
+$("cType").addEventListener("change",()=>recalcContractNumbers("type"));
 
-function packContractNotes(userNotes,meta){
-  const clean=String(userNotes||"").replace(/\s*\[TAX_META:[^\]]+\]/g,"").trim();
-  const tag=`[TAX_META:days=${meta.days};rate=${meta.dayPrice};ht=${meta.ht};tax=${meta.tax}]`;
-  return clean ? `${clean} ${tag}` : tag;
+function packContractNotes(userNotes,meta,contractType){
+  const clean=String(userNotes||"")
+    .replace(/\s*\[TAX_META:[^\]]+\]/g,"")
+    .replace(/\s*\[TYPE:(Annuelle|Personnelle)\]/gi,"")
+    .trim();
+  const typeTag=`[TYPE:${contractType==="Annuelle"?"Annuelle":"Personnelle"}]`;
+  const taxTag=`[TAX_META:days=${meta.days};rate=${meta.dayPrice};ht=${meta.ht};tax=${meta.tax}]`;
+  return [clean,typeTag,taxTag].filter(Boolean).join(" ");
 }
 
 function unpackContractMeta(r){
   const rawNotes=String(r.notes||"");
+  const tMatch=rawNotes.match(/\[TYPE:(Annuelle|Personnelle)\]/i);
+  const contractType=tMatch?(tMatch[1].toLowerCase()==="annuelle"?"Annuelle":"Personnelle"):"Personnelle";
   const m=rawNotes.match(/\[TAX_META:days=([0-9.]+);rate=([0-9.]+);ht=([0-9.]+);tax=([0-9.]+)\]/);
-  const cleanNotes=rawNotes.replace(/\s*\[TAX_META:[^\]]+\]/g,"").trim();
+  const cleanNotes=rawNotes
+    .replace(/\s*\[TAX_META:[^\]]+\]/g,"")
+    .replace(/\s*\[TYPE:(Annuelle|Personnelle)\]/gi,"")
+    .trim();
   if(m){
     const days=Number(m[1])||0;
     const dayPrice=Number(m[2])||0;
     const ht=Number(m[3])||0;
     const tax=Number(m[4])||0;
     const ttc=Number(r.total_amount??Math.round((ht+tax)*1000)/1000);
-    return {days,dayPrice,ht,tax,ttc,cleanNotes};
+    return {days,dayPrice,ht,tax,ttc,cleanNotes,contractType};
   }
   const diff=(r.start_date&&r.end_date)?Math.max(1,diffDaysIso(fmt(r.start_date),fmt(r.end_date))||0):0;
   const days=Number(r.days_count)||diff;
@@ -1645,32 +1759,150 @@ function unpackContractMeta(r){
   const tax=Number(r.tax_amount ?? (days>0 ? (days*2)+1 : 0));
   const ht=Number(r.total_ht ?? Math.max(0,Math.round((ttc-tax)*1000)/1000));
   const dayPrice=Number(r.daily_price ?? (days>0 ? Math.round((ht/days)*1000)/1000 : 0));
-  return {days,dayPrice,ht,tax,ttc,cleanNotes};
+  return {days,dayPrice,ht,tax,ttc,cleanNotes,contractType};
 }
 
-function initFleet7Chips(){
-  $("fleet7Chips").innerHTML=FLEET_7.map((label,idx)=>
-    `<button type="button" class="plate-chip" data-f7="${esc(label)}">${idx+1}. ${esc(label)}</button>`
-  ).join("");
-  $("fleet7Chips").onclick=e=>{
-    const btn=e.target.closest("[data-f7]");if(!btn)return;
-    const val=btn.dataset.f7;
-    $("cCar").value=val;
-    const alreadyOn=btn.classList.contains("on");
-    document.querySelectorAll("#fleet7Chips .plate-chip").forEach(x=>x.classList.remove("on"));
-    if(alreadyOn){
-      $("cargoSearch").value="";
-    }else{
-      btn.classList.add("on");
-      $("cargoSearch").value=val.split("—").pop().trim();
-    }
-    renderContractsTable();
-  };
+function getContractVehicleLabel(r){
+  return [r.vehicle_model,r.matricule].filter(Boolean).join(" — ")||r.vehicle_name||"Sans véhicule";
 }
+
+function renderCarTabsAndSummary(){
+  const carStats=new Map();
+  for(const c of FLEET_7){
+    carStats.set(c,{car:c,total:0,days:0,count:0});
+  }
+  for(const r of CONTRACTS){
+    const car=getContractVehicleLabel(r);
+    const m=unpackContractMeta(r);
+    if(!carStats.has(car))carStats.set(car,{car,total:0,days:0,count:0});
+    const st=carStats.get(car);
+    st.total+=m.ttc;
+    st.days+=m.days;
+    st.count+=1;
+  }
+  const allTotal=CONTRACTS.reduce((acc,r)=>acc+unpackContractMeta(r).ttc,0);
+  const allDays=CONTRACTS.reduce((acc,r)=>acc+unpackContractMeta(r).days,0);
+
+  let html=`<button type="button" class="car-tab${selectedCarTab==="ALL"?" on":""}" data-cartab="ALL">
+    <span>Toutes les voitures</span>
+    <small>${allTotal.toFixed(3)} DT · ${allDays} j</small>
+  </button>`;
+
+  for(const [,st] of carStats){
+    html+=`<button type="button" class="car-tab${selectedCarTab===st.car?" on":""}" data-cartab="${esc(st.car)}">
+      <span>${esc(st.car)}</span>
+      <small>${st.total.toFixed(3)} DT · ${st.days} j (${st.count})</small>
+    </button>`;
+  }
+  $("carTabsBar").innerHTML=html;
+
+  if(selectedCarTab==="ALL"){
+    $("selectedCarSummary").innerHTML=`<b>Toutes les voitures :</b> Total encaissé <b>${allTotal.toFixed(3)} DT</b> sur <b>${allDays} jours</b> loués (${CONTRACTS.length} contrat(s)).`;
+  }else{
+    const curSt=carStats.get(selectedCarTab)||{car:selectedCarTab,total:0,days:0,count:0};
+    $("selectedCarSummary").innerHTML=`<b>${esc(curSt.car)} :</b> Flous rentrées (Total) : <b style="color:var(--ok)">${curSt.total.toFixed(3)} DT</b> · Total louée : <b style="color:var(--info)">${curSt.days} jours</b> (${curSt.count} contrat(s)).`;
+  }
+}
+
+$("carTabsBar").onclick=e=>{
+  const btn=e.target.closest("[data-cartab]");
+  if(!btn)return;
+  selectedCarTab=btn.dataset.cartab;
+  if(selectedCarTab!=="ALL"&&$("cCar")){
+    const exists=Array.from($("cCar").options).some(o=>o.value===selectedCarTab);
+    if(exists)$("cCar").value=selectedCarTab;
+  }
+  renderCarTabsAndSummary();
+  renderContractsTable();
+};
+
+/* ---------- Dépenses Contrats (Ajout + Persistance) ---------- */
+function readLocalExpenses(){
+  try{
+    const raw=localStorage.getItem(EXP_STORAGE);
+    const arr=raw?JSON.parse(raw):[];
+    return Array.isArray(arr)?arr:[];
+  }catch(_){return []}
+}
+function writeLocalExpenses(arr){
+  try{localStorage.setItem(EXP_STORAGE,JSON.stringify(arr))}catch(_){}
+}
+
+async function loadExpenses(){
+  const localArr=readLocalExpenses();
+  try{
+    const {data,error}=await sb.from("cargo_expenses").select("*").order("created_at",{ascending:false}).limit(200);
+    if(!error && Array.isArray(data)){
+      EXPENSES=data.length ? data : localArr;
+      return;
+    }
+  }catch(_){}
+  EXPENSES=localArr;
+}
+
+function renderRecentExpenses(){
+  const box=$("recentExpensesList");
+  if(!box)return;
+  if(!EXPENSES.length){
+    box.innerHTML=`<span class="mu">Aucune dépense enregistrée.</span>`;
+    return;
+  }
+  box.innerHTML=EXPENSES.slice(0,5).map(x=>`
+    <div class="line">
+      <span><b>${esc(x.title||x.label||"Dépense")}</b> <span class="mu">· ${esc(x.vehicle_name||"Général / Agence")} · ${esc(fmtFr(x.created_at))}</span></span>
+      <b style="color:var(--accent)">-${Number(x.amount||0).toFixed(3)} DT</b>
+    </div>
+  `).join("");
+}
+
+$("expenseForm").onsubmit=async e=>{
+  e.preventDefault();
+  if(!canManageCargo())return toast("Accès refusé : gestion des dépenses.","err");
+  const title=$("expTitle").value.trim();
+  const amount=parseNum($("expAmount").value,false);
+  const car=$("expCar").value||"Général / Agence";
+  if(!title)return toast("Saisissez un libellé de dépense.","err");
+  if(amount===null)return toast("Saisissez un montant valide supérieur à 0.","err");
+
+  const item={
+    id:String(Date.now()),
+    title,
+    amount,
+    vehicle_name:car,
+    created_at:new Date().toISOString()
+  };
+
+  try{
+    const {data,error}=await sb.from("cargo_expenses").insert([{
+      title,
+      amount,
+      vehicle_name:car
+    }]).select();
+    if(!error && data && data[0]){
+      item.id=data[0].id;
+    }
+  }catch(_){}
+
+  const nextLocal=[item,...readLocalExpenses()];
+  writeLocalExpenses(nextLocal);
+  $("expTitle").value="";
+  $("expAmount").value="";
+  toast("Dépense enregistrée ("+amount.toFixed(3)+" DT).");
+  await rCargo();
+};
+
+$("toggleAllContractsBtn").onclick=()=>{
+  showAllContracts=!showAllContracts;
+  $("toggleAllContractsBtn").textContent=showAllContracts?"Afficher les 3 derniers":"Voir tous les contrats";
+  renderContractsTable();
+};
 
 $("clearCargoFilterBtn").onclick=()=>{
   $("cargoSearch").value="";
-  document.querySelectorAll("#fleet7Chips .plate-chip").forEach(x=>x.classList.remove("on"));
+  selectedCarTab="ALL";
+  showAllContracts=false;
+  $("toggleAllContractsBtn").textContent="Voir tous les contrats";
+  renderCarTabsAndSummary();
   renderContractsTable();
 };
 $("printCargoBtn").onclick=()=>window.print();
@@ -1732,7 +1964,7 @@ $("analyzePhotoBtn").onclick=async()=>{
   $("aiSummaryBox").hidden=true;
   try{
     const prompt=`Extrais les informations de ce contrat de location de voiture et retourne uniquement un objet JSON valide avec ces clés :
-{"contract_no":string|null,"start_date":"YYYY-MM-DD"|null,"end_date":"YYYY-MM-DD"|null,"days":number|null,"daily_price":number|null,"client_name":string|null,"vehicle_name":string|null,"advance_amount":number,"notes":string|null,"summary_fr":string|null}`;
+{"contract_no":string|null,"contract_type":"Annuelle"|"Personnelle"|null,"start_date":"YYYY-MM-DD"|null,"end_date":"YYYY-MM-DD"|null,"days":number|null,"daily_price":number|null,"client_name":string|null,"vehicle_name":string|null,"notes":string|null,"summary_fr":string|null}`;
     const {text,model}=await callGeminiWithFallback({
       apiKey:k,
       prompt,
@@ -1743,6 +1975,7 @@ $("analyzePhotoBtn").onclick=async()=>{
     if(!m)throw new Error("Réponse IA non structurée");
     const p=JSON.parse(m[0]);
     if(p.contract_no)$("cNo").value=p.contract_no;
+    if(p.contract_type==="Annuelle"||p.contract_type==="Personnelle")$("cType").value=p.contract_type;
     if(p.start_date)$("cStart").value=isoToTypedDate(String(p.start_date).slice(0,10));
     if(p.end_date)$("cEnd").value=isoToTypedDate(String(p.end_date).slice(0,10));
     if(typeof p.days==="number"&&p.days>0)$("cDays").value=p.days;
@@ -1752,7 +1985,6 @@ $("analyzePhotoBtn").onclick=async()=>{
       const match7=FLEET_7.find(x=>x.toLowerCase().includes(String(p.vehicle_name).toLowerCase()));
       if(match7)$("cCar").value=match7;
     }
-    if(typeof p.advance_amount==="number")$("cAdv").value=p.advance_amount;
     if(p.notes)$("cNotes").value=p.notes;
     recalcContractNumbers(p.start_date&&p.end_date?"end":"days");
     $("aiStatus").textContent=`Extraction terminée via ${model}.`;
@@ -1771,8 +2003,8 @@ $("analyzePhotoBtn").onclick=async()=>{
 function resetContractForm(){
   $("contractForm").reset();
   $("editContractId").value="";
+  $("cType").value="Personnelle";
   $("saveContractBtn").textContent="Enregistrer le contrat";
-  document.querySelectorAll("#fleet7Chips .plate-chip").forEach(x=>x.classList.remove("on"));
   recalcContractNumbers();
 }
 $("resetContractBtn").onclick=resetContractForm;
@@ -1782,6 +2014,7 @@ $("contractForm").onsubmit=async e=>{
   if(!canManageCargo())return toast("Accès refusé : gestion des contrats.","err");
   const id=$("editContractId").value.trim();
   const cNo=$("cNo").value.trim();
+  const cType=$("cType").value==="Annuelle"?"Annuelle":"Personnelle";
   const client=$("cClient").value.trim();
   if(!cNo)return toast("Le N° de contrat est obligatoire.","err");
 
@@ -1795,7 +2028,6 @@ $("contractForm").onsubmit=async e=>{
   const f=recalcContractNumbers();
   if(f.days<=0)return toast("Saisissez les dates (Date D / Date F) ou le N de jours.","err");
   if(f.dayPrice<=0)return toast("Le prix de jour doit être supérieur à zéro.","err");
-  if(f.adv>f.ttc)return toast("L'avance ne peut pas dépasser le Total Kamel.","err");
 
   const carVal=$("cCar").value.trim();
   const [vModel,vPlate]=carVal.includes("—")?carVal.split("—").map(s=>s.trim()):[carVal,""];
@@ -1810,9 +2042,9 @@ $("contractForm").onsubmit=async e=>{
     client_name:client||"—",
     vehicle_name:carVal||null,
     total_amount:f.ttc,
-    advance_amount:f.adv,
-    remaining_amount:f.rem,
-    notes:packContractNotes($("cNotes").value,f),
+    advance_amount:f.ttc,
+    remaining_amount:0,
+    notes:packContractNotes($("cNotes").value,f,cType),
     sort_order:autoOrder>0?autoOrder:0
   };
 
@@ -1820,7 +2052,7 @@ $("contractForm").onsubmit=async e=>{
     ? await sb.from("cargo_contracts").update(payload).eq("id",id).select()
     : await sb.from("cargo_contracts").insert([payload]).select();
   if(r.error)return fail(r.error,"Enregistrement contrat");
-  toast(id?"Contrat mis à jour.":"Contrat N° "+cNo+" enregistré.");
+  toast(id?"Contrat mis à jour.":"Contrat N° "+cNo+" ("+cType+") enregistré.");
   resetContractForm();
   await rCargo();
 };
@@ -1835,13 +2067,13 @@ $("contractsTbody").onclick=async e=>{
     const meta=unpackContractMeta(c);
     $("editContractId").value=c.id;$("saveContractBtn").textContent="Mettre à jour le contrat";
     $("cNo").value=c.contract_no||"";
+    $("cType").value=meta.contractType||"Personnelle";
     $("cStart").value=c.start_date?isoToTypedDate(String(c.start_date).slice(0,10)):"";
     $("cEnd").value=c.end_date?isoToTypedDate(String(c.end_date).slice(0,10)):"";
     $("cDays").value=meta.days||"";
     $("cDayPrice").value=meta.dayPrice||"";
     $("cClient").value=(c.client_name&&c.client_name!=="—")?c.client_name:"";
     $("cCar").value=c.vehicle_name||"";
-    $("cAdv").value=c.advance_amount??0;
     $("cNotes").value=meta.cleanNotes;
     recalcContractNumbers();
     $("contractForm").scrollIntoView({behavior:"smooth"});
@@ -1886,16 +2118,17 @@ $("csvInput").onchange=async e=>{
       const model=getCell(row,["modele","model","vehicle_model","vehicule","vehicle"]);
       const plate=getCell(row,["matricule","immatriculation","plate","registration"]);
       const client=String(getCell(row,["client","nom_client","client_name","nom_complet","name"])||"").trim();
+      const rawType=String(getCell(row,["type","type_contrat","contrat_type","annual"])||"").toLowerCase();
+      const cType=rawType.includes("annu")?"Annuelle":"Personnelle";
       let start=excelDate(getCell(row,["date_debut","date_d","debut","start_date","date_start","pickup_date"]));
       let finish=excelDate(getCell(row,["date_fin","date_f","fin","end_date","date_end","return_date"]));
       let days=Math.max(0,Math.floor(moneyCell(getCell(row,["n_jours","jours","days","nombre_jours"]))));
       const dayPrice=moneyCell(getCell(row,["prix_jour","prix_de_jour","daily_price","tarif_jour"]));
-      const advance=moneyCell(getCell(row,["avance","acompte","advance_amount","montant_avance","paid"]));
       if(!no&&!client){skipped++;continue;}
       if(start&&finish&&!days)days=Math.max(1,diffDaysIso(start,finish)||0);
       else if(start&&!finish&&days>0)finish=addDaysToIso(start,days);
       else if(!start&&finish&&days>0)start=addDaysToIso(finish,-days);
-      const fin=computeContractFinancials(days,dayPrice,advance);
+      const fin=computeContractFinancials(days,dayPrice);
       const vehicle=[model,plate].filter(Boolean).join(" — ");
       payloads.push({
         contract_no:no||null,
@@ -1906,9 +2139,9 @@ $("csvInput").onchange=async e=>{
         client_name:client||"—",
         vehicle_name:vehicle||null,
         total_amount:fin.ttc,
-        advance_amount:fin.adv,
-        remaining_amount:fin.rem,
-        notes:packContractNotes(getCell(row,["notes","remarques","observation"]),fin),
+        advance_amount:fin.ttc,
+        remaining_amount:0,
+        notes:packContractNotes(getCell(row,["notes","remarques","observation"]),fin,cType),
         sort_order:extractContractOrderNum(no)
       });
     }
@@ -1935,13 +2168,14 @@ function getSortedContractsDesc(){
 $("exportCsvBtn").onclick=()=>{
   const sorted=getSortedContractsDesc();
   if(!sorted.length)return toast("Aucun contrat à exporter.","err");
-  const header=["N_Contrat","Client","Vehicule","Date_D","Date_F","N_Jours","Prix_Jour_HT","Total_HT","Taxe_N2_Plus_1","Total_Kamel_TTC","Avance_DT","Reste_DT","Notes"];
+  const header=["N_Contrat","Type","Client","Vehicule","Date_D","Date_F","N_Jours","Prix_Jour_HT","Total_HT","Taxe_N2_Plus_1","Total","Notes"];
   const rows=sorted.map(r=>{
     const m=unpackContractMeta(r);
     return [
       r.contract_no||"",
+      m.contractType,
       r.client_name||"—",
-      r.vehicle_name||[r.vehicle_model,r.matricule].filter(Boolean).join(" — "),
+      getContractVehicleLabel(r),
       fmtFr(r.start_date),
       fmtFr(r.end_date),
       m.days,
@@ -1949,65 +2183,157 @@ $("exportCsvBtn").onclick=()=>{
       m.ht.toFixed(3),
       m.tax.toFixed(3),
       m.ttc.toFixed(3),
-      Number(r.advance_amount||0).toFixed(3),
-      Number(r.remaining_amount||0).toFixed(3),
       m.cleanNotes
     ];
   });
   const csv=[header,...rows].map(line=>line.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(";")).join("\n");
   const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"});
   const a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);a.download="contrats-amine-cargo-fiscal.csv";a.click();
+  a.href=URL.createObjectURL(blob);a.download="contrats-amine-cargo.csv";a.click();
   URL.revokeObjectURL(a.href);
 };
 
+function renderBatchDetailPanel(sortedGroups){
+  const panel=$("batchDetailPanel");
+  if(!panel)return;
+  if(!selectedBatchNum||!sortedGroups.length){
+    panel.hidden=true;
+    return;
+  }
+  const found=sortedGroups.find(([n])=>n===selectedBatchNum);
+  if(!found){
+    panel.hidden=true;
+    return;
+  }
+  const [batchIdx,grp]=found;
+  const fromN=(batchIdx-1)*10+1;
+  const toN=batchIdx*10;
+
+  const presentNums=new Set(
+    grp.items.map(r=>extractContractOrderNum(r.contract_no)).filter(num=>num>=fromN&&num<=toN)
+  );
+  const maxPresent=presentNums.size?Math.max(...presentNums):0;
+  const missing=[];
+  if(maxPresent>fromN){
+    for(let k=fromN;k<maxPresent;k++){
+      if(!presentNums.has(k))missing.push(k);
+    }
+  }
+
+  panel.hidden=false;
+  panel.innerHTML=`
+    <div class="page-head" style="margin-bottom:10px">
+      <div>
+        <h2 style="margin:0">Détails Page Contrats N° ${fromN} à ${toN} (${grp.items.length} enregistré(s))</h2>
+        <div class="mu">Total HT : <b>${grp.ht.toFixed(3)} DT</b> · Taxe : <b>${grp.tax.toFixed(3)} DT</b> · <b>Total Page : <span style="color:var(--ok);font-size:14px">${grp.ttc.toFixed(3)} DT</span></b></div>
+      </div>
+      <button type="button" class="btn ghost sm" id="closeBatchPanelBtn">Fermer</button>
+    </div>
+    ${missing.length
+      ? `<div class="missing-alert">Numéros manquants dans cette série (${fromN}..${maxPresent}) : ${missing.map(x=>"N° "+x).join(", ")}</div>`
+      : `<div class="missing-ok">Aucun numéro manquant détecté dans la série ${fromN}..${maxPresent||toN}.</div>`
+    }
+    <div class="tw">
+      <table>
+        <thead>
+          <tr>
+            <th>N°</th><th>Type</th><th>Client</th><th>Véhicule</th><th>Dates</th><th class="num">Jours</th><th class="num">HT</th><th class="num">Taxe</th><th class="num">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${grp.items.map(r=>{
+            const m=unpackContractMeta(r);
+            return `<tr>
+              <td><b>${esc(r.contract_no||"—")}</b></td>
+              <td><span class="pill ${m.contractType==="Annuelle"?"l-info":"l-warn"}">${esc(m.contractType)}</span></td>
+              <td>${esc(r.client_name||"—")}</td>
+              <td>${esc(getContractVehicleLabel(r))}</td>
+              <td>${esc(fmtFr(r.start_date))} → ${esc(fmtFr(r.end_date))}</td>
+              <td class="num">${m.days} j</td>
+              <td class="num">${m.ht.toFixed(3)}</td>
+              <td class="num">${m.tax.toFixed(3)}</td>
+              <td class="num"><b>${m.ttc.toFixed(3)} DT</b></td>
+            </tr>`;
+          }).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+  const closeBtn=$("closeBatchPanelBtn");
+  if(closeBtn)closeBtn.onclick=()=>{selectedBatchNum=null;renderContractsTable()};
+}
+
 function renderContractsTable(){
   const q=($("cargoSearch").value||"").toLowerCase().trim();
-  // Tri décroissant automatique : dernier N° de contrat toujours en haut
   const sorted=getSortedContractsDesc();
-  const list=q?sorted.filter(r=>[r.contract_no,r.client_name,r.vehicle_name,r.vehicle_model,r.matricule,r.notes].some(x=>String(x||"").toLowerCase().includes(q))):sorted;
 
-  // Groupes de 10 basés sur le numéro de contrat (1..10, 11..20, etc.)
+  let list=sorted;
+  if(selectedCarTab!=="ALL"){
+    list=list.filter(r=>getContractVehicleLabel(r).toLowerCase()===selectedCarTab.toLowerCase());
+  }
+  if(q){
+    list=list.filter(r=>[r.contract_no,r.client_name,r.vehicle_name,r.vehicle_model,r.matricule,r.notes,unpackContractMeta(r).contractType]
+      .some(x=>String(x||"").toLowerCase().includes(q)));
+  }
+
+  const hasFilter=Boolean(q)||(selectedCarTab!=="ALL");
+  const displayed=(showAllContracts||hasFilter)?list:list.slice(0,3);
+  $("contractsListTitle").textContent=(showAllContracts||hasFilter)
+    ? `Liste des Contrats (Dernier N° en haut · ${list.length} affiché(s))`
+    : `Liste des Contrats (Dernier N° en haut · 3 derniers affichés sur ${sorted.length})`;
+
   const grouped=new Map();
   sorted.forEach((r,i)=>{
     const num=extractContractOrderNum(r.contract_no);
     const g=num>0?Math.ceil(num/10):(Math.floor(i/10)+1);
     const m=unpackContractMeta(r);
-    if(!grouped.has(g))grouped.set(g,{items:[],ht:0,tax:0,ttc:0,advance:0,remaining:0});
+    if(!grouped.has(g))grouped.set(g,{items:[],ht:0,tax:0,ttc:0});
     const x=grouped.get(g);
     x.items.push(r);
     x.ht+=m.ht;
     x.tax+=m.tax;
     x.ttc+=m.ttc;
-    x.advance+=Number(r.advance_amount||0);
-    x.remaining+=Number(r.remaining_amount||0);
   });
   const sortedGroups=[...grouped.entries()].sort((a,b)=>b[0]-a[0]);
+
   $("contractBatchSummary").innerHTML=sortedGroups.length?sortedGroups.map(([n,x])=>{
     const fromN=(n-1)*10+1,toN=n*10;
-    return `<div class="kpi"><span>Contrats N° ${fromN} à ${toN} (${x.items.length})</span><b>${x.ttc.toFixed(3)} DT</b><small>HT ${x.ht.toFixed(3)} · Taxe ${x.tax.toFixed(3)} · Reste ${x.remaining.toFixed(3)}</small></div>`;
+    const isSel=selectedBatchNum===n;
+    return `<button type="button" class="kpi batch-btn${isSel?" on":""}" data-batch="${n}">
+      <span>Page ${fromN} à ${toN} (${x.items.length} contrats)</span>
+      <b>${x.ttc.toFixed(3)} DT</b>
+      <small>HT ${x.ht.toFixed(3)} · Taxe ${x.tax.toFixed(3)} · Cliquer pour détails</small>
+    </button>`;
   }).join(""):`<div class="mu">Aucun contrat enregistré.</div>`;
 
-  $("contractsTbody").innerHTML=list.length?list.map(r=>{
+  renderBatchDetailPanel(sortedGroups);
+
+  $("contractsTbody").innerHTML=displayed.length?displayed.map(r=>{
     const m=unpackContractMeta(r);
-    const veh=[r.vehicle_model,r.matricule].filter(Boolean).join(" — ")||r.vehicle_name||"—";
     return `<tr>
       <td><b style="font-size:14px;color:var(--accent)">${esc(r.contract_no||"—")}</b></td>
+      <td><span class="pill ${m.contractType==="Annuelle"?"l-info":"l-warn"}">${esc(m.contractType)}</span></td>
       <td><b>${esc(r.client_name||"—")}</b>${m.cleanNotes?`<div class="mu">${esc(m.cleanNotes)}</div>`:""}</td>
-      <td>${esc(veh)}</td>
+      <td>${esc(getContractVehicleLabel(r))}</td>
       <td>${esc(fmtFr(r.start_date))}</td>
       <td>${esc(fmtFr(r.end_date))}</td>
       <td class="num"><b>${m.days} j</b></td>
       <td class="num">${m.dayPrice.toFixed(3)}</td>
       <td class="num">${m.ht.toFixed(3)}</td>
       <td class="num" style="color:var(--warn);font-weight:700">${m.tax.toFixed(3)}</td>
-      <td class="num" style="color:var(--ok);font-weight:800">${m.ttc.toFixed(3)}</td>
-      <td class="num">${Number(r.advance_amount||0).toFixed(3)}</td>
-      <td class="num"><b>${Number(r.remaining_amount||0).toFixed(3)}</b></td>
+      <td class="num" style="color:var(--ok);font-weight:800">${m.ttc.toFixed(3)} DT</td>
       <td class="acts">${canManageCargo()?`<button type="button" class="btn ghost sm" data-id="${esc(r.id)}" data-cact="edit">Modifier</button><button type="button" class="btn dark sm" data-id="${esc(r.id)}" data-cact="del">Supprimer</button>`:""}</td>
     </tr>`;
-  }).join(""):`<tr><td colspan="13" class="mu">Aucun contrat trouvé.</td></tr>`;
+  }).join(""):`<tr><td colspan="12" class="mu">Aucun contrat trouvé.</td></tr>`;
 }
+
+$("contractBatchSummary").onclick=e=>{
+  const card=e.target.closest("[data-batch]");
+  if(!card)return;
+  const n=Number(card.dataset.batch);
+  selectedBatchNum=(selectedBatchNum===n)?null:n;
+  renderContractsTable();
+};
 $("cargoSearch").oninput=renderContractsTable;
 
 async function rCargo(){
@@ -2018,25 +2344,28 @@ async function rCargo(){
   if(cRes.error)fail(cRes.error,"Contrats Cargo");
   CONTRACTS=cRes.data||[];
   EXCEL_SUMS=eRes.error?[]:(eRes.data||[]);
+  await loadExpenses();
 
-  let sumHt=0,sumTax=0,sumTtc=0,sumAdv=0,sumRem=0;
+  let sumHt=0,sumTax=0,sumTtc=0,sumDays=0;
   for(const r of CONTRACTS){
     const m=unpackContractMeta(r);
     sumHt+=m.ht;
     sumTax+=m.tax;
     sumTtc+=m.ttc;
-    sumAdv+=Number(r.advance_amount||0);
-    sumRem+=Number(r.remaining_amount||0);
+    sumDays+=m.days;
   }
+  const sumExpenses=EXPENSES.reduce((acc,x)=>acc+(Number(x.amount)||0),0);
+  const netEncaisse=sumTtc-sumExpenses;
 
   $("cargoKpis").innerHTML=`
-    <div class="kpi"><span>Contrats</span><b>${CONTRACTS.length}</b><small>Triés par N° (dernier en haut)</small></div>
-    <div class="kpi info"><span>Total Hors Taxe (HT)</span><b>${sumHt.toFixed(3)} DT</b><small>Prix jour × N</small></div>
-    <div class="kpi warn"><span>Total Taxe</span><b>${sumTax.toFixed(3)} DT</b><small>N × 2 DT + 1 DT</small></div>
-    <div class="kpi ok"><span>Total Kamel (TTC)</span><b>${sumTtc.toFixed(3)} DT</b><small>HT + Taxe</small></div>
-    <div class="kpi bad"><span>Reste à encaisser</span><b>${sumRem.toFixed(3)} DT</b><small>Avances : ${sumAdv.toFixed(3)} DT</small></div>
+    <div class="kpi ok"><span>Total flous entrées</span><b>${sumTtc.toFixed(3)} DT</b><small>HT ${sumHt.toFixed(3)} · Taxe ${sumTax.toFixed(3)}</small></div>
+    <div class="kpi bad"><span>Total dépenses</span><b>${sumExpenses.toFixed(3)} DT</b><small>${EXPENSES.length} dépense(s)</small></div>
+    <div class="kpi ${netEncaisse>=0?"info":"warn"}"><span>Encaisse − Dépenses</span><b>${netEncaisse.toFixed(3)} DT</b><small>Net après dépenses</small></div>
+    <div class="kpi"><span>Total jours loués</span><b>${sumDays} j</b><small>${CONTRACTS.length} contrat(s)</small></div>
   `;
 
+  renderCarTabsAndSummary();
+  renderRecentExpenses();
   renderContractsTable();
 
   if(EXCEL_SUMS.length){
@@ -2230,43 +2559,75 @@ $("sf").onsubmit=async e=>{
   toast("Accès accordé.");$("se").value="";rTeam();
 };
 
-/* ---------- Diagnostic (Contrôle Index, Compte & Supabase) ---------- */
+/* ---------- Diagnostic Live (GitHub, Site, Compte & Supabase) ---------- */
 async function diag(){
   const R=[],add=(c,l,t,d,f)=>R.push({c,l,t,d:d||"",f:f||""}),nm=x=>x.name||x.guest_name||String(x.id).slice(0,8);
   const chk=(c,a,l,t,f)=>add(c,a.length?l:"ok",t,a.length?a.length+" : "+a.slice(0,6).map(nm).join(", "):"0 anomalie",a.length?f:"");
-  $("rd").disabled=true;$("dr").innerHTML='<p class="mu">Analyse en cours…</p>';
+  $("rd").disabled=true;$("dr").innerHTML='<p class="mu">Analyse live en cours…</p>';
   try{
     add("Admin","ok","Session",me.email+" · "+me.device+" · rôle "+me.role);
-    errs.length?add("Admin","fail",errs.length+" erreur(s) de code",errs.slice(0,5).map(x=>x.t+" ("+x.w+")").join(" | "),"Copie ce texte et envoie-le pour correction."):add("Admin","ok","Code de cette page","Aucune erreur JavaScript détectée");
+    errs.length
+      ? add("Admin","fail",errs.length+" erreur(s) live détectée(s)",errs.slice(0,6).map(x=>`[${x.w}] ${x.t}`).join(" | "),"Corrige l'erreur signalée ou vérifie le réseau / table Supabase.")
+      : add("Admin","ok","Erreurs live","Aucune erreur active détectée");
+
     const ping=await pingServer();
-    !ping.ok?add("Supabase","fail","Connexion",ping.err,hint({message:ping.err})):add("Supabase",ping.ms>1500?"warn":"ok","Connexion",ping.ms+" ms");
-    for(const[t,c]of[["vehicles","id,name,category,daily_price_htva,status,sort,image_url,interior_images"],["bookings","id,guest_name,guest_phone,status,start_at,end_at,admin_reply,archived_at"],["audit_logs","id,created_at,action"],["admin_users","id,role"]]){
+    !ping.ok
+      ? add("Supabase","fail","Connexion Supabase interrompue",ping.err,hint({message:ping.err})||"Vérifie l'URL Supabase, la clé publique et la connexion internet.")
+      : add("Supabase",ping.ms>1500?"warn":"ok","Connexion Supabase active",ping.ms+" ms");
+
+    for(const[t,c]of[["vehicles","id,name,category,daily_price_htva,status,sort,image_url,interior_images"],["bookings","id,guest_name,guest_phone,status,start_at,end_at,admin_reply,archived_at"],["cargo_contracts","id,contract_no,total_amount"],["audit_logs","id,created_at,action"],["admin_users","id,role"]]){
       const r=await sb.from(t).select(c).limit(1);
-      r.error?add("Supabase","fail","Table "+t,r.error.message,hint(r.error)):add("Supabase","ok","Table "+t,"colonnes requises présentes");
+      if(r.error){
+        recordLiveError("Table "+t,r.error.message);
+        add("Supabase","fail","Table "+t+" : liaison ou colonne en erreur",r.error.message,hint(r.error));
+      }else{
+        add("Supabase","ok","Table "+t,"Accessible et synchronisée");
+      }
     }
+
     const so=await sb.storage.from(BK).list("",{limit:5});
-    if(so.error)add("Supabase","fail","Bucket "+BK,so.error.message,"Vérifie que le bucket existe et que la lecture est publique.");
-    else{
+    if(so.error){
+      recordLiveError("Bucket "+BK,so.error.message);
+      add("Supabase","fail","Bucket "+BK,so.error.message,"Vérifie que le bucket existe et que la lecture est publique.");
+    }else{
       const f=(so.data||[]).find(x=>x.name&&x.id);
       if(!f)add("Supabase","warn","Bucket "+BK,"Aucun fichier trouvé","Envoie des photos depuis Flotte.");
       else{
         const ok=await new Promise(r=>{const i=new Image,t=setTimeout(()=>r(0),5000);i.onload=()=>{clearTimeout(t);r(1)};i.onerror=()=>{clearTimeout(t);r(0)};i.src=IMG+encodeURIComponent(f.name)});
-        add("Supabase",ok?"ok":"fail","Lecture publique des photos",ok?"OK":"La photo ne se charge pas","Rends le bucket public en lecture.");
+        add("Supabase",ok?"ok":"fail","Lecture publique des photos",ok?"OK":"La photo ne se charge pas depuis le site","Rends le bucket public en lecture.");
       }
     }
+
     const s=await sb.rpc("security_audit");
     if(s.error)add("Sécurité","fail","Audit des policies",s.error.message,hint(s.error)||"Réservé aux rôles autorisés.");
     else add("Sécurité","ok","Audit sécurité","Fonction security_audit exécutée avec succès");
+
     for(const[f,m,c]of[["index.html",["supabase","vehicles"],"Index"],["compte.html",["supabase","bookings"],"Compte"]]){
       try{
         const r=await fetch(f,{cache:"no-store"});
-        if(!r.ok){add(c,"fail",f,"HTTP "+r.status,"Fichier introuvable à côté de admin.html.");continue}
+        if(!r.ok){
+          recordLiveError("Site/"+f,"HTTP "+r.status);
+          add(c,"fail",f+" inaccessible ou n'atteint plus Supabase","HTTP "+r.status,"Vérifie que "+f+" est déployé sur GitHub/hébergeur à côté de admin.html.");
+          continue;
+        }
         const x=await r.text(),miss=m.filter(k=>!x.includes(k));
-        miss.length?add(c,"fail",f,"Introuvable dans le code : "+miss.join(", "),"La page ne semble plus lire Supabase."):add(c,"ok",f,"Lit bien Supabase");
-        if(!x.includes(SBU))add(c,"warn","Projet Supabase",f+" n'utilise pas la même URL que l'admin","Aligne l'URL Supabase.");
-        if(/service_role|sb_secret_/.test(x))add(c,"fail","Clé secrète exposée dans "+f,"service_role ou sb_secret détecté","Retire-la et régénère la clé tout de suite.");
-      }catch(e){add(c,"warn",f,"Lecture impossible : "+e.message,"Héberge admin.html dans le même dossier que "+f)}
+        if(miss.length){
+          recordLiveError("Code "+f,"Manque : "+miss.join(", "));
+          add(c,"fail",f+" ne lit plus Supabase correctement","Introuvable dans le code : "+miss.join(", "),"Vérifie le code poussé sur GitHub pour "+f+".");
+        }else if(!x.includes(SBU)){
+          add(c,"warn","Projet Supabase sur "+f,f+" n'utilise pas la même URL Supabase","Aligne l'URL Supabase entre "+f+" et admin.html.");
+        }else{
+          add(c,"ok",f+" → Supabase","Liaison site / Supabase vérifiée");
+        }
+        if(/service_role|sb_secret_/.test(x)){
+          add(c,"fail","Clé secrète exposée dans "+f,"service_role ou sb_secret détecté","Retire-la de GitHub et régénère la clé immédiatement.");
+        }
+      }catch(e){
+        recordLiveError("Fetch "+f,e.message);
+        add(c,"warn",f+" : vérification site impossible",e.message,"Ouvre admin.html depuis le même domaine/dossier GitHub que "+f+".");
+      }
     }
+
     const act=V.filter(v=>v.status==="active"),ba=B.filter(b=>!isArch(b)),now=Date.now();
     chk("Index",act.filter(v=>!(Number(v.daily_price_htva)>0)),"fail","Véhicules visibles sans prix","Renseigne le prix ou masque-les.");
     chk("Index",act.filter(v=>!v.image_url),"warn","Véhicules visibles sans photo","Ajoute une photo dans Flotte.");
@@ -2275,7 +2636,10 @@ async function diag(){
     chk("Compte",ba.filter(b=>b.status==="pending"&&now-new Date(b.created_at)>48*36e5),"warn","Demandes en attente depuis plus de 48 h","Réponds au client.");
     chk("Compte",ba.filter(b=>b.status==="cancelled"&&!(b.admin_reply||"").trim()),"warn","Annulations sans message au client","Ajoute un motif.");
     chk("Compte",ba.filter(b=>b.end_at&&now-new Date(b.end_at)>30*864e5),"warn","Demandes terminées depuis plus de 30 jours","Clique « Archiver l'ancien ».");
-  }catch(x){add("Admin","fail","Le diagnostic a planté",x.message,"Envoie ce message pour correction.")}
+  }catch(x){
+    recordLiveError("Diagnostic",x.message);
+    add("Admin","fail","Le diagnostic a planté",x.message,"Vérifie la console et la connexion Supabase.");
+  }
   const F=R.filter(r=>r.l==="fail").length,W=R.filter(r=>r.l==="warn").length;
   last={fail:F,warn:W,score:Math.max(0,Math.round(100*(1-(F+W*.4)/R.length)))};
   log("diagnostic",{fail:F,warn:W,score:last.score},F?"warn":"info");
