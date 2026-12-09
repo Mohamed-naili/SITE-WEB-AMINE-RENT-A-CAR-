@@ -24,7 +24,6 @@
   --line-strong:#cbd5e1;
   --accent:#dc2626;
   --accent-h:#b91c1c;
-  --accent-soft:#fef2f2;
   --navy:#090e1a;
   --navy-2:#111827;
   --ok:#059669;
@@ -162,6 +161,45 @@ main{padding:26px 32px;max-width:1480px;width:100%}
 .kpi small{display:block;margin-top:4px;font-size:11.5px;color:var(--muted)}
 .kpi.ok b{color:var(--ok)}.kpi.warn b{color:var(--warn)}.kpi.bad b{color:var(--accent)}.kpi.info b{color:var(--info)}
 
+/* Compact X2 Car Packs */
+.x2-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(175px,1fr));
+  gap:10px;
+}
+.x2-pack{
+  background:var(--surface-2);
+  border:1px solid var(--line-strong);
+  border-radius:11px;
+  padding:11px 13px;
+  cursor:pointer;
+  text-align:left;
+  transition:.15s ease;
+  display:grid;
+  gap:4px;
+}
+.x2-pack:hover{border-color:var(--ink);background:#fff;transform:translateY(-1px)}
+.x2-pack.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.x2-pack .car-title{font-weight:800;font-size:12.5px;line-height:1.25}
+.x2-pack .car-money{font:800 15px "Plus Jakarta Sans",sans-serif;color:var(--ok)}
+.x2-pack.on .car-money{color:#34d399}
+.x2-pack .car-days{font-size:11.5px;font-weight:600;color:var(--muted)}
+.x2-pack.on .car-days{color:#cbd5e1}
+
+/* Tick boxes Perso / AN */
+.tick-row{
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  padding:8px 10px;border:1px solid var(--line-strong);
+  border-radius:var(--r-sm);background:var(--surface-2);min-height:38px;
+}
+.tick-opt{
+  display:inline-flex;align-items:center;gap:6px;
+  font-weight:700;font-size:12.5px;cursor:pointer;user-select:none;
+}
+.tick-opt input[type="checkbox"]{
+  width:16px;height:16px;accent-color:var(--accent);cursor:pointer;
+}
+
 .line{
   display:flex;justify-content:space-between;align-items:center;gap:12px;
   padding:11px 0;border-bottom:1px solid var(--line);
@@ -245,19 +283,7 @@ tr:last-child td{border:0}
 .p-blocked,.p-hidden,.p-archived{background:#1e293b;color:#f8fafc}
 .l-info{background:var(--info-bg);color:var(--info);border:1px solid #bae6fd}
 
-.car-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.car-tab{
-  padding:8px 13px;border-radius:10px;border:1px solid var(--line-strong);
-  background:var(--surface);color:var(--ink);font:600 12px "Inter",sans-serif;
-  cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.14s;
-}
-.car-tab:hover{border-color:var(--ink);background:var(--surface-2)}
-.car-tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.car-tab small{font-weight:700;opacity:.82}
-
-.batch-btn{
-  text-align:left;cursor:pointer;transition:.15s;border:1px solid var(--line);
-}
+.batch-btn{text-align:left;cursor:pointer;transition:.15s;border:1px solid var(--line)}
 .batch-btn:hover{border-color:var(--ink);transform:translateY(-1px)}
 .batch-btn.on{border-color:var(--accent);box-shadow:0 0 0 2px rgba(220,38,38,.18)}
 
@@ -290,15 +316,6 @@ tr:last-child td{border:0}
   display:flex;align-items:center;gap:12px;flex-wrap:wrap;
 }
 .prev-box img{width:84px;height:52px;object-fit:cover;border-radius:7px;border:1px solid var(--line)}
-
-.fleet-7-bar{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 2px}
-.plate-chip{
-  padding:6px 12px;border-radius:8px;background:var(--surface-2);
-  border:1px solid var(--line-strong);font-size:12px;font-weight:600;cursor:pointer;
-  transition:.14s;
-}
-.plate-chip:hover{border-color:var(--ink);background:#fff}
-.plate-chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 
 .gps-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .gps-tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -387,7 +404,7 @@ pre{
   main{padding:18px 16px}
 }
 @media print{
-  aside,#toast,#login,#lockScreen,.acts,.bar,.drop-zone,.fleet-7-bar,.side-actions{display:none!important}
+  aside,#toast,#login,#lockScreen,.acts,.bar,.drop-zone,.x2-grid,.side-actions{display:none!important}
   .app{display:block}
   main{padding:0;max-width:none}
   .card{box-shadow:none;border:1px solid #cbd5e1}
@@ -530,8 +547,8 @@ pre{
     <section id="t-cargo" hidden>
       <div class="pro-head">
         <div>
-          <h1 style="margin:0;color:#fff">Cargo Pro · Gestion des Contrats &amp; Fiscalité</h1>
-          <p>Tri automatique par N° de contrat (dernier en haut) · Saisie clavier JJ/MM/AAAA · Taxe (N × 2 DT + 1 DT).</p>
+          <h1 style="margin:0;color:#fff">X2 · Contrats, Flous Entrées &amp; Dépenses</h1>
+          <p>Parc X2 (7 véhicules) · Blocage automatique si N° contrat en double · Taxe (N × 2 DT + 1 DT).</p>
         </div>
         <div class="acts">
           <button type="button" class="btn ok sm" id="partnerModeBtn">Vue Partenaire</button>
@@ -541,61 +558,35 @@ pre{
         </div>
       </div>
 
+      <!-- 1. Synthèse financière & nombre total de contrats -->
       <div id="cargoKpis" class="kpis"></div>
 
+      <!-- 2. Packs compacts par voiture (X2) -->
       <div class="card">
-        <h2>Onglets par Voiture (Total encaissé &amp; Total jours loués)</h2>
-        <div class="car-tabs" id="carTabsBar"></div>
-        <div id="selectedCarSummary" class="mu">Toutes les voitures sélectionnées.</div>
+        <div class="page-head" style="margin-bottom:10px">
+          <h2 style="margin:0">Parc X2 — Packs Voitures (Nom · Flous entrées · Jours loués)</h2>
+          <button type="button" class="btn ghost sm" id="resetCarFilterBtn">Tous les véhicules</button>
+        </div>
+        <div class="x2-grid" id="carTabsBar"></div>
       </div>
 
-      <div class="card">
-        <h2>Ajouter une Dépense (Enregistrement direct)</h2>
-        <form id="expenseForm" class="grid">
-          <div class="fl">
-            <label for="expTitle">Libellé dépense *</label>
-            <input id="expTitle" placeholder="Ex: Vidange, assurance, lavage, pneu..." required>
-          </div>
-          <div class="fl">
-            <label for="expAmount">Montant (DT) *</label>
-            <input id="expAmount" type="number" step="0.001" min="0.001" placeholder="Ex: 120.000" required>
-          </div>
-          <div class="fl">
-            <label for="expCar">Voiture concernée</label>
-            <select id="expCar">
-              <option value="Général / Agence">Général / Agence</option>
-              <option value="Kia Picanto — 261 TUN 9315">Kia Picanto — 261 TUN 9315</option>
-              <option value="Kia Picanto — 261 TUN 9316">Kia Picanto — 261 TUN 9316</option>
-              <option value="Kia Picanto — 261 TUN 9317">Kia Picanto — 261 TUN 9317</option>
-              <option value="Renault Clio 5 — 262 TUN 981">Renault Clio 5 — 262 TUN 981</option>
-              <option value="Renault Clio 5 — 262 TUN 982">Renault Clio 5 — 262 TUN 982</option>
-              <option value="Seat Ibiza — 262 TUN 8439">Seat Ibiza — 262 TUN 8439</option>
-              <option value="Seat Ibiza — 262 TUN 8440">Seat Ibiza — 262 TUN 8440</option>
-            </select>
-          </div>
-          <div class="fl" style="align-self:end">
-            <button type="submit" class="btn dark" style="width:100%">Enregistrer dépense</button>
-          </div>
-        </form>
-        <div id="recentExpensesList" style="margin-top:12px"></div>
-      </div>
-
+      <!-- 3. Saisie Contrat (Perso / AN vide par défaut) -->
       <div id="cargoBuilderArea">
         <div class="card">
-          <h2>Enregistrer un Contrat (Saisie rapide clavier · Ordre auto par N° Contrat)</h2>
+          <h2>Nouveau Contrat (Saisie clavier JJ/MM/AAAA · N° unique obligatoire)</h2>
           <form id="contractForm">
             <input type="hidden" id="editContractId">
             <div class="grid">
               <div class="fl">
-                <label for="cNo">N° de contrat * (Ordre auto)</label>
-                <input id="cNo" placeholder="Ex: 1, 2, 105 ou C-105" required>
+                <label for="cNo">N° de contrat * (Unique)</label>
+                <input id="cNo" placeholder="Ex: 22, 105 ou C-105" required>
               </div>
               <div class="fl">
-                <label for="cType">Type de contrat</label>
-                <select id="cType">
-                  <option value="Personnelle">Personnelle</option>
-                  <option value="Annuelle">Annuelle</option>
-                </select>
+                <label>Type contrat (optionnel · vide par défaut)</label>
+                <div class="tick-row">
+                  <label class="tick-opt"><input type="checkbox" id="tickPerso"> Perso</label>
+                  <label class="tick-opt"><input type="checkbox" id="tickAn"> AN</label>
+                </div>
               </div>
               <div class="fl">
                 <label for="cStart">Date D (JJ/MM/AAAA)</label>
@@ -606,7 +597,7 @@ pre{
                 <input id="cEnd" type="text" inputmode="numeric" maxlength="10" placeholder="Ex: 14/12/2026">
               </div>
               <div class="fl">
-                <label for="cDays">N de jours (auto ou saisie)</label>
+                <label for="cDays">N de jours</label>
                 <input id="cDays" type="number" min="1" step="1" placeholder="Ex: 5">
               </div>
               <div class="fl">
@@ -614,13 +605,13 @@ pre{
                 <input id="cDayPrice" type="number" step="0.001" min="0" placeholder="Ex: 90.000" required>
               </div>
               <div class="fl">
-                <label for="cClient">Client (optionnel)</label>
+                <label for="cClient">Client</label>
                 <input id="cClient" placeholder="Facultatif">
               </div>
               <div class="fl">
-                <label for="cCar">Véhicule &amp; Matricule</label>
+                <label for="cCar">Véhicule X2</label>
                 <select id="cCar">
-                  <option value="">— Choisir parmi les 7 véhicules —</option>
+                  <option value="">— Choisir un véhicule X2 —</option>
                   <option value="Kia Picanto — 261 TUN 9315">Kia Picanto — 261 TUN 9315</option>
                   <option value="Kia Picanto — 261 TUN 9316">Kia Picanto — 261 TUN 9316</option>
                   <option value="Kia Picanto — 261 TUN 9317">Kia Picanto — 261 TUN 9317</option>
@@ -655,7 +646,7 @@ pre{
               <div class="calc-item ttc">
                 <span>Total</span>
                 <b id="liveTtc">0.000 DT</b>
-                <small id="liveTypeBadge">Type : Personnelle</small>
+                <small id="liveTypeBadge">Type : —</small>
               </div>
             </div>
 
@@ -666,6 +657,39 @@ pre{
           </form>
         </div>
 
+        <!-- 4. Ajout rapide Dépense -->
+        <div class="card">
+          <h2>Ajouter une Dépense</h2>
+          <form id="expenseForm" class="grid">
+            <div class="fl">
+              <label for="expTitle">Libellé dépense *</label>
+              <input id="expTitle" placeholder="Ex: Vidange, assurance, entretien..." required>
+            </div>
+            <div class="fl">
+              <label for="expAmount">Montant (DT) *</label>
+              <input id="expAmount" type="number" step="0.001" min="0.001" placeholder="Ex: 120.000" required>
+            </div>
+            <div class="fl">
+              <label for="expCar">Véhicule / Parc</label>
+              <select id="expCar">
+                <option value="X2 — Général">X2 — Général</option>
+                <option value="Kia Picanto — 261 TUN 9315">Kia Picanto — 261 TUN 9315</option>
+                <option value="Kia Picanto — 261 TUN 9316">Kia Picanto — 261 TUN 9316</option>
+                <option value="Kia Picanto — 261 TUN 9317">Kia Picanto — 261 TUN 9317</option>
+                <option value="Renault Clio 5 — 262 TUN 981">Renault Clio 5 — 262 TUN 981</option>
+                <option value="Renault Clio 5 — 262 TUN 982">Renault Clio 5 — 262 TUN 982</option>
+                <option value="Seat Ibiza — 262 TUN 8439">Seat Ibiza — 262 TUN 8439</option>
+                <option value="Seat Ibiza — 262 TUN 8440">Seat Ibiza — 262 TUN 8440</option>
+              </select>
+            </div>
+            <div class="fl" style="align-self:end">
+              <button type="submit" class="btn dark" style="width:100%">Enregistrer dépense</button>
+            </div>
+          </form>
+          <div id="recentExpensesList" style="margin-top:12px"></div>
+        </div>
+
+        <!-- 5. Options avancées IA & Excel -->
         <details class="card" style="cursor:pointer">
           <summary style="font:700 14px 'Plus Jakarta Sans',sans-serif;color:var(--ink)">Options avancées : Scan photo IA (Gemini) &amp; Import Excel / CSV</summary>
           <div style="margin-top:14px;cursor:default">
@@ -697,12 +721,13 @@ pre{
         </details>
       </div>
 
+      <!-- 6. Liste des Contrats (3 derniers par défaut, dernier N° en haut) -->
       <div class="card">
         <div class="page-head" style="margin-bottom:12px">
-          <h2 id="contractsListTitle" style="margin:0">Liste des Contrats (Dernier N° en haut · 3 derniers affichés)</h2>
+          <h2 id="contractsListTitle" style="margin:0">Liste des Contrats (Dernier N° en haut · 3 derniers)</h2>
           <div class="acts">
-            <input class="in" id="cargoSearch" type="search" placeholder="Filtrer par n° contrat, client, véhicule…">
-            <button type="button" class="btn ghost sm" id="toggleAllContractsBtn">Voir tous les contrats</button>
+            <input class="in" id="cargoSearch" type="search" placeholder="N° contrat, client, véhicule, Perso, AN…">
+            <button type="button" class="btn ghost sm" id="toggleAllContractsBtn">Tout afficher</button>
             <button type="button" class="btn ghost sm" id="clearCargoFilterBtn">Réinitialiser</button>
           </div>
         </div>
@@ -731,10 +756,38 @@ pre{
         </div>
       </div>
 
+      <!-- 7. Pages de 10 contrats (détail + total + N° manquants) -->
       <div class="card">
         <h2>Pages de 10 Contrats (Cliquez sur un groupe pour voir les 10 détails, le total &amp; les N° manquants)</h2>
         <div id="contractBatchSummary" class="kpis"><div class="mu">Chargement…</div></div>
         <div id="batchDetailPanel" class="batch-detail-box" hidden></div>
+      </div>
+
+      <!-- 8. Archive des contrats supprimés -->
+      <div class="card">
+        <div class="page-head" style="margin-bottom:10px">
+          <h2 style="margin:0">Archive des Contrats Supprimés (<span id="deletedContractsCount">0</span>)</h2>
+          <button type="button" class="btn ghost sm" id="toggleDeletedArchiveBtn">Afficher / Masquer l'archive</button>
+        </div>
+        <div id="deletedArchiveWrap" hidden>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr>
+                  <th>N° Contrat</th>
+                  <th>Type</th>
+                  <th>Client</th>
+                  <th>Véhicule</th>
+                  <th class="num">Jours</th>
+                  <th class="num">Total</th>
+                  <th>Supprimé le</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="deletedContractsTbody"></tbody>
+            </table>
+          </div>
+        </div>
       </div>
 
       <div class="card" id="excelHistCard" hidden>
@@ -882,6 +935,7 @@ const BK="vehicle-images";
 const IMG=SBU+"/storage/v1/object/public/"+BK+"/";
 const FB_IMG=IMG+"47672.png";
 const EXP_STORAGE="amine_rac_local_expenses_v1";
+const DEL_CONTRACTS_STORAGE="amine_rac_deleted_contracts_v1";
 
 const $=id=>document.getElementById(id);
 const sb=supabase.createClient(SBU,SBK);
@@ -927,7 +981,7 @@ const NAV=[
   ["book","Réservations",1],
   ["arch","Archives",1],
   ["fleet","Flotte (Index)",1],
-  ["cargo","Cargo Pro & Contrats",1],
+  ["cargo","X2 Contrats",1],
   ["gps","Suivi GPS",1],
   ["visits","Visites & Serveur",1],
   ["logs","Journal & Acomptes",3],
@@ -951,11 +1005,11 @@ const GEMINI_MODELS_CHAIN=[
 const DEVICE_STORAGE="amine_rac_device_label";
 const IDLE_MS=15*60*1000;
 
-let me=null,V=[],B=[],L=[],ACOMPTE_LOGS=[],VIS=[],TELEM=[],CONTRACTS=[],EXPENSES=[],EXCEL_SUMS=[];
+let me=null,V=[],B=[],L=[],ACOMPTE_LOGS=[],VIS=[],TELEM=[],CONTRACTS=[],DELETED_CONTRACTS=[],EXPENSES=[],EXCEL_SUMS=[];
 let batchPhotos=[],activePhotoIdx=-1,errs=[],last=null,cur="dash";
 let activeGpsSlot=1,showPass=false,partnerView=false,idleTimer=null;
 let selectedCarTab="ALL",showAllContracts=false,selectedBatchNum=null;
-let srvState={ok:true,ms:0,err:"",siteReachable:true,siteNote:""};
+let srvState={ok:true,ms:0,err:""};
 
 const role=()=>normRole(me&&me.role);
 const lv=()=>LV[role()]||0;
@@ -1604,7 +1658,7 @@ async function callGeminiWithFallback({apiKey,prompt,base64="",mimeType="image/j
   throw lastErr||new Error("Tous les modèles Gemini ont échoué.");
 }
 
-/* ---------- Cargo Pro · Dates Clavier JJ/MM/AAAA + Tri N° Contrat + Taxe (N×2+1) + Type + Dépenses ---------- */
+/* ---------- X2 Contrats · Unicité N° · Type Perso/AN · Archive Suppression ---------- */
 function parseTypedDateToIso(raw){
   const s=String(raw||"").trim();
   if(!s)return "";
@@ -1677,6 +1731,26 @@ function computeContractFinancials(daysRaw,dayPriceRaw){
   return {days,dayPrice,ht,tax,ttc};
 }
 
+function getSelectedTickType(){
+  if($("tickPerso").checked)return "Perso";
+  if($("tickAn").checked)return "AN";
+  return "";
+}
+
+function setSelectedTickType(val){
+  $("tickPerso").checked=(val==="Perso");
+  $("tickAn").checked=(val==="AN");
+}
+
+$("tickPerso").addEventListener("change",()=>{
+  if($("tickPerso").checked)$("tickAn").checked=false;
+  recalcContractNumbers();
+});
+$("tickAn").addEventListener("change",()=>{
+  if($("tickAn").checked)$("tickPerso").checked=false;
+  recalcContractNumbers();
+});
+
 function recalcContractNumbers(sourceField=""){
   const startEl=$("cStart"),endEl=$("cEnd"),daysEl=$("cDays");
   const sIso=parseTypedDateToIso(startEl.value);
@@ -1707,7 +1781,7 @@ function recalcContractNumbers(sourceField=""){
 
   const finalDays=Math.max(0,parseInt(daysEl.value,10)||0);
   const dayPrice=parseNum($("cDayPrice").value,true)??0;
-  const cType=$("cType").value||"Personnelle";
+  const cType=getSelectedTickType();
   const f=computeContractFinancials(finalDays,dayPrice);
 
   $("liveDays").textContent=f.days+" j";
@@ -1716,7 +1790,7 @@ function recalcContractNumbers(sourceField=""){
   $("liveTax").textContent=f.tax.toFixed(3)+" DT";
   $("liveTaxFormula").textContent=f.days>0?`(${f.days} × 2 DT) + 1 DT contrat`:"2 DT/jour + 1 DT contrat";
   $("liveTtc").textContent=f.ttc.toFixed(3)+" DT";
-  $("liveTypeBadge").textContent="Type : "+cType;
+  $("liveTypeBadge").textContent="Type : "+(cType||"—");
   return f;
 }
 
@@ -1724,26 +1798,30 @@ $("cStart").addEventListener("input",e=>{autoFormatDateInput(e.target);recalcCon
 $("cEnd").addEventListener("input",e=>{autoFormatDateInput(e.target);recalcContractNumbers("end")});
 $("cDays").addEventListener("input",()=>recalcContractNumbers("days"));
 $("cDayPrice").addEventListener("input",()=>recalcContractNumbers("price"));
-$("cType").addEventListener("change",()=>recalcContractNumbers("type"));
 
 function packContractNotes(userNotes,meta,contractType){
   const clean=String(userNotes||"")
     .replace(/\s*\[TAX_META:[^\]]+\]/g,"")
-    .replace(/\s*\[TYPE:(Annuelle|Personnelle)\]/gi,"")
+    .replace(/\s*\[TYPE:(Perso|AN|Annuelle|Personnelle)\]/gi,"")
     .trim();
-  const typeTag=`[TYPE:${contractType==="Annuelle"?"Annuelle":"Personnelle"}]`;
+  const typeTag=contractType?`[TYPE:${contractType}]`:"";
   const taxTag=`[TAX_META:days=${meta.days};rate=${meta.dayPrice};ht=${meta.ht};tax=${meta.tax}]`;
   return [clean,typeTag,taxTag].filter(Boolean).join(" ");
 }
 
 function unpackContractMeta(r){
   const rawNotes=String(r.notes||"");
-  const tMatch=rawNotes.match(/\[TYPE:(Annuelle|Personnelle)\]/i);
-  const contractType=tMatch?(tMatch[1].toLowerCase()==="annuelle"?"Annuelle":"Personnelle"):"Personnelle";
+  const tMatch=rawNotes.match(/\[TYPE:(Perso|AN|Annuelle|Personnelle)\]/i);
+  let contractType="";
+  if(tMatch){
+    const rawT=tMatch[1].toUpperCase();
+    if(rawT==="AN"||rawT==="ANNUELLE")contractType="AN";
+    else if(rawT==="PERSO"||rawT==="PERSONNELLE")contractType="Perso";
+  }
   const m=rawNotes.match(/\[TAX_META:days=([0-9.]+);rate=([0-9.]+);ht=([0-9.]+);tax=([0-9.]+)\]/);
   const cleanNotes=rawNotes
     .replace(/\s*\[TAX_META:[^\]]+\]/g,"")
-    .replace(/\s*\[TYPE:(Annuelle|Personnelle)\]/gi,"")
+    .replace(/\s*\[TYPE:(Perso|AN|Annuelle|Personnelle)\]/gi,"")
     .trim();
   if(m){
     const days=Number(m[1])||0;
@@ -1766,57 +1844,49 @@ function getContractVehicleLabel(r){
   return [r.vehicle_model,r.matricule].filter(Boolean).join(" — ")||r.vehicle_name||"Sans véhicule";
 }
 
-function renderCarTabsAndSummary(){
+function renderCarPacks(){
   const carStats=new Map();
   for(const c of FLEET_7){
-    carStats.set(c,{car:c,total:0,days:0,count:0});
+    carStats.set(c,{car:c,total:0,days:0});
   }
   for(const r of CONTRACTS){
     const car=getContractVehicleLabel(r);
     const m=unpackContractMeta(r);
-    if(!carStats.has(car))carStats.set(car,{car,total:0,days:0,count:0});
+    if(!carStats.has(car))carStats.set(car,{car,total:0,days:0});
     const st=carStats.get(car);
     st.total+=m.ttc;
     st.days+=m.days;
-    st.count+=1;
   }
-  const allTotal=CONTRACTS.reduce((acc,r)=>acc+unpackContractMeta(r).ttc,0);
-  const allDays=CONTRACTS.reduce((acc,r)=>acc+unpackContractMeta(r).days,0);
-
-  let html=`<button type="button" class="car-tab${selectedCarTab==="ALL"?" on":""}" data-cartab="ALL">
-    <span>Toutes les voitures</span>
-    <small>${allTotal.toFixed(3)} DT · ${allDays} j</small>
-  </button>`;
-
-  for(const [,st] of carStats){
-    html+=`<button type="button" class="car-tab${selectedCarTab===st.car?" on":""}" data-cartab="${esc(st.car)}">
-      <span>${esc(st.car)}</span>
-      <small>${st.total.toFixed(3)} DT · ${st.days} j (${st.count})</small>
+  $("carTabsBar").innerHTML=[...carStats.values()].map(st=>{
+    const isSel=selectedCarTab===st.car;
+    return `<button type="button" class="x2-pack${isSel?" on":""}" data-cartab="${esc(st.car)}">
+      <span class="car-title">${esc(st.car)}</span>
+      <span class="car-money">${st.total.toFixed(3)} DT</span>
+      <span class="car-days">${st.days} j loués</span>
     </button>`;
-  }
-  $("carTabsBar").innerHTML=html;
-
-  if(selectedCarTab==="ALL"){
-    $("selectedCarSummary").innerHTML=`<b>Toutes les voitures :</b> Total encaissé <b>${allTotal.toFixed(3)} DT</b> sur <b>${allDays} jours</b> loués (${CONTRACTS.length} contrat(s)).`;
-  }else{
-    const curSt=carStats.get(selectedCarTab)||{car:selectedCarTab,total:0,days:0,count:0};
-    $("selectedCarSummary").innerHTML=`<b>${esc(curSt.car)} :</b> Flous rentrées (Total) : <b style="color:var(--ok)">${curSt.total.toFixed(3)} DT</b> · Total louée : <b style="color:var(--info)">${curSt.days} jours</b> (${curSt.count} contrat(s)).`;
-  }
+  }).join("");
 }
 
 $("carTabsBar").onclick=e=>{
   const btn=e.target.closest("[data-cartab]");
   if(!btn)return;
-  selectedCarTab=btn.dataset.cartab;
+  const clicked=btn.dataset.cartab;
+  selectedCarTab=(selectedCarTab===clicked)?"ALL":clicked;
   if(selectedCarTab!=="ALL"&&$("cCar")){
     const exists=Array.from($("cCar").options).some(o=>o.value===selectedCarTab);
     if(exists)$("cCar").value=selectedCarTab;
   }
-  renderCarTabsAndSummary();
+  renderCarPacks();
   renderContractsTable();
 };
 
-/* ---------- Dépenses Contrats (Ajout + Persistance) ---------- */
+$("resetCarFilterBtn").onclick=()=>{
+  selectedCarTab="ALL";
+  renderCarPacks();
+  renderContractsTable();
+};
+
+/* ---------- Dépenses Contrats ---------- */
 function readLocalExpenses(){
   try{
     const raw=localStorage.getItem(EXP_STORAGE);
@@ -1849,7 +1919,7 @@ function renderRecentExpenses(){
   }
   box.innerHTML=EXPENSES.slice(0,5).map(x=>`
     <div class="line">
-      <span><b>${esc(x.title||x.label||"Dépense")}</b> <span class="mu">· ${esc(x.vehicle_name||"Général / Agence")} · ${esc(fmtFr(x.created_at))}</span></span>
+      <span><b>${esc(x.title||x.label||"Dépense")}</b> <span class="mu">· ${esc(x.vehicle_name||"X2 — Général")} · ${esc(fmtFr(x.created_at))}</span></span>
       <b style="color:var(--accent)">-${Number(x.amount||0).toFixed(3)} DT</b>
     </div>
   `).join("");
@@ -1860,7 +1930,7 @@ $("expenseForm").onsubmit=async e=>{
   if(!canManageCargo())return toast("Accès refusé : gestion des dépenses.","err");
   const title=$("expTitle").value.trim();
   const amount=parseNum($("expAmount").value,false);
-  const car=$("expCar").value||"Général / Agence";
+  const car=$("expCar").value||"X2 — Général";
   if(!title)return toast("Saisissez un libellé de dépense.","err");
   if(amount===null)return toast("Saisissez un montant valide supérieur à 0.","err");
 
@@ -1891,9 +1961,82 @@ $("expenseForm").onsubmit=async e=>{
   await rCargo();
 };
 
+/* ---------- Archive Contrats Supprimés ---------- */
+function readDeletedContracts(){
+  try{
+    const raw=localStorage.getItem(DEL_CONTRACTS_STORAGE);
+    const arr=raw?JSON.parse(raw):[];
+    return Array.isArray(arr)?arr:[];
+  }catch(_){return []}
+}
+function writeDeletedContracts(arr){
+  try{localStorage.setItem(DEL_CONTRACTS_STORAGE,JSON.stringify(arr))}catch(_){}
+}
+
+$("toggleDeletedArchiveBtn").onclick=()=>{
+  $("deletedArchiveWrap").hidden=!$("deletedArchiveWrap").hidden;
+  renderDeletedArchive();
+};
+
+function renderDeletedArchive(){
+  DELETED_CONTRACTS=readDeletedContracts();
+  $("deletedContractsCount").textContent=DELETED_CONTRACTS.length;
+  const tb=$("deletedContractsTbody");
+  if(!tb)return;
+  if(!DELETED_CONTRACTS.length){
+    tb.innerHTML=`<tr><td colspan="8" class="mu">Aucun contrat supprimé dans l'archive.</td></tr>`;
+    return;
+  }
+  tb.innerHTML=DELETED_CONTRACTS.map((item,idx)=>{
+    const r=item.contract||item;
+    const m=unpackContractMeta(r);
+    return `<tr>
+      <td><b>${esc(r.contract_no||"—")}</b></td>
+      <td>${esc(m.contractType||"—")}</td>
+      <td>${esc(r.client_name||"—")}</td>
+      <td>${esc(getContractVehicleLabel(r))}</td>
+      <td class="num">${m.days} j</td>
+      <td class="num"><b>${Number(r.total_amount||m.ttc||0).toFixed(3)} DT</b></td>
+      <td class="mu">${esc(dt(item.deleted_at))}</td>
+      <td class="acts">
+        <button type="button" class="btn ok sm" data-delidx="${idx}" data-dact="restore">Restaurer</button>
+        <button type="button" class="btn dark sm" data-delidx="${idx}" data-dact="purge">Supprimer</button>
+      </td>
+    </tr>`;
+  }).join("");
+}
+
+$("deletedContractsTbody").onclick=async e=>{
+  if(!canManageCargo())return toast("Accès refusé.","err");
+  const btn=e.target.closest("[data-dact]");
+  if(!btn)return;
+  const idx=Number(btn.dataset.delidx);
+  const act=btn.dataset.dact;
+  const list=readDeletedContracts();
+  const entry=list[idx];
+  if(!entry)return;
+  const r=entry.contract||entry;
+
+  if(act==="restore"){
+    const {id,_deleted_at,...restPayload}=r;
+    const {error}=await sb.from("cargo_contracts").insert([restPayload]);
+    if(error)return fail(error,"Restauration contrat");
+    list.splice(idx,1);
+    writeDeletedContracts(list);
+    toast("Contrat N° "+(r.contract_no||"")+" restauré.");
+    await rCargo();
+  }else if(act==="purge"){
+    if(!confirm("Supprimer définitivement cet élément de l'archive ?"))return;
+    list.splice(idx,1);
+    writeDeletedContracts(list);
+    toast("Élément retiré de l'archive.");
+    renderDeletedArchive();
+  }
+};
+
 $("toggleAllContractsBtn").onclick=()=>{
   showAllContracts=!showAllContracts;
-  $("toggleAllContractsBtn").textContent=showAllContracts?"Afficher les 3 derniers":"Voir tous les contrats";
+  $("toggleAllContractsBtn").textContent=showAllContracts?"Afficher 3 derniers":"Tout afficher";
   renderContractsTable();
 };
 
@@ -1901,8 +2044,8 @@ $("clearCargoFilterBtn").onclick=()=>{
   $("cargoSearch").value="";
   selectedCarTab="ALL";
   showAllContracts=false;
-  $("toggleAllContractsBtn").textContent="Voir tous les contrats";
-  renderCarTabsAndSummary();
+  $("toggleAllContractsBtn").textContent="Tout afficher";
+  renderCarPacks();
   renderContractsTable();
 };
 $("printCargoBtn").onclick=()=>window.print();
@@ -1964,7 +2107,7 @@ $("analyzePhotoBtn").onclick=async()=>{
   $("aiSummaryBox").hidden=true;
   try{
     const prompt=`Extrais les informations de ce contrat de location de voiture et retourne uniquement un objet JSON valide avec ces clés :
-{"contract_no":string|null,"contract_type":"Annuelle"|"Personnelle"|null,"start_date":"YYYY-MM-DD"|null,"end_date":"YYYY-MM-DD"|null,"days":number|null,"daily_price":number|null,"client_name":string|null,"vehicle_name":string|null,"notes":string|null,"summary_fr":string|null}`;
+{"contract_no":string|null,"contract_type":"Perso"|"AN"|null,"start_date":"YYYY-MM-DD"|null,"end_date":"YYYY-MM-DD"|null,"days":number|null,"daily_price":number|null,"client_name":string|null,"vehicle_name":string|null,"notes":string|null,"summary_fr":string|null}`;
     const {text,model}=await callGeminiWithFallback({
       apiKey:k,
       prompt,
@@ -1975,7 +2118,7 @@ $("analyzePhotoBtn").onclick=async()=>{
     if(!m)throw new Error("Réponse IA non structurée");
     const p=JSON.parse(m[0]);
     if(p.contract_no)$("cNo").value=p.contract_no;
-    if(p.contract_type==="Annuelle"||p.contract_type==="Personnelle")$("cType").value=p.contract_type;
+    if(p.contract_type==="Perso"||p.contract_type==="AN")setSelectedTickType(p.contract_type);
     if(p.start_date)$("cStart").value=isoToTypedDate(String(p.start_date).slice(0,10));
     if(p.end_date)$("cEnd").value=isoToTypedDate(String(p.end_date).slice(0,10));
     if(typeof p.days==="number"&&p.days>0)$("cDays").value=p.days;
@@ -2003,20 +2146,33 @@ $("analyzePhotoBtn").onclick=async()=>{
 function resetContractForm(){
   $("contractForm").reset();
   $("editContractId").value="";
-  $("cType").value="Personnelle";
+  setSelectedTickType("");
   $("saveContractBtn").textContent="Enregistrer le contrat";
   recalcContractNumbers();
 }
 $("resetContractBtn").onclick=resetContractForm;
+
+function isDuplicateContractNo(cNo, ignoreId=""){
+  const target=String(cNo||"").trim().toLowerCase();
+  if(!target)return false;
+  return CONTRACTS.some(x=>{
+    if(ignoreId && String(x.id)===String(ignoreId))return false;
+    return String(x.contract_no||"").trim().toLowerCase()===target;
+  });
+}
 
 $("contractForm").onsubmit=async e=>{
   e.preventDefault();
   if(!canManageCargo())return toast("Accès refusé : gestion des contrats.","err");
   const id=$("editContractId").value.trim();
   const cNo=$("cNo").value.trim();
-  const cType=$("cType").value==="Annuelle"?"Annuelle":"Personnelle";
+  const cType=getSelectedTickType();
   const client=$("cClient").value.trim();
   if(!cNo)return toast("Le N° de contrat est obligatoire.","err");
+
+  if(isDuplicateContractNo(cNo,id)){
+    return toast("Numéro de contrat déjà existant (raw mawjoud) : "+cNo,"err");
+  }
 
   const startRaw=$("cStart").value.trim();
   const endRaw=$("cEnd").value.trim();
@@ -2052,7 +2208,7 @@ $("contractForm").onsubmit=async e=>{
     ? await sb.from("cargo_contracts").update(payload).eq("id",id).select()
     : await sb.from("cargo_contracts").insert([payload]).select();
   if(r.error)return fail(r.error,"Enregistrement contrat");
-  toast(id?"Contrat mis à jour.":"Contrat N° "+cNo+" ("+cType+") enregistré.");
+  toast(id?"Contrat mis à jour.":"Contrat N° "+cNo+" enregistré.");
   resetContractForm();
   await rCargo();
 };
@@ -2067,7 +2223,7 @@ $("contractsTbody").onclick=async e=>{
     const meta=unpackContractMeta(c);
     $("editContractId").value=c.id;$("saveContractBtn").textContent="Mettre à jour le contrat";
     $("cNo").value=c.contract_no||"";
-    $("cType").value=meta.contractType||"Personnelle";
+    setSelectedTickType(meta.contractType||"");
     $("cStart").value=c.start_date?isoToTypedDate(String(c.start_date).slice(0,10)):"";
     $("cEnd").value=c.end_date?isoToTypedDate(String(c.end_date).slice(0,10)):"";
     $("cDays").value=meta.days||"";
@@ -2080,10 +2236,13 @@ $("contractsTbody").onclick=async e=>{
     return;
   }
   if(act==="del"){
-    if(!confirm("Supprimer ce contrat ?"))return;
+    if(!confirm("Supprimer ce contrat ? Il sera archivé pour pouvoir le retrouver."))return;
     const{error}=await sb.from("cargo_contracts").delete().eq("id",id);
     if(error)return fail(error,"Suppression contrat");
-    toast("Contrat supprimé.");
+    const list=readDeletedContracts();
+    list.unshift({contract:c,deleted_at:new Date().toISOString()});
+    writeDeletedContracts(list.slice(0,300));
+    toast("Contrat envoyé dans l'archive.");
     await rCargo();
   }
 };
@@ -2099,6 +2258,7 @@ function excelDate(v){
   return parseTypedDateToIso(v)||null;
 }
 function moneyCell(v){if(typeof v==="number")return v;const s=String(v||"").replace(/\s/g,"").replace(/[^0-9,.-]/g,"").replace(",",".");const n=Number(s);return Number.isFinite(n)?n:0;}
+
 $("csvInput").onchange=async e=>{
   const f=e.target.files&&e.target.files[0];if(!f)return;
   if(!canManageCargo())return toast("Accès refusé : import de contrats.","err");
@@ -2112,19 +2272,31 @@ $("csvInput").onchange=async e=>{
       if(!window.XLSX)throw new Error("Module Excel indisponible.");
       const wb=XLSX.read(await f.arrayBuffer(),{type:"array",cellDates:true});const sheet=wb.Sheets[wb.SheetNames[0]];rows=XLSX.utils.sheet_to_json(sheet,{defval:""});
     }
-    const payloads=[];let skipped=0;
+    const payloads=[];let skipped=0,dupCount=0;
+    const seenBatch=new Set();
     for(const row of rows){
       const no=String(getCell(row,["num_contrat","numero_contrat","n_contrat","contract_no","contract_number","numero"])||"").trim();
       const model=getCell(row,["modele","model","vehicle_model","vehicule","vehicle"]);
       const plate=getCell(row,["matricule","immatriculation","plate","registration"]);
       const client=String(getCell(row,["client","nom_client","client_name","nom_complet","name"])||"").trim();
-      const rawType=String(getCell(row,["type","type_contrat","contrat_type","annual"])||"").toLowerCase();
-      const cType=rawType.includes("annu")?"Annuelle":"Personnelle";
+      const rawType=String(getCell(row,["type","type_contrat","contrat_type"])||"").trim().toLowerCase();
+      let cType="";
+      if(rawType==="an"||rawType.includes("annu"))cType="AN";
+      else if(rawType==="perso"||rawType.includes("pers"))cType="Perso";
+
       let start=excelDate(getCell(row,["date_debut","date_d","debut","start_date","date_start","pickup_date"]));
       let finish=excelDate(getCell(row,["date_fin","date_f","fin","end_date","date_end","return_date"]));
       let days=Math.max(0,Math.floor(moneyCell(getCell(row,["n_jours","jours","days","nombre_jours"]))));
       const dayPrice=moneyCell(getCell(row,["prix_jour","prix_de_jour","daily_price","tarif_jour"]));
       if(!no&&!client){skipped++;continue;}
+
+      const keyNo=no.toLowerCase();
+      if(keyNo && (isDuplicateContractNo(no) || seenBatch.has(keyNo))){
+        dupCount++;
+        continue;
+      }
+      if(keyNo)seenBatch.add(keyNo);
+
       if(start&&finish&&!days)days=Math.max(1,diffDaysIso(start,finish)||0);
       else if(start&&!finish&&days>0)finish=addDaysToIso(start,days);
       else if(!start&&finish&&days>0)start=addDaysToIso(finish,-days);
@@ -2145,12 +2317,12 @@ $("csvInput").onchange=async e=>{
         sort_order:extractContractOrderNum(no)
       });
     }
-    if(!payloads.length)throw new Error("Aucune ligne exploitable.");
+    if(!payloads.length)throw new Error(dupCount?`Tous les numéros (${dupCount}) existent déjà.`:`Aucune ligne exploitable.`);
     const {error}=await sb.from("cargo_contracts").insert(payloads).select("id");if(error)throw error;
     const totalAmount=payloads.reduce((a,x)=>a+x.total_amount,0);
     const label=$("csvPeriod").value.trim()||f.name;
-    await sb.from("excel_summaries").insert([{sheet_title:f.name,period_label:label,rows_count:payloads.length,total_income:totalAmount,net_balance:totalAmount,summary_notes:`Import de ${payloads.length} contrats.`}]);
-    $("csvResult").textContent=`Import terminé : ${payloads.length} contrat(s) ajouté(s).`;
+    await sb.from("excel_summaries").insert([{sheet_title:f.name,period_label:label,rows_count:payloads.length,total_income:totalAmount,net_balance:totalAmount,summary_notes:`Import de ${payloads.length} contrats (${dupCount} doublon(s) ignoré(s)).`}]);
+    $("csvResult").textContent=`Import terminé : ${payloads.length} ajouté(s), ${dupCount} doublon(s) bloqué(s).`;
     toast(`${payloads.length} contrat(s) importé(s).`);await rCargo();
   }catch(err){$("csvResult").textContent="Erreur import : "+(err.message||err);fail(err,"Import Excel contrats");}
   finally{e.target.value="";}
@@ -2173,7 +2345,7 @@ $("exportCsvBtn").onclick=()=>{
     const m=unpackContractMeta(r);
     return [
       r.contract_no||"",
-      m.contractType,
+      m.contractType||"",
       r.client_name||"—",
       getContractVehicleLabel(r),
       fmtFr(r.start_date),
@@ -2189,7 +2361,7 @@ $("exportCsvBtn").onclick=()=>{
   const csv=[header,...rows].map(line=>line.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(";")).join("\n");
   const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"});
   const a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);a.download="contrats-amine-cargo.csv";a.click();
+  a.href=URL.createObjectURL(blob);a.download="contrats-x2.csv";a.click();
   URL.revokeObjectURL(a.href);
 };
 
@@ -2245,7 +2417,7 @@ function renderBatchDetailPanel(sortedGroups){
             const m=unpackContractMeta(r);
             return `<tr>
               <td><b>${esc(r.contract_no||"—")}</b></td>
-              <td><span class="pill ${m.contractType==="Annuelle"?"l-info":"l-warn"}">${esc(m.contractType)}</span></td>
+              <td>${m.contractType?`<span class="pill ${m.contractType==="AN"?"l-info":"l-warn"}">${esc(m.contractType)}</span>`:`<span class="mu">—</span>`}</td>
               <td>${esc(r.client_name||"—")}</td>
               <td>${esc(getContractVehicleLabel(r))}</td>
               <td>${esc(fmtFr(r.start_date))} → ${esc(fmtFr(r.end_date))}</td>
@@ -2280,7 +2452,7 @@ function renderContractsTable(){
   const displayed=(showAllContracts||hasFilter)?list:list.slice(0,3);
   $("contractsListTitle").textContent=(showAllContracts||hasFilter)
     ? `Liste des Contrats (Dernier N° en haut · ${list.length} affiché(s))`
-    : `Liste des Contrats (Dernier N° en haut · 3 derniers affichés sur ${sorted.length})`;
+    : `Liste des Contrats (Dernier N° en haut · 3 derniers sur ${sorted.length})`;
 
   const grouped=new Map();
   sorted.forEach((r,i)=>{
@@ -2300,9 +2472,9 @@ function renderContractsTable(){
     const fromN=(n-1)*10+1,toN=n*10;
     const isSel=selectedBatchNum===n;
     return `<button type="button" class="kpi batch-btn${isSel?" on":""}" data-batch="${n}">
-      <span>Page ${fromN} à ${toN} (${x.items.length} contrats)</span>
+      <span>Page ${fromN} à ${toN} (${x.items.length})</span>
       <b>${x.ttc.toFixed(3)} DT</b>
-      <small>HT ${x.ht.toFixed(3)} · Taxe ${x.tax.toFixed(3)} · Cliquer pour détails</small>
+      <small>HT ${x.ht.toFixed(3)} · Taxe ${x.tax.toFixed(3)}</small>
     </button>`;
   }).join(""):`<div class="mu">Aucun contrat enregistré.</div>`;
 
@@ -2312,7 +2484,7 @@ function renderContractsTable(){
     const m=unpackContractMeta(r);
     return `<tr>
       <td><b style="font-size:14px;color:var(--accent)">${esc(r.contract_no||"—")}</b></td>
-      <td><span class="pill ${m.contractType==="Annuelle"?"l-info":"l-warn"}">${esc(m.contractType)}</span></td>
+      <td>${m.contractType?`<span class="pill ${m.contractType==="AN"?"l-info":"l-warn"}">${esc(m.contractType)}</span>`:`<span class="mu">—</span>`}</td>
       <td><b>${esc(r.client_name||"—")}</b>${m.cleanNotes?`<div class="mu">${esc(m.cleanNotes)}</div>`:""}</td>
       <td>${esc(getContractVehicleLabel(r))}</td>
       <td>${esc(fmtFr(r.start_date))}</td>
@@ -2345,28 +2517,29 @@ async function rCargo(){
   CONTRACTS=cRes.data||[];
   EXCEL_SUMS=eRes.error?[]:(eRes.data||[]);
   await loadExpenses();
+  DELETED_CONTRACTS=readDeletedContracts();
 
-  let sumHt=0,sumTax=0,sumTtc=0,sumDays=0;
+  let sumHt=0,sumTax=0,sumTtc=0;
   for(const r of CONTRACTS){
     const m=unpackContractMeta(r);
     sumHt+=m.ht;
     sumTax+=m.tax;
     sumTtc+=m.ttc;
-    sumDays+=m.days;
   }
   const sumExpenses=EXPENSES.reduce((acc,x)=>acc+(Number(x.amount)||0),0);
   const netEncaisse=sumTtc-sumExpenses;
 
   $("cargoKpis").innerHTML=`
+    <div class="kpi"><span>Total contrats</span><b>${CONTRACTS.length}</b><small>Enregistrés</small></div>
     <div class="kpi ok"><span>Total flous entrées</span><b>${sumTtc.toFixed(3)} DT</b><small>HT ${sumHt.toFixed(3)} · Taxe ${sumTax.toFixed(3)}</small></div>
     <div class="kpi bad"><span>Total dépenses</span><b>${sumExpenses.toFixed(3)} DT</b><small>${EXPENSES.length} dépense(s)</small></div>
-    <div class="kpi ${netEncaisse>=0?"info":"warn"}"><span>Encaisse − Dépenses</span><b>${netEncaisse.toFixed(3)} DT</b><small>Net après dépenses</small></div>
-    <div class="kpi"><span>Total jours loués</span><b>${sumDays} j</b><small>${CONTRACTS.length} contrat(s)</small></div>
+    <div class="kpi ${netEncaisse>=0?"info":"warn"}"><span>Encaisse − Dépenses</span><b>${netEncaisse.toFixed(3)} DT</b><small>Net disponible</small></div>
   `;
 
-  renderCarTabsAndSummary();
+  renderCarPacks();
   renderRecentExpenses();
   renderContractsTable();
+  renderDeletedArchive();
 
   if(EXCEL_SUMS.length){
     $("excelHistCard").hidden=false;
