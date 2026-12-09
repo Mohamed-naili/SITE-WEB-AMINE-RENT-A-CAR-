@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
 :root{
   --bg:#f4f6fa;
@@ -519,6 +520,11 @@ pre{
             <div class="grid">
               <div class="fl"><label for="cNo">N° Contrat</label><input id="cNo" placeholder="Ex: C-2026-101"></div>
               <div class="fl"><label for="cDate">Date contrat</label><input id="cDate" type="date"></div>
+              <div class="fl"><label for="cStart">Date début</label><input id="cStart" type="date"></div>
+              <div class="fl"><label for="cEnd">Date fin</label><input id="cEnd" type="date"></div>
+              <div class="fl"><label for="cDays">Nombre de jours (auto)</label><input id="cDays" type="number" readonly placeholder="Calcul automatique"></div>
+              <div class="fl"><label for="cModel">Modèle</label><input id="cModel" placeholder="Ex: Dacia Logan"></div>
+              <div class="fl"><label for="cPlate">Matricule</label><input id="cPlate" placeholder="Ex: 1084 TUN 1234"></div>
               <div class="fl"><label for="cClient">Client *</label><input id="cClient" required placeholder="Nom complet"></div>
               <div class="fl">
                 <label for="cCar">Véhicule &amp; Matricule (7 véhicules) *</label>
@@ -546,15 +552,20 @@ pre{
         </div>
 
         <div class="card">
-          <h2>2. Analyser vos fiches Excel (exportées en CSV)</h2>
+          <h2>2. Importer plusieurs contrats depuis Excel / CSV</h2>
           <div class="grid">
-            <div class="fl"><label for="csvInput">Fichier CSV (Excel)</label><input id="csvInput" type="file" accept=".csv,text/csv"></div>
+            <div class="fl"><label for="csvInput">Fichier Excel ou CSV (.xlsx, .xls, .csv)</label><input id="csvInput" type="file" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"></div>
             <div class="fl"><label for="csvPeriod">Intitulé / Période</label><input id="csvPeriod" type="text" placeholder="Ex: Suivi caisse &amp; frais — Cargo"></div>
           </div>
-          <p class="mu" id="csvResult" style="margin-top:10px">Sélectionnez un fichier CSV pour calculer les lignes et montants.</p>
+          <p class="mu" id="csvResult" style="margin-top:10px">Import en masse : num contrat, modèle, matricule, dates début/fin, client, total et avance. Vérifiez les colonnes avant import.</p>
         </div>
       </div>
 
+      <div class="card">
+        <h2>Groupes financiers — 10 contrats par groupe</h2>
+        <p class="mu" style="margin-bottom:10px">Les contrats restent dans un seul archive continu. Le total financier est calculé séparément pour chaque tranche de 10 contrats.</p>
+        <div id="contractBatchSummary" class="kpis"><div class="mu">Chargement des groupes…</div></div>
+      </div>
       <div class="card">
         <div class="page-head" style="margin-bottom:10px">
           <h2 style="margin:0">3. Contrats classés par ordre &amp; Situation financière</h2>
@@ -566,10 +577,10 @@ pre{
         <div class="tw">
           <table>
             <thead>
-              <tr><th>Ordre</th><th>N° Contrat</th><th>Date</th><th>Client</th><th>Véhicule</th><th>Total</th><th>Avance</th><th>Reste</th><th>Notes</th><th></th></tr>
+              <tr><th>Archive</th><th>N° Contrat</th><th>Date contrat</th><th>Client</th><th>Modèle / Matricule</th><th>Début</th><th>Fin</th><th>Jours</th><th>Total</th><th>Avance</th><th>Reste</th><th></th></tr>
             </thead>
             <tbody id="contractsTbody">
-              <tr><td colspan="10" class="mu">Chargement...</td></tr>
+              <tr><td colspan="12" class="mu">Chargement...</td></tr>
             </tbody>
           </table>
         </div>
@@ -1527,6 +1538,14 @@ function resetContractForm(){
   document.querySelectorAll("#fleet7Chips .plate-chip").forEach(x=>x.classList.remove("on"));
 }
 $("resetContractBtn").onclick=resetContractForm;
+function updateContractDays(){
+  const a=$("cStart").value,b=$("cEnd").value;
+  if(!a||!b){$("cDays").value="";return;}
+  const start=new Date(a+"T00:00:00Z"),end=new Date(b+"T00:00:00Z");
+  const days=Math.round((end-start)/86400000);
+  $("cDays").value=days>=0?days:"";
+}
+["cStart","cEnd"].forEach(id=>$(id).addEventListener("change",updateContractDays));
 
 $("contractForm").onsubmit=async e=>{
   e.preventDefault();
@@ -1540,8 +1559,12 @@ $("contractForm").onsubmit=async e=>{
   const payload={
     contract_no:$("cNo").value.trim()||null,
     contract_date:$("cDate").value||null,
+    start_date:$("cStart").value||null,
+    end_date:$("cEnd").value||null,
+    vehicle_model:$("cModel").value.trim()||null,
+    matricule:$("cPlate").value.trim()||null,
     client_name:$("cClient").value.trim(),
-    vehicle_name:$("cCar").value.trim(),
+    vehicle_name:$("cCar").value.trim()||[ $("cModel").value.trim(), $("cPlate").value.trim() ].filter(Boolean).join(" — "),
     total_amount:tot,advance_amount:adv,remaining_amount:rem,
     notes:$("cNotes").value.trim()||null,
     sort_order:parseNum($("cOrder").value,true)??999
@@ -1564,6 +1587,8 @@ $("contractsTbody").onclick=async e=>{
     partnerView=false;$("cargoBuilderArea").hidden=false;$("partnerModeBtn").textContent="Vue Partenaire";
     $("editContractId").value=c.id;$("saveContractBtn").textContent="Mettre à jour le contrat";
     $("cNo").value=c.contract_no||"";$("cDate").value=c.contract_date?String(c.contract_date).slice(0,10):"";
+    $("cStart").value=c.start_date?String(c.start_date).slice(0,10):"";$("cEnd").value=c.end_date?String(c.end_date).slice(0,10):"";updateContractDays();
+    $("cModel").value=c.vehicle_model||"";$("cPlate").value=c.matricule||"";
     $("cClient").value=c.client_name||"";$("cCar").value=c.vehicle_name||"";
     $("cTot").value=c.total_amount??0;$("cAdv").value=c.advance_amount??0;
     $("cOrder").value=c.sort_order??1;$("cNotes").value=c.notes||"";
@@ -1579,48 +1604,67 @@ $("contractsTbody").onclick=async e=>{
   }
 };
 
+function normHeader(v){return String(v||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"")}
+function getCell(row,aliases){
+  for(const [k,v] of Object.entries(row)){if(aliases.includes(normHeader(k))&&v!==undefined&&v!==null&&String(v).trim()!=="")return v;}
+  return "";
+}
+function excelDate(v){
+  if(v instanceof Date&&!isNaN(v))return v.toISOString().slice(0,10);
+  if(typeof v==="number"&&window.XLSX){const d=XLSX.SSF.parse_date_code(v);if(d)return `${d.y}-${String(d.m).padStart(2,"0")}-${String(d.d).padStart(2,"0")}`;}
+  const s=String(v||"").trim();if(!s)return null;
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;
+  const m=s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/);if(m)return `${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`;
+  return null;
+}
+function moneyCell(v){if(typeof v==="number")return v;const s=String(v||"").replace(/\s/g,"").replace(/[^0-9,.-]/g,"").replace(",",".");const n=Number(s);return Number.isFinite(n)?n:0;}
 $("csvInput").onchange=async e=>{
-  const f=e.target.files&&e.target.files[0];
-  if(!f)return;
-  const txt=await f.text();
-  // Parse CSV avec prise en charge des guillemets et séparateurs ; aucun cumul de colonnes arbitraires.
-  const parseCsv=(text,delimiter)=>{
-    const out=[];let row=[],cell="",quoted=false;
-    for(let i=0;i<text.length;i++){
-      const ch=text[i];
-      if(ch==='"'&&quoted&&text[i+1]==='"'){cell+='"';i++;}
-      else if(ch==='"'){quoted=!quoted;}
-      else if(ch===delimiter&&!quoted){row.push(cell.trim());cell="";}
-      else if((ch==='\n'||ch==='\r')&&!quoted){if(ch==='\r'&&text[i+1]==='\n')i++;row.push(cell.trim());if(row.some(v=>v!==""))out.push(row);row=[];cell="";}
-      else cell+=ch;
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  if(!canManageCargo())return toast("Accès refusé : import de contrats.","err");
+  try{
+    let rows=[];
+    if(/\.csv$/i.test(f.name)){
+      const txt=await f.text();
+      const parseCsv=(text,delimiter)=>{const out=[];let row=[],cell="",quoted=false;for(let i=0;i<text.length;i++){const ch=text[i];if(ch==='"'&&quoted&&text[i+1]==='"'){cell+='"';i++;}else if(ch==='"'){quoted=!quoted;}else if(ch===delimiter&&!quoted){row.push(cell.trim());cell="";}else if((ch==='\n'||ch==='\r')&&!quoted){if(ch==='\r'&&text[i+1]==='\n')i++;row.push(cell.trim());if(row.some(v=>v!==""))out.push(row);row=[];cell="";}else cell+=ch;}row.push(cell.trim());if(row.some(v=>v!==""))out.push(row);return out;};
+      const delim=(txt.split(/\r?\n/,1)[0]||"").includes(";")?";":",";const matrix=parseCsv(txt,delim);const heads=matrix.shift()||[];rows=matrix.map(a=>Object.fromEntries(heads.map((h,i)=>[h,a[i]??""])));
+    }else{
+      if(!window.XLSX)throw new Error("Module Excel indisponible. Rechargez la page et réessayez.");
+      const wb=XLSX.read(await f.arrayBuffer(),{type:"array",cellDates:true});const sheet=wb.Sheets[wb.SheetNames[0]];rows=XLSX.utils.sheet_to_json(sheet,{defval:""});
     }
-    row.push(cell.trim());if(row.some(v=>v!==""))out.push(row);return out;
-  };
-  const firstLine=(txt.split(/\r?\n/,1)[0]||"");
-  const delimiter=firstLine.includes(";")?";":",";
-  const rows=parseCsv(txt,delimiter);
-  const headers=(rows[0]||[]).map(x=>x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"_"));
-  const amountIdx=headers.findIndex(h=>/(^|_)(total_income|revenu|recette|encaissement|montant_total|montant_ttc|montant_dt|total_ttc|total_dt|montant)(_|$)/.test(h));
-  const rowsCount=Math.max(0,rows.length-1);
-  let sum=0;let validAmounts=0;
-  if(amountIdx>=0){
-    for(const row of rows.slice(1)){
-      const raw=String(row[amountIdx]??"").replace(/\s/g,"").replace(/[^0-9,.-]/g,"").replace(",",".");
-      const num=Number(raw);if(raw!==""&&Number.isFinite(num)){sum+=num;validAmounts++;}
+    const payloads=[];let skipped=0;
+    for(const row of rows){
+      const no=getCell(row,["num_contrat","numero_contrat","n_contrat","contract_no","contract_number","numero"]);
+      const model=getCell(row,["modele","model","vehicle_model","vehicule","vehicle"]);
+      const plate=getCell(row,["matricule","immatriculation","plate","registration"]);
+      const client=getCell(row,["client","nom_client","client_name","nom_complet","name"]);
+      const contractDate=excelDate(getCell(row,["date_contrat","contract_date","date"]));
+      const start=excelDate(getCell(row,["date_debut","debut","start_date","date_start","pickup_date"]));
+      const finish=excelDate(getCell(row,["date_fin","fin","end_date","date_end","return_date"]));
+      const total=moneyCell(getCell(row,["montant_total","total","total_amount","prix_total","total_ttc","montant"]));
+      const advance=moneyCell(getCell(row,["avance","acompte","advance_amount","montant_avance","paid"]));
+      if(!client&&!no&&!model&&!plate){skipped++;continue;}
+      if(!client||!model&&!plate){skipped++;continue;}
+      if(finish&&start&&new Date(finish)<new Date(start)){skipped++;continue;}
+      if(total<0||advance<0||advance>total){skipped++;continue;}
+      const vehicle=[model,plate].filter(Boolean).join(" — ");
+      payloads.push({contract_no:String(no||"").trim()||null,contract_date:contractDate,start_date:start,end_date:finish,vehicle_model:String(model||"").trim()||null,matricule:String(plate||"").trim()||null,client_name:String(client).trim(),vehicle_name:vehicle||null,total_amount:total,advance_amount:advance,remaining_amount:Math.max(0,Math.round((total-advance)*1000)/1000),notes:String(getCell(row,["notes","remarques","observation"])||"").trim()||null,sort_order:999});
     }
-  }
-  const period=$("csvPeriod").value.trim()||f.name;
-  if(amountIdx<0){$("csvResult").textContent=`Fichier « ${f.name} » : ${rowsCount} ligne(s). Aucune colonne de recettes reconnue : aucun montant n’a été calculé ni enregistré.`;return;}
-  $("csvResult").textContent=`Fichier « ${f.name} » : ${rowsCount} ligne(s), ${validAmounts} montant(s) lus dans « ${rows[0][amountIdx]} » : ${sum.toFixed(3)} DT.`;
-  const{error}=await sb.from("excel_summaries").insert([{sheet_title:f.name,period_label:period,rows_count:rowsCount,total_income:sum,net_balance:sum,summary_notes:`Somme de la colonne ${rows[0][amountIdx]} (CSV)`}]);
-  if(error)fail(error,"Résumé CSV");
-  else{toast("Résumé Excel enregistré.");await rCargo()}
+    if(!payloads.length)throw new Error("Aucune ligne exploitable. Vérifiez les titres des colonnes et les données.");
+    const {data,error}=await sb.from("cargo_contracts").insert(payloads).select("id");if(error)throw error;
+    const totalAmount=payloads.reduce((a,x)=>a+x.total_amount,0);
+    const label=$("csvPeriod").value.trim()||f.name;
+    const sumRes=await sb.from("excel_summaries").insert([{sheet_title:f.name,period_label:label,rows_count:payloads.length,total_income:totalAmount,net_balance:totalAmount,summary_notes:`Import de ${payloads.length} contrats; ${skipped} ligne(s) ignorée(s).`}]);
+    if(sumRes.error)console.warn("Excel summary insert failed",sumRes.error);
+    $("csvResult").textContent=`Import terminé : ${payloads.length} contrat(s) ajouté(s), ${skipped} ligne(s) ignorée(s). Montant total importé : ${totalAmount.toFixed(3)} DT.`;
+    toast(`${payloads.length} contrat(s) importé(s).`);await rCargo();
+  }catch(err){$("csvResult").textContent="Erreur import : "+(err.message||err);fail(err,"Import Excel contrats");}
+  finally{e.target.value="";}
 };
 
 $("exportCsvBtn").onclick=()=>{
   if(!CONTRACTS.length)return toast("Aucun contrat à exporter.","err");
-  const header=["Ordre","N_Contrat","Date","Client","Vehicule","Total_DT","Avance_DT","Reste_DT","Notes"];
-  const rows=CONTRACTS.map(r=>[r.sort_order??"",r.contract_no||"",fmt(r.contract_date),r.client_name||"",r.vehicle_name||"",Number(r.total_amount||0).toFixed(3),Number(r.advance_amount||0).toFixed(3),Number(r.remaining_amount||0).toFixed(3),r.notes||""]);
+  const header=["Ordre_Archive","N_Contrat","Date_Contrat","Client","Modele","Matricule","Date_Debut","Date_Fin","Nombre_Jours","Total_DT","Avance_DT","Reste_DT","Notes"];
+  const rows=CONTRACTS.map(r=>[r.archive_order??r.sort_order??"",r.contract_no||"",fmt(r.contract_date),r.client_name||"",r.vehicle_model||r.vehicle_name||"",r.matricule||"",fmt(r.start_date),fmt(r.end_date),r.start_date&&r.end_date?Math.max(0,Math.round((new Date(r.end_date+"T00:00:00Z")-new Date(r.start_date+"T00:00:00Z"))/86400000)):"",Number(r.total_amount||0).toFixed(3),Number(r.advance_amount||0).toFixed(3),Number(r.remaining_amount||0).toFixed(3),r.notes||""]);
   const csv=[header,...rows].map(line=>line.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(";")).join("\n");
   const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"});
   const a=document.createElement("a");
@@ -1630,29 +1674,19 @@ $("exportCsvBtn").onclick=()=>{
 
 function renderContractsTable(){
   const q=($("cargoSearch").value||"").toLowerCase().trim();
-  const list=q
-    ? CONTRACTS.filter(r=>[r.contract_no,r.client_name,r.vehicle_name,r.notes,r.sort_order].some(x=>String(x||"").toLowerCase().includes(q)))
-    : CONTRACTS;
-  $("contractsTbody").innerHTML=list.length
-    ? list.map(r=>`<tr>
-        <td><b>#${esc(r.sort_order??"—")}</b></td>
-        <td>${esc(r.contract_no||"—")}</td>
-        <td>${esc(fmt(r.contract_date))}</td>
-        <td><b>${esc(r.client_name||"—")}</b></td>
-        <td>${esc(r.vehicle_name||"—")}</td>
-        <td>${Number(r.total_amount||0).toFixed(3)}</td>
-        <td>${Number(r.advance_amount||0).toFixed(3)}</td>
-        <td><b>${Number(r.remaining_amount||0).toFixed(3)}</b></td>
-        <td class="mu">${esc(r.notes||"—")}</td>
-        <td class="acts">${canManageCargo()?`<button type="button" class="btn ghost sm" data-id="${esc(r.id)}" data-cact="edit">Modifier</button><button type="button" class="btn dark sm" data-id="${esc(r.id)}" data-cact="del">Supprimer</button>`:""}</td>
-      </tr>`).join("")
-    : `<tr><td colspan="10" class="mu">Aucun contrat trouvé.</td></tr>`;
+  const sorted=[...CONTRACTS].sort((a,b)=>Number(a.archive_order||a.sort_order||0)-Number(b.archive_order||b.sort_order||0));
+  const list=q?sorted.filter(r=>[r.contract_no,r.client_name,r.vehicle_name,r.vehicle_model,r.matricule,r.notes,r.sort_order].some(x=>String(x||"").toLowerCase().includes(q))):sorted;
+  const groupOf=(r,index)=>r.archive_order?Math.ceil(Number(r.archive_order)/10):Math.floor(index/10)+1;
+  const grouped=new Map();sorted.forEach((r,i)=>{const g=groupOf(r,i);if(!grouped.has(g))grouped.set(g,{items:[],total:0,advance:0,remaining:0});const x=grouped.get(g);x.items.push(r);x.total+=Number(r.total_amount||0);x.advance+=Number(r.advance_amount||0);x.remaining+=Number(r.remaining_amount||0);});
+  $("contractBatchSummary").innerHTML=grouped.size?[...grouped.entries()].map(([n,x])=>`<div class="kpi"><span>Page ${n} · ${x.items.length}/10 contrats</span><b>${x.total.toFixed(3)} DT</b><small class="mu">Avance ${x.advance.toFixed(3)} · Reste ${x.remaining.toFixed(3)} DT</small></div>`).join(""):`<div class="mu">Aucun contrat importé.</div>`;
+  let indexById=new Map(sorted.map((r,i)=>[String(r.id),i]));
+  $("contractsTbody").innerHTML=list.length?list.map(r=>{const i=indexById.get(String(r.id))??0;const page=groupOf(r,i);const days=(r.start_date&&r.end_date)?Math.max(0,Math.round((new Date(r.end_date+"T00:00:00Z")-new Date(r.start_date+"T00:00:00Z"))/86400000)):"—";return `<tr><td><b>Page ${page}</b><div class="mu">#${esc(r.archive_order??r.sort_order??i+1)}</div></td><td>${esc(r.contract_no||"—")}</td><td>${esc(fmt(r.contract_date))}</td><td><b>${esc(r.client_name||"—")}</b></td><td>${esc([r.vehicle_model,r.matricule].filter(Boolean).join(" — ")||r.vehicle_name||"—")}</td><td>${esc(fmt(r.start_date))}</td><td>${esc(fmt(r.end_date))}</td><td>${days}</td><td>${Number(r.total_amount||0).toFixed(3)}</td><td>${Number(r.advance_amount||0).toFixed(3)}</td><td><b>${Number(r.remaining_amount||0).toFixed(3)}</b></td><td class="acts">${canManageCargo()?`<button type="button" class="btn ghost sm" data-id="${esc(r.id)}" data-cact="edit">Modifier</button><button type="button" class="btn dark sm" data-id="${esc(r.id)}" data-cact="del">Supprimer</button>`:""}</td></tr>`;}).join(""):`<tr><td colspan="12" class="mu">Aucun contrat trouvé.</td></tr>`;
 }
 $("cargoSearch").oninput=renderContractsTable;
 
 async function rCargo(){
   const[cRes,eRes]=await Promise.all([
-    sb.from("cargo_contracts").select("*").order("sort_order",{ascending:true}).order("contract_date",{ascending:true}).order("created_at",{ascending:false}),
+    sb.from("cargo_contracts").select("*").order("archive_order",{ascending:true,nullsFirst:false}).order("created_at",{ascending:true}),
     sb.from("excel_summaries").select("*").order("created_at",{ascending:false}).limit(50)
   ]);
   if(cRes.error)fail(cRes.error,"Contrats Cargo");
