@@ -227,12 +227,6 @@ main{padding:28px 34px;max-width:1480px;width:100%}
 .chip-btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 .chip-btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 
-.draft-bar{
-  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
-  padding:10px 14px;border-radius:11px;margin-bottom:14px;
-  background:var(--info-bg);border:1px solid #bae6fd;color:#0369a1;font-size:12.5px;font-weight:600;
-}
-
 .line{
   display:flex;justify-content:space-between;align-items:center;gap:12px;
   padding:11px 0;border-bottom:1px solid var(--line);
@@ -450,7 +444,7 @@ pre{
   main{padding:18px 16px}
 }
 @media print{
-  aside,#toast,#login,#lockScreen,.acts,.bar,.drop-zone,.x2-grid,.side-actions,.draft-bar,.quick-chips{display:none!important}
+  aside,#toast,#login,#lockScreen,.acts,.bar,.drop-zone,.x2-grid,.side-actions,.quick-chips{display:none!important}
   .app{display:block}
   main{padding:0;max-width:none}
   .card{box-shadow:none;border:1px solid #cbd5e1}
@@ -625,14 +619,6 @@ pre{
 
       <div id="cargoBuilderArea">
         <div class="card">
-          <div class="draft-bar" id="contractDraftBanner" hidden>
-            <span>Brouillon local sauvegardé automatiquement pour ce contrat.</span>
-            <div class="acts">
-              <button type="button" class="btn ok sm" id="restoreDraftBtn">Reprendre le brouillon</button>
-              <button type="button" class="btn ghost sm" id="discardDraftBtn">Effacer</button>
-            </div>
-          </div>
-
           <h2>Nouveau Contrat</h2>
           <form id="contractForm">
             <input type="hidden" id="editContractId">
@@ -750,7 +736,7 @@ pre{
 
       <div class="card">
         <div class="page-head" style="margin-bottom:12px">
-          <h2 id="contractsListTitle" style="margin:0">Liste des Contrats (wahda wahda)</h2>
+          <h2 id="contractsListTitle" style="margin:0">Liste des Contrats</h2>
           <div class="acts">
             <select class="in" id="cargoTypeFilter" style="min-width:130px">
               <option value="ALL">Tous types</option>
@@ -790,32 +776,6 @@ pre{
         <h2>Pages de 10 Contrats (Cliquez sur un groupe pour voir les 10 détails, le total &amp; les N° manquants)</h2>
         <div id="contractBatchSummary" class="kpis"><div class="mu">Chargement…</div></div>
         <div id="batchDetailPanel" class="batch-detail-box" hidden></div>
-      </div>
-
-      <div class="card">
-        <div class="page-head" style="margin-bottom:10px">
-          <h2 style="margin:0">Archive des Contrats Supprimés (<span id="deletedContractsCount">0</span>)</h2>
-          <button type="button" class="btn ghost sm" id="toggleDeletedArchiveBtn">Afficher / Masquer l'archive</button>
-        </div>
-        <div id="deletedArchiveWrap" hidden>
-          <div class="tw">
-            <table>
-              <thead>
-                <tr>
-                  <th>N° Contrat</th>
-                  <th>Type</th>
-                  <th>Client</th>
-                  <th>Véhicule</th>
-                  <th class="num">Jours</th>
-                  <th class="num">Total</th>
-                  <th>Supprimé le</th>
-                  <th></th>
-                </tr>
-              </thead>
-              <tbody id="deletedContractsTbody"></tbody>
-            </table>
-          </div>
-        </div>
       </div>
 
       <div class="card" id="excelHistCard" hidden>
@@ -868,7 +828,7 @@ pre{
           <div class="big-logo">AR</div>
           <div>
             <div class="hero-brand-title">Retours &amp; Départs (Date Retour)</div>
-            <div class="hero-brand-sub" id="alertsTodaySub">Lyoum, ghodwa, wala date mte3ha fatet (ray raja3at)</div>
+            <div class="hero-brand-sub" id="alertsTodaySub">Lyoum, ghodwa, wala date mte3ha fatet</div>
           </div>
         </div>
         <button type="button" class="btn ok" id="refreshAlertsBtn">Actualiser</button>
@@ -971,8 +931,6 @@ const SBK="sb_publishable_fA2Est6rYrP6Sx1xfyhdOA_IA5TQ6MO";
 const BK="vehicle-images";
 const IMG=SBU+"/storage/v1/object/public/"+BK+"/";
 const FB_IMG=IMG+"47672.png";
-const DEL_CONTRACTS_STORAGE="amine_rac_deleted_contracts_v1";
-const DRAFT_CONTRACT_STORAGE="amine_rac_contract_draft_v1";
 
 const $=id=>document.getElementById(id);
 const sb=supabase.createClient(SBU,SBK);
@@ -1043,7 +1001,7 @@ const GEMINI_MODELS_CHAIN=[
 const DEVICE_STORAGE="amine_rac_device_label";
 const IDLE_MS=15*60*1000;
 
-let me=null,V=[],B=[],L=[],ACOMPTE_LOGS=[],CONTRACTS=[],DELETED_CONTRACTS=[],EXCEL_SUMS=[];
+let me=null,V=[],B=[],L=[],ACOMPTE_LOGS=[],CONTRACTS=[],EXCEL_SUMS=[];
 let batchPhotos=[],activePhotoIdx=-1,errs=[],last=null,cur="dash";
 let activeGpsSlot=1,showPass=false,partnerView=false,idleTimer=null;
 let selectedCarTab="ALL",selectedTypeFilter="ALL",selectedBatchNum=null;
@@ -1407,22 +1365,17 @@ function rDash(){
 
 /* ---------- Dossier client & Acompte (0% à 50%) ---------- */
 function getDossierObj(b){
-  let loc=null;
-  try{
-    const raw=b.id?localStorage.getItem("amine_rac_post_accept_"+String(b.id)):null;
-    loc=raw?JSON.parse(raw):null;
-  }catch(_){}
-  const cin=b.client_cin||b.cin_or_passport||b.id_number||loc?.cin||"";
-  const permit=b.client_permit_no||b.permit_number||b.license_number||loc?.permitNo||"";
-  const permitDate=b.client_permit_date||b.permit_date||loc?.permitDate||"";
-  const pctRaw=b.advance_pct ?? b.deposit_pct ?? loc?.pct ?? 0;
+  const cin=b.client_cin||b.cin_or_passport||b.id_number||"";
+  const permit=b.client_permit_no||b.permit_number||b.license_number||"";
+  const permitDate=b.client_permit_date||b.permit_date||"";
+  const pctRaw=b.advance_pct ?? b.deposit_pct ?? 0;
   const pct=clampAcomptePct(pctRaw);
-  const total=Number(b.total_amount ?? b.total_tnd ?? loc?.totalTnd ?? 0) || 0;
-  const adv=b.advance_amount ?? b.paid_amount ?? b.deposit_amount ?? b.deposit_tnd ?? loc?.advAmt ?? (total>0 ? Number(((total*pct)/100).toFixed(3)) : "");
-  const rem=b.remaining_amount ?? b.remaining_tnd ?? loc?.remAmt ?? (total>0 ? Number(Math.max(0,total-(Number(adv)||0)).toFixed(3)) : "");
-  const method=b.payment_method||loc?.payMethod||"";
-  const ref=b.payment_ref||b.payment_proof_ref||b.booking_code||loc?.proofRef||"";
-  const proofImg=b.payment_proof_url||loc?.proofDataUrl||"";
+  const total=Number(b.total_amount ?? b.total_tnd ?? 0) || 0;
+  const adv=b.advance_amount ?? b.paid_amount ?? b.deposit_amount ?? b.deposit_tnd ?? (total>0 ? Number(((total*pct)/100).toFixed(3)) : "");
+  const rem=b.remaining_amount ?? b.remaining_tnd ?? (total>0 ? Number(Math.max(0,total-(Number(adv)||0)).toFixed(3)) : "");
+  const method=b.payment_method||"";
+  const ref=b.payment_ref||b.payment_proof_ref||b.booking_code||"";
+  const proofImg=b.payment_proof_url||"";
   return {cin,permit,permitDate,pct,adv,rem,total,method,ref,proofImg};
 }
 
@@ -1706,9 +1659,8 @@ $("ff").onsubmit=async e=>{
 };
 
 $("syncIndexBtn").onclick=async()=>{
-  localStorage.setItem("amine_rac_force_sync",String(Date.now()));
   await log("sync_index_requested",{by:me&&me.email});
-  toast("Signal de mise à jour Index déclenché.");
+  toast("Signal de mise à jour Index enregistré.");
 };
 
 /* ---------- Moteur IA Gemini ---------- */
@@ -1758,7 +1710,7 @@ async function callGeminiWithFallback({apiKey,prompt,base64="",mimeType="image/j
   throw lastErr||new Error("Tous les modèles Gemini ont échoué.");
 }
 
-/* ---------- Parc X2 Contrats (wahda wahda · 7 kraheb · bla Etat) ---------- */
+/* ---------- Parc X2 Contrats (100% Supabase · 7 kraheb · bla Etat) ---------- */
 function parseTypedDateToIso(raw){
   const s=String(raw||"").trim();
   if(!s)return "";
@@ -1842,68 +1794,13 @@ function setSelectedTickType(val){
   $("tickAn").checked=(val==="AN");
 }
 
-function saveContractDraft(){
-  if($("editContractId").value)return;
-  const draft={
-    cNo:$("cNo").value,
-    type:getSelectedTickType(),
-    cStart:$("cStart").value,
-    cEnd:$("cEnd").value,
-    cDays:$("cDays").value,
-    cDayPrice:$("cDayPrice").value,
-    cClient:$("cClient").value,
-    cCar:$("cCar").value,
-    cNotes:$("cNotes").value
-  };
-  const hasContent=Object.values(draft).some(v=>String(v||"").trim()!=="");
-  try{
-    if(hasContent)localStorage.setItem(DRAFT_CONTRACT_STORAGE,JSON.stringify(draft));
-    else localStorage.removeItem(DRAFT_CONTRACT_STORAGE);
-  }catch(_){}
-}
-
-function checkContractDraftBanner(){
-  const banner=$("contractDraftBanner");
-  if(!banner)return;
-  try{
-    const raw=localStorage.getItem(DRAFT_CONTRACT_STORAGE);
-    const d=raw?JSON.parse(raw):null;
-    banner.hidden=!(d && Object.values(d).some(v=>String(v||"").trim()!==""));
-  }catch(_){banner.hidden=true;}
-}
-
-$("restoreDraftBtn").onclick=()=>{
-  try{
-    const d=JSON.parse(localStorage.getItem(DRAFT_CONTRACT_STORAGE)||"null");
-    if(!d)return;
-    $("cNo").value=d.cNo||"";
-    setSelectedTickType(d.type||"");
-    $("cStart").value=d.cStart||"";
-    $("cEnd").value=d.cEnd||"";
-    $("cDays").value=d.cDays||"";
-    $("cDayPrice").value=d.cDayPrice||"";
-    $("cClient").value=d.cClient||"";
-    $("cCar").value=d.cCar||"";
-    $("cNotes").value=d.cNotes||"";
-    recalcContractNumbers();
-    $("contractDraftBanner").hidden=true;
-    toast("Brouillon restauré.");
-  }catch(_){}
-};
-$("discardDraftBtn").onclick=()=>{
-  try{localStorage.removeItem(DRAFT_CONTRACT_STORAGE)}catch(_){}
-  $("contractDraftBanner").hidden=true;
-};
-
 $("tickPerso").addEventListener("change",()=>{
   if($("tickPerso").checked)$("tickAn").checked=false;
   recalcContractNumbers();
-  saveContractDraft();
 });
 $("tickAn").addEventListener("change",()=>{
   if($("tickAn").checked)$("tickPerso").checked=false;
   recalcContractNumbers();
-  saveContractDraft();
 });
 
 function recalcContractNumbers(sourceField=""){
@@ -1946,7 +1843,6 @@ function recalcContractNumbers(sourceField=""){
   $("liveTaxFormula").textContent=f.days>0?`(${f.days} × 2 DT) + 1 DT contrat`:"0 DT (sans jours)";
   $("liveTtc").textContent=f.ttc.toFixed(3)+" DT";
   $("liveTypeBadge").textContent="Type : "+(cType==="AN"?"AN (Sana)":(cType||"—"));
-  saveContractDraft();
   return f;
 }
 
@@ -1954,7 +1850,6 @@ $("cStart").addEventListener("input",e=>{autoFormatDateInput(e.target);recalcCon
 $("cEnd").addEventListener("input",e=>{autoFormatDateInput(e.target);recalcContractNumbers("end")});
 $("cDays").addEventListener("input",()=>recalcContractNumbers("days"));
 $("cDayPrice").addEventListener("input",()=>recalcContractNumbers("price"));
-["cNo","cClient","cCar","cNotes"].forEach(id=>$(id).addEventListener("input",saveContractDraft));
 
 function packContractNotes(userNotes,meta,contractType){
   const clean=String(userNotes||"")
@@ -1998,8 +1893,7 @@ function unpackContractMeta(r){
 }
 
 function getContractVehicleLabel(r){
-  const lbl=[r.vehicle_model,r.matricule].filter(Boolean).join(" — ")||r.vehicle_name||"";
-  return lbl;
+  return [r.vehicle_model,r.matricule].filter(Boolean).join(" — ")||r.vehicle_name||"";
 }
 
 /* 7 Kraheb akhw mta3 Parc X2 */
@@ -2037,7 +1931,6 @@ $("carTabsBar").onclick=e=>{
   if(selectedCarTab!=="ALL"&&$("cCar")){
     const exists=Array.from($("cCar").options).some(o=>o.value===selectedCarTab);
     if(exists)$("cCar").value=selectedCarTab;
-    saveContractDraft();
   }
   renderCarPacks();
   renderContractsTable();
@@ -2050,78 +1943,6 @@ $("resetCarFilterBtn").onclick=()=>{
   selectedCarTab="ALL";
   renderCarPacks();
   renderContractsTable();
-};
-
-function readDeletedContracts(){
-  try{
-    const raw=localStorage.getItem(DEL_CONTRACTS_STORAGE);
-    const arr=raw?JSON.parse(raw):[];
-    return Array.isArray(arr)?arr:[];
-  }catch(_){return []}
-}
-function writeDeletedContracts(arr){
-  try{localStorage.setItem(DEL_CONTRACTS_STORAGE,JSON.stringify(arr))}catch(_){}
-}
-
-$("toggleDeletedArchiveBtn").onclick=()=>{
-  $("deletedArchiveWrap").hidden=!$("deletedArchiveWrap").hidden;
-  renderDeletedArchive();
-};
-
-function renderDeletedArchive(){
-  DELETED_CONTRACTS=readDeletedContracts();
-  $("deletedContractsCount").textContent=DELETED_CONTRACTS.length;
-  const tb=$("deletedContractsTbody");
-  if(!tb)return;
-  if(!DELETED_CONTRACTS.length){
-    tb.innerHTML=`<tr><td colspan="8" class="mu">Aucun contrat supprimé dans l'archive.</td></tr>`;
-    return;
-  }
-  tb.innerHTML=DELETED_CONTRACTS.map((item,idx)=>{
-    const r=item.contract||item;
-    const m=unpackContractMeta(r);
-    return `<tr>
-      <td><b>${esc(r.contract_no||"—")}</b></td>
-      <td>${esc(m.contractType||"—")}</td>
-      <td>${esc(r.client_name||"—")}</td>
-      <td>${esc(getContractVehicleLabel(r)||"—")}</td>
-      <td class="num">${m.days} j</td>
-      <td class="num"><b>${Number(r.total_amount||m.ttc||0).toFixed(3)} DT</b></td>
-      <td class="mu">${esc(dt(item.deleted_at))}</td>
-      <td class="acts">
-        <button type="button" class="btn ok sm" data-delidx="${idx}" data-dact="restore">Restaurer</button>
-        <button type="button" class="btn dark sm" data-delidx="${idx}" data-dact="purge">Supprimer</button>
-      </td>
-    </tr>`;
-  }).join("");
-}
-
-$("deletedContractsTbody").onclick=async e=>{
-  if(!canManageCargo())return toast("Accès refusé.","err");
-  const btn=e.target.closest("[data-dact]");
-  if(!btn)return;
-  const idx=Number(btn.dataset.delidx);
-  const act=btn.dataset.dact;
-  const list=readDeletedContracts();
-  const entry=list[idx];
-  if(!entry)return;
-  const r=entry.contract||entry;
-
-  if(act==="restore"){
-    const {id,_deleted_at,...restPayload}=r;
-    const {error}=await sb.from("cargo_contracts").insert([restPayload]);
-    if(error)return fail(error,"Restauration contrat");
-    list.splice(idx,1);
-    writeDeletedContracts(list);
-    toast("Contrat N° "+(r.contract_no||"")+" restauré.");
-    await rCargo();
-  }else if(act==="purge"){
-    if(!confirm("Supprimer définitivement cet élément de l'archive ?"))return;
-    list.splice(idx,1);
-    writeDeletedContracts(list);
-    toast("Élément retiré de l'archive.");
-    renderDeletedArchive();
-  }
 };
 
 $("clearCargoFilterBtn").onclick=()=>{
@@ -2232,8 +2053,6 @@ function resetContractForm(){
   $("editContractId").value="";
   setSelectedTickType("");
   $("saveContractBtn").textContent="Enregistrer dans Supabase";
-  try{localStorage.removeItem(DRAFT_CONTRACT_STORAGE)}catch(_){}
-  if($("contractDraftBanner"))$("contractDraftBanner").hidden=true;
   recalcContractNumbers();
 }
 $("resetContractBtn").onclick=resetContractForm;
@@ -2343,13 +2162,10 @@ $("contractsTbody").onclick=async e=>{
     return;
   }
   if(act==="del"){
-    if(!confirm("Supprimer ce contrat ? Il sera archivé pour pouvoir le retrouver."))return;
+    if(!confirm("Supprimer ce contrat définitivement dans Supabase ?"))return;
     const{error}=await sb.from("cargo_contracts").delete().eq("id",id);
     if(error)return fail(error,"Suppression contrat");
-    const list=readDeletedContracts();
-    list.unshift({contract:c,deleted_at:new Date().toISOString()});
-    writeDeletedContracts(list.slice(0,300));
-    toast("Contrat envoyé dans l'archive.");
+    toast("Contrat supprimé.");
     await rCargo();
   }
 };
@@ -2599,7 +2415,6 @@ async function rCargo(){
   if(cRes.error)fail(cRes.error,"Contrats Cargo");
   CONTRACTS=cRes.data||[];
   EXCEL_SUMS=eRes.error?[]:(eRes.data||[]);
-  DELETED_CONTRACTS=readDeletedContracts();
   updateAlertBadge();
 
   let anCount=0,persoCount=0;
@@ -2616,10 +2431,8 @@ async function rCargo(){
     <div class="kpi"><span>Perso</span><b>${persoCount}</b><small>Personnels</small></div>
   `;
 
-  checkContractDraftBanner();
   renderCarPacks();
   renderContractsTable();
-  renderDeletedArchive();
 
   if(EXCEL_SUMS.length){
     $("excelHistCard").hidden=false;
@@ -2713,7 +2526,7 @@ function renderPlainMessageList(list, mode, emptyText){
     let phrase="";
     if(mode==="today")phrase=`Raw el karhba hedi (${car}) tarja3 lyoum — Contrat N° ${cNo}${client} (Date retour : ${retDate})`;
     else if(mode==="tomorrow")phrase=`Raw el karhba hedi (${car}) tarja3 ghodwa — Contrat N° ${cNo}${client} (Date retour : ${retDate})`;
-    else if(mode==="past")phrase=`Raw el karhba hedi (${car}) date retour mte3ha fatet (${retDate}) ma3neha ray raja3at — Contrat N° ${cNo}${client}`;
+    else if(mode==="past")phrase=`Raw el karhba hedi (${car}) fatet date retour mte3ha (${retDate}) ma3neha ray raja3at — Contrat N° ${cNo}${client}`;
     else if(mode==="depart")phrase=`Raw el karhba hedi (${car}) tekhroj lyoum — Contrat N° ${cNo}${client} (Date départ : ${fmtFr(r.start_date)})`;
 
     return `<div class="msg-row ${esc(mode)}">
