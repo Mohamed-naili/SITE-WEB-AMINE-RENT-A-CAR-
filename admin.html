@@ -13,10 +13,10 @@
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
 :root{
-  --bg:#f1f5f9;
+  --bg:#eef2f7;
   --surface:#ffffff;
   --surface-2:#f8fafc;
-  --surface-3:#eef2f6;
+  --surface-3:#e2e8f0;
   --ink:#0f172a;
   --ink-2:#334155;
   --muted:#64748b;
@@ -32,27 +32,27 @@
   --warn-bg:#fffbeb;
   --info:#0284c7;
   --info-bg:#f0f9ff;
-  --r:14px;
-  --r-sm:9px;
-  --shadow:0 1px 3px rgba(15,23,42,.05),0 6px 16px -4px rgba(15,23,42,.05);
-  --shadow-lg:0 24px 48px -12px rgba(15,23,42,.22);
+  --r:16px;
+  --r-sm:10px;
+  --shadow:0 2px 6px rgba(15,23,42,.04),0 10px 24px -6px rgba(15,23,42,.06);
+  --shadow-lg:0 24px 48px -12px rgba(15,23,42,.24);
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{
-  font:13.5px/1.5 "Inter","Plus Jakarta Sans","Cairo",system-ui,-apple-system,sans-serif;
+  font:13.5px/1.55 "Inter","Plus Jakarta Sans","Cairo",system-ui,-apple-system,sans-serif;
   background:var(--bg);
   color:var(--ink);
   -webkit-font-smoothing:antialiased;
 }
 [hidden]{display:none!important}
 
-h1{font:800 22px/1.25 "Plus Jakarta Sans","Inter",sans-serif;letter-spacing:-.025em;color:var(--ink);margin-bottom:14px}
-h2{font:700 14.5px/1.3 "Plus Jakarta Sans","Inter",sans-serif;letter-spacing:-.01em;color:var(--ink);margin-bottom:10px}
+h1{font:800 23px/1.2 "Plus Jakarta Sans","Inter",sans-serif;letter-spacing:-.025em;color:var(--ink);margin-bottom:16px}
+h2{font:700 15px/1.3 "Plus Jakarta Sans","Inter",sans-serif;letter-spacing:-.01em;color:var(--ink);margin-bottom:12px}
 .mu{color:var(--muted);font-size:12px}
 
-.app{display:grid;grid-template-columns:268px minmax(0,1fr);min-height:100vh}
+.app{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}
 
 aside{
   background:linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%);
@@ -75,6 +75,24 @@ aside{
 .brand b{color:#fff;font:800 15px "Plus Jakarta Sans",sans-serif;display:block;line-height:1.2}
 .brand small{color:#94a3b8;font-size:11px;font-weight:500}
 
+.hero-brand-banner{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;
+  background:linear-gradient(125deg,#090e1a 0%,#172033 65%,#7f1d1d 100%);
+  color:#fff;padding:22px 24px;border-radius:var(--r);margin-bottom:18px;
+  box-shadow:var(--shadow);
+}
+.hero-logo-left{display:flex;align-items:center;gap:16px}
+.big-logo{
+  width:68px;height:68px;border-radius:18px;
+  background:linear-gradient(135deg,#ef4444 0%,#b91c1c 100%);
+  color:#fff;font:800 25px "Plus Jakarta Sans",sans-serif;
+  display:grid;place-items:center;flex-shrink:0;
+  box-shadow:0 12px 26px -6px rgba(239,68,68,.55);
+  letter-spacing:.04em;border:2px solid rgba(255,255,255,.18);
+}
+.hero-brand-title{font:800 22px/1.2 "Plus Jakarta Sans",sans-serif;color:#fff;letter-spacing:-.02em}
+.hero-brand-sub{color:#cbd5e1;font-size:12.5px;margin-top:4px}
+
 .srv-pill{
   margin:0 4px;padding:9px 12px;border-radius:10px;
   background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
@@ -92,7 +110,7 @@ aside{
 }
 .live-err-banner b{color:#fff;display:block;margin-bottom:3px}
 
-nav{display:flex;flex-direction:column;gap:3px;flex:1}
+nav{display:flex;flex-direction:column;gap:4px;flex:1}
 nav button{
   background:transparent;border:0;color:#94a3b8;text-align:left;
   padding:10px 12px;border-radius:9px;
@@ -129,24 +147,24 @@ nav i:empty{display:none}
 .r-partner{background:#a78bfa;color:#0f172a}
 .r-agent,.r-staff{background:#34d399;color:#0f172a}
 
-main{padding:26px 32px;max-width:1480px;width:100%}
+main{padding:28px 34px;max-width:1480px;width:100%}
 
 .page-head{
   display:flex;justify-content:space-between;align-items:center;
-  flex-wrap:wrap;gap:12px;margin-bottom:18px;
+  flex-wrap:wrap;gap:12px;margin-bottom:16px;
 }
 .page-head h1{margin:0}
 
 .card{
   background:var(--surface);border:1px solid var(--line);
-  border-radius:var(--r);padding:20px 22px;margin-bottom:18px;
+  border-radius:var(--r);padding:22px 24px;margin-bottom:20px;
   box-shadow:var(--shadow);
 }
 
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:13px;margin-bottom:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin-bottom:20px}
 .kpi{
   background:var(--surface);border:1px solid var(--line);
-  border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);
+  border-radius:13px;padding:16px 18px;box-shadow:var(--shadow);
   position:relative;overflow:hidden;
 }
 .kpi::after{
@@ -156,7 +174,7 @@ main{padding:26px 32px;max-width:1480px;width:100%}
 .kpi.warn::after{background:var(--warn)}
 .kpi.bad::after{background:var(--accent)}
 .kpi.info::after{background:var(--info)}
-.kpi span{display:block;font-size:11.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px}
+.kpi span{display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
 .kpi b{font:800 21px "Plus Jakarta Sans",sans-serif;color:var(--ink);letter-spacing:-.02em;display:block}
 .kpi small{display:block;margin-top:4px;font-size:11.5px;color:var(--muted)}
 .kpi.ok b{color:var(--ok)}.kpi.warn b{color:var(--warn)}.kpi.bad b{color:var(--accent)}.kpi.info b{color:var(--info)}
@@ -164,14 +182,14 @@ main{padding:26px 32px;max-width:1480px;width:100%}
 /* Compact X2 Car Packs */
 .x2-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(175px,1fr));
-  gap:10px;
+  grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+  gap:11px;
 }
 .x2-pack{
   background:var(--surface-2);
   border:1px solid var(--line-strong);
-  border-radius:11px;
-  padding:11px 13px;
+  border-radius:12px;
+  padding:12px 14px;
   cursor:pointer;
   text-align:left;
   transition:.15s ease;
@@ -188,8 +206,8 @@ main{padding:26px 32px;max-width:1480px;width:100%}
 
 /* Tick boxes Perso / AN */
 .tick-row{
-  display:flex;gap:10px;align-items:center;flex-wrap:wrap;
-  padding:8px 10px;border:1px solid var(--line-strong);
+  display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+  padding:8px 12px;border:1px solid var(--line-strong);
   border-radius:var(--r-sm);background:var(--surface-2);min-height:38px;
 }
 .tick-opt{
@@ -225,7 +243,7 @@ main{padding:26px 32px;max-width:1480px;width:100%}
   background:var(--surface);color:var(--ink);border-color:var(--line-strong);box-shadow:none;
 }
 .btn.ghost:hover:not(:disabled){background:var(--surface-2);border-color:#94a3b8}
-.btn.sm{padding:6px 11px;font-size:12px;border-radius:7px}
+.btn.sm{padding:6px 11px;font-size:12px;border-radius:8px}
 
 .in,.fl input,.fl select,.fl textarea{
   width:100%;padding:9px 12px;border:1px solid var(--line-strong);
@@ -334,7 +352,7 @@ tr:last-child td{border:0}
 .pro-head{
   display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
   background:linear-gradient(125deg,#090e1a 0%,#1e293b 65%,#7f1d1d 100%);
-  color:#fff;padding:22px 24px;border-radius:var(--r);margin-bottom:18px;
+  color:#fff;padding:22px 24px;border-radius:var(--r);margin-bottom:20px;
   box-shadow:var(--shadow);
 }
 .pro-head p{color:#cbd5e1;font-size:12.5px;margin-top:4px}
@@ -546,9 +564,12 @@ pre{
 
     <section id="t-cargo" hidden>
       <div class="pro-head">
-        <div>
-          <h1 style="margin:0;color:#fff">X2 · Contrats, Flous Entrées &amp; Dépenses</h1>
-          <p>Parc X2 (7 véhicules) · Blocage automatique si N° contrat en double · Taxe (N × 2 DT + 1 DT).</p>
+        <div class="hero-logo-left">
+          <div class="big-logo">X2</div>
+          <div>
+            <h1 style="margin:0;color:#fff">Parc X2 · Contrats, Flous Entrées &amp; Dépenses</h1>
+            <p>7 véhicules X2 · Date et prix facultatifs pour contrat AN / Perso · Blocage N° en double.</p>
+          </div>
         </div>
         <div class="acts">
           <button type="button" class="btn ok sm" id="partnerModeBtn">Vue Partenaire</button>
@@ -561,19 +582,19 @@ pre{
       <!-- 1. Synthèse financière & nombre total de contrats -->
       <div id="cargoKpis" class="kpis"></div>
 
-      <!-- 2. Packs compacts par voiture (X2) -->
+      <!-- 2. Packs compacts par voiture (Parc X2) -->
       <div class="card">
-        <div class="page-head" style="margin-bottom:10px">
+        <div class="page-head" style="margin-bottom:12px">
           <h2 style="margin:0">Parc X2 — Packs Voitures (Nom · Flous entrées · Jours loués)</h2>
           <button type="button" class="btn ghost sm" id="resetCarFilterBtn">Tous les véhicules</button>
         </div>
         <div class="x2-grid" id="carTabsBar"></div>
       </div>
 
-      <!-- 3. Saisie Contrat (Perso / AN vide par défaut) -->
+      <!-- 3. Saisie Contrat (Perso / AN vide par défaut · Date et prix facultatifs) -->
       <div id="cargoBuilderArea">
         <div class="card">
-          <h2>Nouveau Contrat (Saisie clavier JJ/MM/AAAA · N° unique obligatoire)</h2>
+          <h2>Nouveau Contrat (N° unique · AN / Perso · Date &amp; Prix facultatifs)</h2>
           <form id="contractForm">
             <input type="hidden" id="editContractId">
             <div class="grid">
@@ -589,27 +610,27 @@ pre{
                 </div>
               </div>
               <div class="fl">
-                <label for="cStart">Date D (JJ/MM/AAAA)</label>
-                <input id="cStart" type="text" inputmode="numeric" maxlength="10" placeholder="Ex: 09/12/2026">
+                <label for="cStart">Date D (JJ/MM/AAAA · optionnel)</label>
+                <input id="cStart" type="text" inputmode="numeric" maxlength="10" placeholder="Optionnel (ex: 09/12/2026)">
               </div>
               <div class="fl">
-                <label for="cEnd">Date F (JJ/MM/AAAA)</label>
-                <input id="cEnd" type="text" inputmode="numeric" maxlength="10" placeholder="Ex: 14/12/2026">
+                <label for="cEnd">Date F (JJ/MM/AAAA · optionnel)</label>
+                <input id="cEnd" type="text" inputmode="numeric" maxlength="10" placeholder="Optionnel (ex: 14/12/2026)">
               </div>
               <div class="fl">
-                <label for="cDays">N de jours</label>
-                <input id="cDays" type="number" min="1" step="1" placeholder="Ex: 5">
+                <label for="cDays">N de jours (optionnel)</label>
+                <input id="cDays" type="number" min="0" step="1" placeholder="Optionnel">
               </div>
               <div class="fl">
-                <label for="cDayPrice">Prix de jour HT (DT) *</label>
-                <input id="cDayPrice" type="number" step="0.001" min="0" placeholder="Ex: 90.000" required>
+                <label for="cDayPrice">Prix de jour HT (DT · optionnel)</label>
+                <input id="cDayPrice" type="number" step="0.001" min="0" placeholder="Optionnel (0 si vide)">
               </div>
               <div class="fl">
                 <label for="cClient">Client</label>
                 <input id="cClient" placeholder="Facultatif">
               </div>
               <div class="fl">
-                <label for="cCar">Véhicule X2</label>
+                <label for="cCar">Véhicule Parc X2</label>
                 <select id="cCar">
                   <option value="">— Choisir un véhicule X2 —</option>
                   <option value="Kia Picanto — 261 TUN 9315">Kia Picanto — 261 TUN 9315</option>
@@ -641,7 +662,7 @@ pre{
               <div class="calc-item tax">
                 <span>Taxe (N × 2 DT + 1 DT)</span>
                 <b id="liveTax">0.000 DT</b>
-                <small id="liveTaxFormula">2 DT/jour + 1 DT contrat</small>
+                <small id="liveTaxFormula">0 DT si N = 0</small>
               </div>
               <div class="calc-item ttc">
                 <span>Total</span>
@@ -670,9 +691,9 @@ pre{
               <input id="expAmount" type="number" step="0.001" min="0.001" placeholder="Ex: 120.000" required>
             </div>
             <div class="fl">
-              <label for="expCar">Véhicule / Parc</label>
+              <label for="expCar">Véhicule / Parc X2</label>
               <select id="expCar">
-                <option value="X2 — Général">X2 — Général</option>
+                <option value="Parc X2 — Général">Parc X2 — Général</option>
                 <option value="Kia Picanto — 261 TUN 9315">Kia Picanto — 261 TUN 9315</option>
                 <option value="Kia Picanto — 261 TUN 9316">Kia Picanto — 261 TUN 9316</option>
                 <option value="Kia Picanto — 261 TUN 9317">Kia Picanto — 261 TUN 9317</option>
@@ -835,11 +856,24 @@ pre{
     </section>
 
     <section id="t-visits" hidden>
-      <div class="page-head">
-        <h1>Visites Site &amp; État Serveur</h1>
-        <button type="button" class="btn dark sm" id="pingServerBtn">Tester Serveur Maintenant</button>
+      <div class="hero-brand-banner">
+        <div class="hero-logo-left">
+          <div class="big-logo">AR</div>
+          <div>
+            <div class="hero-brand-title">Amine Rent A Car · Parc X2</div>
+            <div class="hero-brand-sub">Visites du site (Google · Facebook · Direct), état serveur &amp; 7 véhicules X2</div>
+          </div>
+        </div>
+        <button type="button" class="btn ok" id="pingServerBtn">Tester Serveur Maintenant</button>
       </div>
+
       <div id="visitsSummary" class="kpis"></div>
+
+      <div class="card">
+        <h2>Parc X2 (7 Véhicules)</h2>
+        <div class="x2-grid" id="visitsX2Grid"></div>
+      </div>
+
       <div class="card">
         <h2>Alertes &amp; État Serveur / Télémétrie</h2>
         <div class="tw">
@@ -849,11 +883,12 @@ pre{
           </table>
         </div>
       </div>
+
       <div class="card">
-        <h2>Détails des visites enregistrées</h2>
+        <h2>Détails des visites enregistrées (Google / Facebook / Source)</h2>
         <div class="tw">
           <table>
-            <thead><tr><th>Date</th><th>Page / Source</th><th>Appareil / Langue</th><th>Référence</th></tr></thead>
+            <thead><tr><th>Date</th><th>Source (Google / Facebook)</th><th>Page / Source brute</th><th>Appareil / Langue</th><th>Référence</th></tr></thead>
             <tbody id="visitsBody"></tbody>
           </table>
         </div>
@@ -981,7 +1016,7 @@ const NAV=[
   ["book","Réservations",1],
   ["arch","Archives",1],
   ["fleet","Flotte (Index)",1],
-  ["cargo","X2 Contrats",1],
+  ["cargo","Parc X2 Contrats",1],
   ["gps","Suivi GPS",1],
   ["visits","Visites & Serveur",1],
   ["logs","Journal & Acomptes",3],
@@ -1332,7 +1367,16 @@ function rDash(){
     ["Serveur",srvState.ok?(srvState.ms+"ms"):"Erreur",srvState.ok?"ok":"bad"],
     ["Erreurs Live",errs.length,errs.length?"bad":"ok"]
   ];
-  $("t-dash").innerHTML=`<h1>Tableau de bord</h1>
+  $("t-dash").innerHTML=`
+  <div class="hero-brand-banner">
+    <div class="hero-logo-left">
+      <div class="big-logo">AR</div>
+      <div>
+        <div class="hero-brand-title">Amine Rent A Car</div>
+        <div class="hero-brand-sub">Tableau de bord Direction · Réservations, Flotte &amp; Parc X2</div>
+      </div>
+    </div>
+  </div>
   <div class="kpis">${k.map(x=>`<div class="kpi ${x[2]}"><span>${esc(x[0])}</span><b>${esc(x[1])}</b></div>`).join("")}</div>
   <div class="card"><h2>À traiter maintenant</h2>${p.concat(c).slice(0,8).map(b=>`<div class="line"><span><b>${esc(b.guest_name||"Sans nom")}</b> <span class="mu">${esc(fmt(b.start_at))} → ${esc(fmt(b.end_at))}</span></span>${pill(b.status)}</div>`).join("")||'<p class="mu">Rien en attente. Tout est à jour.</p>'}</div>`;
 }
@@ -1658,7 +1702,7 @@ async function callGeminiWithFallback({apiKey,prompt,base64="",mimeType="image/j
   throw lastErr||new Error("Tous les modèles Gemini ont échoué.");
 }
 
-/* ---------- X2 Contrats · Unicité N° · Type Perso/AN · Archive Suppression ---------- */
+/* ---------- Parc X2 Contrats · Date & Prix facultatifs · AN / Perso ---------- */
 function parseTypedDateToIso(raw){
   const s=String(raw||"").trim();
   if(!s)return "";
@@ -1788,7 +1832,7 @@ function recalcContractNumbers(sourceField=""){
   $("liveRate").textContent=f.dayPrice.toFixed(3)+" DT / jour";
   $("liveHt").textContent=f.ht.toFixed(3)+" DT";
   $("liveTax").textContent=f.tax.toFixed(3)+" DT";
-  $("liveTaxFormula").textContent=f.days>0?`(${f.days} × 2 DT) + 1 DT contrat`:"2 DT/jour + 1 DT contrat";
+  $("liveTaxFormula").textContent=f.days>0?`(${f.days} × 2 DT) + 1 DT contrat`:"0 DT (sans jours)";
   $("liveTtc").textContent=f.ttc.toFixed(3)+" DT";
   $("liveTypeBadge").textContent="Type : "+(cType||"—");
   return f;
@@ -1919,7 +1963,7 @@ function renderRecentExpenses(){
   }
   box.innerHTML=EXPENSES.slice(0,5).map(x=>`
     <div class="line">
-      <span><b>${esc(x.title||x.label||"Dépense")}</b> <span class="mu">· ${esc(x.vehicle_name||"X2 — Général")} · ${esc(fmtFr(x.created_at))}</span></span>
+      <span><b>${esc(x.title||x.label||"Dépense")}</b> <span class="mu">· ${esc(x.vehicle_name||"Parc X2 — Général")} · ${esc(fmtFr(x.created_at))}</span></span>
       <b style="color:var(--accent)">-${Number(x.amount||0).toFixed(3)} DT</b>
     </div>
   `).join("");
@@ -1930,7 +1974,7 @@ $("expenseForm").onsubmit=async e=>{
   if(!canManageCargo())return toast("Accès refusé : gestion des dépenses.","err");
   const title=$("expTitle").value.trim();
   const amount=parseNum($("expAmount").value,false);
-  const car=$("expCar").value||"X2 — Général";
+  const car=$("expCar").value||"Parc X2 — Général";
   if(!title)return toast("Saisissez un libellé de dépense.","err");
   if(amount===null)return toast("Saisissez un montant valide supérieur à 0.","err");
 
@@ -2182,9 +2226,6 @@ $("contractForm").onsubmit=async e=>{
   if(endRaw&&!endIso)return toast("Format Date F invalide (utilisez JJ/MM/AAAA, ex: 14/12/2026).","err");
 
   const f=recalcContractNumbers();
-  if(f.days<=0)return toast("Saisissez les dates (Date D / Date F) ou le N de jours.","err");
-  if(f.dayPrice<=0)return toast("Le prix de jour doit être supérieur à zéro.","err");
-
   const carVal=$("cCar").value.trim();
   const [vModel,vPlate]=carVal.includes("—")?carVal.split("—").map(s=>s.trim()):[carVal,""];
   const autoOrder=extractContractOrderNum(cNo);
@@ -2594,7 +2635,15 @@ $("gpsForm").onsubmit=e=>{
   toast("Paramètres GPS "+activeGpsSlot+" enregistrés.");
 };
 
-/* ---------- Visites & État Serveur ---------- */
+/* ---------- Visites & État Serveur (Google / Facebook + Parc X2) ---------- */
+function detectTrafficSource(v){
+  const raw=`${v.referrer||""} ${v.source||""} ${v.utm_source||""} ${v.page||""} ${v.path||""}`.toLowerCase();
+  if(/facebook\.|fb\.com|fbclid|instagram\.|meta/i.test(raw))return "Facebook";
+  if(/google\.|gclid|googlesyndication/i.test(raw))return "Google";
+  if(!v.referrer || String(v.referrer).trim()==="" || String(v.referrer).trim()==="direct")return "Direct";
+  return String(v.referrer).trim();
+}
+
 $("pingServerBtn").onclick=async()=>{
   const res=await pingServer();
   await pushTelemetry("server_ping",{ok:res.ok,err:res.err},res.ok?200:503,res.ms);
@@ -2613,18 +2662,25 @@ async function rVisits(){
     if(!t.error && Array.isArray(t.data))TELEM=t.data;
   }catch(_){}
 
-  const totalBookings=B.length;
-  const activeBookings=B.filter(b=>!isArch(b)).length;
+  const googleCount=VIS.filter(v=>detectTrafficSource(v)==="Google").length;
+  const fbCount=VIS.filter(v=>detectTrafficSource(v)==="Facebook").length;
   const visitsCount=VIS.length;
   const errCount=TELEM.filter(x=>x.event_type==="api_error"||x.event_type==="auth_fail").length + errs.length;
 
   $("visitsSummary").innerHTML=`
-    <div class="kpi ok"><span>Visites suivies</span><b>${visitsCount}</b></div>
+    <div class="kpi ok"><span>Visites totales</span><b>${visitsCount}</b></div>
+    <div class="kpi info"><span>Google</span><b>${googleCount}</b><small>Trafic Google</small></div>
+    <div class="kpi warn"><span>Facebook</span><b>${fbCount}</b><small>Trafic Facebook / Meta</small></div>
     <div class="kpi ${srvState.ok?"ok":"bad"}"><span>État Serveur</span><b>${srvState.ok?(srvState.ms+"ms"):"Erreur"}</b></div>
     <div class="kpi ${errCount?"bad":"ok"}"><span>Alertes / Erreurs</span><b>${errCount}</b></div>
-    <div class="kpi"><span>Total réservations</span><b>${totalBookings}</b></div>
-    <div class="kpi warn"><span>Réservations actives</span><b>${activeBookings}</b></div>
   `;
+
+  $("visitsX2Grid").innerHTML=FLEET_7.map(car=>`
+    <div class="x2-pack">
+      <span class="car-title">${esc(car)}</span>
+      <span class="car-days">Parc X2</span>
+    </div>
+  `).join("");
 
   $("telemetryBody").innerHTML=TELEM.length
     ? TELEM.map(x=>`<tr>
@@ -2636,8 +2692,18 @@ async function rVisits(){
     : `<tr><td colspan="4" class="mu">Aucune alerte serveur enregistrée.</td></tr>`;
 
   $("visitsBody").innerHTML=VIS.length
-    ? VIS.map(v=>`<tr><td>${esc(dt(v.created_at))}</td><td>${esc(v.page||v.path||"/")}</td><td>${esc(v.device||v.lang||"—")}</td><td>${esc(v.referrer||"—")}</td></tr>`).join("")
-    : `<tr><td colspan="4" class="mu">Aucune ligne dans <code>site_visits</code> pour l'instant.</td></tr>`;
+    ? VIS.map(v=>{
+        const src=detectTrafficSource(v);
+        const badgeCls=src==="Google"?"l-info":(src==="Facebook"?"l-warn":"pill");
+        return `<tr>
+          <td>${esc(dt(v.created_at))}</td>
+          <td><span class="pill ${esc(badgeCls)}">${esc(src)}</span></td>
+          <td>${esc(v.page||v.path||"/")}</td>
+          <td>${esc(v.device||v.lang||"—")}</td>
+          <td>${esc(v.referrer||"—")}</td>
+        </tr>`;
+      }).join("")
+    : `<tr><td colspan="5" class="mu">Aucune visite enregistrée dans <code>site_visits</code> pour l'instant.</td></tr>`;
 }
 
 /* ---------- Journal + Log Acompte (0% à 50%) ---------- */
