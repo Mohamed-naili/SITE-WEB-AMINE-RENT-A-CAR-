@@ -493,7 +493,7 @@ pre{
       <div class="pro-head">
         <div>
           <h1 style="margin:0;color:#fff">Cargo Pro · Gestion des Contrats &amp; Fiscalité</h1>
-          <p>Calcul automatique Dates ↔ Jours, Hors Taxe, Taxe (N × 2 DT + 1 DT) et Total Kamel.</p>
+          <p>Tri automatique par N° de contrat (dernier en haut) · Saisie clavier JJ/MM/AAAA · Taxe (N × 2 DT + 1 DT).</p>
         </div>
         <div class="acts">
           <button type="button" class="btn ok sm" id="partnerModeBtn">Vue Partenaire</button>
@@ -512,21 +512,21 @@ pre{
 
       <div id="cargoBuilderArea">
         <div class="card">
-          <h2>Enregistrer un Contrat (Calcul Intelligent Dates / Jours / Taxe)</h2>
+          <h2>Enregistrer un Contrat (Saisie rapide clavier · Ordre auto par N° Contrat)</h2>
           <form id="contractForm">
             <input type="hidden" id="editContractId">
             <div class="grid">
               <div class="fl">
-                <label for="cNo">N° de contrat *</label>
-                <input id="cNo" placeholder="Ex: C-2026-101" required>
+                <label for="cNo">N° de contrat * (Ordre auto)</label>
+                <input id="cNo" placeholder="Ex: 1, 2, 105 ou C-105" required>
               </div>
               <div class="fl">
-                <label for="cStart">Date D (Début)</label>
-                <input id="cStart" type="date">
+                <label for="cStart">Date D (JJ/MM/AAAA)</label>
+                <input id="cStart" type="text" inputmode="numeric" maxlength="10" placeholder="Ex: 09/12/2026">
               </div>
               <div class="fl">
-                <label for="cEnd">Date F (Fin)</label>
-                <input id="cEnd" type="date">
+                <label for="cEnd">Date F (JJ/MM/AAAA)</label>
+                <input id="cEnd" type="text" inputmode="numeric" maxlength="10" placeholder="Ex: 14/12/2026">
               </div>
               <div class="fl">
                 <label for="cDays">N de jours (auto ou saisie)</label>
@@ -537,8 +537,8 @@ pre{
                 <input id="cDayPrice" type="number" step="0.001" min="0" placeholder="Ex: 90.000" required>
               </div>
               <div class="fl">
-                <label for="cClient">Client *</label>
-                <input id="cClient" required placeholder="Nom complet du client">
+                <label for="cClient">Client (optionnel)</label>
+                <input id="cClient" placeholder="Facultatif">
               </div>
               <div class="fl">
                 <label for="cCar">Véhicule &amp; Matricule</label>
@@ -556,10 +556,6 @@ pre{
               <div class="fl">
                 <label for="cAdv">Avance encaissée (DT)</label>
                 <input id="cAdv" type="number" step="0.001" min="0" value="0">
-              </div>
-              <div class="fl">
-                <label for="cOrder">Ordre</label>
-                <input id="cOrder" type="number" value="1">
               </div>
               <div class="fl">
                 <label for="cNotes">Notes</label>
@@ -630,7 +626,7 @@ pre{
 
       <div class="card">
         <div class="page-head" style="margin-bottom:12px">
-          <h2 style="margin:0">Liste des Contrats &amp; Détail Fiscal (HT / Taxe / Total Kamel)</h2>
+          <h2 style="margin:0">Liste des Contrats (Dernier N° en haut · HT / Taxe / Total Kamel)</h2>
           <div class="acts">
             <input class="in" id="cargoSearch" type="search" placeholder="Filtrer par n° contrat, client, véhicule…">
             <button type="button" class="btn ghost sm" id="clearCargoFilterBtn">Tout afficher</button>
@@ -640,7 +636,6 @@ pre{
           <table>
             <thead>
               <tr>
-                <th>#</th>
                 <th>N° Contrat</th>
                 <th>Client</th>
                 <th>Véhicule</th>
@@ -657,7 +652,7 @@ pre{
               </tr>
             </thead>
             <tbody id="contractsTbody">
-              <tr><td colspan="14" class="mu">Chargement...</td></tr>
+              <tr><td colspan="13" class="mu">Chargement...</td></tr>
             </tbody>
           </table>
         </div>
@@ -892,6 +887,12 @@ const canManageCargo=()=>["manager","admin","owner"].includes(role());
 const canManageTeam=()=>["admin","owner"].includes(role());
 
 const fmt=d=>d?String(d).slice(0,10):"—";
+const fmtFr=d=>{
+  if(!d)return "—";
+  const s=String(d).slice(0,10);
+  const m=s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return m?`${m[3]}/${m[2]}/${m[1]}`:s;
+};
 const dt=d=>d?new Date(d).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"}):"—";
 const pill=s=>`<span class="pill p-${esc(s)}">${esc(s)}</span>`;
 
@@ -1127,7 +1128,6 @@ async function loadAll(){
   V=a.data||[];
   const bRows=(b.data||[]).map(x=>normalizeReservationRow(x,"bookings"));
   const rRows=(!resQ.error && Array.isArray(resQ.data)) ? resQ.data.map(x=>normalizeReservationRow(x,"reservations")) : [];
-  // Déduplication propre si une réservation est synchronisée entre les deux tables
   const seenKeys=new Set();
   const merged=[];
   for(const item of [...rRows, ...bRows]){
@@ -1493,7 +1493,57 @@ async function callGeminiWithFallback({apiKey,prompt,base64="",mimeType="image/j
   throw lastErr||new Error("Tous les modèles Gemini ont échoué.");
 }
 
-/* ---------- Cargo Pro · Calcul Intelligent Dates ↔ Jours + Taxe (N×2+1) ---------- */
+/* ---------- Cargo Pro · Dates Clavier JJ/MM/AAAA + Tri N° Contrat + Taxe (N×2+1) ---------- */
+// Parse clavier : accepte "09/12/2026", "09-12-2026", "09.12.2026", "09122026", ou "2026-12-09" -> retourne "YYYY-MM-DD" ou ""
+function parseTypedDateToIso(raw){
+  const s=String(raw||"").trim();
+  if(!s)return "";
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s)){
+    const d=new Date(s+"T00:00:00Z");
+    return (!isNaN(d)&&d.toISOString().slice(0,10)===s)?s:"";
+  }
+  let dd="",mm="",yyyy="";
+  const sepMatch=s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/);
+  if(sepMatch){
+    dd=sepMatch[1].padStart(2,"0");
+    mm=sepMatch[2].padStart(2,"0");
+    yyyy=sepMatch[3];
+  }else if(/^\d{8}$/.test(s)){
+    dd=s.slice(0,2);
+    mm=s.slice(2,4);
+    yyyy=s.slice(4,8);
+  }else{
+    return "";
+  }
+  const iso=`${yyyy}-${mm}-${dd}`;
+  const d=new Date(iso+"T00:00:00Z");
+  if(isNaN(d)||d.toISOString().slice(0,10)!==iso)return "";
+  return iso;
+}
+
+function isoToTypedDate(iso){
+  if(!iso)return "";
+  const m=String(iso).slice(0,10).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return m?`${m[3]}/${m[2]}/${m[1]}`:"";
+}
+
+// Auto-formatage rapide au clavier : 09122026 -> 09/12/2026
+function autoFormatDateInput(el){
+  const digits=el.value.replace(/\D/g,"").slice(0,8);
+  if(digits.length<=2)el.value=digits;
+  else if(digits.length<=4)el.value=digits.slice(0,2)+"/"+digits.slice(2);
+  else el.value=digits.slice(0,2)+"/"+digits.slice(2,4)+"/"+digits.slice(4);
+}
+
+// Extraction automatique du numéro d'ordre depuis N° de contrat (ex: "105" -> 105, "C-2026-105" -> 105)
+function extractContractOrderNum(contractNo){
+  const s=String(contractNo||"").trim();
+  if(!s)return 0;
+  const nums=s.match(/\d+/g);
+  if(!nums||!nums.length)return 0;
+  return Number(nums[nums.length-1])||0;
+}
+
 function addDaysToIso(isoDate,days){
   if(!isoDate||!Number.isFinite(days))return "";
   const d=new Date(isoDate+"T00:00:00Z");
@@ -1524,28 +1574,28 @@ function computeContractFinancials(daysRaw,dayPriceRaw,advRaw=0){
 
 function recalcContractNumbers(sourceField=""){
   const startEl=$("cStart"),endEl=$("cEnd"),daysEl=$("cDays");
-  const sVal=startEl.value;
-  const eVal=endEl.value;
+  const sIso=parseTypedDateToIso(startEl.value);
+  const eIso=parseTypedDateToIso(endEl.value);
   let dVal=parseInt(daysEl.value,10);
 
   if(sourceField==="start"||sourceField==="end"){
-    if(sVal&&eVal){
-      const diff=diffDaysIso(sVal,eVal);
+    if(sIso&&eIso){
+      const diff=diffDaysIso(sIso,eIso);
       if(diff!==null&&diff>=0){
         dVal=diff===0?1:diff;
         daysEl.value=dVal;
       }
-    }else if(sVal&&!eVal&&Number.isFinite(dVal)&&dVal>0){
-      endEl.value=addDaysToIso(sVal,dVal);
-    }else if(!sVal&&eVal&&Number.isFinite(dVal)&&dVal>0){
-      startEl.value=addDaysToIso(eVal,-dVal);
+    }else if(sIso&&!endEl.value.trim()&&Number.isFinite(dVal)&&dVal>0){
+      endEl.value=isoToTypedDate(addDaysToIso(sIso,dVal));
+    }else if(!startEl.value.trim()&&eIso&&Number.isFinite(dVal)&&dVal>0){
+      startEl.value=isoToTypedDate(addDaysToIso(eIso,-dVal));
     }
   }else if(sourceField==="days"){
     if(Number.isFinite(dVal)&&dVal>0){
-      if(sVal){
-        endEl.value=addDaysToIso(sVal,dVal);
-      }else if(eVal){
-        startEl.value=addDaysToIso(eVal,-dVal);
+      if(sIso){
+        endEl.value=isoToTypedDate(addDaysToIso(sIso,dVal));
+      }else if(eIso){
+        startEl.value=isoToTypedDate(addDaysToIso(eIso,-dVal));
       }
     }
   }
@@ -1565,8 +1615,8 @@ function recalcContractNumbers(sourceField=""){
   return f;
 }
 
-$("cStart").addEventListener("change",()=>recalcContractNumbers("start"));
-$("cEnd").addEventListener("change",()=>recalcContractNumbers("end"));
+$("cStart").addEventListener("input",e=>{autoFormatDateInput(e.target);recalcContractNumbers("start")});
+$("cEnd").addEventListener("input",e=>{autoFormatDateInput(e.target);recalcContractNumbers("end")});
 $("cDays").addEventListener("input",()=>recalcContractNumbers("days"));
 $("cDayPrice").addEventListener("input",()=>recalcContractNumbers("price"));
 $("cAdv").addEventListener("input",()=>recalcContractNumbers("adv"));
@@ -1589,7 +1639,6 @@ function unpackContractMeta(r){
     const ttc=Number(r.total_amount??Math.round((ht+tax)*1000)/1000);
     return {days,dayPrice,ht,tax,ttc,cleanNotes};
   }
-  // Fallback si le contrat existait avant cette mise à jour
   const diff=(r.start_date&&r.end_date)?Math.max(1,diffDaysIso(fmt(r.start_date),fmt(r.end_date))||0):0;
   const days=Number(r.days_count)||diff;
   const ttc=Number(r.total_amount||0);
@@ -1694,8 +1743,8 @@ $("analyzePhotoBtn").onclick=async()=>{
     if(!m)throw new Error("Réponse IA non structurée");
     const p=JSON.parse(m[0]);
     if(p.contract_no)$("cNo").value=p.contract_no;
-    if(p.start_date)$("cStart").value=String(p.start_date).slice(0,10);
-    if(p.end_date)$("cEnd").value=String(p.end_date).slice(0,10);
+    if(p.start_date)$("cStart").value=isoToTypedDate(String(p.start_date).slice(0,10));
+    if(p.end_date)$("cEnd").value=isoToTypedDate(String(p.end_date).slice(0,10));
     if(typeof p.days==="number"&&p.days>0)$("cDays").value=p.days;
     if(typeof p.daily_price==="number"&&p.daily_price>0)$("cDayPrice").value=p.daily_price;
     if(p.client_name)$("cClient").value=p.client_name;
@@ -1735,7 +1784,13 @@ $("contractForm").onsubmit=async e=>{
   const cNo=$("cNo").value.trim();
   const client=$("cClient").value.trim();
   if(!cNo)return toast("Le N° de contrat est obligatoire.","err");
-  if(!client)return toast("Le nom du client est obligatoire.","err");
+
+  const startRaw=$("cStart").value.trim();
+  const endRaw=$("cEnd").value.trim();
+  const startIso=startRaw?parseTypedDateToIso(startRaw):null;
+  const endIso=endRaw?parseTypedDateToIso(endRaw):null;
+  if(startRaw&&!startIso)return toast("Format Date D invalide (utilisez JJ/MM/AAAA, ex: 09/12/2026).","err");
+  if(endRaw&&!endIso)return toast("Format Date F invalide (utilisez JJ/MM/AAAA, ex: 14/12/2026).","err");
 
   const f=recalcContractNumbers();
   if(f.days<=0)return toast("Saisissez les dates (Date D / Date F) ou le N de jours.","err");
@@ -1744,27 +1799,28 @@ $("contractForm").onsubmit=async e=>{
 
   const carVal=$("cCar").value.trim();
   const [vModel,vPlate]=carVal.includes("—")?carVal.split("—").map(s=>s.trim()):[carVal,""];
+  const autoOrder=extractContractOrderNum(cNo);
 
   const payload={
     contract_no:cNo,
-    start_date:$("cStart").value||null,
-    end_date:$("cEnd").value||null,
+    start_date:startIso,
+    end_date:endIso,
     vehicle_model:vModel||null,
     matricule:vPlate||null,
-    client_name:client,
+    client_name:client||"—",
     vehicle_name:carVal||null,
     total_amount:f.ttc,
     advance_amount:f.adv,
     remaining_amount:f.rem,
     notes:packContractNotes($("cNotes").value,f),
-    sort_order:parseNum($("cOrder").value,true)??999
+    sort_order:autoOrder>0?autoOrder:0
   };
 
   const r=id
     ? await sb.from("cargo_contracts").update(payload).eq("id",id).select()
     : await sb.from("cargo_contracts").insert([payload]).select();
   if(r.error)return fail(r.error,"Enregistrement contrat");
-  toast(id?"Contrat mis à jour.":"Contrat enregistré (HT + Taxe + Total Kamel).");
+  toast(id?"Contrat mis à jour.":"Contrat N° "+cNo+" enregistré.");
   resetContractForm();
   await rCargo();
 };
@@ -1779,14 +1835,13 @@ $("contractsTbody").onclick=async e=>{
     const meta=unpackContractMeta(c);
     $("editContractId").value=c.id;$("saveContractBtn").textContent="Mettre à jour le contrat";
     $("cNo").value=c.contract_no||"";
-    $("cStart").value=c.start_date?String(c.start_date).slice(0,10):"";
-    $("cEnd").value=c.end_date?String(c.end_date).slice(0,10):"";
+    $("cStart").value=c.start_date?isoToTypedDate(String(c.start_date).slice(0,10)):"";
+    $("cEnd").value=c.end_date?isoToTypedDate(String(c.end_date).slice(0,10)):"";
     $("cDays").value=meta.days||"";
     $("cDayPrice").value=meta.dayPrice||"";
-    $("cClient").value=c.client_name||"";
+    $("cClient").value=(c.client_name&&c.client_name!=="—")?c.client_name:"";
     $("cCar").value=c.vehicle_name||"";
     $("cAdv").value=c.advance_amount??0;
-    $("cOrder").value=c.sort_order??1;
     $("cNotes").value=meta.cleanNotes;
     recalcContractNumbers();
     $("contractForm").scrollIntoView({behavior:"smooth"});
@@ -1809,10 +1864,7 @@ function getCell(row,aliases){
 function excelDate(v){
   if(v instanceof Date&&!isNaN(v))return v.toISOString().slice(0,10);
   if(typeof v==="number"&&window.XLSX){const d=XLSX.SSF.parse_date_code(v);if(d)return `${d.y}-${String(d.m).padStart(2,"0")}-${String(d.d).padStart(2,"0")}`;}
-  const s=String(v||"").trim();if(!s)return null;
-  if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;
-  const m=s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/);if(m)return `${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`;
-  return null;
+  return parseTypedDateToIso(v)||null;
 }
 function moneyCell(v){if(typeof v==="number")return v;const s=String(v||"").replace(/\s/g,"").replace(/[^0-9,.-]/g,"").replace(",",".");const n=Number(s);return Number.isFinite(n)?n:0;}
 $("csvInput").onchange=async e=>{
@@ -1830,35 +1882,34 @@ $("csvInput").onchange=async e=>{
     }
     const payloads=[];let skipped=0;
     for(const row of rows){
-      const no=getCell(row,["num_contrat","numero_contrat","n_contrat","contract_no","contract_number","numero"]);
+      const no=String(getCell(row,["num_contrat","numero_contrat","n_contrat","contract_no","contract_number","numero"])||"").trim();
       const model=getCell(row,["modele","model","vehicle_model","vehicule","vehicle"]);
       const plate=getCell(row,["matricule","immatriculation","plate","registration"]);
-      const client=getCell(row,["client","nom_client","client_name","nom_complet","name"]);
+      const client=String(getCell(row,["client","nom_client","client_name","nom_complet","name"])||"").trim();
       let start=excelDate(getCell(row,["date_debut","date_d","debut","start_date","date_start","pickup_date"]));
       let finish=excelDate(getCell(row,["date_fin","date_f","fin","end_date","date_end","return_date"]));
       let days=Math.max(0,Math.floor(moneyCell(getCell(row,["n_jours","jours","days","nombre_jours"]))));
       const dayPrice=moneyCell(getCell(row,["prix_jour","prix_de_jour","daily_price","tarif_jour"]));
       const advance=moneyCell(getCell(row,["avance","acompte","advance_amount","montant_avance","paid"]));
-      if(!client&&!no){skipped++;continue;}
-      if(!client){skipped++;continue;}
+      if(!no&&!client){skipped++;continue;}
       if(start&&finish&&!days)days=Math.max(1,diffDaysIso(start,finish)||0);
       else if(start&&!finish&&days>0)finish=addDaysToIso(start,days);
       else if(!start&&finish&&days>0)start=addDaysToIso(finish,-days);
       const fin=computeContractFinancials(days,dayPrice,advance);
       const vehicle=[model,plate].filter(Boolean).join(" — ");
       payloads.push({
-        contract_no:String(no||"").trim()||null,
+        contract_no:no||null,
         start_date:start,
         end_date:finish,
         vehicle_model:String(model||"").trim()||null,
         matricule:String(plate||"").trim()||null,
-        client_name:String(client).trim(),
+        client_name:client||"—",
         vehicle_name:vehicle||null,
         total_amount:fin.ttc,
         advance_amount:fin.adv,
         remaining_amount:fin.rem,
         notes:packContractNotes(getCell(row,["notes","remarques","observation"]),fin),
-        sort_order:999
+        sort_order:extractContractOrderNum(no)
       });
     }
     if(!payloads.length)throw new Error("Aucune ligne exploitable.");
@@ -1872,18 +1923,27 @@ $("csvInput").onchange=async e=>{
   finally{e.target.value="";}
 };
 
+function getSortedContractsDesc(){
+  return [...CONTRACTS].sort((a,b)=>{
+    const na=extractContractOrderNum(a.contract_no)||Number(a.sort_order)||0;
+    const nb=extractContractOrderNum(b.contract_no)||Number(b.sort_order)||0;
+    if(nb!==na)return nb-na;
+    return String(b.contract_no||"").localeCompare(String(a.contract_no||""),"fr",{numeric:true});
+  });
+}
+
 $("exportCsvBtn").onclick=()=>{
-  if(!CONTRACTS.length)return toast("Aucun contrat à exporter.","err");
-  const header=["Ordre","N_Contrat","Client","Vehicule","Date_D","Date_F","N_Jours","Prix_Jour_HT","Total_HT","Taxe_N2_Plus_1","Total_Kamel_TTC","Avance_DT","Reste_DT","Notes"];
-  const rows=CONTRACTS.map((r,i)=>{
+  const sorted=getSortedContractsDesc();
+  if(!sorted.length)return toast("Aucun contrat à exporter.","err");
+  const header=["N_Contrat","Client","Vehicule","Date_D","Date_F","N_Jours","Prix_Jour_HT","Total_HT","Taxe_N2_Plus_1","Total_Kamel_TTC","Avance_DT","Reste_DT","Notes"];
+  const rows=sorted.map(r=>{
     const m=unpackContractMeta(r);
     return [
-      r.archive_order??r.sort_order??(i+1),
       r.contract_no||"",
-      r.client_name||"",
+      r.client_name||"—",
       r.vehicle_name||[r.vehicle_model,r.matricule].filter(Boolean).join(" — "),
-      fmt(r.start_date),
-      fmt(r.end_date),
+      fmtFr(r.start_date),
+      fmtFr(r.end_date),
       m.days,
       m.dayPrice.toFixed(3),
       m.ht.toFixed(3),
@@ -1903,12 +1963,15 @@ $("exportCsvBtn").onclick=()=>{
 
 function renderContractsTable(){
   const q=($("cargoSearch").value||"").toLowerCase().trim();
-  const sorted=[...CONTRACTS].sort((a,b)=>Number(a.archive_order||a.sort_order||0)-Number(b.archive_order||b.sort_order||0));
-  const list=q?sorted.filter(r=>[r.contract_no,r.client_name,r.vehicle_name,r.vehicle_model,r.matricule,r.notes,r.sort_order].some(x=>String(x||"").toLowerCase().includes(q))):sorted;
-  const groupOf=(r,index)=>r.archive_order?Math.ceil(Number(r.archive_order)/10):Math.floor(index/10)+1;
+  // Tri décroissant automatique : dernier N° de contrat toujours en haut
+  const sorted=getSortedContractsDesc();
+  const list=q?sorted.filter(r=>[r.contract_no,r.client_name,r.vehicle_name,r.vehicle_model,r.matricule,r.notes].some(x=>String(x||"").toLowerCase().includes(q))):sorted;
+
+  // Groupes de 10 basés sur le numéro de contrat (1..10, 11..20, etc.)
   const grouped=new Map();
   sorted.forEach((r,i)=>{
-    const g=groupOf(r,i);
+    const num=extractContractOrderNum(r.contract_no);
+    const g=num>0?Math.ceil(num/10):(Math.floor(i/10)+1);
     const m=unpackContractMeta(r);
     if(!grouped.has(g))grouped.set(g,{items:[],ht:0,tax:0,ttc:0,advance:0,remaining:0});
     const x=grouped.get(g);
@@ -1919,20 +1982,21 @@ function renderContractsTable(){
     x.advance+=Number(r.advance_amount||0);
     x.remaining+=Number(r.remaining_amount||0);
   });
-  $("contractBatchSummary").innerHTML=grouped.size?[...grouped.entries()].map(([n,x])=>`<div class="kpi"><span>Tranche ${n} · ${x.items.length}/10 contrats</span><b>${x.ttc.toFixed(3)} DT</b><small>HT ${x.ht.toFixed(3)} · Taxe ${x.tax.toFixed(3)} · Reste ${x.remaining.toFixed(3)}</small></div>`).join(""):`<div class="mu">Aucun contrat enregistré.</div>`;
+  const sortedGroups=[...grouped.entries()].sort((a,b)=>b[0]-a[0]);
+  $("contractBatchSummary").innerHTML=sortedGroups.length?sortedGroups.map(([n,x])=>{
+    const fromN=(n-1)*10+1,toN=n*10;
+    return `<div class="kpi"><span>Contrats N° ${fromN} à ${toN} (${x.items.length})</span><b>${x.ttc.toFixed(3)} DT</b><small>HT ${x.ht.toFixed(3)} · Taxe ${x.tax.toFixed(3)} · Reste ${x.remaining.toFixed(3)}</small></div>`;
+  }).join(""):`<div class="mu">Aucun contrat enregistré.</div>`;
 
-  const indexById=new Map(sorted.map((r,i)=>[String(r.id),i]));
   $("contractsTbody").innerHTML=list.length?list.map(r=>{
-    const i=indexById.get(String(r.id))??0;
     const m=unpackContractMeta(r);
     const veh=[r.vehicle_model,r.matricule].filter(Boolean).join(" — ")||r.vehicle_name||"—";
     return `<tr>
-      <td><b>#${esc(r.archive_order??r.sort_order??i+1)}</b></td>
-      <td><b>${esc(r.contract_no||"—")}</b></td>
+      <td><b style="font-size:14px;color:var(--accent)">${esc(r.contract_no||"—")}</b></td>
       <td><b>${esc(r.client_name||"—")}</b>${m.cleanNotes?`<div class="mu">${esc(m.cleanNotes)}</div>`:""}</td>
       <td>${esc(veh)}</td>
-      <td>${esc(fmt(r.start_date))}</td>
-      <td>${esc(fmt(r.end_date))}</td>
+      <td>${esc(fmtFr(r.start_date))}</td>
+      <td>${esc(fmtFr(r.end_date))}</td>
       <td class="num"><b>${m.days} j</b></td>
       <td class="num">${m.dayPrice.toFixed(3)}</td>
       <td class="num">${m.ht.toFixed(3)}</td>
@@ -1942,13 +2006,13 @@ function renderContractsTable(){
       <td class="num"><b>${Number(r.remaining_amount||0).toFixed(3)}</b></td>
       <td class="acts">${canManageCargo()?`<button type="button" class="btn ghost sm" data-id="${esc(r.id)}" data-cact="edit">Modifier</button><button type="button" class="btn dark sm" data-id="${esc(r.id)}" data-cact="del">Supprimer</button>`:""}</td>
     </tr>`;
-  }).join(""):`<tr><td colspan="14" class="mu">Aucun contrat trouvé.</td></tr>`;
+  }).join(""):`<tr><td colspan="13" class="mu">Aucun contrat trouvé.</td></tr>`;
 }
 $("cargoSearch").oninput=renderContractsTable;
 
 async function rCargo(){
   const[cRes,eRes]=await Promise.all([
-    sb.from("cargo_contracts").select("*").order("archive_order",{ascending:true,nullsFirst:false}).order("created_at",{ascending:true}),
+    sb.from("cargo_contracts").select("*").order("created_at",{ascending:false}),
     sb.from("excel_summaries").select("*").order("created_at",{ascending:false}).limit(50)
   ]);
   if(cRes.error)fail(cRes.error,"Contrats Cargo");
@@ -1966,7 +2030,7 @@ async function rCargo(){
   }
 
   $("cargoKpis").innerHTML=`
-    <div class="kpi"><span>Contrats</span><b>${CONTRACTS.length}</b><small>7 véhicules suivi</small></div>
+    <div class="kpi"><span>Contrats</span><b>${CONTRACTS.length}</b><small>Triés par N° (dernier en haut)</small></div>
     <div class="kpi info"><span>Total Hors Taxe (HT)</span><b>${sumHt.toFixed(3)} DT</b><small>Prix jour × N</small></div>
     <div class="kpi warn"><span>Total Taxe</span><b>${sumTax.toFixed(3)} DT</b><small>N × 2 DT + 1 DT</small></div>
     <div class="kpi ok"><span>Total Kamel (TTC)</span><b>${sumTtc.toFixed(3)} DT</b><small>HT + Taxe</small></div>
