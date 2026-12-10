@@ -3,75 +3,50 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Amine Rent A Car — Preuve Réservation &amp; Lecteur QR</title>
+<title>Amine Rent A Car — Dossier Client &amp; QR Réservation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
-<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <style>
 :root{
-  --bg:#f3f5f9;
-  --card:#ffffff;
-  --soft:#f8fafc;
-  --ink:#0f172a;
-  --ink-2:#334155;
-  --muted:#64748b;
-  --border:#e2e8f0;
-  --border-2:#cbd5e1;
-  --primary:#2563eb;
-  --primary-h:#1d4ed8;
-  --primary-soft:#eff6ff;
-  --crimson:#e11d48;
-  --ok:#059669;
-  --ok-soft:#ecfdf5;
-  --warn:#d97706;
-  --warn-soft:#fffbeb;
-  --r:18px;
-  --sh:0 6px 24px -4px rgba(15,23,42,.07);
+  --bg:#f3f5f9;--card:#fff;--soft:#f8fafc;--ink:#0f172a;--ink-2:#334155;
+  --muted:#64748b;--border:#e2e8f0;--border-2:#cbd5e1;
+  --primary:#2563eb;--primary-h:#1d4ed8;--primary-soft:#eff6ff;
+  --crimson:#e11d48;--ok:#059669;--ok-soft:#ecfdf5;--warn:#d97706;--warn-soft:#fffbeb;
+  --r:18px;--sh:0 6px 24px -4px rgba(15,23,42,.07);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{
-  font:14px/1.55 "Inter",system-ui,sans-serif;
-  background:var(--bg);color:var(--ink);
-  padding:18px;
-}
+body{font:14px/1.55 "Inter",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:18px}
 [hidden]{display:none!important}
 .wrap{max-width:1120px;margin:0 auto}
-
 .header{
-  background:var(--card);border:1px solid var(--border);
-  border-radius:var(--r);padding:16px 22px;margin-bottom:16px;
-  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
-  box-shadow:var(--sh);
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  padding:16px 22px;margin-bottom:16px;display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:12px;box-shadow:var(--sh);
 }
 .brand{display:flex;align-items:center;gap:12px}
 .logo{
   width:44px;height:44px;border-radius:12px;
   background:linear-gradient(135deg,#2563eb 0%,#e11d48 100%);
-  color:#fff;font:800 16px "Plus Jakarta Sans",sans-serif;
-  display:grid;place-items:center;
+  color:#fff;font:800 16px "Plus Jakarta Sans",sans-serif;display:grid;place-items:center;
 }
-.brand h1{font:800 19px/1.2 "Plus Jakarta Sans",sans-serif}
+.brand h1{font:800 18.5px/1.2 "Plus Jakarta Sans",sans-serif}
 .brand small{color:var(--muted);font-size:12px}
-
 .tabs{display:flex;gap:8px;flex-wrap:wrap}
 .tab-btn{
   border:1.5px solid var(--border-2);background:#fff;color:var(--ink);
-  border-radius:12px;padding:10px 16px;font:700 13.5px "Plus Jakarta Sans",sans-serif;
-  cursor:pointer;transition:.15s;
+  border-radius:12px;padding:10px 16px;font:700 13px "Plus Jakarta Sans",sans-serif;cursor:pointer;
 }
 .tab-btn.on{background:var(--primary);color:#fff;border-color:var(--primary)}
-
-.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
+.layout{display:grid;grid-template-columns:1.12fr .88fr;gap:18px;align-items:start}
 @media(max-width:900px){.layout{grid-template-columns:1fr}}
-
 .card{
-  background:var(--card);border:1px solid var(--border);
-  border-radius:var(--r);padding:20px 22px;box-shadow:var(--sh);
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  padding:20px 22px;box-shadow:var(--sh);margin-bottom:14px;
 }
-h2{font:800 16px "Plus Jakarta Sans",sans-serif;margin-bottom:14px;color:var(--ink)}
-
+h2{font:800 16px "Plus Jakarta Sans",sans-serif;margin-bottom:12px;color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(max-width:560px){.grid{grid-template-columns:1fr}}
 .fl label{display:block;font-size:11.5px;font-weight:700;color:var(--ink-2);margin-bottom:4px}
@@ -79,262 +54,210 @@ h2{font:800 16px "Plus Jakarta Sans",sans-serif;margin-bottom:14px;color:var(--i
   width:100%;padding:9px 12px;border:1px solid var(--border-2);
   border-radius:10px;font:inherit;background:#fff;color:var(--ink);
 }
-.fl input:focus,.fl select:focus,.fl textarea:focus{
-  outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.12);
+.photo-box{
+  border:1.5px dashed var(--border-2);border-radius:12px;padding:12px;
+  background:var(--soft);display:grid;gap:8px;
 }
-
+.photo-prev{
+  width:100%;max-height:170px;object-fit:contain;border-radius:9px;
+  background:#fff;border:1px solid var(--border);
+}
 .acts{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
 .btn{
-  border:0;border-radius:10px;padding:10px 16px;
-  font:700 13px "Inter",sans-serif;cursor:pointer;
-  background:var(--primary);color:#fff;display:inline-flex;align-items:center;gap:6px;
-  text-decoration:none;transition:.15s;
+  border:0;border-radius:10px;padding:10px 15px;font:700 13px "Inter",sans-serif;
+  cursor:pointer;background:var(--primary);color:#fff;display:inline-flex;
+  align-items:center;gap:6px;text-decoration:none;
 }
 .btn:hover{background:var(--primary-h)}
-.btn.ok{background:var(--ok)}.btn.ok:hover{background:#047857}
+.btn.ok{background:var(--ok)}
 .btn.dark{background:#1e293b}
 .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--border-2)}
+.status-msg{margin-top:10px;font-size:12.5px;font-weight:700;color:var(--ok)}
+.status-msg.err{color:var(--crimson)}
 
-/* Carte Preuve Client (Voucher officiel) */
-.voucher{
-  background:#fff;border:2px solid var(--ink);border-radius:16px;
-  padding:20px;position:relative;
-}
+/* Carte Preuve + QR Unique */
+.voucher{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:20px}
 .v-head{
   display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
-  border-bottom:1.5px dashed var(--border-2);padding-bottom:14px;margin-bottom:14px;
+  border-bottom:1.5px dashed var(--border-2);padding-bottom:12px;margin-bottom:14px;
 }
-.v-title{font:800 17px "Plus Jakarta Sans",sans-serif;color:var(--ink)}
-.v-sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+.v-title{font:800 17px "Plus Jakarta Sans",sans-serif}
+.v-sub{font-size:11.5px;color:var(--muted)}
 .v-badge{
   background:var(--ok-soft);color:var(--ok);border:1px solid #a7f3d0;
   padding:4px 10px;border-radius:999px;font:800 11px "Plus Jakarta Sans",sans-serif;
-  white-space:nowrap;
 }
-.v-badge.pending{background:var(--warn-soft);color:var(--warn);border-color:#fde68a}
-
-.v-body{display:grid;grid-template-columns:1fr 150px;gap:14px;align-items:center}
+.v-body{display:grid;grid-template-columns:1fr 148px;gap:14px;align-items:center}
 @media(max-width:480px){.v-body{grid-template-columns:1fr}}
-
-.v-rows{display:grid;gap:7px;font-size:13px}
+.v-rows{display:grid;gap:6px;font-size:13px}
 .v-row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--soft);padding-bottom:4px}
 .v-row span{color:var(--muted)}
-.v-row b{color:var(--ink);text-align:right}
-
+.v-row b{text-align:right}
 .qr-box{
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding:10px;border:1.5px solid var(--border-2);border-radius:12px;background:#fff;
 }
-#qrcode{width:128px;height:128px;display:grid;place-items:center}
+#qrcode{width:124px;height:124px;display:grid;place-items:center}
 .qr-code-txt{font:800 11px "Plus Jakarta Sans",sans-serif;margin-top:6px;color:var(--primary)}
-
-.v-money{
-  margin-top:14px;padding:12px 14px;border-radius:12px;
-  background:var(--soft);border:1px solid var(--border);
-  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;
+.v-docs{
+  margin-top:12px;padding-top:10px;border-top:1px solid var(--border);
+  display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
 }
-.v-money span{display:block;font-size:10.5px;color:var(--muted);font-weight:700;text-transform:uppercase}
-.v-money b{font:800 15px "Plus Jakarta Sans",sans-serif}
-
+.v-doc-card{border:1px solid var(--border);border-radius:10px;padding:8px;background:var(--soft);text-align:center}
+.v-doc-card span{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:5px}
+.v-doc-card img{max-height:92px;max-width:100%;object-fit:contain;border-radius:6px}
 .v-foot{
-  margin-top:14px;padding-top:10px;border-top:1px solid var(--border);
+  margin-top:12px;padding-top:8px;border-top:1px solid var(--border);
   font-size:11px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;
 }
 
-/* Scanner QR */
-.scan-wrap{max-width:680px;margin:0 auto}
-#reader{width:100%;border-radius:14px;overflow:hidden;border:1.5px solid var(--border-2);background:#0f172a}
-.scan-res{
-  margin-top:16px;padding:16px;border-radius:14px;
+.scan-box{max-width:720px;margin:0 auto}
+.scan-out{
+  margin-top:14px;padding:16px;border-radius:14px;
   background:var(--ok-soft);border:1.5px solid #6ee7b7;
 }
-.scan-res h3{font:800 15px "Plus Jakarta Sans",sans-serif;color:#065f46;margin-bottom:8px}
-.scan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;font-size:13px}
-.scan-item{background:#fff;padding:8px 11px;border-radius:9px;border:1px solid #a7f3d0}
+.scan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:8px}
+.scan-item{background:#fff;padding:9px 11px;border-radius:9px;border:1px solid #a7f3d0;font-size:13px}
 .scan-item span{display:block;font-size:11px;color:var(--muted)}
 
 @media print{
   body{background:#fff;padding:0}
   .header,.form-col,.no-print{display:none!important}
   .layout{display:block}
-  .voucher{border:2px solid #000;box-shadow:none;max-width:680px;margin:0 auto}
+  .voucher{max-width:700px;margin:0 auto;box-shadow:none}
 }
 </style>
 </head>
 <body>
-
 <div class="wrap">
   <div class="header">
     <div class="brand">
       <div class="logo">AR</div>
       <div>
-        <h1>Amine Rent A Car — QR Réservation</h1>
-        <small>Générateur de Preuve Client &amp; Lecteur QR Agence / Aéroport</small>
+        <h1>Amine Rent A Car — Dossier &amp; QR Réservation</h1>
+        <small>Déposé depuis Index après acceptation · Preuve Passeport / CIN &amp; Acompte</small>
       </div>
     </div>
     <div class="tabs">
-      <button type="button" class="tab-btn on" data-tab="gen">1 · Preuve Client (QR)</button>
-      <button type="button" class="tab-btn" data-tab="scan">2 · Lecteur QR (Scanner)</button>
+      <button type="button" class="tab-btn on" data-tab="dossier">1 · Dossier Photo &amp; QR</button>
+      <button type="button" class="tab-btn" data-tab="check">2 · Vérifier QR (Agence)</button>
+      <a href="index.html" class="btn ghost">← Retour Index</a>
     </div>
   </div>
 
-  <!-- ONGLET 1 : PREUVE CLIENT + QR -->
-  <div id="tab-gen" class="layout">
+  <!-- ONGLET 1 : DOSSIER CLIENT PAR PHOTO + QR UNIQUE -->
+  <div id="tab-dossier" class="layout">
     <div class="card form-col">
-      <h2>Informations de la Réservation</h2>
+      <h2>Pièces du Client (Par Photo — Sans Saisie Manuelle)</h2>
+      <p style="color:var(--muted);font-size:12.5px;margin-bottom:12px">
+        La demande est acceptée. Ajoutez simplement la photo du <strong>Passeport / CIN</strong> (et <strong>Permis</strong> si besoin) + la <strong>preuve d'acompte</strong> si un acompte est demandé.
+      </p>
+
+      <div class="grid" style="margin-bottom:12px">
+        <div class="fl">
+          <label for="qCode">Référence Réservation</label>
+          <input id="qCode" readonly>
+        </div>
+        <div class="fl">
+          <label for="qClient">Client</label>
+          <input id="qClient" readonly>
+        </div>
+        <div class="fl">
+          <label for="qCar">Véhicule</label>
+          <input id="qCar" readonly>
+        </div>
+        <div class="fl">
+          <label for="qMoney">Acompte / Total</label>
+          <input id="qMoney" readonly>
+        </div>
+      </div>
+
       <div class="grid">
-        <div class="fl">
-          <label for="rCode">N° Réservation *</label>
-          <input id="rCode" value="AR-2026-101">
+        <div class="photo-box">
+          <label for="docIdFile" style="font-size:12px;font-weight:800">Photo Passeport / CIN *</label>
+          <input id="docIdFile" type="file" accept="image/*" capture="environment">
+          <img id="docIdPrev" class="photo-prev" alt="Aperçu Passeport / CIN" hidden>
         </div>
-        <div class="fl">
-          <label for="rStatus">Statut</label>
-          <select id="rStatus">
-            <option value="CONFIRMÉE">CONFIRMÉE</option>
-            <option value="ACOMPTE PAYÉ">ACOMPTE PAYÉ</option>
-            <option value="EN ATTENTE">EN ATTENTE</option>
-          </select>
-        </div>
-        <div class="fl">
-          <label for="rClient">Nom &amp; Prénom Client *</label>
-          <input id="rClient" placeholder="Ex: Mohamed Ben Ali">
-        </div>
-        <div class="fl">
-          <label for="rPhone">Téléphone Client *</label>
-          <input id="rPhone" placeholder="Ex: +216 20 000 000">
-        </div>
-        <div class="fl">
-          <label for="rCin">CIN / Passeport</label>
-          <input id="rCin" placeholder="Ex: 09876543">
-        </div>
-        <div class="fl">
-          <label for="rCar">Véhicule réservé *</label>
-          <select id="rCar">
-            <option value="Kia Picanto">Kia Picanto</option>
-            <option value="Renault Clio 5">Renault Clio 5</option>
-            <option value="Seat Ibiza">Seat Ibiza</option>
-            <option value="Hyundai i10">Hyundai i10</option>
-            <option value="Hyundai i20">Hyundai i20</option>
-            <option value="Dacia Sandero Stepway">Dacia Sandero Stepway</option>
-            <option value="Volkswagen Virtus">Volkswagen Virtus</option>
-            <option value="Citroën C3">Citroën C3</option>
-          </select>
-        </div>
-        <div class="fl">
-          <label for="rStart">Date &amp; Heure Départ *</label>
-          <input id="rStart" type="datetime-local">
-        </div>
-        <div class="fl">
-          <label for="rEnd">Date &amp; Heure Retour *</label>
-          <input id="rEnd" type="datetime-local">
-        </div>
-        <div class="fl">
-          <label for="rPlace">Lieu Livraison / Retour</label>
-          <select id="rPlace">
-            <option value="Aéroport Tunis-Carthage">Aéroport Tunis-Carthage</option>
-            <option value="Agence Cité Ezzouhour 4">Agence Cité Ezzouhour 4</option>
-            <option value="Agence Le Bardo">Agence Le Bardo</option>
-            <option value="Agence Yasmine Hammamet">Agence Yasmine Hammamet</option>
-          </select>
-        </div>
-        <div class="fl">
-          <label for="rPayMode">Méthode de paiement</label>
-          <select id="rPayMode">
-            <option value="Espèces à la livraison">Espèces à la livraison</option>
-            <option value="Carte Bancaire (TPE)">Carte Bancaire (TPE)</option>
-            <option value="Virement / Versement">Virement / Versement</option>
-          </select>
-        </div>
-        <div class="fl">
-          <label for="rTotal">Montant Total (DT)</label>
-          <input id="rTotal" type="number" step="0.001" value="350.000">
-        </div>
-        <div class="fl">
-          <label for="rAdv">Acompte Payé (DT)</label>
-          <input id="rAdv" type="number" step="0.001" value="100.000">
+
+        <div class="photo-box">
+          <label for="docPayFile" style="font-size:12px;font-weight:800">Preuve Acompte (si acompte)</label>
+          <input id="docPayFile" type="file" accept="image/*" capture="environment">
+          <img id="docPayPrev" class="photo-prev" alt="Aperçu Preuve Acompte" hidden>
         </div>
       </div>
 
       <div class="acts">
-        <button type="button" class="btn" id="newRefBtn">Nouveau N° Réf</button>
-        <button type="button" class="btn ok" id="waSendBtn">Envoyer Preuve WhatsApp</button>
-        <button type="button" class="btn dark" onclick="window.print()">Imprimer / PDF</button>
+        <button type="button" class="btn ok" id="saveDossierBtn">Valider Dossier &amp; Mettre à jour QR</button>
+        <button type="button" class="btn dark" onclick="window.print()">Imprimer Preuve</button>
       </div>
+      <div id="dossierMsg" class="status-msg" role="status"></div>
     </div>
 
-    <!-- APERÇU BON DE RÉSERVATION CLIENT -->
+    <!-- CARTE PREUVE CLIENT + QR UNIQUE -->
     <div>
-      <div class="voucher" id="voucherCard">
+      <div class="voucher">
         <div class="v-head">
           <div>
-            <div class="v-title">BON DE RÉSERVATION</div>
-            <div class="v-sub">AMINE RENT A CAR · Tunis · Hammamet</div>
-            <div class="v-sub">Tél / WhatsApp : 21 289 073 · SOS 24/7 : 29 855 924</div>
+            <div class="v-title">PREUVE DE RÉSERVATION</div>
+            <div class="v-sub">AMINE RENT A CAR · Tél / WhatsApp : 21 289 073 · SOS : 29 855 924</div>
           </div>
-          <span class="v-badge" id="vBadge">CONFIRMÉE</span>
+          <span class="v-badge" id="vStatus">ACCEPTÉE</span>
         </div>
 
         <div class="v-body">
           <div class="v-rows">
-            <div class="v-row"><span>Référence :</span><b id="vCode">AR-2026-101</b></div>
-            <div class="v-row"><span>Client :</span><b id="vClient">—</b></div>
-            <div class="v-row"><span>Téléphone :</span><b id="vPhone">—</b></div>
-            <div class="v-row"><span>CIN / Passeport :</span><b id="vCin">—</b></div>
-            <div class="v-row"><span>Véhicule :</span><b id="vCar">Kia Picanto</b></div>
-            <div class="v-row"><span>Départ :</span><b id="vStart">—</b></div>
-            <div class="v-row"><span>Retour :</span><b id="vEnd">—</b></div>
-            <div class="v-row"><span>Lieu :</span><b id="vPlace">Aéroport Tunis-Carthage</b></div>
-            <div class="v-row"><span>Paiement :</span><b id="vPay">Espèces à la livraison</b></div>
+            <div class="v-row"><span>Référence :</span><b id="vRef">—</b></div>
+            <div class="v-row"><span>Client :</span><b id="vName">—</b></div>
+            <div class="v-row"><span>Téléphone :</span><b id="vTel">—</b></div>
+            <div class="v-row"><span>Véhicule :</span><b id="vVeh">—</b></div>
+            <div class="v-row"><span>Dates :</span><b id="vDates">—</b></div>
+            <div class="v-row"><span>Lieu :</span><b id="vLoc">—</b></div>
+            <div class="v-row"><span>Montants :</span><b id="vAmounts">—</b></div>
           </div>
           <div class="qr-box">
             <div id="qrcode"></div>
-            <div class="qr-code-txt" id="qrCaption">AR-2026-101</div>
+            <div class="qr-code-txt" id="vQrLabel">—</div>
           </div>
         </div>
 
-        <div class="v-money">
-          <div><span>Total</span><b id="vTotal">350.000 DT</b></div>
-          <div><span>Acompte Payé</span><b id="vAdv" style="color:var(--ok)">100.000 DT</b></div>
-          <div><span>Reste à Payer</span><b id="vRem" style="color:var(--crimson)">250.000 DT</b></div>
+        <div class="v-docs">
+          <div class="v-doc-card">
+            <span>Passeport / CIN</span>
+            <img id="vIdImg" alt="Passeport / CIN" hidden>
+            <div id="vIdEmpty" style="font-size:11px;color:var(--muted)">Non joint</div>
+          </div>
+          <div class="v-doc-card">
+            <span>Preuve Acompte</span>
+            <img id="vPayImg" alt="Preuve Acompte" hidden>
+            <div id="vPayEmpty" style="font-size:11px;color:var(--muted)">Aucun acompte / Non joint</div>
+          </div>
         </div>
 
         <div class="v-foot">
-          <span>Présentez ce QR Code lors de la remise du véhicule.</span>
-          <span id="vIssued"></span>
+          <span>QR Code officiel unifié — à présenter à la livraison</span>
+          <span id="vDateNow"></span>
         </div>
-      </div>
-
-      <div class="acts no-print" style="justify-content:center">
-        <button type="button" class="btn ghost" id="dlQrBtn">Télécharger Image QR (.PNG)</button>
       </div>
     </div>
   </div>
 
-  <!-- ONGLET 2 : LECTEUR QR (CAMÉRA + FICHIER) -->
-  <div id="tab-scan" class="scan-wrap" hidden>
+  <!-- ONGLET 2 : LECTEUR / VÉRIFICATEUR QR UNIFIÉ (CODE OU JSON) -->
+  <div id="tab-check" class="scan-box" hidden>
     <div class="card">
-      <h2>Lecteur QR Réservation (Caméra ou Image)</h2>
-      <p style="color:var(--muted);font-size:13px;margin-bottom:12px">
-        Scannez le QR Code présenté par le client sur son téléphone ou papier pour vérifier instantanément son dossier.
+      <h2>Vérifier un QR Code Réservation</h2>
+      <p style="color:var(--muted);font-size:12.5px;margin-bottom:10px">
+        Collez ou scannez le contenu du QR Code unifié pour afficher les détails de la réservation et les pièces jointes.
       </p>
-
-      <div class="acts" style="margin-top:0;margin-bottom:12px">
-        <button type="button" class="btn" id="startCamBtn">Démarrer la Caméra</button>
-        <button type="button" class="btn ghost" id="stopCamBtn" hidden>Arrêter Caméra</button>
-        <label class="btn dark" style="cursor:pointer">
-          Scanner depuis une photo
-          <input type="file" id="qrFileInput" accept="image/*" hidden>
-        </label>
+      <div class="fl">
+        <label for="qrRawInput">Données du QR Code (JSON ou Référence)</label>
+        <textarea id="qrRawInput" rows="3" placeholder='Ex: {"ref":"AR-..."} ou AR-2026-101'></textarea>
       </div>
-
-      <div id="reader"></div>
-
-      <div class="scan-res" id="scanResultBox" hidden>
-        <h3>Réservation Vérifiée ✓</h3>
-        <div class="scan-grid" id="scanResultGrid"></div>
-        <div class="acts">
-          <button type="button" class="btn ok" id="loadIntoVoucherBtn">Ouvrir dans Bon de Réservation</button>
-        </div>
+      <div class="acts">
+        <button type="button" class="btn" id="decodeQrBtn">Lire &amp; Vérifier</button>
+      </div>
+      <div class="scan-out" id="scanOutBox" hidden>
+        <b style="color:#065f46;font-size:15px">Dossier QR Décodé</b>
+        <div class="scan-grid" id="scanOutGrid"></div>
       </div>
     </div>
   </div>
@@ -342,232 +265,218 @@ h2{font:800 16px "Plus Jakarta Sans",sans-serif;margin-bottom:14px;color:var(--i
 
 <script>
 (()=>{"use strict";
+const SBU="https://tadaqaqvtjcnanspcboj.supabase.co";
+const SBK="sb_publishable_fA2Est6rYrP6Sx1xfyhdOA_IA5TQ6MO";
+const BK="vehicle-images";
+const IMG=SBU+"/storage/v1/object/public/"+BK+"/";
 const $=id=>document.getElementById(id);
-let qrInstance=null,html5Qr=null,lastScannedData=null;
+const sb=supabase.createClient(SBU,SBK);
 
-function fmtDateTime(val){
-  if(!val)return "—";
-  const d=new Date(val);
-  if(isNaN(d))return val;
-  return d.toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"});
+let curRes=null, idPhotoData="", payPhotoData="", idPhotoUrl="", payPhotoUrl="";
+
+function readImageAsDataUrl(file){
+  return new Promise((res,rej)=>{
+    const rd=new FileReader();
+    rd.onload=()=>res(String(rd.result||""));
+    rd.onerror=rej;
+    rd.readAsDataURL(file);
+  });
 }
 
-function getFormData(){
-  const total=Math.max(0,Number($("rTotal").value)||0);
-  const adv=Math.max(0,Number($("rAdv").value)||0);
-  const rem=Math.max(0,total-adv);
-  return {
-    ref:$("rCode").value.trim()||"AR-000",
-    st:$("rStatus").value,
-    client:$("rClient").value.trim()||"Client",
-    phone:$("rPhone").value.trim()||"—",
-    cin:$("rCin").value.trim()||"—",
-    car:$("rCar").value,
-    start:$("rStart").value,
-    end:$("rEnd").value,
-    place:$("rPlace").value,
-    pay:$("rPayMode").value,
-    total:total.toFixed(3),
-    adv:adv.toFixed(3),
-    rem:rem.toFixed(3)
-  };
+function getQueryParam(name){
+  const u=new URLSearchParams(location.search);
+  return (u.get(name)||"").trim();
 }
 
-function updateVoucher(){
-  const d=getFormData();
-  $("vCode").textContent=d.ref;
-  $("qrCaption").textContent=d.ref;
-  $("vClient").textContent=d.client;
-  $("vPhone").textContent=d.phone;
-  $("vCin").textContent=d.cin;
-  $("vCar").textContent=d.car;
-  $("vStart").textContent=fmtDateTime(d.start);
-  $("vEnd").textContent=fmtDateTime(d.end);
-  $("vPlace").textContent=d.place;
-  $("vPay").textContent=d.pay;
-  $("vTotal").textContent=d.total+" DT";
-  $("vAdv").textContent=d.adv+" DT";
-  $("vRem").textContent=d.rem+" DT";
-  $("vIssued").textContent="Émis le "+new Date().toLocaleDateString("fr-FR");
+function renderUnifiedQr(){
+  const ref=curRes?.booking_code || getQueryParam("ref") || getQueryParam("code") || "SANS-REF";
+  const client=curRes?.client_name || curRes?.guest_name || getQueryParam("client") || "Client";
+  const phone=curRes?.client_phone || curRes?.guest_phone || "—";
+  const car=curRes?.vehicle_name || curRes?.pickup_text || getQueryParam("vehicule") || "Véhicule";
+  const d1=(curRes?.pickup_date || curRes?.start_at || "").slice(0,10);
+  const d2=(curRes?.return_date || curRes?.end_at || "").slice(0,10);
+  const loc=curRes?.pickup_location || curRes?.pickup_text || "—";
+  const tot=Number(curRes?.total_tnd ?? curRes?.total_amount ?? 0)||0;
+  const acc=Number(curRes?.deposit_tnd ?? curRes?.advance_amount ?? 0)||0;
+  const rst=Number(curRes?.remaining_tnd ?? curRes?.remaining_amount ?? Math.max(0,tot-acc))||0;
 
-  const badge=$("vBadge");
-  badge.textContent=d.st;
-  badge.className="v-badge"+(d.st==="EN ATTENTE"?" pending":"");
+  $("qCode").value=ref;
+  $("qClient").value=client;
+  $("qCar").value=car;
+  $("qMoney").value=`Total ${tot.toFixed(3)} DT · Acompte ${acc.toFixed(3)} DT · Reste ${rst.toFixed(3)} DT`;
 
-  const qrPayload=JSON.stringify({
-    ag:"AMINE_RAC",
-    ref:d.ref,
-    st:d.st,
-    cl:d.client,
-    tel:d.phone,
-    cin:d.cin,
-    veh:d.car,
-    dep:d.start,
-    ret:d.end,
-    lieu:d.place,
-    tot:d.total,
-    acc:d.adv,
-    rst:d.rem
+  $("vRef").textContent=ref;
+  $("vQrLabel").textContent=ref;
+  $("vName").textContent=client;
+  $("vTel").textContent=phone;
+  $("vVeh").textContent=car;
+  $("vDates").textContent=(d1||d2)?`${d1||"—"} → ${d2||"—"}`:"—";
+  $("vLoc").textContent=loc;
+  $("vAmounts").textContent=`${tot.toFixed(3)} DT (Acompte ${acc.toFixed(3)} DT)`;
+  $("vDateNow").textContent=new Date().toLocaleDateString("fr-FR");
+
+  const idSrc=idPhotoData || (idPhotoUrl ? (/^https?:\/\//i.test(idPhotoUrl)?idPhotoUrl:IMG+idPhotoUrl) : "");
+  const paySrc=payPhotoData || (payPhotoUrl ? (/^https?:\/\//i.test(payPhotoUrl)?payPhotoUrl:IMG+payPhotoUrl) : "");
+
+  if(idSrc){
+    $("vIdImg").src=idSrc;
+    $("vIdImg").hidden=false;
+    $("vIdEmpty").hidden=true;
+  }else{
+    $("vIdImg").hidden=true;
+    $("vIdEmpty").hidden=false;
+  }
+
+  if(paySrc){
+    $("vPayImg").src=paySrc;
+    $("vPayImg").hidden=false;
+    $("vPayEmpty").hidden=true;
+  }else{
+    $("vPayImg").hidden=true;
+    $("vPayEmpty").hidden=false;
+  }
+
+  /* QR Code unique unifié (même format sur tout le système) */
+  const payload=JSON.stringify({
+    sys:"AMINE_RAC_QR",
+    ref,
+    client,
+    phone,
+    car,
+    start:d1,
+    end:d2,
+    total:tot.toFixed(3),
+    deposit:acc.toFixed(3),
+    remaining:rst.toFixed(3),
+    hasId:Boolean(idSrc),
+    hasDepositProof:Boolean(paySrc)
   });
 
-  const box=$("qrcode");
-  box.innerHTML="";
-  qrInstance=new QRCode(box,{
-    text:qrPayload,
-    width:128,
-    height:128,
+  $("qrcode").innerHTML="";
+  new QRCode($("qrcode"),{
+    text:payload,
+    width:124,
+    height:124,
     colorDark:"#0f172a",
     colorLight:"#ffffff",
     correctLevel:QRCode.CorrectLevel.M
   });
 }
 
-["rCode","rStatus","rClient","rPhone","rCin","rCar","rStart","rEnd","rPlace","rPayMode","rTotal","rAdv"]
-  .forEach(id=>$(id).addEventListener("input",updateVoucher));
+async function loadAcceptedReservation(){
+  const refParam=getQueryParam("ref") || getQueryParam("code");
+  if(!refParam){
+    renderUnifiedQr();
+    return;
+  }
+  const {data}=await sb.from("reservations")
+    .select("*")
+    .eq("booking_code",refParam)
+    .limit(1)
+    .maybeSingle();
 
-$("newRefBtn").onclick=()=>{
-  const n=Math.floor(100+Math.random()*900);
-  $("rCode").value=`AR-${new Date().getFullYear()}-${n}`;
-  updateVoucher();
-};
-
-$("dlQrBtn").onclick=()=>{
-  const img=$("qrcode").querySelector("img")||$("qrcode").querySelector("canvas");
-  if(!img)return;
-  const url=img.tagName==="CANVAS"?img.toDataURL("image/png"):img.src;
-  const a=document.createElement("a");
-  a.href=url;
-  a.download=($("rCode").value.trim()||"reservation")+"-QR.png";
-  a.click();
-};
-
-$("waSendBtn").onclick=()=>{
-  const d=getFormData();
-  const cleanPhone=d.phone.replace(/[^\d]/g,"");
-  const msg=[
-    `*AMINE RENT A CAR — Confirmation de Réservation*`,
-    `Réf : *${d.ref}* (${d.st})`,
-    `Client : *${d.client}*`,
-    `Véhicule : *${d.car}*`,
-    `Départ : ${fmtDateTime(d.start)}`,
-    `Retour : ${fmtDateTime(d.end)}`,
-    `Lieu : ${d.place}`,
-    `Total : *${d.total} DT* | Acompte : *${d.adv} DT* | Reste : *${d.rem} DT*`,
-    `Contact Agence : 21 289 073 | SOS 24/7 : 29 855 924`
-  ].join("\n");
-  const waUrl=cleanPhone
-    ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`
-    : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-  window.open(waUrl,"_blank","noopener,noreferrer");
-};
-
-/* Onglets */
-document.querySelectorAll(".tab-btn").forEach(btn=>{
-  btn.onclick=()=>{
-    document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("on"));
-    btn.classList.add("on");
-    const t=btn.dataset.tab;
-    $("tab-gen").hidden=(t!=="gen");
-    $("tab-scan").hidden=(t!=="scan");
-    if(t!=="scan"&&html5Qr){
-      html5Qr.stop().catch(()=>{});
-      $("startCamBtn").hidden=false;
-      $("stopCamBtn").hidden=true;
+  if(data){
+    curRes=data;
+    if(data.notes){
+      const mId=data.notes.match(/\[ID_PHOTO:([^\]]+)\]/);
+      const mPay=data.notes.match(/\[PAY_PHOTO:([^\]]+)\]/);
+      if(mId)idPhotoUrl=decodeURIComponent(mId[1]);
+      if(mPay)payPhotoUrl=decodeURIComponent(mPay[1]);
     }
+  }
+  renderUnifiedQr();
+}
+
+$("docIdFile").onchange=async e=>{
+  const f=e.target.files&&e.target.files[0];
+  if(!f)return;
+  idPhotoData=await readImageAsDataUrl(f);
+  $("docIdPrev").src=idPhotoData;
+  $("docIdPrev").hidden=false;
+  renderUnifiedQr();
+};
+
+$("docPayFile").onchange=async e=>{
+  const f=e.target.files&&e.target.files[0];
+  if(!f)return;
+  payPhotoData=await readImageAsDataUrl(f);
+  $("docPayPrev").src=payPhotoData;
+  $("docPayPrev").hidden=false;
+  renderUnifiedQr();
+};
+
+async function uploadPiece(file, prefix){
+  const name=`qr-docs/${prefix}-${Date.now()}-${file.name.replace(/[^\w.-]/g,"_")}`;
+  const {error}=await sb.storage.from(BK).upload(name,file,{cacheControl:"3600"});
+  if(error)throw error;
+  return name;
+}
+
+$("saveDossierBtn").onclick=async()=>{
+  const fId=$("docIdFile").files[0];
+  const fPay=$("docPayFile").files[0];
+  if(!fId && !idPhotoUrl && !idPhotoData){
+    $("dossierMsg").className="status-msg err";
+    $("dossierMsg").textContent="Ajoutez au moins la photo du Passeport / CIN.";
+    return;
+  }
+  try{
+    if(fId)idPhotoUrl=await uploadPiece(fId,"id");
+    if(fPay)payPhotoUrl=await uploadPiece(fPay,"pay");
+    if(curRes && curRes.id){
+      const baseNotes=String(curRes.notes||"")
+        .replace(/\s*\[ID_PHOTO:[^\]]+\]/g,"")
+        .replace(/\s*\[PAY_PHOTO:[^\]]+\]/g,"").trim();
+      const extra=[
+        idPhotoUrl?`[ID_PHOTO:${encodeURIComponent(idPhotoUrl)}]`:"" ,
+        payPhotoUrl?`[PAY_PHOTO:${encodeURIComponent(payPhotoUrl)}]`:""
+      ].filter(Boolean).join(" ");
+      await sb.from("reservations").update({
+        notes:[baseNotes,extra].filter(Boolean).join(" ")
+      }).eq("id",curRes.id);
+    }
+    renderUnifiedQr();
+    $("dossierMsg").className="status-msg";
+    $("dossierMsg").textContent="Dossier enregistré et QR Code unifié mis à jour.";
+  }catch(err){
+    $("dossierMsg").className="status-msg err";
+    $("dossierMsg").textContent="Erreur : "+(err.message||err);
+  }
+};
+
+document.querySelectorAll(".tab-btn").forEach(b=>{
+  if(!b.dataset.tab)return;
+  b.onclick=()=>{
+    document.querySelectorAll(".tab-btn").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on");
+    const t=b.dataset.tab;
+    $("tab-dossier").hidden=(t!=="dossier");
+    $("tab-check").hidden=(t!=="check");
   };
 });
 
-/* Lecteur QR */
-function onQrDecoded(decodedText){
+$("decodeQrBtn").onclick=()=>{
+  const raw=$("qrRawInput").value.trim();
+  if(!raw)return;
   let obj=null;
-  try{obj=JSON.parse(decodedText)}catch(_){}
-  lastScannedData=obj;
-  $("scanResultBox").hidden=false;
-
-  if(obj&&obj.ag==="AMINE_RAC"){
-    const fields=[
-      ["Référence",obj.ref],
-      ["Statut",obj.st],
-      ["Client",obj.cl],
-      ["Téléphone",obj.tel],
-      ["CIN / Passeport",obj.cin],
-      ["Véhicule",obj.veh],
-      ["Départ",fmtDateTime(obj.dep)],
-      ["Retour",fmtDateTime(obj.ret)],
-      ["Lieu",obj.lieu],
-      ["Total / Acompte / Reste",`${obj.tot} DT / ${obj.acc} DT / ${obj.rst} DT`]
+  try{obj=JSON.parse(raw)}catch(_){}
+  $("scanOutBox").hidden=false;
+  if(obj && obj.ref){
+    const items=[
+      ["Référence",obj.ref],["Client",obj.client],["Téléphone",obj.phone],
+      ["Véhicule",obj.car],["Période",`${obj.start||"—"} → ${obj.end||"—"}`],
+      ["Total",`${obj.total||"0.000"} DT`],["Acompte",`${obj.deposit||"0.000"} DT`],
+      ["Reste",`${obj.remaining||"0.000"} DT`],
+      ["Passeport / CIN",obj.hasId?"Joint":"Non joint"],
+      ["Preuve Acompte",obj.hasDepositProof?"Jointe":"Non jointe"]
     ];
-    $("scanResultGrid").innerHTML=fields.map(([k,v])=>`<div class="scan-item"><span>${k}</span><b>${v||"—"}</b></div>`).join("");
-    $("loadIntoVoucherBtn").hidden=false;
+    $("scanOutGrid").innerHTML=items.map(([k,v])=>`<div class="scan-item"><span>${k}</span><b>${v}</b></div>`).join("");
   }else{
-    $("scanResultGrid").innerHTML=`<div class="scan-item" style="grid-column:1/-1"><span>Contenu QR lu</span><b>${decodedText}</b></div>`;
-    $("loadIntoVoucherBtn").hidden=true;
-  }
-}
-
-$("startCamBtn").onclick=async()=>{
-  try{
-    if(!html5Qr)html5Qr=new Html5Qrcode("reader");
-    await html5Qr.start(
-      {facingMode:"environment"},
-      {fps:10,qrbox:{width:240,height:240}},
-      txt=>onQrDecoded(txt),
-      ()=>{}
-    );
-    $("startCamBtn").hidden=true;
-    $("stopCamBtn").hidden=false;
-  }catch(err){
-    alert("Impossible d'ouvrir la caméra : "+(err.message||err));
+    $("scanOutGrid").innerHTML=`<div class="scan-item" style="grid-column:1/-1"><span>Référence / Texte</span><b>${raw}</b></div>`;
   }
 };
 
-$("stopCamBtn").onclick=async()=>{
-  if(html5Qr){
-    await html5Qr.stop().catch(()=>{});
-  }
-  $("startCamBtn").hidden=false;
-  $("stopCamBtn").hidden=true;
-};
-
-$("qrFileInput").onchange=async e=>{
-  const f=e.target.files&&e.target.files[0];
-  if(!f)return;
-  try{
-    if(!html5Qr)html5Qr=new Html5Qrcode("reader");
-    const txt=await html5Qr.scanFile(f,true);
-    onQrDecoded(txt);
-  }catch(err){
-    alert("Aucun QR Code détecté dans cette image.");
-  }finally{
-    e.target.value="";
-  }
-};
-
-$("loadIntoVoucherBtn").onclick=()=>{
-  if(!lastScannedData)return;
-  const o=lastScannedData;
-  if(o.ref)$("rCode").value=o.ref;
-  if(o.st)$("rStatus").value=o.st;
-  if(o.cl)$("rClient").value=o.cl;
-  if(o.tel)$("rPhone").value=o.tel;
-  if(o.cin)$("rCin").value=o.cin;
-  if(o.veh)$("rCar").value=o.veh;
-  if(o.dep)$("rStart").value=o.dep;
-  if(o.ret)$("rEnd").value=o.ret;
-  if(o.lieu)$("rPlace").value=o.lieu;
-  if(o.tot)$("rTotal").value=o.tot;
-  if(o.acc)$("rAdv").value=o.acc;
-  updateVoucher();
-  document.querySelector('[data-tab="gen"]').click();
-};
-
-/* Initialisation dates par défaut */
-const now=new Date();
-now.setMinutes(0,0,0);
-const tomorrow=new Date(now.getTime()+3*86400000);
-$("rStart").value=now.toISOString().slice(0,16);
-$("rEnd").value=tomorrow.toISOString().slice(0,16);
-updateVoucher();
+loadAcceptedReservation();
 })();
 </script>
 </body>
