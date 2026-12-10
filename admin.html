@@ -560,6 +560,7 @@ pre{
         <h2 id="ft">Nouveau véhicule</h2><input type="hidden" id="fid">
         <div class="grid">
           <div class="fl"><label for="fn">Modèle *</label><input id="fn" placeholder="Ex: Volkswagen Virtus"></div>
+          <div class="fl"><label for="fplate">Immatriculation</label><input id="fplate" maxlength="32" placeholder="Ex: 123 TU 4567" autocomplete="off"></div>
           <div class="fl"><label for="fc">Catégorie</label><select id="fc"><option value="normal">normal</option><option value="vip">vip</option></select></div>
           <div class="fl"><label for="fp">Prix / jour HTVA *</label><input id="fp" type="number" step="0.001" min="0.001"></div>
           <div class="fl"><label for="fst">Statut</label><select id="fst"><option value="active">active</option><option value="hidden">hidden</option><option value="disabled">disabled</option><option value="archived">archived</option></select></div>
@@ -582,9 +583,10 @@ pre{
           <button class="btn ghost" id="frs" type="button">Annuler</button>
         </div>
       </form>
+      <div class="bar"><input class="in" id="fleetSearch" type="search" placeholder="Rechercher modèle, matricule ou statut…" aria-label="Rechercher dans la flotte"></div>
       <div class="tw">
         <table>
-          <thead><tr><th></th><th>Modèle</th><th>Prix HTVA</th><th>Statut</th><th></th></tr></thead>
+          <thead><tr><th></th><th>Modèle / Immatriculation</th><th>Prix HTVA</th><th>Statut</th><th></th></tr></thead>
           <tbody id="fb"></tbody>
         </table>
       </div>
@@ -791,6 +793,7 @@ pre{
 
     <section id="t-gps" hidden>
       <h1>Suivi GPS des Véhicules (2 Plateformes)</h1>
+      <p class="mu" style="margin:-8px 0 14px">Configuration temporaire de cette session uniquement. Les identifiants ne sont pas enregistrés dans Supabase ni dans le navigateur.</p>
       <div class="gps-tabs" id="gpsTabs">
         <button type="button" class="btn ghost on" data-gps="1">GPS 1 — Traci (Cargo)</button>
         <button type="button" class="btn ghost" data-gps="2">GPS 2 — BMC Track</button>
@@ -912,7 +915,8 @@ pre{
     </section>
 
     <section id="t-diag" hidden>
-      <h1>Diagnostic Live &amp; Audit Complet (GitHub, Site, Compte &amp; Supabase)</h1>
+      <h1>Diagnostic Live &amp; Contrôles techniques</h1>
+      <p class="mu" style="margin:-8px 0 14px">Les contrôles automatiques donnent des indices techniques, pas une certification de sécurité ni un audit complet du dépôt GitHub.</p>
       <div class="bar">
         <button class="btn" id="rd">Lancer le diagnostic complet</button>
         <button type="button" class="btn ghost" id="clearLiveErrsBtn">Effacer les erreurs live</button>
@@ -1295,12 +1299,24 @@ function normalizeReservationRow(r, sourceTable){
   };
 }
 
+async function fetchAllRows(table, orderColumn="created_at", pageSize=500){
+  const rows=[];
+  for(let from=0; ; from+=pageSize){
+    const q=await sb.from(table).select("*").order(orderColumn,{ascending:false}).range(from,from+pageSize-1);
+    if(q.error)return {data:rows,error:q.error};
+    const page=Array.isArray(q.data)?q.data:[];
+    rows.push(...page);
+    if(page.length<pageSize)break;
+  }
+  return {data:rows,error:null};
+}
+
 async function loadAll(){
   const[a,b,resQ,cQ]=await Promise.all([
     sb.from("vehicles").select("*").order("sort",{ascending:true}),
-    sb.from("bookings").select("*").order("created_at",{ascending:false}).limit(500),
-    sb.from("reservations").select("*").order("created_at",{ascending:false}).limit(500),
-    sb.from("cargo_contracts").select("*").order("created_at",{ascending:false}).limit(500)
+    fetchAllRows("bookings"),
+    fetchAllRows("reservations"),
+    fetchAllRows("cargo_contracts")
   ]);
   if(a.error)fail(a.error,"Véhicules");
   if(b.error)fail(b.error,"Réservations (bookings)");
@@ -1310,7 +1326,8 @@ async function loadAll(){
   const seenKeys=new Set();
   const merged=[];
   for(const item of [...rRows, ...bRows]){
-    const k=item.booking_code ? ("code:"+item.booking_code) : (item._sourceTable+":"+item.id);
+    const identity=[item.booking_code,item.guest_phone,item.start_at,item.end_at].map(v=>String(v||"").trim().toLowerCase()).join("|");
+    const k=item.booking_code && (item.guest_phone||item.start_at||item.end_at) ? ("booking:"+identity) : (item._sourceTable+":"+item.id);
     if(seenKeys.has(k))continue;
     seenKeys.add(k);
     merged.push(item);
@@ -1540,21 +1557,25 @@ function syncFleetPreview(){
 ["fim","fint"].forEach(id=>$(id).oninput=syncFleetPreview);
 
 function rFleet(){
-  $("fb").innerHTML=V.map(v=>{
+  const q=String($("fleetSearch")?.value||"").trim().toLowerCase();
+  const rows=V.filter(v=>!q||[v.name,v.plate,v.status,v.transmission,v.fuel].some(x=>String(x||"").toLowerCase().includes(q)));
+  $("fb").innerHTML=rows.map(v=>{
     const m=canManageFleet();
     return `<tr data-id="${esc(v.id)}">
       <td><img class="th" src="${esc(safeUrl(v.image_url))}" alt="" onerror="this.onerror=null;this.src='${esc(FB_IMG)}'"></td>
-      <td><b>${esc(v.name)}</b> <span class="pill">${esc(sanitizeCategory(v.category))}</span><div class="mu">${esc([v.transmission,v.fuel,v.seats?v.seats+" places":""].filter(Boolean).join(" · "))}</div></td>
+      <td><b>${esc(v.name)}</b> <span class="pill">${esc(sanitizeCategory(v.category))}</span><div class="mu">${esc(v.plate||"Matricule non renseigné")} · ${esc([v.transmission,v.fuel,v.seats?v.seats+" places":""].filter(Boolean).join(" · "))}</div></td>
       <td><b>${esc(v.daily_price_htva??"—")}</b> DT</td>
       <td><span class="pill p-${esc(v.status)}">${esc(v.status)}</span></td>
       <td class="acts">${m?`<button class="btn ghost sm" data-a="edit">Modifier</button><button class="btn ghost sm" data-a="tog">${v.status==="active"?"Masquer":"Activer"}</button><button class="btn ghost sm" data-a="va">Archiver</button>`:""}${lv()>=4?'<button class="btn dark sm" data-a="vdel">Supprimer</button>':""}</td>
     </tr>`;
-  }).join("")||'<tr><td colspan="5">Aucun véhicule.</td></tr>';
+  }).join("")||`<tr><td colspan="5">${q?"Aucun résultat pour cette recherche.":"Aucun véhicule."}</td></tr>`;
 }
+$("fleetSearch").oninput=()=>rFleet();
 
 function rf(){
   $("ff").reset();
   $("fid").value="";
+  $("fplate").value="";
   $("fp").disabled=!canEditPrices();
   $("ft").textContent="Nouveau véhicule";
   syncFleetPreview();
@@ -1569,6 +1590,7 @@ $("fb").onclick=async e=>{
     $("fid").value=v.id;
     $("ft").textContent="Modifier : "+v.name;
     $("fn").value=v.name||"";
+    $("fplate").value=v.plate||"";
     $("fc").value=sanitizeCategory(v.category);
     $("fp").value=v.daily_price_htva??"";
     $("fp").disabled=!canEditPrices();
@@ -1586,7 +1608,7 @@ $("fb").onclick=async e=>{
   let r;
   if(a==="tog"||a==="va"){
     const nextSt=a==="va"?"archived":(v.status==="active"?"hidden":"active");
-    r=await sb.from("vehicles").update({status:nextSt,category:sanitizeCategory(v.category),plate:null}).eq("id",id).select();
+    r=await sb.from("vehicles").update({status:nextSt,category:sanitizeCategory(v.category)}).eq("id",id).select();
   }else{
     if(!confirm("Supprimer ce véhicule ? Préfère « Archiver » pour garder l'historique."))return;
     r=await sb.from("vehicles").delete().eq("id",id).select();
@@ -1630,7 +1652,6 @@ $("ff").onsubmit=async e=>{
     const o={
       name,
       category:cat,
-      plate:null,
       status:$("fst").value||"active",
       sort:sortNum===null?999:sortNum,
       transmission:$("ftr").value||"Manuelle",
@@ -1642,6 +1663,9 @@ $("ff").onsubmit=async e=>{
     if(!$("fp").disabled && p!==null){
       o.daily_price_htva=p;
     }
+
+    const plateValue=$("fplate").value.trim();
+    if(plateValue)o.plate=plateValue;
 
     const r=id
       ? await sb.from("vehicles").update(o).eq("id",id).select()
@@ -2291,471 +2315,4 @@ function renderBatchDetailPanel(sortedGroups){
   panel.innerHTML=`
     <div class="page-head" style="margin-bottom:10px">
       <div>
-        <h2 style="margin:0">Détails Page Contrats N° ${fromN} à ${toN} (${grp.items.length} enregistré(s))</h2>
-        <div class="mu">Total HT : <b>${grp.ht.toFixed(3)} DT</b> · Taxe : <b>${grp.tax.toFixed(3)} DT</b> · <b>Total Page : <span style="color:var(--ok);font-size:14px">${grp.ttc.toFixed(3)} DT</span></b></div>
-      </div>
-      <button type="button" class="btn ghost sm" id="closeBatchPanelBtn">Fermer</button>
-    </div>
-    ${missing.length
-      ? `<div class="missing-alert">Numéros manquants dans cette série (${fromN}..${maxPresent}) : ${missing.map(x=>"N° "+x).join(", ")}</div>`
-      : `<div class="missing-ok">Aucun numéro manquant détecté dans la série ${fromN}..${maxPresent||toN}.</div>`
-    }
-    <div class="tw">
-      <table>
-        <thead>
-          <tr>
-            <th>N°</th><th>Type</th><th>Client</th><th>Véhicule</th><th>Dates</th><th class="num">Jours</th><th class="num">HT</th><th class="num">Taxe</th><th class="num">Total</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${grp.items.map(r=>{
-            const m=unpackContractMeta(r);
-            return `<tr>
-              <td><b>${esc(r.contract_no||"—")}</b></td>
-              <td>${m.contractType?`<span class="pill ${m.contractType==="AN"?"l-info":"l-warn"}">${esc(m.contractType)}</span>`:`<span class="mu">—</span>`}</td>
-              <td>${esc(r.client_name||"—")}</td>
-              <td>${esc(getContractVehicleLabel(r)||"—")}</td>
-              <td>${esc(fmtFr(r.start_date))} → ${esc(fmtFr(r.end_date))}</td>
-              <td class="num">${m.days} j</td>
-              <td class="num">${m.ht.toFixed(3)}</td>
-              <td class="num">${m.tax.toFixed(3)}</td>
-              <td class="num"><b>${m.ttc.toFixed(3)} DT</b></td>
-            </tr>`;
-          }).join("")}
-        </tbody>
-      </table>
-    </div>
-  `;
-  const closeBtn=$("closeBatchPanelBtn");
-  if(closeBtn)closeBtn.onclick=()=>{selectedBatchNum=null;renderContractsTable()};
-}
-
-function renderContractsTable(){
-  const q=($("cargoSearch").value||"").toLowerCase().trim();
-  const typeSel=selectedTypeFilter||"ALL";
-  const sorted=getSortedContractsDesc();
-
-  let list=sorted;
-  if(selectedCarTab!=="ALL"){
-    list=list.filter(r=>getContractVehicleLabel(r).toLowerCase()===selectedCarTab.toLowerCase());
-  }
-  if(typeSel!=="ALL"){
-    list=list.filter(r=>unpackContractMeta(r).contractType===typeSel);
-  }
-  if(q){
-    list=list.filter(r=>[r.contract_no,r.client_name,r.vehicle_name,r.vehicle_model,r.matricule,r.notes,unpackContractMeta(r).contractType]
-      .some(x=>String(x||"").toLowerCase().includes(q)));
-  }
-
-  $("contractsListTitle").textContent=`Liste des Contrats (${list.length})`;
-
-  const grouped=new Map();
-  sorted.forEach((r,i)=>{
-    const num=extractContractOrderNum(r.contract_no);
-    const g=num>0?Math.ceil(num/10):(Math.floor(i/10)+1);
-    const m=unpackContractMeta(r);
-    if(!grouped.has(g))grouped.set(g,{items:[],ht:0,tax:0,ttc:0});
-    const x=grouped.get(g);
-    x.items.push(r);
-    x.ht+=m.ht;
-    x.tax+=m.tax;
-    x.ttc+=m.ttc;
-  });
-  const sortedGroups=[...grouped.entries()].sort((a,b)=>b[0]-a[0]);
-
-  $("contractBatchSummary").innerHTML=sortedGroups.length?sortedGroups.map(([n,x])=>{
-    const fromN=(n-1)*10+1,toN=n*10;
-    const isSel=selectedBatchNum===n;
-    return `<button type="button" class="kpi batch-btn${isSel?" on":""}" data-batch="${n}">
-      <span>Page ${fromN} à ${toN} (${x.items.length})</span>
-      <b>${x.ttc.toFixed(3)} DT</b>
-      <small>HT ${x.ht.toFixed(3)} · Taxe ${x.tax.toFixed(3)}</small>
-    </button>`;
-  }).join(""):`<div class="mu">Aucun contrat enregistré.</div>`;
-
-  renderBatchDetailPanel(sortedGroups);
-
-  $("contractsTbody").innerHTML=list.length?list.map(r=>{
-    const m=unpackContractMeta(r);
-    return `<tr>
-      <td><b style="font-size:14px;color:var(--accent)">${esc(r.contract_no||"—")}</b></td>
-      <td>${m.contractType?`<span class="pill ${m.contractType==="AN"?"l-info":"l-warn"}">${esc(m.contractType==="AN"?"AN (Sana)":m.contractType)}</span>`:`<span class="mu">—</span>`}</td>
-      <td><b>${esc(r.client_name||"—")}</b>${m.cleanNotes?`<div class="mu">${esc(m.cleanNotes)}</div>`:""}</td>
-      <td>${esc(getContractVehicleLabel(r)||"—")}</td>
-      <td>${esc(fmtFr(r.start_date))}</td>
-      <td><b>${esc(fmtFr(r.end_date))}</b></td>
-      <td class="num"><b>${m.days} j</b></td>
-      <td class="num">${m.dayPrice.toFixed(3)}</td>
-      <td class="num">${m.ht.toFixed(3)}</td>
-      <td class="num" style="color:var(--warn);font-weight:700">${m.tax.toFixed(3)}</td>
-      <td class="num" style="color:var(--ok);font-weight:800">${m.ttc.toFixed(3)} DT</td>
-      <td class="acts">${canManageCargo()?`<button type="button" class="btn ghost sm" data-id="${esc(r.id)}" data-cact="edit">Modifier</button><button type="button" class="btn dark sm" data-id="${esc(r.id)}" data-cact="del">Supprimer</button>`:""}</td>
-    </tr>`;
-  }).join(""):`<tr><td colspan="12" class="mu">Aucun contrat.</td></tr>`;
-}
-
-$("contractBatchSummary").onclick=e=>{
-  const card=e.target.closest("[data-batch]");
-  if(!card)return;
-  const n=Number(card.dataset.batch);
-  selectedBatchNum=(selectedBatchNum===n)?null:n;
-  renderContractsTable();
-};
-$("cargoSearch").oninput=renderContractsTable;
-$("cargoTypeFilter").onchange=e=>{
-  selectedTypeFilter=e.target.value||"ALL";
-  renderContractsTable();
-};
-
-async function rCargo(){
-  const[cRes,eRes]=await Promise.all([
-    sb.from("cargo_contracts").select("*").order("created_at",{ascending:false}),
-    sb.from("excel_summaries").select("*").order("created_at",{ascending:false}).limit(50)
-  ]);
-  if(cRes.error)fail(cRes.error,"Contrats Cargo");
-  CONTRACTS=cRes.data||[];
-  EXCEL_SUMS=eRes.error?[]:(eRes.data||[]);
-  updateAlertBadge();
-
-  let anCount=0,persoCount=0;
-  for(const r of CONTRACTS){
-    const m=unpackContractMeta(r);
-    if(m.contractType==="AN")anCount+=1;
-    else if(m.contractType==="Perso")persoCount+=1;
-  }
-
-  $("cargoKpis").innerHTML=`
-    <div class="kpi info"><span>Contrats enregistrés</span><b>${CONTRACTS.length}</b><small>Liste complète</small></div>
-    <div class="kpi ok"><span>Parc X2</span><b>${FLEET_7.length}</b><small>Véhicules X2</small></div>
-    <div class="kpi warn"><span>Contrats Sana (AN)</span><b>${anCount}</b><small>Année</small></div>
-    <div class="kpi"><span>Perso</span><b>${persoCount}</b><small>Personnels</small></div>
-  `;
-
-  renderCarPacks();
-  renderContractsTable();
-
-  if(EXCEL_SUMS.length){
-    $("excelHistCard").hidden=false;
-    $("excelTbody").innerHTML=EXCEL_SUMS.map(x=>`<tr>
-      <td>${esc(dt(x.created_at))}</td>
-      <td><b>${esc(x.period_label||x.sheet_title||"—")}</b></td>
-      <td>${esc(x.rows_count??0)}</td>
-      <td><b>${Number(x.total_income||0).toFixed(3)} DT</b></td>
-      <td class="mu">${esc(x.summary_notes||"—")}</td>
-    </tr>`).join("");
-  }else{
-    $("excelHistCard").hidden=true;
-  }
-}
-$("reloadCargoBtn").onclick=rCargo;
-
-/* ---------- Suivi GPS ---------- */
-function getGpsCfg(slot){
-  const base=DEFAULT_GPS[slot]||DEFAULT_GPS[1];
-  const cached=gpsCfgCache[slot];
-  return cached?{...base,...cached}:{...base};
-}
-function saveGpsCfg(slot,cfg){
-  gpsCfgCache[slot]={...cfg};
-}
-function initGps(){
-  document.querySelectorAll("#gpsTabs button").forEach(b=>b.classList.toggle("on",Number(b.dataset.gps)===activeGpsSlot));
-  const cfg=getGpsCfg(activeGpsSlot);
-  $("gpsFormTitle").textContent="Paramètres — GPS "+activeGpsSlot+" ("+cfg.label+")";
-  $("gpsViewTitle").textContent="Affichage direct — "+cfg.label;
-  $("gpsLabelInput").value=cfg.label;
-  $("gpsUrlInput").value=cfg.url;
-  $("gpsUserInput").value=cfg.user;
-  $("gpsPassInput").value=cfg.pass;
-  $("gpsPassInput").type=showPass?"text":"password";
-  $("chipUser").textContent=cfg.user||"—";
-  $("chipPass").textContent=cfg.pass?(showPass?cfg.pass:"••••••••"):"—";
-  const clean=/^https?:\/\//i.test(cfg.url)?cfg.url:"";
-  $("gpsExtLink").href=clean||"#";
-  $("gpsFrame").src=clean||"about:blank";
-}
-$("gpsTabs").onclick=e=>{const b=e.target.closest("[data-gps]");if(!b)return;activeGpsSlot=Number(b.dataset.gps)||1;initGps()};
-$("togglePassBtn").onclick=()=>{showPass=!showPass;initGps()};
-$("copyUserBtn").onclick=async()=>{const u=$("gpsUserInput").value;try{await navigator.clipboard.writeText(u);toast("Utilisateur copié : "+u)}catch(_){toast("User : "+u)}};
-$("copyPassBtn").onclick=async()=>{const p=$("gpsPassInput").value;try{await navigator.clipboard.writeText(p);toast("Mot de passe copié.")}catch(_){toast("Mot de passe : "+p)}};
-$("gpsForm").onsubmit=e=>{
-  e.preventDefault();
-  const u=$("gpsUrlInput").value.trim();
-  if(u && !/^https?:\/\//i.test(u))return toast("Le lien doit commencer par http:// ou https://","err");
-  saveGpsCfg(activeGpsSlot,{label:$("gpsLabelInput").value.trim()||("GPS "+activeGpsSlot),url:u,user:$("gpsUserInput").value.trim(),pass:$("gpsPassInput").value});
-  initGps();
-  toast("Paramètres GPS "+activeGpsSlot+" enregistrés.");
-};
-
-/* ---------- Retours & Départs (Date Retour) ---------- */
-function computeAlertGroups(){
-  const today=getTodayIsoLocal();
-  const tomorrow=getTomorrowIsoLocal();
-  const dueToday=[];
-  const dueTomorrow=[];
-  const returnedPast=[];
-  const departToday=[];
-
-  for(const r of CONTRACTS){
-    const sIso=fmt(r.start_date);
-    const eIso=fmt(r.end_date);
-    if(sIso===today)departToday.push(r);
-    if(eIso && eIso!=="—"){
-      if(eIso===today)dueToday.push(r);
-      else if(eIso===tomorrow)dueTomorrow.push(r);
-      else if(eIso<today)returnedPast.push(r);
-    }
-  }
-  return {today,tomorrow,dueToday,dueTomorrow,returnedPast,departToday};
-}
-
-function updateAlertBadge(){
-  if(!$("c-alerts"))return;
-  const g=computeAlertGroups();
-  const count=g.dueToday.length+g.dueTomorrow.length;
-  $("c-alerts").textContent=count||"";
-}
-
-function renderPlainMessageList(list, mode, emptyText){
-  if(!list.length)return `<p class="mu">${esc(emptyText)}</p>`;
-  return list.map(r=>{
-    const car=getContractVehicleLabel(r)||"Véhicule non précisé";
-    const cNo=r.contract_no||"—";
-    const client=(r.client_name&&r.client_name!=="—")?` · Client : ${r.client_name}`:"";
-    const retDate=fmtFr(r.end_date);
-    let phrase="";
-    if(mode==="today")phrase=`Raw el karhba hedi (${car}) tarja3 lyoum — Contrat N° ${cNo}${client} (Date retour : ${retDate})`;
-    else if(mode==="tomorrow")phrase=`Raw el karhba hedi (${car}) tarja3 ghodwa — Contrat N° ${cNo}${client} (Date retour : ${retDate})`;
-    else if(mode==="past")phrase=`Raw el karhba hedi (${car}) fatet date retour mte3ha (${retDate}) ma3neha ray raja3at — Contrat N° ${cNo}${client}`;
-    else if(mode==="depart")phrase=`Raw el karhba hedi (${car}) tekhroj lyoum — Contrat N° ${cNo}${client} (Date départ : ${fmtFr(r.start_date)})`;
-
-    return `<div class="msg-row ${esc(mode)}">
-      <div>
-        <div class="msg-main">${esc(phrase)}</div>
-        <div class="msg-sub">Contrat N° ${esc(cNo)} · ${esc(car)}${esc(client)}</div>
-      </div>
-      <span class="pill ${mode==="past"?"p-active":mode==="tomorrow"?"p-pending":mode==="depart"?"p-cancelled":"l-info"}">${mode==="today"?"Lyoum":mode==="tomorrow"?"Ghodwa":mode==="past"?"Ray raja3at":"Départ lyoum"}</span>
-    </div>`;
-  }).join("");
-}
-
-async function rAlerts(){
-  if(!CONTRACTS.length){
-    const cRes=await sb.from("cargo_contracts").select("*").order("created_at",{ascending:false});
-    if(!cRes.error && Array.isArray(cRes.data))CONTRACTS=cRes.data;
-  }
-  const g=computeAlertGroups();
-  $("alertsTodaySub").textContent=`Lyoum : ${fmtFr(g.today)} · Ghodwa : ${fmtFr(g.tomorrow)}`;
-
-  $("alertsKpis").innerHTML=`
-    <div class="kpi info"><span>Tarja3 Lyoum</span><b>${g.dueToday.length}</b><small>Date retour = ${fmtFr(g.today)}</small></div>
-    <div class="kpi warn"><span>Tarja3 Ghodwa</span><b>${g.dueTomorrow.length}</b><small>Date retour = ${fmtFr(g.tomorrow)}</small></div>
-    <div class="kpi ok"><span>Ray Raja3at</span><b>${g.returnedPast.length}</b><small>Date retour fatet</small></div>
-    <div class="kpi bad"><span>Départs Lyoum</span><b>${g.departToday.length}</b><small>Date D = ${fmtFr(g.today)}</small></div>
-  `;
-
-  $("dueTodayList").innerHTML=renderPlainMessageList(g.dueToday,"today","Ma fama 7atta karhba tarja3 lyoum.");
-  $("dueTomorrowList").innerHTML=renderPlainMessageList(g.dueTomorrow,"tomorrow","Ma fama 7atta karhba tarja3 ghodwa.");
-  $("returnedPastList").innerHTML=renderPlainMessageList(g.returnedPast,"past","Ma fama 7atta karhba fatet date retour mte3ha.");
-  $("departTodayList").innerHTML=renderPlainMessageList(g.departToday,"depart","Ma fama 7atta départ lyoum.");
-  updateAlertBadge();
-}
-
-$("refreshAlertsBtn").onclick=async()=>{
-  const cRes=await sb.from("cargo_contracts").select("*").order("created_at",{ascending:false});
-  if(cRes.error)return fail(cRes.error,"Actualisation retours");
-  CONTRACTS=cRes.data||[];
-  toast("Liste des retours actualisée.");
-  rAlerts();
-};
-
-/* ---------- Journal + Log Acompte (0% à 50%) ---------- */
-function renderAcompteLogTable(){
-  const body=$("acompteLogBody");
-  if(!body)return;
-  if(!ACOMPTE_LOGS.length){
-    body.innerHTML=`<tr><td colspan="9" class="mu">Aucun log d'acompte enregistré dans reservation_logs.</td></tr>`;
-    return;
-  }
-  body.innerHTML=ACOMPTE_LOGS.map(x=>{
-    const pct=clampAcomptePct(x.deposit_pct ?? x.advance_pct ?? 0);
-    const tot=Number(x.total_tnd ?? x.total_amount ?? 0);
-    const dep=Number(x.deposit_tnd ?? x.advance_amount ?? (tot>0?(tot*pct)/100:0));
-    const rem=Number(x.remaining_tnd ?? x.remaining_amount ?? Math.max(0,tot-dep));
-    const refCode=x.booking_code || x.code || (x.reservation_id ? String(x.reservation_id).slice(0,8) : "—");
-    return `<tr>
-      <td>${esc(dt(x.created_at))}</td>
-      <td><b>${esc(refCode)}</b></td>
-      <td><span class="pill l-info">${esc(x.action_type||"LOG")}</span></td>
-      <td>${esc(x.client_name||"—")} <span class="mu" dir="ltr">${esc(x.client_phone||"")}</span></td>
-      <td>${esc(x.vehicle_name||"—")}</td>
-      <td><b>${pct}%</b> <span class="mu">(${dep.toFixed(3)} DT)</span></td>
-      <td>${rem.toFixed(3)} DT</td>
-      <td><b>${tot.toFixed(3)} DT</b></td>
-      <td>${pill(x.status||"pending")}</td>
-    </tr>`;
-  }).join("");
-}
-
-async function loadAcompteLogs(){
-  ACOMPTE_LOGS=[];
-  try{
-    const {data,error}=await sb
-      .from("reservation_logs")
-      .select("*")
-      .order("created_at",{ascending:false})
-      .limit(100);
-    if(!error && Array.isArray(data)){
-      ACOMPTE_LOGS=data;
-    }
-  }catch(_){}
-  renderAcompteLogTable();
-}
-
-async function rLogs(){
-  await loadAcompteLogs();
-  const r=await sb.from("audit_logs").select("*").order("created_at",{ascending:false}).limit(300);
-  if(r.error)return fail(r.error,"Journal");
-  L=r.data||[];drawLogs();
-}
-function drawLogs(){
-  const l=$("ll").value,q=$("lq").value.toLowerCase();
-  $("lgb").innerHTML=L.filter(x=>(!l||(x.level||"info")===l)&&(!q||JSON.stringify(x).toLowerCase().includes(q)))
-    .map(x=>`<tr><td>${esc(dt(x.created_at||x.at))}</td><td>${esc(x.actor_email||"—")}</td><td><span class="pill l-${esc(x.level||"info")}">${esc(x.level||"info")}</span></td><td><b>${esc(x.action)}</b> <span class="mu">${esc(x.target_table||x.entity||"")}</span></td><td><details><summary>Voir</summary><pre>${esc(JSON.stringify(x.details,null,1))}</pre></details></td></tr>`)
-    .join("")||'<tr><td colspan="5">Aucune entrée.</td></tr>';
-}
-$("ll").oninput=drawLogs;$("lq").oninput=drawLogs;
-if($("refreshLogsBtn"))$("refreshLogsBtn").onclick=rLogs;
-
-/* ---------- Équipe ---------- */
-async function rTeam(){
-  if(!canManageTeam())return toast("Accès réservé à l’owner/admin.","err");
-  const r=await sb.from("admin_users").select("*").order("created_at");
-  if(r.error)return fail(r.error,"Équipe");
-  const roleOptions=["viewer","agent","partner","manager","admin","owner"];
-  $("tb").innerHTML=(r.data||[]).map(u=>{
-    const uid=u.user_id||u.id;
-    const curR=normRole(u.role);
-    return `<tr data-u="${esc(uid)}" data-row-id="${esc(u.id||uid)}">
-      <td>${esc(u.email||uid)}</td>
-      <td><select class="in ro">${roleOptions.map(k=>`<option value="${esc(k)}"${k===curR?" selected":""}>${esc(k)}</option>`).join("")}</select></td>
-      <td><label><input type="checkbox" class="ac"${(u.active??u.is_active)?" checked":""}> actif</label></td>
-      <td><button class="btn sm" data-a="su">Appliquer</button></td>
-    </tr>`;
-  }).join("");
-}
-$("tb").onclick=async e=>{
-  if(!canManageTeam())return toast("Accès refusé.","err");
-  const b=e.target.closest("[data-a]");if(!b)return;
-  const tr=b.closest("tr"),u=tr.dataset.u,rowId=tr.dataset.rowId,role=normRole(tr.querySelector(".ro").value),active=tr.querySelector(".ac").checked;
-  if(u===me.id&&(lv()<4||!active))return toast("Tu ne peux pas retirer ton propre accès admin/owner.","err");
-  const r=await sb.from("admin_users").update({role,active}).eq("id",rowId).select();
-  if(r.error)return fail(r.error);
-  await log("staff_update",{user:u,role,active},"warn");toast("Permissions mises à jour.");rTeam();
-};
-$("sf").onsubmit=async e=>{
-  e.preventDefault();
-  if(!canManageTeam())return toast("Accès refusé.","err");
-  const r=await sb.rpc("add_staff",{p_email:$("se").value.trim(),p_role:$("sr").value});
-  if(r.error)return fail(r.error);
-  toast("Accès accordé.");$("se").value="";rTeam();
-};
-
-/* ---------- Diagnostic Live (GitHub, Site, Compte & Supabase) ---------- */
-async function diag(){
-  const R=[],add=(c,l,t,d,f)=>R.push({c,l,t,d:d||"",f:f||""}),nm=x=>x.name||x.guest_name||String(x.id).slice(0,8);
-  const chk=(c,a,l,t,f)=>add(c,a.length?l:"ok",t,a.length?a.length+" : "+a.slice(0,6).map(nm).join(", "):"0 anomalie",a.length?f:"");
-  $("rd").disabled=true;$("dr").innerHTML='<p class="mu">Analyse live en cours…</p>';
-  try{
-    add("Admin","ok","Session",me.email+" · "+me.device+" · rôle "+me.role);
-    errs.length
-      ? add("Admin","fail",errs.length+" erreur(s) live détectée(s)",errs.slice(0,6).map(x=>`[${x.w}] ${x.t}`).join(" | "),"Corrige l'erreur signalée ou vérifie le réseau / table Supabase.")
-      : add("Admin","ok","Erreurs live","Aucune erreur active détectée");
-
-    const ping=await pingServer();
-    !ping.ok
-      ? add("Supabase","fail","Connexion Supabase interrompue",ping.err,hint({message:ping.err})||"Vérifie l'URL Supabase, la clé publique et la connexion internet.")
-      : add("Supabase",ping.ms>1500?"warn":"ok","Connexion Supabase active",ping.ms+" ms");
-
-    for(const[t,c]of[["vehicles","id,name,category,daily_price_htva,status,sort,image_url,interior_images"],["bookings","id,guest_name,guest_phone,status,start_at,end_at,admin_reply,archived_at"],["cargo_contracts","id,contract_no,total_amount"],["audit_logs","id,created_at,action"],["admin_users","id,role"]]){
-      const r=await sb.from(t).select(c).limit(1);
-      if(r.error){
-        recordLiveError("Table "+t,r.error.message);
-        add("Supabase","fail","Table "+t+" : liaison ou colonne en erreur",r.error.message,hint(r.error));
-      }else{
-        add("Supabase","ok","Table "+t,"Accessible et synchronisée");
-      }
-    }
-
-    const so=await sb.storage.from(BK).list("",{limit:5});
-    if(so.error){
-      recordLiveError("Bucket "+BK,so.error.message);
-      add("Supabase","fail","Bucket "+BK,so.error.message,"Vérifie que le bucket existe et que la lecture est publique.");
-    }else{
-      const f=(so.data||[]).find(x=>x.name&&x.id);
-      if(!f)add("Supabase","warn","Bucket "+BK,"Aucun fichier trouvé","Envoie des photos depuis Flotte.");
-      else{
-        const ok=await new Promise(r=>{const i=new Image,t=setTimeout(()=>r(0),5000);i.onload=()=>{clearTimeout(t);r(1)};i.onerror=()=>{clearTimeout(t);r(0)};i.src=IMG+encodeURIComponent(f.name)});
-        add("Supabase",ok?"ok":"fail","Lecture publique des photos",ok?"OK":"La photo ne se charge pas depuis le site","Rends le bucket public en lecture.");
-      }
-    }
-
-    const s=await sb.rpc("security_audit");
-    if(s.error)add("Sécurité","fail","Audit des policies",s.error.message,hint(s.error)||"Réservé aux rôles autorisés.");
-    else add("Sécurité","ok","Audit sécurité","Fonction security_audit exécutée avec succès");
-
-    for(const[f,m,c]of[["index.html",["supabase","vehicles"],"Index"],["compte.html",["supabase","bookings"],"Compte"],["compta.html",["supabase","cargo_contracts"],"Comptabilité"]]){
-      try{
-        const r=await fetch(f,{cache:"no-store"});
-        if(!r.ok){
-          recordLiveError("Site/"+f,"HTTP "+r.status);
-          add(c,"fail",f+" inaccessible ou n'atteint plus Supabase","HTTP "+r.status,"Vérifie que "+f+" est déployé à côté de admin.html.");
-          continue;
-        }
-        const x=await r.text(),miss=m.filter(k=>!x.includes(k));
-        if(miss.length){
-          recordLiveError("Code "+f,"Manque : "+miss.join(", "));
-          add(c,"fail",f+" ne lit plus Supabase correctement","Introuvable dans le code : "+miss.join(", "),"Vérifie le code poussé sur GitHub pour "+f+".");
-        }else if(!x.includes(SBU)){
-          add(c,"warn","Projet Supabase sur "+f,f+" n'utilise pas la même URL Supabase","Aligne l'URL Supabase entre "+f+" et admin.html.");
-        }else{
-          add(c,"ok",f+" → Supabase","Liaison site / Supabase vérifiée");
-        }
-        if(/service_role|sb_secret_/.test(x)){
-          add(c,"fail","Clé secrète exposée dans "+f,"service_role ou sb_secret détecté","Retire-la de GitHub et régénère la clé immédiatement.");
-        }
-      }catch(e){
-        recordLiveError("Fetch "+f,e.message);
-        add(c,"warn",f+" : vérification site impossible",e.message,"Ouvre admin.html depuis le même domaine/dossier que "+f+".");
-      }
-    }
-
-    const act=V.filter(v=>v.status==="active"),ba=B.filter(b=>!isArch(b)),now=Date.now();
-    chk("Index",act.filter(v=>!(Number(v.daily_price_htva)>0)),"fail","Véhicules visibles sans prix","Renseigne le prix ou masque-les.");
-    chk("Index",act.filter(v=>!v.image_url),"warn","Véhicules visibles sans photo","Ajoute une photo dans Flotte.");
-    chk("Compte",ba.filter(b=>!(b.guest_name||"").trim()||!(b.guest_phone||"").trim()),"warn","Demandes sans nom ou téléphone","Contacte le client ou bloque la demande.");
-    chk("Compte",ba.filter(b=>b.start_at&&b.end_at&&new Date(b.end_at)<new Date(b.start_at)),"fail","Dates incohérentes (fin avant début)","Corrige ou annule la demande.");
-    chk("Compte",ba.filter(b=>b.status==="pending"&&now-new Date(b.created_at)>48*36e5),"warn","Demandes en attente depuis plus de 48 h","Réponds au client.");
-    chk("Compte",ba.filter(b=>b.status==="cancelled"&&!(b.admin_reply||"").trim()),"warn","Annulations sans message au client","Ajoute un motif.");
-    chk("Compte",ba.filter(b=>b.end_at&&now-new Date(b.end_at)>30*864e5),"warn","Demandes terminées depuis plus de 30 jours","Clique « Archiver l'ancien ».");
-  }catch(x){
-    recordLiveError("Diagnostic",x.message);
-    add("Admin","fail","Le diagnostic a planté",x.message,"Vérifie la console et la connexion Supabase.");
-  }
-  const F=R.filter(r=>r.l==="fail").length,W=R.filter(r=>r.l==="warn").length;
-  last={fail:F,warn:W,score:Math.max(0,Math.round(100*(1-(F+W*.4)/R.length)))};
-  log("diagnostic",{fail:F,warn:W,score:last.score},F?"warn":"info");
-  const ic={ok:"✓",warn:"!",fail:"✕"};
-  $("dr").innerHTML=`<div class="sum"><b>${esc(last.score)}%</b><span>${esc(F)} problème(s) critique(s) · ${esc(W)} avertissement(s) · ${esc(R.length-F-W)} contrôle(s) OK</span></div>`+
-    ["Sécurité","Supabase","Index","Compte","Admin"].map(c=>`<div class="card"><h2>${esc(c)}</h2>${R.filter(r=>r.c===c).sort((a,b)=>"fail,warn,ok".indexOf(a.l)-"fail,warn,ok".indexOf(b.l)).map(r=>`<div class="dg ${esc(r.l)}"><b>${ic[r.l]} ${esc(r.t)}</b><div class="mu">${esc(r.d)}</div>${r.f?`<div class="fx">Correction : ${esc(r.f)}</div>`:""}</div>`).join("")}</div>`).join("");
-  $("rd").disabled=false;$("rd").textContent="Relancer le diagnostic";
-}
-$("rd").onclick=diag;
-
-sb.auth.onAuthStateChange(ev=>{if(ev==="SIGNED_OUT"&&me){me=null;location.reload()}});
-syncFleetPreview();
-boot();
-})();
-</script>
-</body>
-</html>
+        <h2 style="margin:0
