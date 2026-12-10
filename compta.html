@@ -1,462 +1,2475 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Comptabilité Cargo Rent A Car — Bilan, TVA 19% &amp; Export</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta http-equiv="X-Content-Type-Options" content="nosniff" />
+<meta name="theme-color" content="#0b0f14" />
+<title>Amine Rent A Car | Location de voitures en Tunisie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" crossorigin="anonymous"></script>
 <style>
-:root{
-  --bg:#eef2f7;--surface:#fff;--surface-2:#f8fafc;--ink:#0f172a;--ink-2:#334155;
-  --muted:#64748b;--line:#e2e8f0;--line-strong:#cbd5e1;--navy:#090e1a;--navy-2:#162033;
-  --accent:#dc2626;--ok:#059669;--ok-bg:#ecfdf5;--warn:#d97706;--warn-bg:#fffbeb;
-  --info:#0284c7;--info-bg:#f0f9ff;--r:16px;--r-sm:11px;
-  --shadow:0 2px 6px rgba(15,23,42,.04),0 10px 24px -6px rgba(15,23,42,.06);
+:root {
+  --ink: #0c1118;
+  --ink2: #161f2c;
+  --red: #d3202a;
+  --red-d: #a8151d;
+  --amb: #ffc629;
+  --amb-d: #eab012;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --ln: #e4e8ef;
+  --mu: #5a6577;
+  --ok: #127c47;
+  --ok-bg: #eaf7f0;
+  --ok-bd: #bce6cf;
+  --warn-bg: #fff8e5;
+  --warn-bd: #f5d26a;
+  --warn-tx: #7a4900;
+  --err-bg: #fdeded;
+  --err-bd: #f4b8bb;
+  --r-lg: 20px;
+  --r-md: 14px;
+  --r-sm: 10px;
+  --sh-xs: 0 2px 10px rgba(12, 17, 24, 0.04);
+  --sh-sm: 0 6px 22px rgba(12, 17, 24, 0.06);
+  --sh-md: 0 16px 38px rgba(12, 17, 24, 0.11);
+  --sh-lg: 0 26px 64px rgba(12, 17, 24, 0.22);
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{font:14px/1.55 "Inter","Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:24px}
-.wrap{max-width:1360px;margin:0 auto}
-.top-hero{
-  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
-  background:linear-gradient(125deg,var(--navy) 0%,var(--navy-2) 65%,#7f1d1d 100%);
-  color:#fff;padding:24px 28px;border-radius:var(--r);margin-bottom:20px;box-shadow:var(--shadow);
-}
-.brand-box{display:flex;align-items:center;gap:16px}
-.cargo-logo{
-  width:64px;height:64px;border-radius:16px;
-  background:linear-gradient(135deg,#ef4444 0%,#b91c1c 100%);
-  color:#fff;font:800 22px "Plus Jakarta Sans",sans-serif;
-  display:grid;place-items:center;border:2px solid rgba(255,255,255,.22);
-  box-shadow:0 10px 24px -6px rgba(239,68,68,.55);letter-spacing:.03em;
-}
-.top-hero h1{font:800 22px/1.2 "Plus Jakarta Sans",sans-serif;color:#fff}
-.top-hero p{color:#cbd5e1;font-size:12.5px;margin-top:4px}
-.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.btn{
-  border:1px solid transparent;border-radius:var(--r-sm);padding:10px 15px;
-  font:600 13px "Inter",sans-serif;background:var(--accent);color:#fff;cursor:pointer;
-  text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:.15s;
-}
-.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
-.btn.dark{background:var(--ink)}
-.btn.ok{background:var(--ok)}
-.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line-strong)}
-.btn.ghost-dark{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.18)}
-.btn.sm{padding:7px 12px;font-size:12px;border-radius:9px}
 
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:14px;margin-bottom:20px}
-.kpi{
-  background:var(--surface);border:1px solid var(--line);border-radius:13px;
-  padding:16px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-.kpi::after{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--line-strong)}
-.kpi.ok::after{background:var(--ok)}.kpi.warn::after{background:var(--warn)}
-.kpi.bad::after{background:var(--accent)}.kpi.info::after{background:var(--info)}
-.kpi span{display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
-.kpi b{font:800 20px "Plus Jakarta Sans",sans-serif;display:block}
-.kpi small{display:block;margin-top:4px;font-size:11.5px;color:var(--muted)}
-.kpi.ok b{color:var(--ok)}.kpi.warn b{color:var(--warn)}.kpi.bad b{color:var(--accent)}.kpi.info b{color:var(--info)}
 
-.card{
-  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
-  padding:22px 24px;margin-bottom:20px;box-shadow:var(--shadow);
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 86px;
+  -webkit-text-size-adjust: 100%;
 }
-.card h2{font:700 16px/1.3 "Plus Jakarta Sans",sans-serif;margin-bottom:12px}
-.mu{color:var(--muted);font-size:12.5px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.fl label{display:block;font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:5px}
-.in,.fl input,.fl select{
-  width:100%;padding:10px 13px;border:1px solid var(--line-strong);border-radius:var(--r-sm);
-  font:inherit;background:#fff;color:var(--ink);
-}
-.quick-chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
-.chip-btn{
-  border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink-2);
-  border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;
-}
-.chip-btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 
-.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
-table{width:100%;border-collapse:collapse}
-th,td{padding:11px 13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
-th{font-size:11px;font-weight:700;color:var(--muted);background:var(--surface-2);text-transform:uppercase;letter-spacing:.04em}
-tr:last-child td{border:0}
-.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.pill{display:inline-block;padding:3px 9px;border-radius:6px;font-size:11px;font-weight:700}
-.p-ok{background:var(--ok-bg);color:var(--ok)}
-.p-warn{background:var(--warn-bg);color:var(--warn)}
-.p-bad{background:#fef2f2;color:var(--accent)}
-
-.diag-item{
-  border:1px solid var(--line);border-left:4px solid var(--warn);background:var(--surface-2);
-  border-radius:11px;padding:14px 16px;margin-bottom:10px;
+body {
+  font: 16px/1.62 "Archivo", "Cairo", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background: var(--surface);
+  overflow-x: clip;
+  text-rendering: optimizeSpeed;
+  padding-bottom: env(safe-area-inset-bottom);
 }
-.diag-item.low{border-left-color:var(--accent);background:#fef2f2}
-.diag-item.good{border-left-color:var(--ok);background:#ecfdf5}
-.diag-item b{font-size:14px;display:block;margin-bottom:4px}
-.diag-item .sol{margin-top:6px;font-size:12.5px;color:var(--ink-2);font-weight:600}
 
-.print-header{display:none}
-@media print{
-  body{background:#fff;padding:0}
-  .no-print{display:none!important}
-  .print-header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0f172a;padding-bottom:12px;margin-bottom:16px}
-  .card,.kpi{box-shadow:none;border:1px solid #cbd5e1}
+[dir="rtl"] body,
+[dir="rtl"] button,
+[dir="rtl"] input,
+[dir="rtl"] select {
+  font-family: "Cairo", "Archivo", system-ui, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding-inline: 22px;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  font-weight: 900;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 18px;
+  min-height: 44px;
+  font-weight: 800;
+  font-size: 14.5px;
+  line-height: 1.2;
+  cursor: pointer;
+  color: #ffffff;
+  background: var(--ink);
+  transition: transform 0.16s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  touch-action: manipulation;
+  white-space: nowrap;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--sh-sm);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.b-amb {
+  background: var(--amb);
+  color: var(--ink);
+}
+
+.b-amb:hover:not(:disabled) {
+  background: var(--amb-d);
+}
+
+.b-red {
+  background: var(--red);
+}
+
+.b-red:hover:not(:disabled) {
+  background: var(--red-d);
+}
+
+.b-ln {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1.5px solid var(--ln);
+}
+
+.b-ln:hover:not(:disabled) {
+  background: var(--bg);
+}
+
+.b-sm {
+  padding: 8px 13px;
+  min-height: 38px;
+  font-size: 13px;
+  border-radius: var(--r-sm);
+}
+
+/* Top Utility Bar */
+.util {
+  background: var(--ink);
+  color: #d7dde6;
+  font-size: 13px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.util .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-block: 8px;
+  flex-wrap: wrap;
+}
+
+.util-l, .util-r {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.util select {
+  background: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+  border: 1px solid #3d4858;
+  border-radius: 8px;
+  padding: 3px 9px;
+  min-height: 34px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.util option {
+  color: #0c1118;
+}
+
+.curs {
+  display: inline-flex;
+  border: 1px solid #3d4858;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.curs button {
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  padding: 3px 10px;
+  min-height: 34px;
+  font-weight: 800;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.curs button.on {
+  background: var(--amb);
+  color: var(--ink);
+}
+
+/* Sticky Header */
+header.site-hd {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--ln);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 72px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 900;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.logo-box {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--red);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 16px rgba(211, 32, 42, 0.24);
+}
+
+.nav-l {
+  display: flex;
+  gap: 22px;
+  font-weight: 700;
+  font-size: 14.5px;
+}
+
+.nav-l a {
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-l a:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.nav-c {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.burger {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1.5px solid var(--ln);
+  background: var(--surface);
+  color: var(--ink);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mob-drawer {
+  display: none;
+  background: var(--surface);
+  border-bottom: 1px solid var(--ln);
+  padding: 14px 22px 18px;
+}
+
+.mob-drawer.open {
+  display: grid;
+  gap: 10px;
+}
+
+.mob-drawer a {
+  padding: 11px 14px;
+  border-radius: 11px;
+  background: var(--bg);
+  font-weight: 800;
+  font-size: 14.5px;
+}
+
+/* Moving Brand Logos Ticker */
+.tick {
+  background: var(--ink2);
+  color: #eff2f6;
+  overflow: hidden;
+  border-bottom: 3px solid var(--red);
+  direction: ltr;
+  cursor: pointer;
+}
+
+.tick-t {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  padding: 10px 0;
+  animation: mq 38s linear infinite;
+  font-weight: 800;
+  font-size: 13px;
+  will-change: transform;
+}
+
+.tick:hover .tick-t,
+.tick:focus-within .tick-t,
+.tick.paused .tick-t {
+  animation-play-state: paused;
+}
+
+.tick-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 5px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.tick-logo-box {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: inline-grid;
+  place-items: center;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.tick-logo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tick-fb {
+  font-size: 10.5px;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+@keyframes mq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Hero Section */
+.hero {
+  background:
+    radial-gradient(circle at 82% 24%, rgba(211, 32, 42, 0.24), transparent 55%),
+    linear-gradient(125deg, var(--ink) 52%, #182230 100%);
+  color: #ffffff;
+  padding: 52px 0 60px;
+  overflow: hidden;
+}
+
+.hg {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: 34px;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 4.7vw, 54px);
+  max-width: 14ch;
+}
+
+.hero .lead {
+  margin: 14px 0 22px;
+  color: #cdd4de;
+  max-width: 48ch;
+  font-size: 16px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.pts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #e9edf2;
+}
+
+.pts span::before {
+  content: "✓";
+  color: var(--amb);
+  margin-inline-end: 7px;
+  font-weight: 900;
+}
+
+.hcar {
+  position: relative;
+  border-radius: 22px;
+  background: var(--ink2);
+  overflow: hidden;
+  box-shadow: var(--sh-lg);
+}
+
+.hcar img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.htag {
+  position: absolute;
+  bottom: 14px;
+  inset-inline-start: 14px;
+  background: var(--amb);
+  color: var(--ink);
+  border-radius: 11px;
+  padding: 8px 14px;
+  font-weight: 900;
+  font-size: 14px;
+  box-shadow: var(--sh-sm);
+}
+
+.hcar-nav {
+  position: absolute;
+  bottom: 14px;
+  inset-inline-end: 14px;
+  display: flex;
+  gap: 6px;
+}
+
+.hcar-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(12, 17, 24, 0.75);
+  color: #ffffff;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.hcar-btn:hover {
+  background: var(--red);
+}
+
+/* Sections */
+section.page-sec {
+  padding: 56px 0;
+}
+
+section.alt {
+  background: var(--bg);
+  border-block: 1px solid var(--ln);
+}
+
+.sh {
+  margin-bottom: 24px;
+}
+
+.sh h2 {
+  font-size: clamp(25px, 3.2vw, 36px);
+}
+
+.sh p {
+  color: var(--mu);
+  margin-top: 6px;
+  max-width: 64ch;
+}
+
+/* Fleet Section */
+.tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.tab {
+  flex-shrink: 0;
+  border: 1.5px solid var(--ln);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-weight: 800;
+  font-size: 13.5px;
+  cursor: pointer;
+  min-height: 38px;
+}
+
+.tab.on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #ffffff;
+}
+
+.tools select {
+  padding: 9px 13px;
+  border: 1.5px solid var(--ln);
+  border-radius: 11px;
+  background: var(--surface);
+  font-weight: 700;
+  min-height: 40px;
+}
+
+.cars {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.car {
+  background: var(--surface);
+  border: 1px solid var(--ln);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-shadow: var(--sh-xs);
+  transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.car:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sh-md);
+}
+
+.car.selected-car {
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px rgba(211, 32, 42, 0.16);
+}
+
+.ci {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #eef2f6;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.ci img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tg {
+  position: absolute;
+  top: 10px;
+  inset-inline-start: 10px;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: var(--sh-xs);
+}
+
+.st-chip {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 10px;
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #ffffff;
+  background: var(--ok);
+}
+
+.cb {
+  padding: 17px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.cb h3 {
+  font-size: 19px;
+}
+
+.meta-line {
+  font-size: 12.5px;
+  color: var(--mu);
+  font-weight: 700;
+}
+
+.pr {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--bg);
+}
+
+.pr b {
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.pr small {
+  color: var(--mu);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ttc-sub {
+  font-size: 12.5px;
+  color: var(--mu);
+  font-weight: 700;
+}
+
+.car-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* Request Space (No Price Shown Here) + QR + Reader Below */
+.req-layout {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--ln);
+  border-radius: var(--r-lg);
+  padding: 24px;
+  box-shadow: var(--sh-sm);
+}
+
+.panel h2 {
+  font-size: 21px;
+  margin-bottom: 6px;
+}
+
+.panel-sub {
+  color: var(--mu);
+  font-size: 13.5px;
+  margin-bottom: 18px;
+}
+
+.f2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.fl {
+  margin-bottom: 13px;
+}
+
+.fl label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--mu);
+  margin-bottom: 5px;
+}
+
+.fl input,
+.fl select {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1.5px solid var(--ln);
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 15px;
+  min-height: 44px;
+  transition: border-color 0.18s ease;
+}
+
+.fl input:focus,
+.fl select:focus {
+  outline: none;
+  border-color: var(--ink);
+}
+
+.banner {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.banner.info {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-bd);
+  color: var(--warn-tx);
+}
+
+.banner.err {
+  background: var(--err-bg);
+  border: 1px solid var(--err-bd);
+  color: var(--red-d);
+}
+
+.banner.ok {
+  background: var(--ok-bg);
+  border: 1px solid var(--ok-bd);
+  color: var(--ok);
+}
+
+.alt-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* Strong QR Code Card */
+.qr-card-strong {
+  background: #fafbfd;
+  border: 1.5px solid var(--ln);
+  border-radius: 16px;
+  padding: 18px;
+  text-align: center;
+}
+
+.qr-ref-pill {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--amb);
+  font-weight: 900;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+}
+
+.qr-frame {
+  margin: 14px auto;
+  width: 212px;
+  height: 212px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 2px solid var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  box-shadow: var(--sh-xs);
+}
+
+.qr-frame canvas {
+  width: 190px;
+  height: 190px;
+  display: block;
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  background: var(--warn-bg);
+  color: var(--warn-tx);
+  border: 1px solid var(--warn-bd);
+  margin-top: 6px;
+}
+
+/* Strong QR Reader Directly Below QR Code */
+.qr-reader-panel {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1.5px solid var(--ln);
+}
+
+.qr-reader-panel h3 {
+  font-size: 16.5px;
+  margin-bottom: 4px;
+}
+
+.qr-reader-sub {
+  font-size: 13px;
+  color: var(--mu);
+  margin-bottom: 12px;
+}
+
+.qr-reader-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.qr-video {
+  width: 100%;
+  max-height: 245px;
+  margin-top: 12px;
+  border-radius: 12px;
+  background: var(--ink);
+  object-fit: cover;
+  border: 1.5px solid var(--ln);
+}
+
+/* Payment Methods Grid (With Logos & ClicToPay) */
+.pay-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 14px;
+}
+
+.pay-tile {
+  background: var(--surface);
+  border: 1px solid var(--ln);
+  border-radius: var(--r-md);
+  padding: 14px 12px;
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: var(--sh-xs);
+  transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pay-tile:hover {
+  transform: translateY(-2px);
+  border-color: #cfd6e0;
+  box-shadow: var(--sh-sm);
+}
+
+.pay-logo-wrap {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pay-logo-wrap img {
+  max-height: 34px;
+  max-width: 118px;
+  width: auto;
+  object-fit: contain;
+}
+
+.pay-name-txt {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--mu);
+  text-align: center;
+}
+
+.clictopay-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: #0d3b66;
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+}
+
+.clictopay-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--amb);
+}
+
+.tpe-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 12.5px;
+}
+
+.tpe-pill svg {
+  width: 15px;
+  height: 15px;
+  stroke: var(--amb);
+}
+
+.bank-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--ln);
+  font-weight: 900;
+  font-size: 12.5px;
+}
+
+/* Branches */
+.locs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.loc {
+  background: var(--surface);
+  border: 1px solid var(--ln);
+  border-radius: var(--r-lg);
+  padding: 20px;
+  box-shadow: var(--sh-xs);
+}
+
+.loc p {
+  color: var(--mu);
+  font-size: 13.5px;
+  margin-top: 6px;
+}
+
+/* Footer */
+footer.site-ft {
+  background: var(--ink);
+  color: #cbd2dc;
+  padding: 44px 0 32px;
+  font-size: 14px;
+}
+
+.fg {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 24px;
+}
+
+footer h4 {
+  color: #ffffff;
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+footer li {
+  list-style: none;
+  margin-bottom: 7px;
+}
+
+footer a:hover {
+  color: var(--amb);
+}
+
+/* Vehicle Gallery Modal */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(12, 17, 24, 0.76);
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.modal.open {
+  display: flex;
+}
+
+.mc {
+  position: relative;
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  padding: 22px;
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--sh-lg);
+}
+
+.mx {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 12px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bg);
+  font-size: 21px;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.gal-main {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--r-md);
+  margin-bottom: 10px;
+}
+
+.gal-thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.gal-thumb {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 9px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  opacity: 0.72;
+}
+
+.gal-thumb.on {
+  border-color: var(--red);
+  opacity: 1;
+}
+
+.specs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.spec-box {
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 12.5px;
+}
+
+.spec-box span {
+  display: block;
+  color: var(--mu);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+@media (max-width: 980px) {
+  .hg, .req-layout, .locs, .fg {
+    grid-template-columns: 1fr;
+  }
+  .nav-l {
+    display: none;
+  }
+  .burger {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .wrap {
+    padding-inline: 15px;
+  }
+  section.page-sec {
+    padding: 42px 0;
+  }
+  .f2, .specs-grid, .car-actions {
+    grid-template-columns: 1fr;
+  }
+  .btn {
+    width: 100%;
+  }
+  .nav-c .btn, .b-sm, .curs button, .tab {
+    width: auto;
+  }
 }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="print-header">
-    <div class="brand-box">
-      <div class="cargo-logo">CG</div>
-      <div>
-        <strong style="font-size:18px">CARGO RENT A CAR — Rapport Comptable Officiel</strong>
-        <div class="mu" id="printDateMeta"></div>
+
+<div class="util">
+  <div class="wrap">
+    <div class="util-l">
+      <span data-i="uTop"></span>
+    </div>
+    <div class="util-r">
+      <div class="curs" id="curs" role="group" aria-label="Currency">
+        <button type="button" data-c="TND" class="on">TND</button>
+        <button type="button" data-c="EUR">EUR</button>
       </div>
-    </div>
-  </div>
-
-  <div class="top-hero no-print">
-    <div class="brand-box">
-      <div class="cargo-logo">CG</div>
-      <div>
-        <h1>Cargo Rent A Car · Comptabilité, TVA 19% &amp; Export</h1>
-        <p>Extraction HT hors TVA 19% · Taxe contrat (N×2+1) · Bilan mensuel · Analyse rendement véhicules &amp; solutions</p>
-      </div>
-    </div>
-    <div class="acts">
-      <a href="admin.html" class="btn ghost-dark sm">← Retour Admin</a>
-      <button type="button" class="btn ok sm" id="exportCsvFullBtn">Exporter CSV Comptable</button>
-      <button type="button" class="btn ghost-dark sm" id="printReportBtn">Imprimer / PDF Officiel</button>
-      <button type="button" class="btn ghost-dark sm" id="refreshComptaBtn">Actualiser</button>
-    </div>
-  </div>
-
-  <div class="card no-print">
-    <h2>Simulateur / Calcul Prix de Jour : Retirer TVA 19% &amp; Taxe État (N × 2 + 1)</h2>
-    <div class="grid">
-      <div class="fl">
-        <label for="simDayPrice">Prix de jour affiché / encaissé (DT)</label>
-        <input id="simDayPrice" type="number" step="0.001" min="0" placeholder="Ex: 119.000">
-      </div>
-      <div class="fl">
-        <label for="simDays">Nombre de jours (N)</label>
-        <input id="simDays" type="number" step="1" min="0" placeholder="Ex: 5">
-      </div>
-      <div class="fl">
-        <label for="simTvaRate">Taux TVA (%)</label>
-        <input id="simTvaRate" type="number" step="0.1" min="0" max="100" value="19">
-      </div>
-    </div>
-    <div id="simResultBox" class="mu" style="margin-top:12px;font-size:13px"></div>
-  </div>
-
-  <div id="comptaKpis" class="kpis"></div>
-
-  <div class="card">
-    <h2>Bilan Mensuel (Recettes TTC, Base HT hors TVA 19%, Taxe État, Dépenses &amp; Net)</h2>
-    <div class="tw">
-      <table>
-        <thead>
-          <tr>
-            <th>Mois</th>
-            <th class="num">Contrats</th>
-            <th class="num">Recettes TTC</th>
-            <th class="num">Base HT (-TVA 19%)</th>
-            <th class="num">TVA 19%</th>
-            <th class="num">Taxe (N×2+1)</th>
-            <th class="num">Dépenses</th>
-            <th class="num">Net</th>
-          </tr>
-        </thead>
-        <tbody id="comptaMonthBody"></tbody>
-      </table>
-    </div>
-  </div>
-
-  <div class="card no-print">
-    <h2>Ajouter une Dépense Cargo</h2>
-    <div class="quick-chips" id="expChips">
-      <button type="button" class="chip-btn" data-t="Vidange">Vidange</button>
-      <button type="button" class="chip-btn" data-t="Assurance">Assurance</button>
-      <button type="button" class="chip-btn" data-t="Pneu">Pneu</button>
-      <button type="button" class="chip-btn" data-t="Lavage">Lavage</button>
-      <button type="button" class="chip-btn" data-t="Entretien">Entretien</button>
-      <button type="button" class="chip-btn" data-t="Taxe / Vignette">Taxe / Vignette</button>
-    </div>
-    <form id="expForm" class="grid">
-      <div class="fl"><label for="expLabel">Libellé *</label><input id="expLabel" required placeholder="Ex: Vidange, assurance..."></div>
-      <div class="fl"><label for="expVal">Montant (DT) *</label><input id="expVal" type="number" step="0.001" min="0.001" required></div>
-      <div class="fl"><label for="expVeh">Véhicule concerné</label><input id="expVeh" placeholder="Ex: Kia Picanto — 261 TUN 9315 ou Général"></div>
-      <div class="fl" style="align-self:end"><button type="submit" class="btn dark" style="width:100%">Ajouter la dépense</button></div>
-    </form>
-  </div>
-
-  <div class="card">
-    <h2>Analyse des Véhicules : Chnia el Karhba li Mouch Kaada Tkhdem Mlih &amp; L'7ouloul</h2>
-    <p class="mu" style="margin-bottom:12px">Basée sur le nombre de contrats, les jours loués et le revenu généré dans Supabase pour chaque voiture.</p>
-    <div id="vehicleSolutionsBox"></div>
-  </div>
-
-  <div class="card">
-    <h2>Détail Comptable des Contrats (HT sans TVA 19% + Taxe N×2+1)</h2>
-    <div class="tw">
-      <table>
-        <thead>
-          <tr>
-            <th>N°</th>
-            <th>Véhicule</th>
-            <th>Client</th>
-            <th>Période</th>
-            <th class="num">Jours</th>
-            <th class="num">Prix/J HT (19%)</th>
-            <th class="num">Total HT</th>
-            <th class="num">Taxe (N×2+1)</th>
-            <th class="num">Total TTC</th>
-          </tr>
-        </thead>
-        <tbody id="comptaContractsBody"></tbody>
-      </table>
+      <a href="tel:+21621289073" dir="ltr">+216 21 289 073</a>
+      <select id="langSel" aria-label="Language">
+        <option value="fr">FR</option>
+        <option value="ar">العربية</option>
+        <option value="en">EN</option>
+      </select>
     </div>
   </div>
 </div>
 
+<header class="site-hd">
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <span class="logo-box" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 120 120" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round">
+          <path d="M35 38v44M60 38v44M85 38v44M35 60h50" />
+        </svg>
+      </span>
+      <span>Amine</span>
+    </a>
+
+    <nav class="nav-l" aria-label="Primary">
+      <a href="#flotte" data-i="nFleet"></a>
+      <a href="#demande-rapide" data-i="nBook"></a>
+      <a href="#paiement" data-i="nPay"></a>
+      <a href="#agences" data-i="nBr"></a>
+      <a href="regles-conditions.html" data-i="nRules"></a>
+    </nav>
+
+    <div class="nav-c">
+      <a class="btn b-ln b-sm" href="compte.html" data-i="trackLink"></a>
+      <a class="btn b-red b-sm" href="#demande-rapide" data-i="bookNow"></a>
+      <button type="button" class="burger" id="burgerBtn" aria-label="Menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mob-drawer" id="mobDrawer">
+    <a href="#flotte" data-i="nFleet"></a>
+    <a href="#demande-rapide" data-i="nBook"></a>
+    <a href="#paiement" data-i="nPay"></a>
+    <a href="#agences" data-i="nBr"></a>
+    <a href="compte.html" data-i="trackLink"></a>
+    <a href="regles-conditions.html" data-i="nRules"></a>
+  </div>
+</header>
+
+<!-- Moving Brand Logos Ticker -->
+<div class="tick" id="tickBox" tabindex="0" aria-label="Marques automobiles">
+  <div class="tick-t" id="tick"></div>
+</div>
+
+<main id="top">
+  <!-- Hero Section with Rotating Fleet Photo -->
+  <div class="hero">
+    <div class="wrap hg">
+      <div>
+        <h1 data-i="h1"></h1>
+        <p class="lead" data-i="lede"></p>
+        <div class="hero-actions">
+          <a class="btn b-amb" href="#flotte" data-i="ctaFleet"></a>
+          <a class="btn b-red" href="#demande-rapide" data-i="ctaRequest"></a>
+          <a class="btn b-ln" href="compte.html" data-i="trackLink"></a>
+        </div>
+        <div class="pts">
+          <span data-i="p1"></span>
+          <span data-i="p2"></span>
+          <span data-i="p3"></span>
+        </div>
+      </div>
+      <div class="hcar">
+        <img id="heroImg" alt="" />
+        <span class="htag" id="heroTag"></span>
+        <div class="hcar-nav">
+          <button type="button" class="hcar-btn" id="heroPrev" aria-label="Previous">&#8249;</button>
+          <button type="button" class="hcar-btn" id="heroNext" aria-label="Next">&#8250;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. FLEET FIRST (WITH PRICES) -->
+  <section class="page-sec" id="flotte">
+    <div class="wrap">
+      <div class="sh">
+        <h2 data-i="fTitle"></h2>
+        <p data-i="fDesc"></p>
+      </div>
+      <div class="tools">
+        <div class="tabs" id="tabs"></div>
+        <select id="sortSel" aria-label="Tri"></select>
+      </div>
+      <div class="cars" id="cars"></div>
+    </div>
+  </section>
+
+  <!-- 2. DIRECT REQUEST SPACE (NO PRICE IN FORM) + STRONG QR + STRONG QR READER BELOW -->
+  <section class="page-sec alt" id="demande-rapide">
+    <div class="wrap req-layout">
+      <div class="panel">
+        <h2 data-i="reqTitle"></h2>
+        <p class="panel-sub" data-i="reqSub"></p>
+
+        <form id="requestForm" novalidate>
+          <div class="fl">
+            <label for="reqCar" data-i="lblVehicle"></label>
+            <select id="reqCar"></select>
+          </div>
+
+          <div class="f2">
+            <div class="fl">
+              <label for="reqStart" data-i="lblPickupDate"></label>
+              <input type="date" id="reqStart" required />
+            </div>
+            <div class="fl">
+              <label for="reqEnd" data-i="lblReturnDate"></label>
+              <input type="date" id="reqEnd" required />
+            </div>
+          </div>
+
+          <div class="fl">
+            <label for="reqLoc" data-i="lblPickupLoc"></label>
+            <select id="reqLoc"></select>
+          </div>
+
+          <div class="f2">
+            <div class="fl">
+              <label for="reqName" data-i="lblFullName"></label>
+              <input type="text" id="reqName" autocomplete="name" required />
+            </div>
+            <div class="fl">
+              <label for="reqPhone" data-i="lblPhone"></label>
+              <input type="tel" id="reqPhone" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="21289073" required />
+            </div>
+          </div>
+
+          <div class="fl">
+            <label for="reqEmail" data-i="lblEmailOpt"></label>
+            <input type="email" id="reqEmail" autocomplete="email" dir="ltr" />
+          </div>
+
+          <div id="holidayBanner" class="banner info" hidden></div>
+          <div id="formAlert" role="alert" hidden></div>
+
+          <div style="margin-top:14px">
+            <button class="btn b-red" style="width:100%" type="submit" id="btnSubmit" data-i="btnSubmit"></button>
+          </div>
+        </form>
+      </div>
+
+      <aside class="panel">
+        <!-- Strong QR Code Card -->
+        <div class="qr-card-strong">
+          <div style="font-size:12.5px;font-weight:800;color:var(--mu)" data-i="qrLabel"></div>
+          <div class="qr-ref-pill" id="qrRefBadge">ARC-REQUEST</div>
+          <div><span class="status-chip" id="qrStatusChip" data-i="stPending"></span></div>
+
+          <div class="qr-frame">
+            <canvas id="mainQrCanvas" width="190" height="190"></canvas>
+          </div>
+
+          <p style="font-size:13px;font-weight:700;color:var(--mu)" data-i="qrNote"></p>
+
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px">
+            <button class="btn b-ln b-sm" type="button" id="btnDownloadQr" data-i="btnDownloadQr"></button>
+            <a class="btn b-amb b-sm" id="btnTrackDirect" href="compte.html" data-i="trackLink"></a>
+          </div>
+        </div>
+
+        <!-- Strong QR Reader Directly Below QR Code -->
+        <div class="qr-reader-panel" id="qrReaderSection">
+          <h3 data-i="readerTitle"></h3>
+          <p class="qr-reader-sub" data-i="readerSub"></p>
+
+          <div class="qr-reader-actions">
+            <button class="btn b-sm" type="button" id="btnStartCam" data-i="btnStartCam"></button>
+            <button class="btn b-ln b-sm" type="button" id="btnStopCam" data-i="btnStopCam"></button>
+            <label class="btn b-amb b-sm" style="cursor:pointer">
+              <span data-i="btnImportQr"></span>
+              <input type="file" id="qrFileInput" accept="image/*" hidden />
+            </label>
+          </div>
+
+          <video id="qrVideo" class="qr-video" playsinline muted hidden></video>
+          <div id="readerFeedback" aria-live="polite"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Payment Methods With Logos & ClicToPay -->
+  <section class="page-sec" id="paiement">
+    <div class="wrap">
+      <div class="sh">
+        <h2 data-i="payT"></h2>
+        <p data-i="payD"></p>
+      </div>
+      <div class="pay-grid" id="pay"></div>
+    </div>
+  </section>
+
+  <!-- Branches -->
+  <section class="page-sec alt" id="agences">
+    <div class="wrap">
+      <div class="sh">
+        <h2 data-i="lT"></h2>
+      </div>
+      <div class="locs">
+        <div class="loc">
+          <h3 data-loc="0"></h3>
+          <p data-i="loc0d"></p>
+        </div>
+        <div class="loc">
+          <h3 data-loc="1"></h3>
+          <p data-i="loc1d"></p>
+        </div>
+        <div class="loc">
+          <h3 data-loc="2"></h3>
+          <p data-i="loc2d"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-ft">
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <h4>Amine Rent A Car</h4>
+        <p dir="ltr">+216 21 289 073 · +216 29 855 924</p>
+      </div>
+      <div>
+        <h4 data-i="nFleet"></h4>
+        <ul>
+          <li><a href="#flotte" data-i="nFleet"></a></li>
+          <li><a href="#demande-rapide" data-i="nBook"></a></li>
+          <li><a href="compte.html" data-i="trackLink"></a></li>
+          <li><a href="regles-conditions.html" data-i="nRules"></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>RNE</h4>
+        <ul><li>1170155X</li></ul>
+      </div>
+      <div>
+        <h4 data-i="nBr"></h4>
+        <ul>
+          <li data-loc="0"></li>
+          <li data-loc="1"></li>
+          <li data-loc="2"></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Vehicle Gallery Modal -->
+<div class="modal" id="mCar" role="dialog" aria-modal="true" aria-labelledby="gTitle">
+  <div class="mc">
+    <button class="mx" type="button" data-close="mCar" aria-label="Close">&times;</button>
+    <h3 id="gTitle" style="margin-bottom:12px"></h3>
+    <img class="gal-main" id="gMain" alt="" />
+    <div class="gal-thumbs" id="gThumbs"></div>
+    <div class="specs-grid" id="gSpecs"></div>
+    <button class="btn b-red" style="width:100%" type="button" id="gSelectBtn" data-i="chooseCarBtn"></button>
+  </div>
+</div>
+
 <script>
-(()=>{"use strict";
-const SBU="https://tadaqaqvtjcnanspcboj.supabase.co";
-const SBK="sb_publishable_fA2Est6rYrP6Sx1xfyhdOA_IA5TQ6MO";
-const EXP_STORAGE="amine_rac_local_expenses_v1";
-const FLEET_7=[
-  "Kia Picanto — 261 TUN 9315",
-  "Kia Picanto — 261 TUN 9316",
-  "Kia Picanto — 261 TUN 9317",
-  "Renault Clio 5 — 262 TUN 981",
-  "Renault Clio 5 — 262 TUN 982",
-  "Seat Ibiza — 262 TUN 8439",
-  "Seat Ibiza — 262 TUN 8440"
-];
-const $=id=>document.getElementById(id);
-const sb=supabase.createClient(SBU,SBK);
-const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const fmt=d=>d?String(d).slice(0,10):"—";
-const fmtFr=d=>{if(!d)return "—";const s=String(d).slice(0,10);const m=s.match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?`${m[3]}/${m[2]}/${m[1]}`:s};
+(function () {
+  "use strict";
 
-let CONTRACTS=[],EXPENSES=[];
+  const SBU = "https://tadaqaqvtjcnanspcboj.supabase.co";
+  const SBK = "sb_publishable_fA2Est6rYrP6Sx1xfyhdOA_IA5TQ6MO";
+  const sb = (window.supabase && typeof window.supabase.createClient === "function")
+    ? window.supabase.createClient(SBU, SBK, { auth: { persistSession: true, autoRefreshToken: true } })
+    : null;
 
-function diffDaysIso(a,b){
-  if(!a||!b)return 0;
-  const d1=new Date(a+"T00:00:00Z"),d2=new Date(b+"T00:00:00Z");
-  if(isNaN(d1)||isNaN(d2))return 0;
-  return Math.max(0,Math.round((d2-d1)/86400000));
-}
+  const IMGB = SBU + "/storage/v1/object/public/vehicle-images/";
+  const ph = (f) => IMGB + encodeURIComponent(String(f || "47672.png").replace(/^vehicle-images\//i, ""));
 
-function unpackMeta(r){
-  const raw=String(r.notes||"");
-  const m=raw.match(/\[TAX_META:days=([0-9.]+);rate=([0-9.]+);ht=([0-9.]+);tax=([0-9.]+)\]/);
-  const diff=(r.start_date&&r.end_date)?Math.max(1,diffDaysIso(fmt(r.start_date),fmt(r.end_date))):0;
-  const days=m?(Number(m[1])||0):(Number(r.days_count)||diff);
-  const ttc=Number(r.total_amount||0);
-  const tax=m?(Number(m[4])||0):(days>0?(days*2)+1:0);
-  const htRaw=m?(Number(m[3])||0):Math.max(0,Math.round((ttc-tax)*1000)/1000);
-  const dayPriceRaw=m?(Number(m[2])||0):(days>0?Math.round((htRaw/days)*1000)/1000:0);
-  return {days,dayPriceRaw,htRaw,tax,ttc};
-}
+  const MODEL_FILE_MAP = {
+    "dacia logan": "47672.png",
+    "suzuki swift": "image51.png",
+    "kia picanto": "kia-picanto-my25-gtl-AdventurousGreen.png",
+    "dacia stepway": "47670.png",
+    "renault clio 5": "images (1).jpeg",
+    "seat ibiza": "images (2).jpeg",
+    "kia stonic": "47738.jpg",
+    "mercedes c200": "mercedes-benz-c200-01.png",
+    "byd": "images (4).jpeg",
+    "kia sportage": "kia-sportage-hev-gtl-my26-1920x1080 (1).png",
+    "i20": "i20-exterior-right-front-three-quarter-13 (1).webp",
+    "hyundai i20": "i20-exterior-right-front-three-quarter-13 (1).webp",
+    "c3": "C3_Max_trim-card.png",
+    "citroen c3": "C3_Max_trim-card.png",
+    "volkswagen virtus": "46905.jpg",
+    "volkswagen vertus": "46905.jpg",
+    "golf 7": "images (5).jpeg",
+    "land rover defender": "images (3).jpeg"
+  };
 
-function computeTvaAndTax(ttcAmount,days,tvaRate=19){
-  const rate=Math.max(0,Number(tvaRate)||19);
-  const divisor=1+(rate/100);
-  const htWithoutTva=Math.round((Number(ttcAmount||0)/divisor)*1000)/1000;
-  const tvaAmount=Math.round((Number(ttcAmount||0)-htWithoutTva)*1000)/1000;
-  const stateTax=days>0?Math.round(((days*2)+1)*1000)/1000:0;
-  return {htWithoutTva,tvaAmount,stateTax};
-}
+  const BRAND_LOGOS = {
+    dacia: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/dacia.png",
+    suzuki: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/suzuki.png",
+    kia: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/kia.png",
+    renault: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/renault.png",
+    seat: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/seat.png",
+    mercedes: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/mercedes-benz.png",
+    byd: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/byd.png",
+    volkswagen: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/volkswagen.png",
+    hyundai: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/hyundai.png",
+    citroen: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/citroen.png"
+  };
 
-function updateSimulator(){
-  const rawPrice=Number($("simDayPrice").value||0);
-  const days=Math.max(0,Math.floor(Number($("simDays").value||0)));
-  const tvaRate=Math.max(0,Number($("simTvaRate").value||19));
-  const divisor=1+(tvaRate/100);
-  const dayHt=Math.round((rawPrice/divisor)*1000)/1000;
-  const dayTva=Math.round((rawPrice-dayHt)*1000)/1000;
-  const totalHt=Math.round((dayHt*days)*1000)/1000;
-  const stateTax=days>0?Math.round(((days*2)+1)*1000)/1000:0;
-  $("simResultBox").innerHTML=`
-    Prix/jour sans TVA (${tvaRate}%) : <b>${dayHt.toFixed(3)} DT</b> (TVA : <b>${dayTva.toFixed(3)} DT</b>)
-    · Sur <b>${days} j</b> : Base HT = <b>${totalHt.toFixed(3)} DT</b>
-    · Taxe État (N×2+1) = <b style="color:var(--warn)">${stateTax.toFixed(3)} DT</b>
-  `;
-}
-["simDayPrice","simDays","simTvaRate"].forEach(id=>$(id).addEventListener("input",updateSimulator));
-updateSimulator();
+  const DEFAULT_CARS = [
+    { name: "Dacia Logan", brand: "Dacia", tier: "normal", ttc: 92, img: ph("47672.png"), gallery: [ph("47672.png")], logo: BRAND_LOGOS.dacia, specs: { seats: 5, doors: 4, gearbox: "Manuelle", fuel: "Essence", trunk: "510 L", power: "75 ch" } },
+    { name: "Suzuki Swift", brand: "Suzuki", tier: "normal", ttc: 105, img: ph("image51.png"), gallery: [ph("image51.png")], logo: BRAND_LOGOS.suzuki, specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "265 L", power: "83 ch" } },
+    { name: "Kia Picanto", brand: "Kia", tier: "normal", ttc: 98, img: ph("kia-picanto-my25-gtl-AdventurousGreen.png"), gallery: [ph("kia-picanto-my25-gtl-AdventurousGreen.png")], logo: BRAND_LOGOS.kia, specs: { seats: 4, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "255 L", power: "84 ch" } },
+    { name: "Dacia Stepway", brand: "Dacia", tier: "normal", ttc: 118, img: ph("47670.png"), gallery: [ph("47670.png")], logo: BRAND_LOGOS.dacia, specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "328 L", power: "100 ch" } },
+    { name: "Renault Clio 5", brand: "Renault", tier: "normal", ttc: 122, img: ph("images (1).jpeg"), gallery: [ph("images (1).jpeg")], logo: BRAND_LOGOS.renault, specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "391 L", power: "100 ch" } },
+    { name: "Seat Ibiza", brand: "Seat", tier: "normal", ttc: 128, img: ph("images (2).jpeg"), gallery: [ph("images (2).jpeg")], logo: BRAND_LOGOS.seat, specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "355 L", power: "110 ch" } },
+    { name: "Kia Stonic", brand: "Kia", tier: "normal", ttc: 135, img: ph("47738.jpg"), gallery: [ph("47738.jpg")], logo: BRAND_LOGOS.kia, specs: { seats: 5, doors: 5, gearbox: "Automatique", fuel: "Essence", trunk: "352 L", power: "100 ch" } },
+    { name: "Mercedes C200", brand: "Mercedes", tier: "vip", ttc: 490, img: ph("mercedes-benz-c200-01.png"), gallery: [ph("mercedes-benz-c200-01.png")], logo: BRAND_LOGOS.mercedes, specs: { seats: 5, doors: 4, gearbox: "Automatique", fuel: "Hybride", trunk: "455 L", power: "204 ch" } },
+    { name: "BYD", brand: "BYD", tier: "vip", ttc: 320, img: ph("images (4).jpeg"), gallery: [ph("images (4).jpeg")], logo: BRAND_LOGOS.byd, specs: { seats: 5, doors: 5, gearbox: "Automatique", fuel: "Hybride", trunk: "440 L", power: "197 ch" } },
+    { name: "Kia Sportage", brand: "Kia", tier: "vip", ttc: 285, img: ph("kia-sportage-hev-gtl-my26-1920x1080 (1).png"), gallery: [ph("kia-sportage-hev-gtl-my26-1920x1080 (1).png")], logo: BRAND_LOGOS.kia, specs: { seats: 5, doors: 5, gearbox: "Automatique", fuel: "Hybride", trunk: "587 L", power: "230 ch" } }
+  ];
 
-function readLocalExp(){
-  try{const arr=JSON.parse(localStorage.getItem(EXP_STORAGE)||"[]");return Array.isArray(arr)?arr:[];}catch(_){return []}
-}
-function writeLocalExp(arr){
-  try{localStorage.setItem(EXP_STORAGE,JSON.stringify(arr))}catch(_){}
-}
+  const PAY_METHODS = [
+    { name: "ClicToPay", style: "clictopay", label: "ClicToPay Tunisie" },
+    { name: "VISA", style: "logo", label: "Carte VISA", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/330px-Visa_Inc._logo.svg.png" },
+    { name: "Mastercard", style: "logo", label: "Mastercard", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/330px-Mastercard-logo.svg.png" },
+    { name: "TPE", style: "tpe", label: "Terminal TPE" },
+    { name: "BIAT", style: "logo", label: "Banque BIAT", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Logo_BIAT.svg/320px-Logo_BIAT.svg.png" },
+    { name: "STB", style: "logo", label: "Banque STB", logo: "https://upload.wikimedia.org/wikipedia/commons/0/06/Logo_STB.png" },
+    { name: "BTE", style: "bank", label: "Banque BTE", badge: "BTE" },
+    { name: "ATB", style: "bank", label: "Banque ATB", badge: "ATB" },
+    { name: "Western Union", style: "logo", label: "Western Union", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Western_Union_logo.svg/320px-Western_Union_logo.svg.png" },
+    { name: "RIA", style: "bank", label: "RIA Transfer", badge: "RIA" },
+    { name: "D17", style: "logo", label: "D17 Poste", logo: "https://play-lh.googleusercontent.com/eKwfMMr86vhBxUG6cGGVwXYR_fZqzLIJCTFXTI_JDD6VsBfYvvUHSuz-M9BC8Oy1cU5AXq4PkLre0bre3rmY" }
+  ];
 
-async function loadData(){
-  const [cRes,eRes]=await Promise.all([
-    sb.from("cargo_contracts").select("*").order("created_at",{ascending:false}),
-    sb.from("cargo_expenses").select("*").order("created_at",{ascending:false}).limit(200)
-  ]);
-  CONTRACTS=cRes.data||[];
-  const loc=readLocalExp();
-  EXPENSES=(!eRes.error && Array.isArray(eRes.data) && eRes.data.length)?eRes.data:loc;
-  renderAll();
-}
+  const LOCS = [
+    ["Cité Ezzouhour 4", "حي الزهور 4، تونس", "Cité Ezzouhour 4"],
+    ["Le Bardo", "باردو، تونس", "Le Bardo"],
+    ["Aéroport Tunis-Carthage", "مطار تونس قرطاج الدولي", "Tunis-Carthage Airport"]
+  ];
 
-function renderAll(){
-  $("printDateMeta").textContent="Édité le : "+new Date().toLocaleString("fr-FR");
-  let sumTtc=0,sumHt19=0,sumTva19=0,sumTax=0;
-  for(const r of CONTRACTS){
-    const m=unpackMeta(r);
-    const calc=computeTvaAndTax(m.ttc,m.days,19);
-    sumTtc+=m.ttc;
-    sumHt19+=calc.htWithoutTva;
-    sumTva19+=calc.tvaAmount;
-    sumTax+=calc.stateTax;
-  }
-  const sumExp=EXPENSES.reduce((a,x)=>a+(Number(x.amount)||0),0);
-  const netAfterExp=sumTtc-sumExp;
+  const TIER = {
+    normal: ["Standard / Économique", "عادية / اقتصادية", "Standard / Economy"],
+    vip: ["Privilège / VIP", "فخامة / VIP", "Privilege / VIP"]
+  };
 
-  $("comptaKpis").innerHTML=`
-    <div class="kpi ok"><span>Recettes Contrats (TTC)</span><b>${sumTtc.toFixed(3)} DT</b><small>${CONTRACTS.length} contrat(s)</small></div>
-    <div class="kpi info"><span>Base HT (hors TVA 19%)</span><b>${sumHt19.toFixed(3)} DT</b><small>TVA 19% : ${sumTva19.toFixed(3)} DT</small></div>
-    <div class="kpi warn"><span>Taxe État (N×2+1)</span><b>${sumTax.toFixed(3)} DT</b><small>Calculée par durée</small></div>
-    <div class="kpi bad"><span>Dépenses Cargo</span><b>${sumExp.toFixed(3)} DT</b><small>${EXPENSES.length} dépense(s)</small></div>
-    <div class="kpi ${netAfterExp>=0?"ok":"bad"}"><span>Net (Recettes − Dépenses)</span><b>${netAfterExp.toFixed(3)} DT</b><small>Solde comptable</small></div>
-  `;
+  // Informational holiday / school vacation windows only (never blocks booking)
+  const TUNISIA_HOLIDAY_WINDOWS = [
+    { start: "2026-01-01", end: "2026-01-01" },
+    { start: "2026-01-14", end: "2026-01-14" },
+    { start: "2026-03-20", end: "2026-03-20" },
+    { start: "2026-03-23", end: "2026-04-05" },
+    { start: "2026-04-09", end: "2026-04-09" },
+    { start: "2026-05-01", end: "2026-05-01" },
+    { start: "2026-06-27", end: "2026-09-14" },
+    { start: "2026-07-25", end: "2026-07-25" },
+    { start: "2026-08-13", end: "2026-08-13" },
+    { start: "2026-10-15", end: "2026-10-15" },
+    { start: "2026-10-24", end: "2026-11-01" },
+    { start: "2026-12-19", end: "2027-01-03" }
+  ];
 
-  // Bilan mensuel
-  const mMap=new Map();
-  const ensure=ym=>{if(!mMap.has(ym))mMap.set(ym,{ym,cnt:0,ttc:0,ht19:0,tva19:0,tax:0,exp:0});return mMap.get(ym);};
-  for(const r of CONTRACTS){
-    const ym=String(r.start_date||r.created_at||"").slice(0,7);
-    if(!/^\d{4}-\d{2}$/.test(ym))continue;
-    const m=unpackMeta(r);
-    const calc=computeTvaAndTax(m.ttc,m.days,19);
-    const st=ensure(ym);
-    st.cnt+=1;st.ttc+=m.ttc;st.ht19+=calc.htWithoutTva;st.tva19+=calc.tvaAmount;st.tax+=calc.stateTax;
-  }
-  for(const x of EXPENSES){
-    const ym=String(x.created_at||"").slice(0,7);
-    if(!/^\d{4}-\d{2}$/.test(ym))continue;
-    ensure(ym).exp+=Number(x.amount)||0;
-  }
-  const mRows=[...mMap.values()].sort((a,b)=>b.ym.localeCompare(a.ym));
-  $("comptaMonthBody").innerHTML=mRows.length?mRows.map(st=>{
-    const net=st.ttc-st.exp;
-    return `<tr>
-      <td><b>${esc(st.ym)}</b></td>
-      <td class="num">${st.cnt}</td>
-      <td class="num"><b>${st.ttc.toFixed(3)} DT</b></td>
-      <td class="num">${st.ht19.toFixed(3)} DT</td>
-      <td class="num">${st.tva19.toFixed(3)} DT</td>
-      <td class="num" style="color:var(--warn);font-weight:700">${st.tax.toFixed(3)} DT</td>
-      <td class="num" style="color:var(--accent);font-weight:700">${st.exp.toFixed(3)} DT</td>
-      <td class="num"><b style="color:${net>=0?"var(--ok)":"var(--accent)"}">${net.toFixed(3)} DT</b></td>
-    </tr>`;
-  }).join(""):`<tr><td colspan="8" class="mu">Aucune donnée mensuelle.</td></tr>`;
+  const T = {
+    uTop: ["Réservation 7j/7 en Tunisie", "حجز متاح طوال الأسبوع في تونس", "7/7 Car Rental in Tunisia"],
+    nFleet: ["Flotte", "الأسطول", "Fleet"],
+    nBook: ["Demander", "طلب كراء", "Request"],
+    nPay: ["Paiement", "الدفع", "Payment"],
+    nBr: ["Agences", "الفروع", "Branches"],
+    nRules: ["Règles & Conditions", "القواعد والشروط", "Rules & Conditions"],
+    trackLink: ["Suivre ma demande", "متابعة طلبي", "Track request"],
+    bookNow: ["Demander", "طلب", "Request"],
+    ctaFleet: ["Voir la flotte", "تصفح الأسطول", "Browse fleet"],
+    ctaRequest: ["Faire une demande", "تقديم طلب", "Make a request"],
+    h1: ["Location automobile fiable en Tunisie.", "تأجير سيارات موثوق في تونس.", "Reliable car rental in Tunisia."],
+    lede: ["Consultez notre flotte, choisissez votre véhicule et envoyez votre demande en quelques secondes.", "تصفح أسطولنا، اختر سيارتك وأرسل طلبك في ثوانٍ معدودة."],
+    p1: ["GPS inclus", "نظام GPS متاح", "GPS included"],
+    p2: ["Demande directe sans compte", "طلب مباشر دون حساب", "Direct request without account"],
+    p3: ["Assistance continue", "دعم ومساعدة متواصلة", "24/7 assistance"],
+    fTitle: ["1. Notre flotte disponible", "1. أسطول المركبات المتاحة", "1. Available fleet"],
+    fDesc: ["Tarifs synchronisés avec notre flotte. Cliquez sur un véhicule pour le sélectionner dans votre demande.", "الأسعار متزامنة مع الأسطول. اضغط على مركبة لاختيارها في طلبك.", "Synced fleet rates. Click a vehicle to select it for your request."],
+    all: ["Toutes les catégories", "جميع الفئات", "All categories"],
+    sortA: ["Tarif : croissant", "السعر: من الأقل إلى الأعلى", "Price: low to high"],
+    sortD: ["Tarif : décroissant", "السعر: من الأعلى إلى الأقل", "Price: high to low"],
+    fromL: ["À partir de", "ابتداءً من", "From"],
+    perDay: ["/ jour (HT)", "/ اليوم (قبل الضريبة)", "/ day (HT)"],
+    ttcDay: ["DT TTC / jour", "د.ت شامل الضرائب / اليوم", "DT TTC / day"],
+    availOk: ["Disponible", "متاحة", "Available"],
+    chooseCarBtn: ["Choisir ce véhicule", "اختيار هذه السيارة", "Choose vehicle"],
+    selectedBtn: ["Sélectionné ✓", "تم الاختيار ✓", "Selected ✓"],
+    details: ["Détails", "التفاصيل", "Details"],
+    reqTitle: ["2. Demande de location", "2. طلب الكراء", "2. Rental request"],
+    reqSub: ["Aucune confirmation automatique : votre demande est envoyée à l'agence pour vérification de disponibilité.", "لا يوجد تأكيد تلقائي: يُرسل طلبك إلى الوكالة للتحقق من التوفر.", "No automatic confirmation: your request is sent to the agency for availability check."],
+    lblVehicle: ["Véhicule sélectionné", "السيارة المختارة", "Selected vehicle"],
+    lblPickupDate: ["Date de départ", "تاريخ الانطلاق", "Pick-up date"],
+    lblReturnDate: ["Date de retour", "تاريخ العودة", "Return date"],
+    lblPickupLoc: ["Lieu de prise en charge", "مكان الاستلام", "Pick-up location"],
+    lblFullName: ["Nom complet", "الاسم الكامل", "Full name"],
+    lblPhone: ["Téléphone", "رقم الهاتف", "Phone number"],
+    lblEmailOpt: ["E-mail (optionnel)", "البريد الإلكتروني (اختياري)", "Email (optional)"],
+    btnSubmit: ["Envoyer la demande", "إرسال الطلب", "Submit request"],
+    btnSubmitting: ["Envoi en cours...", "جاري الإرسال...", "Submitting..."],
+    qrLabel: ["Code QR de la demande", "رمز QR للطلب", "Request QR Code"],
+    qrNote: ["Ce QR code identifie votre demande en attente de validation par l'agence.", "يعرّف رمز QR هذا طلبك الذي هو قيد المراجعة من طرف الوكالة.", "This QR code identifies your request pending agency review."],
+    stPending: ["Demande en attente", "طلب قيد الانتظار", "Request pending"],
+    btnDownloadQr: ["Télécharger QR", "تحميل QR", "Download QR"],
+    readerTitle: ["Lecteur Code QR", "قارئ رمز QR", "QR Code Reader"],
+    readerSub: ["Scannez un code QR avec la caméra ou importez une image QR pour ouvrir le suivi.", "امسح رمز QR بالكاميرا أو حمّل صورة QR لفتح صفحة المتابعة.", "Scan a QR code with your camera or upload a QR image to open tracking."],
+    btnStartCam: ["Activer caméra", "تشغيل الكاميرا", "Enable camera"],
+    btnStopCam: ["Arrêter", "إيقاف", "Stop"],
+    btnImportQr: ["Importer image QR", "تحميل صورة QR", "Upload QR image"],
+    camErr: ["Impossible d'accéder à la caméra. Vérifiez l'autorisation ou la connexion HTTPS.", "تعذر الوصول إلى الكاميرا. تحقق من الإذن أو اتصال HTTPS.", "Unable to access camera. Check permission or HTTPS connection."],
+    qrScanned: ["Code QR détecté :", "تم التعرف على رمز QR:", "QR code detected:"],
+    qrNotFoundInImg: ["Aucun code QR clair détecté dans cette image.", "لم يتم العثور على رمز QR واضح في هذه الصورة.", "No clear QR code detected in this image."],
+    qrImgErr: ["Erreur lors du chargement de l'image.", "حدث خطأ أثناء تحميل الصورة.", "Error loading image."],
+    holidayMsg: ["Cette période peut avoir une forte demande (jours fériés ou vacances scolaires). Envoyez votre demande et notre équipe vous contactera pour vérifier la disponibilité.", "قد تشهد هذه الفترة طلباً مرتفعاً (أعياد أو عطل مدرسية). أرسل طلبك وسيتواصل معك فريقنا للتحقق من التوفر.", "This period may have high demand (public holidays or school vacations). Submit your request and our team will contact you to confirm vehicle availability."],
+    errDates: ["Veuillez choisir une date de départ valide (aujourd'hui ou future) et une date de retour postérieure.", "يرجى اختيار تاريخ انطلاق صالح وتاريخ عودة لاحق له.", "Please choose a valid pick-up date (today or later) and a return date after pick-up."],
+    errMinDays: ["La durée minimale de location est de {d} jours.", "الحد الأدنى للكراء هو {d} أيام.", "Minimum rental duration is {d} days."],
+    errIdentity: ["Veuillez saisir votre nom complet et un numéro de téléphone valide (8 chiffres).", "يرجى إدخال الاسم الكامل ورقم هاتف صحيح (8 أرقام).", "Please enter your full name and a valid phone number (8 digits)."],
+    errUnavailable: ["Ce véhicule est déjà réservé sur ces dates.", "هذه السيارة محجوزة بالفعل خلال هذه التواريخ.", "This vehicle is already reserved for these dates."],
+    altLabel: ["Autres véhicules disponibles sur ces dates :", "سيارات أخرى متاحة خلال هذه التواريخ:", "Other available vehicles for these dates:"],
+    errSave: ["Erreur lors de l'enregistrement de la demande. Veuillez réessayer.", "حدث خطأ أثناء تسجيل الطلب. يرجى المحاولة مرة أخرى.", "Error saving request. Please try again."],
+    okSaved: ["Demande envoyée (en attente de validation). Référence :", "تم إرسال الطلب (في انتظار المراجعة). المرجع:"],
+    payT: ["Moyens de paiement & transferts", "وسائل الدفع والتحويلات المعتمدة", "Payment methods & transfers"],
+    payD: ["ClicToPay, carte VISA, Mastercard, TPE, banques BIAT, STB, BTE, ATB et transferts Western Union, RIA & D17.", "كليك تو باي ClicToPay، فيزا، ماستركارد، TPE، بنوك BIAT وSTB وBTE وATB وتحويلات Western Union وRIA وD17.", "ClicToPay, VISA, Mastercard, TPE, BIAT, STB, BTE, ATB banks and Western Union, RIA & D17 transfers."],
+    lT: ["Nos agences", "فروعنا", "Our branches"],
+    loc0d: ["Cité Ezzouhour 4, Tunis.", "الزهور 4، تونس.", "Cité Ezzouhour 4, Tunis."],
+    loc1d: ["Le Bardo, Tunis.", "باردو، تونس.", "Le Bardo, Tunis."],
+    loc2d: ["Aéroport International Tunis-Carthage.", "مطار تونس قرطاج الدولي.", "Tunis-Carthage International Airport."],
+    spSeats: ["Places", "المقاعد", "Seats"],
+    spDoors: ["Portes", "الأبواب", "Doors"],
+    spGear: ["Boîte", "ناقل الحركة", "Gearbox"],
+    spFuel: ["Énergie", "نوع الوقود", "Fuel"],
+    spTrunk: ["Coffre", "سعة الصندوق", "Trunk"],
+    spPower: ["Puissance", "القدرة", "Power"]
+  };
 
-  // Tableau contrats
-  $("comptaContractsBody").innerHTML=CONTRACTS.length?CONTRACTS.map(r=>{
-    const m=unpackMeta(r);
-    const calc=computeTvaAndTax(m.ttc,m.days,19);
-    const dayHt19=m.days>0?(calc.htWithoutTva/m.days):0;
-    const car=[r.vehicle_model,r.matricule].filter(Boolean).join(" — ")||r.vehicle_name||"—";
-    return `<tr>
-      <td><b>${esc(r.contract_no||"—")}</b></td>
-      <td>${esc(car)}</td>
-      <td>${esc(r.client_name||"—")}</td>
-      <td>${esc(fmtFr(r.start_date))} → ${esc(fmtFr(r.end_date))}</td>
-      <td class="num">${m.days} j</td>
-      <td class="num">${dayHt19.toFixed(3)} DT</td>
-      <td class="num">${calc.htWithoutTva.toFixed(3)} DT</td>
-      <td class="num" style="color:var(--warn);font-weight:700">${calc.stateTax.toFixed(3)} DT</td>
-      <td class="num"><b>${m.ttc.toFixed(3)} DT</b></td>
-    </tr>`;
-  }).join(""):`<tr><td colspan="9" class="mu">Aucun contrat.</td></tr>`;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
 
-  // Analyse véhicules + solutions
-  const statsMap=new Map();
-  for(const v of FLEET_7)statsMap.set(v,{car:v,count:0,days:0,rev:0});
-  for(const r of CONTRACTS){
-    const car=[r.vehicle_model,r.matricule].filter(Boolean).join(" — ")||r.vehicle_name||"Autre véhicule";
-    const m=unpackMeta(r);
-    if(!statsMap.has(car))statsMap.set(car,{car,count:0,days:0,rev:0});
-    const st=statsMap.get(car);
-    st.count+=1;st.days+=m.days;st.rev+=m.ttc;
-  }
-  const allCars=[...statsMap.values()].sort((a,b)=>a.rev-b.rev);
-  $("vehicleSolutionsBox").innerHTML=allCars.map(st=>{
-    if(st.count===0){
-      return `<div class="diag-item low">
-        <b>${esc(st.car)} — 0 contrat enregistré (Revenu : 0.000 DT)</b>
-        <div class="mu">Karhba ma andhech contrats fi liste taw (wela b matricule / nom mouch kifkif fel saisie).</div>
-        <div class="sol">Al 7all : Thabbet ken famma contrats mta3ha b nom/matricule ekher, wela habbet tarif promo / pack 7+ jours wela aaradh'ha lel location longue durée / société (AN).</div>
-      </div>`;
+  function safeUrl(u) {
+    const str = String(u || "").trim();
+    if (!str) return "";
+    if (/^https:\/\//i.test(str) || /^\.\//.test(str) || /^[a-zA-Z0-9_./-]+\.(png|jpe?g|webp|gif|svg)(\?.*)?$/i.test(str)) {
+      return str;
     }
-    if(st.count===1 || st.rev<300){
-      return `<div class="diag-item">
-        <b>${esc(st.car)} — ${st.count} contrat(s) · ${st.days} j · ${st.rev.toFixed(3)} DT (Rendement faible)</b>
-        <div class="mu">Tkhdem b chwaya mqarana bel baqi.</div>
-        <div class="sol">Al 7all : Rakkaz aal contrats mensuels / AN, wela baad'ha aal pannes / entretiens rakkebha fi location directe (aéroport / clients fidèles).</div>
-      </div>`;
+    return "";
+  }
+
+  function resolveVehicleImage(rawVal, fallbackFile) {
+    const str = String(rawVal || "").trim();
+    if (!str) return ph(fallbackFile || "47672.png");
+    if (/^https?:\/\//i.test(str)) return str;
+    return ph(str.replace(/^\/+/, "").replace(/^vehicle-images\//i, ""));
+  }
+
+  let lang = localStorage.getItem("lang") || "fr";
+  let cur = localStorage.getItem("cur") || "TND";
+  if (!["fr", "ar", "en"].includes(lang)) lang = "fr";
+  if (cur !== "EUR") cur = "TND";
+
+  const L = () => ["fr", "ar", "en"].indexOf(lang);
+  const tr = (k) => (T[k] || [])[L()] || k;
+
+  const S = { vat: 19, levy: 2, stamp: 1, eur: 3.4, min: 3 };
+
+  function htvaFromTtc(ttc) {
+    return (Number(ttc) - S.levy) / (1 + S.vat / 100);
+  }
+
+  function ttcFromHtva(htva) {
+    return Number(htva) * (1 + S.vat / 100) + S.levy;
+  }
+
+  function fmt3(n) {
+    return (Math.round(Number(n) * 1000) / 1000).toLocaleString("fr-FR", {
+      minimumFractionDigits: 3, maximumFractionDigits: 3
+    });
+  }
+
+  function money(n) {
+    if (cur === "EUR") return "≈ " + Math.round(Number(n) / S.eur).toLocaleString("fr-FR") + " €";
+    const r = Math.round(Number(n) * 1000) / 1000;
+    return (Number.isInteger(r) ? r.toLocaleString("fr-FR") : fmt3(r)) + " DT";
+  }
+
+  let CARS = DEFAULT_CARS.map((c) => ({ ...c, price: htvaFromTtc(c.ttc) }));
+  let PAYM = [...PAY_METHODS];
+  let st = {
+    tier: "all",
+    sort: "a",
+    selectedIdx: 0,
+    heroIdx: 0,
+    submitting: false,
+    lastCode: "ARC-REQUEST",
+    lastPhone: ""
+  };
+  let heroTimer = null;
+
+  // QR Reader state
+  let camStream = null;
+  let camRafId = null;
+  let camScanning = false;
+  const qrWorkCanvas = document.createElement("canvas");
+  const qrWorkCtx = qrWorkCanvas.getContext("2d", { willReadFrequently: true });
+
+  function utcDay(iso) {
+    const p = String(iso || "").split("-").map(Number);
+    if (p.length !== 3 || p.some(Number.isNaN)) return NaN;
+    return Date.UTC(p[0], p[1] - 1, p[2]);
+  }
+
+  function diffDays(a, b) {
+    const ua = utcDay(a), ub = utcDay(b);
+    if (Number.isNaN(ua) || Number.isNaN(ub)) return 0;
+    return Math.round((ub - ua) / 86400000);
+  }
+
+  function addDays(iso, n) {
+    const u = utcDay(iso);
+    if (Number.isNaN(u)) return "";
+    return new Date(u + n * 86400000).toISOString().slice(0, 10);
+  }
+
+  function todayTunis() {
+    return new Date().toLocaleDateString("sv-SE", { timeZone: "Africa/Tunis" });
+  }
+
+  function overlapsHoliday(sIso, eIso) {
+    const us = utcDay(sIso), ue = utcDay(eIso);
+    if (Number.isNaN(us) || Number.isNaN(ue)) return false;
+    return TUNISIA_HOLIDAY_WINDOWS.some((w) => {
+      const ws = utcDay(w.start), we = utcDay(w.end);
+      return us <= we && ue >= ws;
+    });
+  }
+
+  function datesOverlap(aS, aE, bS, bE) {
+    const us1 = utcDay(aS), ue1 = utcDay(aE);
+    const us2 = utcDay(bS), ue2 = utcDay(bE);
+    if ([us1, ue1, us2, ue2].some(Number.isNaN)) return false;
+    return us1 < ue2 && ue1 > us2;
+  }
+
+  function guessImageFile(row) {
+    for (const c of [row.image_url, row.image]) {
+      if (c != null && String(c).trim() !== "") return String(c).trim();
     }
-    return `<div class="diag-item good">
-      <b>${esc(st.car)} — ${st.count} contrat(s) · ${st.days} j · ${st.rev.toFixed(3)} DT (Actif)</b>
-      <div class="sol">Al 7all : Hafedh aal entretien régulier (vidange / pneus) bach ma toq3odch waqfa fi waqt el pic.</div>
-    </div>`;
-  }).join("");
-}
+    const key = String(row.name || "").trim().toLowerCase().replace(/\s+/g, " ");
+    if (MODEL_FILE_MAP[key]) return MODEL_FILE_MAP[key];
+    for (const k of Object.keys(MODEL_FILE_MAP)) {
+      if (key.includes(k)) return MODEL_FILE_MAP[k];
+    }
+    return "47672.png";
+  }
 
-$("expChips").onclick=e=>{
-  const b=e.target.closest("[data-t]");
-  if(!b)return;
-  $("expLabel").value=b.dataset.t;
-  $("expVal").focus();
-};
+  function normalizeVehicle(row) {
+    const nameStr = String(row.name || "Véhicule").trim();
+    const brandName = String(row.brand || nameStr.split(" ")[0] || "Vehicle");
+    const mainImg = resolveVehicleImage(guessImageFile(row), "47672.png");
+    const gallery = [mainImg];
+    if (Array.isArray(row.interior_images)) {
+      row.interior_images.forEach((item) => {
+        if (typeof item === "string") {
+          const u = safeUrl(resolveVehicleImage(item, "47672.png"));
+          if (u && !gallery.includes(u)) gallery.push(u);
+        }
+      });
+    }
 
-$("expForm").onsubmit=async e=>{
-  e.preventDefault();
-  const title=$("expLabel").value.trim();
-  const amount=Number($("expVal").value||0);
-  const veh=$("expVeh").value.trim()||"Cargo — Général";
-  if(!title||amount<=0)return;
-  const item={id:String(Date.now()),title,amount,vehicle_name:veh,created_at:new Date().toISOString()};
-  try{
-    const {data,error}=await sb.from("cargo_expenses").insert([{title,amount,vehicle_name:veh}]).select();
-    if(!error&&data&&data[0])item.id=data[0].id;
-  }catch(_){}
-  const next=[item,...readLocalExp()];
-  writeLocalExp(next);
-  $("expLabel").value="";$("expVal").value="";
-  await loadData();
-};
+    const htva = Number(row.daily_price_htva || 0);
+    let ttc = Number(row.daily_price_ttc || 0);
+    if (htva > 0) ttc = Math.round(ttcFromHtva(htva) * 1000) / 1000;
+    else if (!(ttc > 0)) ttc = 92;
+    const price = htva > 0 ? htva : htvaFromTtc(ttc);
 
-$("exportCsvFullBtn").onclick=()=>{
-  if(!CONTRACTS.length)return alert("Aucun contrat à exporter.");
-  const head=["N_Contrat","Vehicule","Client","Date_D","Date_F","Jours","Prix_Jour_HT_19","Total_HT_19","TVA_19","Taxe_N2_Plus_1","Total_TTC"];
-  const rows=CONTRACTS.map(r=>{
-    const m=unpackMeta(r);
-    const calc=computeTvaAndTax(m.ttc,m.days,19);
-    const dayHt19=m.days>0?(calc.htWithoutTva/m.days):0;
-    return [r.contract_no||"",[r.vehicle_model,r.matricule].filter(Boolean).join(" — ")||r.vehicle_name||"",r.client_name||"",fmtFr(r.start_date),fmtFr(r.end_date),m.days,dayHt19.toFixed(3),calc.htWithoutTva.toFixed(3),calc.tvaAmount.toFixed(3),calc.stateTax.toFixed(3),m.ttc.toFixed(3)];
+    const catRaw = String(row.category || "normal").trim().toLowerCase();
+    const tier = (catRaw === "vip" || ["privilege", "privilège", "luxe", "luxury"].includes(catRaw)) ? "vip" : "normal";
+
+    return {
+      id: row.id || null,
+      name: nameStr,
+      brand: brandName,
+      tier,
+      ttc,
+      price,
+      img: mainImg,
+      gallery,
+      logo: safeUrl(row.brand_logo) || BRAND_LOGOS[brandName.toLowerCase()] || "",
+      specs: {
+        seats: row.seats || 5,
+        doors: row.doors || 5,
+        gearbox: row.transmission || "Manuelle",
+        fuel: row.fuel || "Essence",
+        trunk: row.trunk || "—",
+        power: row.power || "—"
+      }
+    };
+  }
+
+  async function loadRemoteData() {
+    if (!sb) return;
+    try {
+      const [vRes, sRes, pRes] = await Promise.all([
+        sb.from("vehicles").select("*").eq("status", "active").order("sort", { ascending: true }),
+        sb.from("settings").select("key,value"),
+        sb.from("payment_methods").select("*").order("sort", { ascending: true })
+      ]);
+
+      if (sRes.data && Array.isArray(sRes.data)) {
+        sRes.data.forEach((r) => {
+          const n = Number(r.value);
+          if (r.key === "vat_rate" && n >= 0) S.vat = n;
+          if (r.key === "rental_levy" && n >= 0) S.levy = n;
+          if (r.key === "stamp_fee" && n >= 0) S.stamp = n;
+          if (r.key === "eur_rate" && n > 0) S.eur = n;
+          if (r.key === "min_days" && n > 0) S.min = n;
+        });
+      }
+
+      if (!vRes.error && Array.isArray(vRes.data) && vRes.data.length) {
+        CARS = vRes.data.map(normalizeVehicle);
+      } else {
+        CARS = DEFAULT_CARS.map((c) => ({ ...c, price: htvaFromTtc(c.ttc) }));
+      }
+
+      if (!pRes.error && Array.isArray(pRes.data) && pRes.data.length) {
+        const merged = [...PAY_METHODS];
+        pRes.data.filter((r) => r.active !== false).forEach((r) => {
+          const nm = String(r.name || "").trim();
+          if (!nm) return;
+          const idx = merged.findIndex((m) => m.name.toLowerCase() === nm.toLowerCase());
+          const cleanLogo = safeUrl(r.logo_url);
+          const item = {
+            name: nm,
+            label: idx >= 0 ? merged[idx].label : nm,
+            style: /clic\s*to\s*pay|clictopay/i.test(nm)
+              ? "clictopay"
+              : (/tpe/i.test(nm) ? "tpe" : (cleanLogo || (idx >= 0 && merged[idx].logo) ? "logo" : "bank")),
+            logo: cleanLogo || (idx >= 0 ? merged[idx].logo || "" : ""),
+            badge: idx >= 0 && merged[idx].badge ? merged[idx].badge : nm
+          };
+          if (idx >= 0) merged[idx] = item;
+          else merged.push(item);
+        });
+        PAYM = merged;
+      }
+    } catch (_) {}
+  }
+
+  function updateHeroCar(nextIdx) {
+    if (!CARS.length) return;
+    st.heroIdx = ((nextIdx % CARS.length) + CARS.length) % CARS.length;
+    const car = CARS[st.heroIdx];
+    const img = $("heroImg");
+    img.src = car.img;
+    img.alt = car.name;
+    $("heroTag").textContent = `${car.name} · ${TIER[car.tier][L()]}`;
+  }
+
+  function startHeroRotation() {
+    if (heroTimer) clearInterval(heroTimer);
+    if (CARS.length <= 1) return;
+    heroTimer = setInterval(() => {
+      if (document.visibilityState === "visible") {
+        updateHeroCar(st.heroIdx + 1);
+      }
+    }, 4500);
+  }
+
+  function renderTicker() {
+    const seen = new Set();
+    const items = [];
+    CARS.forEach((c) => {
+      const k = c.brand.toLowerCase();
+      if (!seen.has(k)) {
+        seen.add(k);
+        items.push({ brand: c.brand, logo: c.logo });
+      }
+    });
+    const html = items.map((it) =>
+      `<span class="tick-item"><span class="tick-logo-box">${
+        it.logo
+          ? `<img src="${esc(it.logo)}" alt="${esc(it.brand)}" decoding="async" onerror="this.parentElement.innerHTML='<span class=\\'tick-fb\\'>${esc(it.brand.slice(0, 3).toUpperCase())}</span>'">`
+          : `<span class="tick-fb">${esc(it.brand.slice(0, 3).toUpperCase())}</span>`
+      }</span><span>${esc(it.brand)}</span></span>`
+    ).join("");
+    $("tick").innerHTML = html + html;
+  }
+
+  function renderPayments() {
+    $("pay").innerHTML = PAYM.map((p) => {
+      if (p.style === "clictopay") {
+        return `<div class="pay-tile">
+          <div class="pay-logo-wrap">
+            <span class="clictopay-pill"><span class="clictopay-dot"></span>ClicToPay</span>
+          </div>
+          <span class="pay-name-txt">${esc(p.label || p.name)}</span>
+        </div>`;
+      }
+      if (p.style === "tpe") {
+        return `<div class="pay-tile">
+          <div class="pay-logo-wrap">
+            <span class="tpe-pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>TPE</span>
+          </div>
+          <span class="pay-name-txt">${esc(p.label || p.name)}</span>
+        </div>`;
+      }
+      if (p.style === "logo" && p.logo) {
+        return `<div class="pay-tile">
+          <div class="pay-logo-wrap">
+            <img src="${esc(p.logo)}" alt="${esc(p.name)}" loading="lazy" decoding="async" onerror="this.parentElement.innerHTML='<span class=\\'bank-pill\\'>${esc(p.name)}</span>'">
+          </div>
+          <span class="pay-name-txt">${esc(p.label || p.name)}</span>
+        </div>`;
+      }
+      return `<div class="pay-tile">
+        <div class="pay-logo-wrap">
+          <span class="bank-pill">${esc(p.badge || p.name)}</span>
+        </div>
+        <span class="pay-name-txt">${esc(p.label || p.name)}</span>
+      </div>`;
+    }).join("");
+  }
+
+  function renderFleet() {
+    const filtered = CARS
+      .filter((c) => st.tier === "all" || c.tier === st.tier)
+      .sort((a, b) => (st.sort === "a" ? a.ttc - b.ttc : b.ttc - a.ttc));
+
+    $("cars").innerHTML = filtered.map((c) => {
+      const idx = CARS.indexOf(c);
+      const isSelected = idx === st.selectedIdx;
+      const mainPrice = cur === "EUR"
+        ? Math.round(c.price / S.eur).toLocaleString("fr-FR")
+        : fmt3(c.price);
+      const unitSym = cur === "EUR" ? "€" : "DT";
+      const metaBits = [c.specs?.gearbox, c.specs?.fuel, c.specs?.seats ? c.specs.seats + "p" : ""].filter(Boolean);
+
+      return `<article class="car${isSelected ? " selected-car" : ""}">
+        <div class="ci">
+          <img src="${esc(c.img)}" alt="${esc(c.name)}" loading="lazy" decoding="async" onerror="if(this.dataset.fb)return;this.dataset.fb='1';this.src='${esc(ph("47672.png"))}'" />
+          <span class="tg">${esc(TIER[c.tier][L()])}</span>
+          <span class="st-chip">${esc(tr("availOk"))}</span>
+        </div>
+        <div class="cb">
+          <h3>${esc(c.name)}</h3>
+          <p class="meta-line">${esc(metaBits.join(" · "))}</p>
+          <div class="pr">
+            <small>${esc(tr("fromL"))}</small>
+            <b>${esc(mainPrice)}</b>
+            <small>${esc(unitSym)} ${esc(tr("perDay"))}</small>
+          </div>
+          <p class="ttc-sub">${esc(money(c.ttc))} ${esc(tr("ttcDay"))}</p>
+          <div class="car-actions">
+            <button type="button" class="btn ${isSelected ? "b-amb" : "b-red"} b-sm" data-pick-car="${idx}">
+              ${esc(isSelected ? tr("selectedBtn") : tr("chooseCarBtn"))}
+            </button>
+            <button type="button" class="btn b-ln b-sm" data-gal-car="${idx}">${esc(tr("details"))}</button>
+          </div>
+        </div>
+      </article>`;
+    }).join("");
+  }
+
+  // Request Form Select WITHOUT Price
+  function populateRequestSelects() {
+    const safeIdx = Math.min(Math.max(st.selectedIdx, 0), Math.max(CARS.length - 1, 0));
+    st.selectedIdx = safeIdx;
+    $("reqCar").innerHTML = CARS.map((c, i) => `<option value="${i}">${esc(c.name)}</option>`).join("");
+    $("reqCar").value = String(safeIdx);
+
+    const curLoc = $("reqLoc").value;
+    $("reqLoc").innerHTML = LOCS.map((l) => `<option value="${esc(l[0])}">${esc(l[L()] || l[0])}</option>`).join("");
+    if (curLoc) $("reqLoc").value = curLoc;
+  }
+
+  function updateHolidayNotice() {
+    const sVal = $("reqStart").value;
+    const eVal = $("reqEnd").value;
+    const show = Boolean(sVal && eVal && overlapsHoliday(sVal, eVal));
+    $("holidayBanner").hidden = !show;
+    if (show) $("holidayBanner").textContent = tr("holidayMsg");
+  }
+
+  function drawStrongQr(codeStr) {
+    const canvas = $("mainQrCanvas");
+    if (!canvas) return;
+    const car = CARS[st.selectedIdx] || { name: "Vehicle" };
+    const payload = JSON.stringify({
+      ref: codeStr,
+      agency: "Amine Rent A Car",
+      vehicle: car.name,
+      start: $("reqStart").value || "",
+      end: $("reqEnd").value || "",
+      pickup: $("reqLoc").value || "",
+      status: "pending"
+    });
+
+    if (window.QRCode && typeof window.QRCode.toCanvas === "function") {
+      try {
+        window.QRCode.toCanvas(canvas, payload, {
+          width: 190,
+          margin: 1,
+          errorCorrectionLevel: "H",
+          color: { dark: "#0c1118", light: "#ffffff" }
+        }, () => {});
+      } catch (_) {}
+    }
+    $("qrRefBadge").textContent = codeStr;
+    $("btnTrackDirect").href = st.lastPhone
+      ? `compte.html?code=${encodeURIComponent(codeStr)}&phone=${encodeURIComponent(st.lastPhone)}`
+      : `compte.html?code=${encodeURIComponent(codeStr)}`;
+  }
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    $("langSel").value = lang;
+
+    document.querySelectorAll("[data-i]").forEach((el) => {
+      el.textContent = tr(el.dataset.i);
+    });
+    document.querySelectorAll("[data-loc]").forEach((el) => {
+      const idx = Number(el.dataset.loc);
+      el.textContent = (LOCS[idx] && (LOCS[idx][L()] || LOCS[idx][0])) || "";
+    });
+
+    $("sortSel").innerHTML = `<option value="a">${esc(tr("sortA"))}</option><option value="d">${esc(tr("sortD"))}</option>`;
+    $("sortSel").value = st.sort;
+
+    $("tabs").innerHTML = [["all", tr("all")], ...Object.keys(TIER).map((k) => [k, TIER[k][L()]])]
+      .map(([k, lbl]) => `<button type="button" class="tab${st.tier === k ? " on" : ""}" data-tier="${k}">${esc(lbl)}</button>`)
+      .join("");
+
+    updateHeroCar(st.heroIdx);
+    renderTicker();
+    renderPayments();
+    populateRequestSelects();
+    renderFleet();
+    updateHolidayNotice();
+    drawStrongQr(st.lastCode);
+  }
+
+  async function checkAvailability(car, sIso, eIso) {
+    if (!sb || !car) return { available: true, alternatives: [] };
+    try {
+      const { data, error } = await sb
+        .from("reservations")
+        .select("vehicle_name,start_date,end_date,status")
+        .gte("end_date", sIso);
+
+      if (error) {
+        return { available: true, alternatives: CARS.filter((x) => x.name !== car.name) };
+      }
+
+      const bookedNames = new Set(
+        (data || [])
+          .filter((r) => {
+            const stNorm = String(r.status || "").toLowerCase();
+            const blocks = stNorm.includes("accept") || stNorm.includes("confirm") || stNorm === "active";
+            return blocks && datesOverlap(sIso, eIso, r.start_date, r.end_date);
+          })
+          .map((r) => String(r.vehicle_name || "").trim().toLowerCase())
+      );
+
+      const isBooked = bookedNames.has(car.name.trim().toLowerCase());
+      const alternatives = CARS.filter((c) => !bookedNames.has(c.name.trim().toLowerCase()) && c.name !== car.name);
+      return { available: !isBooked, alternatives };
+    } catch (_) {
+      return { available: true, alternatives: CARS.filter((x) => x.name !== car.name) };
+    }
+  }
+
+  function showAlert(type, html) {
+    const box = $("formAlert");
+    box.className = `banner ${type}`;
+    box.innerHTML = html;
+    box.hidden = false;
+  }
+
+  function hideAlert() {
+    $("formAlert").hidden = true;
+    $("formAlert").innerHTML = "";
+  }
+
+  // Strong QR Reader Engine
+  function setReaderFeedback(type, label, codeVal) {
+    const linkPart = codeVal
+      ? ` <strong>${esc(codeVal)}</strong> · <a href="compte.html?code=${encodeURIComponent(codeVal)}" style="text-decoration:underline">${esc(tr("trackLink"))}</a>`
+      : "";
+    $("readerFeedback").innerHTML = `<div class="banner ${type}">${esc(label)}${linkPart}</div>`;
+  }
+
+  function extractQrCode(raw) {
+    const txt = String(raw || "").trim();
+    if (!txt) return "";
+    try {
+      const obj = JSON.parse(txt);
+      if (obj && typeof obj === "object") {
+        const val = obj.ref || obj.code || obj.reference || obj.id;
+        if (val) return String(val).trim();
+      }
+    } catch (_) {}
+    try {
+      const u = new URL(txt);
+      const pCode = u.searchParams.get("code") || u.searchParams.get("ref");
+      if (pCode) return pCode.trim();
+    } catch (_) {}
+    return txt;
+  }
+
+  function stopCamera() {
+    camScanning = false;
+    if (camRafId) {
+      cancelAnimationFrame(camRafId);
+      camRafId = null;
+    }
+    if (camStream) {
+      camStream.getTracks().forEach((t) => t.stop());
+      camStream = null;
+    }
+    $("qrVideo").srcObject = null;
+    $("qrVideo").hidden = true;
+  }
+
+  function onQrDecoded(rawText) {
+    const code = extractQrCode(rawText);
+    if (!code) return;
+    stopCamera();
+    setReaderFeedback("ok", tr("qrScanned"), code);
+  }
+
+  function scanCameraFrame() {
+    const video = $("qrVideo");
+    if (!camScanning || !camStream || video.paused || video.ended) return;
+
+    if (video.readyState >= video.HAVE_CURRENT_DATA && typeof window.jsQR === "function") {
+      const vw = video.videoWidth;
+      const vh = video.videoHeight;
+      if (vw > 0 && vh > 0) {
+        const scale = Math.min(1, 720 / Math.max(vw, vh));
+        qrWorkCanvas.width = Math.round(vw * scale);
+        qrWorkCanvas.height = Math.round(vh * scale);
+        qrWorkCtx.drawImage(video, 0, 0, qrWorkCanvas.width, qrWorkCanvas.height);
+        const imgData = qrWorkCtx.getImageData(0, 0, qrWorkCanvas.width, qrWorkCanvas.height);
+        const res = window.jsQR(imgData.data, imgData.width, imgData.height, {
+          inversionAttempts: "attemptBoth"
+        });
+        if (res && res.data) {
+          onQrDecoded(res.data);
+          return;
+        }
+      }
+    }
+    camRafId = requestAnimationFrame(scanCameraFrame);
+  }
+
+  async function startCamera() {
+    stopCamera();
+    if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
+      setReaderFeedback("err", tr("camErr"), "");
+      return;
+    }
+    try {
+      camStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } },
+        audio: false
+      });
+      const video = $("qrVideo");
+      video.srcObject = camStream;
+      video.hidden = false;
+      await video.play();
+      camScanning = true;
+      $("readerFeedback").innerHTML = "";
+      camRafId = requestAnimationFrame(scanCameraFrame);
+    } catch (_) {
+      stopCamera();
+      setReaderFeedback("err", tr("camErr"), "");
+    }
+  }
+
+  function decodeQrFile(file) {
+    if (!file || typeof window.jsQR !== "function") return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const iw = img.naturalWidth || img.width;
+        const ih = img.naturalHeight || img.height;
+        if (!iw || !ih) {
+          setReaderFeedback("err", tr("qrNotFoundInImg"), "");
+          return;
+        }
+        const scale = Math.min(1, 900 / Math.max(iw, ih));
+        qrWorkCanvas.width = Math.max(1, Math.round(iw * scale));
+        qrWorkCanvas.height = Math.max(1, Math.round(ih * scale));
+        qrWorkCtx.drawImage(img, 0, 0, qrWorkCanvas.width, qrWorkCanvas.height);
+        const imgData = qrWorkCtx.getImageData(0, 0, qrWorkCanvas.width, qrWorkCanvas.height);
+        const res = window.jsQR(imgData.data, imgData.width, imgData.height, {
+          inversionAttempts: "attemptBoth"
+        });
+        if (res && res.data) {
+          onQrDecoded(res.data);
+        } else {
+          setReaderFeedback("err", tr("qrNotFoundInImg"), "");
+        }
+      };
+      img.onerror = () => setReaderFeedback("err", tr("qrImgErr"), "");
+      img.src = String(reader.result || "");
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function openGallery(idx) {
+    const c = CARS[idx];
+    if (!c) return;
+    st.selectedIdx = idx;
+    $("gTitle").textContent = c.name;
+    const imgs = c.gallery.length ? c.gallery : [c.img];
+    $("gMain").src = imgs[0];
+    $("gMain").alt = c.name;
+    $("gThumbs").innerHTML = imgs.map((u, i) =>
+      `<img class="gal-thumb${i === 0 ? " on" : ""}" src="${esc(u)}" alt="${esc(c.name)} ${i + 1}" data-th="${esc(u)}" />`
+    ).join("");
+    const sp = c.specs || {};
+    $("gSpecs").innerHTML = [
+      [tr("spSeats"), sp.seats],
+      [tr("spDoors"), sp.doors],
+      [tr("spGear"), sp.gearbox],
+      [tr("spFuel"), sp.fuel],
+      [tr("spTrunk"), sp.trunk],
+      [tr("spPower"), sp.power]
+    ].map(([k, v]) => `<div class="spec-box"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join("");
+    $("mCar").classList.add("open");
+  }
+
+  // Event Listeners
+  $("tickBox").addEventListener("click", () => $("tickBox").classList.toggle("paused"));
+
+  $("langSel").addEventListener("change", () => {
+    lang = $("langSel").value;
+    localStorage.setItem("lang", lang);
+    applyLang();
   });
-  const csv=[head,...rows].map(line=>line.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(";")).join("\n");
-  const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"});
-  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="cargo-comptabilite.csv";a.click();URL.revokeObjectURL(a.href);
-};
-$("printReportBtn").onclick=()=>window.print();
-$("refreshComptaBtn").onclick=loadData;
 
-loadData();
+  $("curs").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-c]");
+    if (!btn) return;
+    cur = btn.dataset.c === "EUR" ? "EUR" : "TND";
+    localStorage.setItem("cur", cur);
+    document.querySelectorAll("#curs button").forEach((b) => b.classList.toggle("on", b.dataset.c === cur));
+    applyLang();
+  });
+
+  $("burgerBtn").addEventListener("click", () => {
+    const open = !$("mobDrawer").classList.contains("open");
+    $("mobDrawer").classList.toggle("open", open);
+    $("burgerBtn").setAttribute("aria-expanded", String(open));
+  });
+
+  $("mobDrawer").addEventListener("click", (e) => {
+    if (e.target.closest("a")) {
+      $("mobDrawer").classList.remove("open");
+      $("burgerBtn").setAttribute("aria-expanded", "false");
+    }
+  });
+
+  $("heroPrev").addEventListener("click", () => {
+    updateHeroCar(st.heroIdx - 1);
+    startHeroRotation();
+  });
+
+  $("heroNext").addEventListener("click", () => {
+    updateHeroCar(st.heroIdx + 1);
+    startHeroRotation();
+  });
+
+  $("tabs").addEventListener("click", (e) => {
+    const tab = e.target.closest("[data-tier]");
+    if (!tab) return;
+    st.tier = tab.dataset.tier;
+    applyLang();
+  });
+
+  $("sortSel").addEventListener("change", () => {
+    st.sort = $("sortSel").value === "d" ? "d" : "a";
+    renderFleet();
+  });
+
+  $("cars").addEventListener("click", (e) => {
+    const pickBtn = e.target.closest("[data-pick-car]");
+    if (pickBtn) {
+      st.selectedIdx = Number(pickBtn.dataset.pickCar);
+      $("reqCar").value = String(st.selectedIdx);
+      hideAlert();
+      renderFleet();
+      drawStrongQr(st.lastCode);
+      $("demande-rapide").scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    const galBtn = e.target.closest("[data-gal-car]");
+    if (galBtn) openGallery(Number(galBtn.dataset.galCar));
+  });
+
+  $("gThumbs").addEventListener("click", (e) => {
+    const th = e.target.closest("[data-th]");
+    if (!th) return;
+    $("gMain").src = th.dataset.th;
+    document.querySelectorAll(".gal-thumb").forEach((el) => el.classList.toggle("on", el === th));
+  });
+
+  $("gSelectBtn").addEventListener("click", () => {
+    $("mCar").classList.remove("open");
+    $("reqCar").value = String(st.selectedIdx);
+    renderFleet();
+    drawStrongQr(st.lastCode);
+    $("demande-rapide").scrollIntoView({ behavior: "smooth" });
+  });
+
+  document.querySelectorAll("[data-close]").forEach((btn) => {
+    btn.addEventListener("click", () => $(btn.dataset.close).classList.remove("open"));
+  });
+
+  $("reqCar").addEventListener("change", () => {
+    st.selectedIdx = Number($("reqCar").value || 0);
+    hideAlert();
+    renderFleet();
+    drawStrongQr(st.lastCode);
+  });
+
+  $("reqStart").addEventListener("change", () => {
+    const minDay = todayTunis();
+    if ($("reqStart").value && utcDay($("reqStart").value) < utcDay(minDay)) {
+      $("reqStart").value = minDay;
+    }
+    $("reqEnd").min = addDays($("reqStart").value || minDay, S.min);
+    if ($("reqEnd").value && diffDays($("reqStart").value, $("reqEnd").value) < S.min) {
+      $("reqEnd").value = addDays($("reqStart").value, S.min);
+    }
+    hideAlert();
+    updateHolidayNotice();
+    drawStrongQr(st.lastCode);
+  });
+
+  $("reqEnd").addEventListener("change", () => {
+    hideAlert();
+    updateHolidayNotice();
+    drawStrongQr(st.lastCode);
+  });
+
+  $("reqLoc").addEventListener("change", () => drawStrongQr(st.lastCode));
+
+  $("btnDownloadQr").addEventListener("click", () => {
+    const canvas = $("mainQrCanvas");
+    if (!canvas) return;
+    const link = document.createElement("a");
+    link.download = `${st.lastCode || "request"}.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  });
+
+  $("btnStartCam").addEventListener("click", startCamera);
+  $("btnStopCam").addEventListener("click", stopCamera);
+  $("qrFileInput").addEventListener("change", (ev) => {
+    const f = ev.target.files && ev.target.files[0];
+    if (f) decodeQrFile(f);
+    ev.target.value = "";
+  });
+
+  $("requestForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (st.submitting) return;
+    hideAlert();
+
+    const todayStr = todayTunis();
+    const sVal = $("reqStart").value;
+    const eVal = $("reqEnd").value;
+    if (!sVal || !eVal || utcDay(sVal) < utcDay(todayStr) || utcDay(eVal) <= utcDay(sVal)) {
+      showAlert("err", esc(tr("errDates")));
+      return;
+    }
+
+    const days = diffDays(sVal, eVal);
+    if (days < S.min) {
+      showAlert("err", esc(tr("errMinDays").replace("{d}", String(S.min))));
+      return;
+    }
+
+    const fullName = $("reqName").value.trim();
+    const cleanPhone = $("reqPhone").value.replace(/\s+/g, "").replace(/^\+?216/, "");
+    if (fullName.length < 2 || !/^[2459][0-9]{7}$/.test(cleanPhone)) {
+      showAlert("err", esc(tr("errIdentity")));
+      return;
+    }
+
+    const car = CARS[st.selectedIdx];
+    if (!car) {
+      showAlert("err", esc(tr("errSave")));
+      return;
+    }
+
+    st.submitting = true;
+    $("btnSubmit").disabled = true;
+    $("btnSubmit").textContent = tr("btnSubmitting");
+
+    try {
+      const avail = await checkAvailability(car, sVal, eVal);
+      if (!avail.available) {
+        const altHtml = avail.alternatives.length
+          ? `<div style="margin-top:8px"><strong>${esc(tr("altLabel"))}</strong><div class="alt-list">${
+              avail.alternatives.slice(0, 4).map((alt) => {
+                const idx = CARS.indexOf(alt);
+                return `<button type="button" class="btn b-ln b-sm" data-alt-idx="${idx}">${esc(alt.name)}</button>`;
+              }).join("")
+            }</div></div>`
+          : "";
+        showAlert("err", `${esc(tr("errUnavailable"))}${altHtml}`);
+        const altWrap = $("formAlert").querySelector("[data-alt-idx]")?.parentElement;
+        if (altWrap) {
+          altWrap.addEventListener("click", (ev) => {
+            const b = ev.target.closest("[data-alt-idx]");
+            if (!b) return;
+            st.selectedIdx = Number(b.dataset.altIdx);
+            $("reqCar").value = String(st.selectedIdx);
+            hideAlert();
+            renderFleet();
+            drawStrongQr(st.lastCode);
+          });
+        }
+        return;
+      }
+
+      if (!sb) {
+        showAlert("err", esc(tr("errSave")));
+        return;
+      }
+
+      const code = `ARC-${Date.now().toString(36).slice(-4).toUpperCase()}${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+      const backendTotalTnd = Math.round((car.ttc * days + S.stamp) * 1000) / 1000;
+
+      const { error } = await sb.from("reservations").insert([{
+        code,
+        vehicle_name: car.name,
+        start_date: sVal,
+        end_date: eVal,
+        pickup_location: $("reqLoc").value,
+        client_name: fullName,
+        client_phone: cleanPhone,
+        client_email: $("reqEmail").value.trim() || null,
+        total_tnd: backendTotalTnd,
+        status: "pending"
+      }]);
+
+      if (error) {
+        showAlert("err", `${esc(tr("errSave"))} (${esc(error.message)})`);
+        return;
+      }
+
+      st.lastCode = code;
+      st.lastPhone = cleanPhone;
+      drawStrongQr(code);
+      showAlert("ok", `${esc(tr("okSaved"))} <strong>${esc(code)}</strong>`);
+    } finally {
+      st.submitting = false;
+      $("btnSubmit").disabled = false;
+      $("btnSubmit").textContent = tr("btnSubmit");
+    }
+  });
+
+  addEventListener("pagehide", stopCamera);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "visible") stopCamera();
+  });
+
+  // Init
+  const minDay = todayTunis();
+  $("reqStart").min = minDay;
+  $("reqStart").value = minDay;
+  $("reqEnd").min = addDays(minDay, S.min);
+  $("reqEnd").value = addDays(minDay, S.min);
+  document.querySelectorAll("#curs button").forEach((b) => b.classList.toggle("on", b.dataset.c === cur));
+
+  applyLang();
+  startHeroRotation();
+
+  (async () => {
+    await loadRemoteData();
+    applyLang();
+    startHeroRotation();
+
+    if (sb) {
+      try {
+        sb.channel("public-fleet-live")
+          .on("postgres_changes", { event: "*", schema: "public", table: "vehicles" }, async () => {
+            await loadRemoteData();
+            applyLang();
+          })
+          .on("postgres_changes", { event: "*", schema: "public", table: "settings" }, async () => {
+            await loadRemoteData();
+            applyLang();
+          })
+          .subscribe();
+      } catch (_) {}
+    }
+  })();
 })();
 </script>
 </body>
