@@ -309,7 +309,6 @@ tr:last-child td{border:0}
 .p-blocked,.p-hidden,.p-archived{background:#1e293b;color:#f8fafc}
 .l-info{background:var(--info-bg);color:var(--info);border:1px solid #bae6fd}
 
-/* Calendrier Parc X2 grand et clair */
 .x2-cal-wrap{overflow-x:auto}
 .x2-cal-grid{
   display:grid;
@@ -575,10 +574,13 @@ pre{
 
     <section id="t-maint" hidden>
       <div class="page-head">
-        <h1>Maintenance Générale, Factures, Chèques &amp; Photos</h1>
+        <h1>Maintenance Générale, Factures, Avoirs, Chèques &amp; Photos</h1>
       </div>
       <form class="card" id="maintForm">
-        <h2>Nouvelle opération / dépense maintenance</h2>
+        <h2 id="maintFormTitle">Nouvelle opération / dépense maintenance</h2>
+        <input type="hidden" id="editMaintId">
+        <input type="hidden" id="mtExistingCarPhoto">
+        <input type="hidden" id="mtExistingDocPhoto">
         <div class="grid">
           <div class="fl">
             <label for="mtVehicle">Véhicule *</label>
@@ -592,6 +594,7 @@ pre{
               <option value="Pneus & Freins">Pneus &amp; Freins</option>
               <option value="Mécanique générale">Mécanique générale</option>
               <option value="Assurance / Visite">Assurance / Visite</option>
+              <option value="Facture Avoir">Facture Avoir (Déduction)</option>
             </select>
           </div>
           <div class="fl">
@@ -599,52 +602,63 @@ pre{
             <input id="mtDate" type="date" required>
           </div>
           <div class="fl">
-            <label for="mtFactureNo">N° Facture</label>
-            <input id="mtFactureNo" placeholder="Ex: FAC-2026-084">
+            <label for="mtFactureNo">N° Facture / N° Avoir</label>
+            <input id="mtFactureNo" placeholder="Ex: FAC-2026-084 ou AV-2026-012">
           </div>
           <div class="fl">
             <label for="mtChequeNo">N° Chèque</label>
             <input id="mtChequeNo" placeholder="Ex: CHQ-745120">
           </div>
           <div class="fl">
-            <label for="mtCost">Montant / Dépense (DT) *</label>
-            <input id="mtCost" type="number" min="0" step="0.001" placeholder="Ex: 240.000" required>
+            <label for="mtCost">Montant (DT) *</label>
+            <input id="mtCost" type="number" step="0.001" placeholder="Ex: 240.000 (ou -50.000 si avoir)" required>
           </div>
         </div>
         <div class="grid" style="margin-top:12px">
+          <div class="fl">
+            <label>Option Facture Avoir (facture en trop / régularisation)</label>
+            <div class="tick-row">
+              <label class="tick-opt">
+                <input type="checkbox" id="mtIsAvoir">
+                Facture Avoir (déduit du montant / garde trace pour la prochaine fois)
+              </label>
+            </div>
+          </div>
           <div class="fl">
             <label for="mtCarPhoto">Photo du véhicule</label>
             <input id="mtCarPhoto" type="file" accept="image/*">
           </div>
           <div class="fl">
-            <label for="mtDocPhoto">Photo facture / chèque</label>
+            <label for="mtDocPhoto">Photo facture / avoir / chèque</label>
             <input id="mtDocPhoto" type="file" accept="image/*">
           </div>
           <div class="fl">
             <label for="mtNotes">Détails / Remarques</label>
-            <input id="mtNotes" placeholder="Vidange huile, réparation aile, pièce…">
+            <input id="mtNotes" placeholder="Vidange huile, facture b zyeda, avoir à retenir…">
           </div>
         </div>
         <div class="acts" style="margin-top:14px">
           <button type="submit" class="btn ok" id="saveMaintBtn">Enregistrer la maintenance</button>
+          <button type="button" class="btn ghost" id="resetMaintBtn">Réinitialiser / Annuler modif</button>
         </div>
       </form>
       <div class="card">
-        <h2>Historique Maintenance, Factures, Chèques &amp; Photos</h2>
+        <h2>Historique Maintenance, Factures, Avoirs, Chèques &amp; Photos</h2>
         <div class="tw">
           <table>
             <thead>
               <tr>
                 <th>Date</th>
                 <th>Véhicule</th>
-                <th>Type</th>
-                <th>N° Facture / Chèque</th>
-                <th class="num">Dépense</th>
-                <th>Photos (Véhicule &amp; Facture/Chèque)</th>
+                <th>Type / Avoir</th>
+                <th>N° Facture / Avoir / Chèque</th>
+                <th class="num">Impact Dépense</th>
+                <th>Photos (Véhicule &amp; Facture/Avoir)</th>
                 <th>Détails</th>
+                <th></th>
               </tr>
             </thead>
-            <tbody id="maintTbody"><tr><td colspan="7" class="mu">Aucune opération enregistrée.</td></tr></tbody>
+            <tbody id="maintTbody"><tr><td colspan="8" class="mu">Aucune opération enregistrée.</td></tr></tbody>
           </table>
         </div>
       </div>
@@ -707,7 +721,7 @@ pre{
           <div class="big-logo">X2</div>
           <div>
             <h1 style="margin:0;color:#fff">Parc X2 · Contrats &amp; Dépenses</h1>
-            <p>7 véhicules Parc X2 · Dépenses intégrées · Pages 1, 2, 3 par N° de contrat · Derniers 3 contrats</p>
+            <p>7 véhicules Parc X2 · Dépenses &amp; Avoirs intégrés · Pages 1, 2, 3 par N° de contrat · Derniers 3 contrats</p>
           </div>
         </div>
         <div class="acts">
@@ -891,10 +905,10 @@ pre{
       </div>
 
       <div class="card">
-        <h2>Dépenses Parc X2 (Maintenance, Factures &amp; Chèques sur les 7 véhicules X2)</h2>
+        <h2>Dépenses Parc X2 (Maintenance, Factures, Avoirs &amp; Chèques sur les 7 véhicules X2)</h2>
         <div class="tw">
           <table>
-            <thead><tr><th>Date</th><th>Véhicule X2</th><th>Type</th><th>N° Facture / Chèque</th><th class="num">Dépense</th><th>Détails</th></tr></thead>
+            <thead><tr><th>Date</th><th>Véhicule X2</th><th>Type / Avoir</th><th>N° Facture / Avoir / Chèque</th><th class="num">Dépense</th><th>Détails</th></tr></thead>
             <tbody id="cargoExpensesTbody"><tr><td colspan="6" class="mu">Aucune dépense enregistrée sur Parc X2.</td></tr></tbody>
           </table>
         </div>
@@ -1205,6 +1219,13 @@ function parseNum(raw,allowZero=false){
   return Math.round(n*1000)/1000;
 }
 
+function parseSignedNum(raw){
+  if(raw===""||raw===null||raw===undefined)return null;
+  const n=Number(String(raw).replace(",",".").trim());
+  if(!Number.isFinite(n))return null;
+  return Math.round(n*1000)/1000;
+}
+
 function clampAcomptePct(val){
   const n=Number(val);
   if(!Number.isFinite(n))return 0;
@@ -1255,8 +1276,8 @@ const hint=e=>{
   if(/failed to fetch|networkerror|load failed/i.test(s))return "Connexion réseau coupée ou bloquée vers Supabase.";
   if(/42501|policy|permission|row-level/i.test(s))return "Droit refusé (RLS) : vérifie ton rôle dans profiles/admin_users.";
   if(/22P02|invalid input value for enum/i.test(s))return "Valeur enum invalide : vérifie que le rôle ou la catégorie correspond à Supabase.";
-  if(/42703|column/i.test(s))return "Colonne manquante : vérifie le schéma de la table.";
-  if(/PGRST205|PGRST202|does not exist|schema cache/i.test(s))return "Table ou fonction manquante dans le schéma.";
+  if(/42703|column/i.test(s))return "Colonne manquante : exécute le script SQL dans Supabase.";
+  if(/PGRST205|PGRST202|does not exist|schema cache/i.test(s))return "Table ou colonne absente du cache : exécute le script SQL avec NOTIFY pgrst, 'reload schema';.";
   return "";
 };
 
@@ -1425,22 +1446,48 @@ function normalizeReservationRow(r, sourceTable){
   };
 }
 
+function packMaintNotes(meta){
+  const payload=encodeURIComponent(JSON.stringify({
+    date:meta.date||"",
+    kind:meta.kind||"Maintenance",
+    isAvoir:Boolean(meta.isAvoir),
+    factureNo:meta.factureNo||"",
+    chequeNo:meta.chequeNo||"",
+    cost:Number(meta.cost||0),
+    carPhoto:meta.carPhoto||"",
+    docPhoto:meta.docPhoto||"",
+    notes:meta.notes||""
+  }));
+  return `[MAINT_META:${payload}] ${meta.notes||""}`.trim();
+}
+
 function hydrateMaintRecords(rows){
   MAINT_RECS=[];
-  for(const x of rows){
+  for(const x of (rows||[])){
     if(x.action_type!=="MAINTENANCE_LOG")continue;
-    const d=x.details||{};
+    const rawNotes=String(x.notes||"");
+    const m=rawNotes.match(/\[MAINT_META:([^\]]+)\]/);
+    let parsed=null;
+    if(m){
+      try{parsed=JSON.parse(decodeURIComponent(m[1]))}catch(_){}
+    }
+    const d=parsed||(x.details&&typeof x.details==="object"?x.details:{});
+    const cleanNotes=rawNotes.replace(/\[MAINT_META:[^\]]+\]\s*/g,"").trim();
+    const rawCost=Number(d.cost ?? x.total_tnd ?? 0);
+    const isAvoir=Boolean(d.isAvoir || d.kind==="Facture Avoir" || x.client_name==="Facture Avoir" || rawCost<0);
+    const effectiveCost=isAvoir ? -Math.abs(rawCost) : rawCost;
     MAINT_RECS.push({
       id:x.id,
       date:d.date||fmt(x.created_at),
       vehicle:x.vehicle_name||d.vehicle||"—",
       kind:d.kind||x.client_name||"Maintenance",
+      isAvoir,
       factureNo:d.factureNo||"",
       chequeNo:d.chequeNo||"",
-      cost:Number(d.cost ?? x.total_tnd ?? 0),
+      cost:effectiveCost,
       carPhoto:d.carPhoto||"",
       docPhoto:d.docPhoto||"",
-      notes:d.notes||""
+      notes:d.notes!==undefined?d.notes:cleanNotes
     });
   }
 }
@@ -1676,6 +1723,7 @@ async function onBk(e){
           deposit_tnd: advAmt,
           remaining_tnd: remAmt,
           status: gStatus,
+          notes: gReply,
           details: {reply:gReply,table:tbl}
         }]);
       }catch(_){}
@@ -1761,7 +1809,7 @@ $("calStartDate").onchange=rCal;
 $("calTodayBtn").onclick=()=>{$("calStartDate").value=getTodayIsoLocal();rCal()};
 $("refreshCalBtn").onclick=async()=>{await loadAll();rCal();toast("Calendrier Parc X2 actualisé.");};
 
-/* ---------- Maintenance Générale (Facture, Chèque, Vidange/Dégâts, Photo voiture + photo facture/chèque) ---------- */
+/* ---------- Maintenance Générale (Modifier + Facture Avoir + Photos) ---------- */
 function populateMaintVehicles(){
   const sel=$("mtVehicle");
   if(!sel)return;
@@ -1770,64 +1818,135 @@ function populateMaintVehicles(){
   sel.innerHTML=`<option value="">— Choisir un véhicule —</option>`+allNames.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join("");
 }
 
+function resetMaintForm(){
+  $("maintForm").reset();
+  $("editMaintId").value="";
+  $("mtExistingCarPhoto").value="";
+  $("mtExistingDocPhoto").value="";
+  $("maintFormTitle").textContent="Nouvelle opération / dépense maintenance";
+  $("saveMaintBtn").textContent="Enregistrer la maintenance";
+  if(!$("mtDate").value)$("mtDate").value=getTodayIsoLocal();
+}
+$("resetMaintBtn").onclick=resetMaintForm;
+
+$("mtIsAvoir").addEventListener("change",()=>{
+  if($("mtIsAvoir").checked){
+    $("mtKind").value="Facture Avoir";
+    const curVal=parseSignedNum($("mtCost").value);
+    if(curVal!==null && curVal>0)$("mtCost").value=(-Math.abs(curVal)).toFixed(3);
+  }else if($("mtKind").value==="Facture Avoir"){
+    $("mtKind").value="Vidange";
+  }
+});
+
 function rMaint(){
   populateMaintVehicles();
   if(!$("mtDate").value)$("mtDate").value=getTodayIsoLocal();
   const body=$("maintTbody");
   if(!body)return;
   if(!MAINT_RECS.length){
-    body.innerHTML=`<tr><td colspan="7" class="mu">Aucune opération de maintenance enregistrée.</td></tr>`;
+    body.innerHTML=`<tr><td colspan="8" class="mu">Aucune opération enregistrée.</td></tr>`;
     return;
   }
   body.innerHTML=MAINT_RECS.map(m=>{
+    const isAv=Boolean(m.isAvoir || m.kind==="Facture Avoir" || Number(m.cost)<0);
     const docRefs=[
-      m.factureNo?`Facture : <b>${esc(m.factureNo)}</b>`:"",
+      m.factureNo?`${isAv?"Avoir":"Facture"} : <b>${esc(m.factureNo)}</b>`:"",
       m.chequeNo?`Chèque : <b>${esc(m.chequeNo)}</b>`:""
     ].filter(Boolean).join("<br>")||`<span class="mu">—</span>`;
 
     const pics=[
       m.carPhoto?`<a href="${esc(safeUrl(m.carPhoto))}" target="_blank" rel="noopener noreferrer"><img class="th" src="${esc(safeUrl(m.carPhoto))}" alt="Véhicule"></a>`:"",
-      m.docPhoto?`<a href="${esc(safeUrl(m.docPhoto))}" target="_blank" rel="noopener noreferrer"><img class="th" src="${esc(safeUrl(m.docPhoto))}" alt="Facture/Chèque"></a>`:""
+      m.docPhoto?`<a href="${esc(safeUrl(m.docPhoto))}" target="_blank" rel="noopener noreferrer"><img class="th" src="${esc(safeUrl(m.docPhoto))}" alt="Facture/Avoir"></a>`:""
     ].filter(Boolean).join(" ")||`<span class="mu">—</span>`;
 
+    const costNum=Number(m.cost||0);
     return `<tr>
       <td>${esc(fmtFr(m.date))}</td>
       <td><b>${esc(m.vehicle)}</b></td>
-      <td><span class="pill ${m.kind==="Dégâts"?"p-cancelled":"l-info"}">${esc(m.kind)}</span></td>
+      <td>
+        <span class="pill ${isAv?"p-confirmed":(m.kind==="Dégâts"?"p-cancelled":"l-info")}">${esc(m.kind)}</span>
+        ${isAv?`<div class="mu" style="color:var(--ok);font-weight:700;margin-top:2px">Avoir retenu</div>`:""}
+      </td>
       <td>${docRefs}</td>
-      <td class="num"><b style="color:var(--accent)">${Number(m.cost||0).toFixed(3)} DT</b></td>
+      <td class="num"><b style="color:${costNum<0?"var(--ok)":"var(--accent)"}">${costNum>0?"+":""}${costNum.toFixed(3)} DT</b></td>
       <td>${pics}</td>
       <td>${esc(m.notes||"—")}</td>
+      <td class="acts">
+        <button type="button" class="btn ghost sm" data-mact="edit" data-mid="${esc(m.id)}">Modifier</button>
+        <button type="button" class="btn dark sm" data-mact="del" data-mid="${esc(m.id)}">Supprimer</button>
+      </td>
     </tr>`;
   }).join("");
 }
 
+$("maintTbody").onclick=async e=>{
+  const btn=e.target.closest("[data-mact]");
+  if(!btn)return;
+  if(!canManageFleet())return toast("Accès refusé : gestion de la maintenance.","err");
+  const id=btn.dataset.mid, act=btn.dataset.mact;
+  const rec=MAINT_RECS.find(x=>String(x.id)===String(id));
+  if(!rec)return;
+
+  if(act==="edit"){
+    populateMaintVehicles();
+    $("editMaintId").value=rec.id;
+    $("maintFormTitle").textContent="Modifier l'opération maintenance";
+    $("saveMaintBtn").textContent="Mettre à jour l'opération";
+    $("mtVehicle").value=rec.vehicle||"";
+    $("mtKind").value=rec.kind||(rec.isAvoir?"Facture Avoir":"Vidange");
+    $("mtDate").value=fmt(rec.date)!=="—"?fmt(rec.date):getTodayIsoLocal();
+    $("mtFactureNo").value=rec.factureNo||"";
+    $("mtChequeNo").value=rec.chequeNo||"";
+    $("mtCost").value=Number(rec.cost||0);
+    $("mtIsAvoir").checked=Boolean(rec.isAvoir || rec.kind==="Facture Avoir" || Number(rec.cost)<0);
+    $("mtExistingCarPhoto").value=rec.carPhoto||"";
+    $("mtExistingDocPhoto").value=rec.docPhoto||"";
+    $("mtNotes").value=rec.notes||"";
+    $("maintForm").scrollIntoView({behavior:"smooth"});
+    return;
+  }
+
+  if(act==="del"){
+    if(!confirm("Supprimer cette opération de maintenance ?"))return;
+    const {error}=await sb.from("reservation_logs").delete().eq("id",id);
+    if(error)return fail(error,"Suppression maintenance");
+    toast("Opération supprimée.");
+    await loadAll();
+    rMaint();
+    if(cur==="cargo")rCargo();
+  }
+};
+
 $("maintForm").onsubmit=async e=>{
   e.preventDefault();
   if(!canManageFleet())return toast("Accès refusé : gestion de la maintenance.","err");
+  const editId=$("editMaintId").value.trim();
   const vehicle=$("mtVehicle").value.trim();
   const date=$("mtDate").value.trim();
-  const cost=parseNum($("mtCost").value,true);
+  const rawSigned=parseSignedNum($("mtCost").value);
   if(!vehicle)return toast("Sélectionnez un véhicule.","err");
   if(!date)return toast("Saisissez une date.","err");
-  if(cost===null)return toast("Saisissez un montant valide.","err");
+  if(rawSigned===null || rawSigned===0)return toast("Saisissez un montant différent de 0.","err");
 
-  const kind=$("mtKind").value;
+  const isAvoir=$("mtIsAvoir").checked || $("mtKind").value==="Facture Avoir" || rawSigned<0;
+  const kind=isAvoir && $("mtKind").value!=="Facture Avoir" ? $("mtKind").value : $("mtKind").value;
+  const cost=isAvoir ? -Math.abs(rawSigned) : Math.abs(rawSigned);
   const factureNo=$("mtFactureNo").value.trim();
   const chequeNo=$("mtChequeNo").value.trim();
   const notes=$("mtNotes").value.trim();
 
   $("saveMaintBtn").disabled=true;
   try{
-    let carPhoto="";
-    let docPhoto="";
+    let carPhoto=$("mtExistingCarPhoto").value.trim();
+    let docPhoto=$("mtExistingDocPhoto").value.trim();
     const fCar=$("mtCarPhoto").files[0];
     const fDoc=$("mtDocPhoto").files[0];
     if(fCar)carPhoto=await up(fCar);
     if(fDoc)docPhoto=await up(fDoc);
 
-    const {error}=await sb.from("reservation_logs").insert([{
-      booking_code: factureNo || chequeNo || ("MAINT-"+date),
+    const payload={
+      booking_code: factureNo || chequeNo || ((isAvoir?"AVOIR-":"MAINT-")+date),
       action_type: "MAINTENANCE_LOG",
       client_name: kind,
       vehicle_name: vehicle,
@@ -1835,18 +1954,19 @@ $("maintForm").onsubmit=async e=>{
       total_tnd: cost,
       deposit_tnd: cost,
       remaining_tnd: 0,
-      status: "maintenance",
-      details: {date,vehicle,kind,factureNo,chequeNo,cost,carPhoto,docPhoto,notes}
-    }]);
-    if(error)throw error;
-    await log("maintenance_log",{vehicle,kind,factureNo,chequeNo,cost,isX2:isX2VehicleName(vehicle)},"info");
-    toast("Maintenance enregistrée.");
-    $("mtFactureNo").value="";
-    $("mtChequeNo").value="";
-    $("mtCost").value="";
-    $("mtCarPhoto").value="";
-    $("mtDocPhoto").value="";
-    $("mtNotes").value="";
+      status: isAvoir ? "avoir" : "maintenance",
+      notes: packMaintNotes({date,vehicle,kind,isAvoir,factureNo,chequeNo,cost,carPhoto,docPhoto,notes}),
+      details: {date,vehicle,kind,isAvoir,factureNo,chequeNo,cost,carPhoto,docPhoto,notes}
+    };
+
+    const res=editId
+      ? await sb.from("reservation_logs").update(payload).eq("id",editId).select()
+      : await sb.from("reservation_logs").insert([payload]).select();
+    if(res.error)throw res.error;
+
+    await log(editId?"maintenance_update":"maintenance_log",{vehicle,kind,isAvoir,factureNo,chequeNo,cost,isX2:isX2VehicleName(vehicle)},"info");
+    toast(editId?"Opération maintenance mise à jour.":"Maintenance enregistrée.");
+    resetMaintForm();
     await loadAll();
     rMaint();
     if(cur==="cargo")rCargo();
@@ -2041,7 +2161,7 @@ async function callGeminiWithFallback({apiKey,prompt,base64="",mimeType="image/j
   throw lastErr||new Error("Tous les modèles Gemini ont échoué.");
 }
 
-/* ---------- Parc X2 Contrats & Dépenses (7 kraheb · Pages 1, 2, 3 par N° contrat · Derniers 3) ---------- */
+/* ---------- Parc X2 Contrats & Dépenses ---------- */
 function parseTypedDateToIso(raw){
   const s=String(raw||"").trim();
   if(!s)return "";
@@ -2694,7 +2814,6 @@ function renderContractsTable(){
     });
   }
 
-  /* Liste affiche uniquement les 3 derniers contrats pour éviter une longue liste */
   const hasActiveFilter=Boolean(qNum||qDateRaw||selectedCarTab!=="ALL"||typeSel!=="ALL");
   const shownList=hasActiveFilter?list:list.slice(0,3);
 
@@ -2762,13 +2881,15 @@ function renderCargoExpensesTable(){
     return;
   }
   body.innerHTML=rows.map(m=>{
-    const refs=[m.factureNo?`Facture ${m.factureNo}`:"",m.chequeNo?`Chèque ${m.chequeNo}`:""].filter(Boolean).join(" · ")||"—";
+    const isAv=Boolean(m.isAvoir || m.kind==="Facture Avoir" || Number(m.cost)<0);
+    const refs=[m.factureNo?`${isAv?"Avoir":"Facture"} ${m.factureNo}`:"",m.chequeNo?`Chèque ${m.chequeNo}`:""].filter(Boolean).join(" · ")||"—";
+    const cNum=Number(m.cost||0);
     return `<tr>
       <td>${esc(fmtFr(m.date))}</td>
       <td><b>${esc(m.vehicle)}</b></td>
-      <td><span class="pill ${m.kind==="Dégâts"?"p-cancelled":"l-info"}">${esc(m.kind)}</span></td>
+      <td><span class="pill ${isAv?"p-confirmed":(m.kind==="Dégâts"?"p-cancelled":"l-info")}">${esc(m.kind)}</span></td>
       <td>${esc(refs)}</td>
-      <td class="num"><b style="color:var(--accent)">${Number(m.cost||0).toFixed(3)} DT</b></td>
+      <td class="num"><b style="color:${cNum<0?"var(--ok)":"var(--accent)"}">${cNum>0?"+":""}${cNum.toFixed(3)} DT</b></td>
       <td>${esc(m.notes||"—")}</td>
     </tr>`;
   }).join("");
@@ -2811,7 +2932,7 @@ async function rCargo(){
   $("cargoKpis").innerHTML=`
     <div class="kpi info"><span>Contrats X2</span><b>${CONTRACTS.length}</b><small>Affichage : 3 derniers</small></div>
     <div class="kpi ok"><span>Recettes X2</span><b>${recTotal.toFixed(3)} DT</b><small>Total contrats</small></div>
-    <div class="kpi bad"><span>Dépenses X2</span><b>${expTotal.toFixed(3)} DT</b><small>Maintenance / Factures / Chèques</small></div>
+    <div class="kpi bad"><span>Dépenses X2</span><b>${expTotal.toFixed(3)} DT</b><small>Maintenance / Factures / Avoirs / Chèques</small></div>
     <div class="kpi ${netX2>=0?"ok":"bad"}"><span>Solde Net X2</span><b>${netX2.toFixed(3)} DT</b><small>AN : ${anCount} · Perso : ${persoCount}</small></div>
   `;
 
