@@ -446,7 +446,6 @@ header.site-hd {
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
-  transition: opacity 0.25s ease;
 }
 
 .htag {
@@ -509,7 +508,7 @@ section.alt {
   max-width: 64ch;
 }
 
-/* Fleet Section (Prices Preserved Here) */
+/* Fleet Section */
 .tools {
   display: flex;
   justify-content: space-between;
@@ -1412,6 +1411,19 @@ footer a:hover {
     citroen: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/citroen.png"
   };
 
+  const DEFAULT_CARS = [
+    { name: "Dacia Logan", brand: "Dacia", tier: "normal", ttc: 92, img: ph("47672.png"), gallery: [ph("47672.png")], logo: BRAND_LOGOS.dacia, specs: { seats: 5, doors: 4, gearbox: "Manuelle", fuel: "Essence", trunk: "510 L", power: "75 ch" } },
+    { name: "Suzuki Swift", brand: "Suzuki", tier: "normal", ttc: 105, img: ph("image51.png"), gallery: [ph("image51.png")], logo: BRAND_LOGOS.suzuki, specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "265 L", power: "83 ch" } },
+    { name: "Kia Picanto", brand: "Kia", tier: "normal", ttc: 98, img: ph("kia-picanto-my25-gtl-AdventurousGreen.png"), gallery: [ph("kia-picanto-my25-gtl-AdventurousGreen.png")], logo: BRAND_LOGOS.kia, specs: { seats: 4, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "255 L", power: "84 ch" } },
+    { name: "Dacia Stepway", brand: "Dacia", tier: "normal", ttc: 118, img: ph("47670.png"), gallery: [ph("47670.png")], logo: BRAND_LOGOS.dacia, specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "328 L", power: "100 ch" } },
+    { name: "Renault Clio 5", brand: "Renault", tier: "normal", ttc: 122, img: ph("images (1).jpeg"), gallery: [ph("images (1).jpeg")], logo: BRAND_LOGOS.renault, specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "391 L", power: "100 ch" } },
+    { name: "Seat Ibiza", brand: "Seat", tier: "normal", ttc: 128, img: ph("images (2).jpeg"), gallery: [ph("images (2).jpeg")], logo: BRAND_LOGOS.seat, specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "355 L", power: "110 ch" } },
+    { name: "Kia Stonic", brand: "Kia", tier: "normal", ttc: 135, img: ph("47738.jpg"), gallery: [ph("47738.jpg")], logo: BRAND_LOGOS.kia, specs: { seats: 5, doors: 5, gearbox: "Automatique", fuel: "Essence", trunk: "352 L", power: "100 ch" } },
+    { name: "Mercedes C200", brand: "Mercedes", tier: "vip", ttc: 490, img: ph("mercedes-benz-c200-01.png"), gallery: [ph("mercedes-benz-c200-01.png")], logo: BRAND_LOGOS.mercedes, specs: { seats: 5, doors: 4, gearbox: "Automatique", fuel: "Hybride", trunk: "455 L", power: "204 ch" } },
+    { name: "BYD", brand: "BYD", tier: "vip", ttc: 320, img: ph("images (4).jpeg"), gallery: [ph("images (4).jpeg")], logo: BRAND_LOGOS.byd, specs: { seats: 5, doors: 5, gearbox: "Automatique", fuel: "Hybride", trunk: "440 L", power: "197 ch" } },
+    { name: "Kia Sportage", brand: "Kia", tier: "vip", ttc: 285, img: ph("kia-sportage-hev-gtl-my26-1920x1080 (1).png"), gallery: [ph("kia-sportage-hev-gtl-my26-1920x1080 (1).png")], logo: BRAND_LOGOS.kia, specs: { seats: 5, doors: 5, gearbox: "Automatique", fuel: "Hybride", trunk: "587 L", power: "230 ch" } }
+  ];
+
   const PAY_LOGOS = [
     { name: "TPE", type: "tpe", label: "Terminal TPE" },
     { name: "VISA", type: "logo", label: "Carte VISA", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/330px-Visa_Inc._logo.svg.png" },
@@ -1501,7 +1513,7 @@ footer a:hover {
     btnImportQr: ["Importer image QR", "تحميل صورة QR", "Upload QR image"],
     camErr: ["Caméra indisponible ou permission refusée.", "الكاميرا غير متوفرة أو لم يُسمح بالوصول إليها.", "Camera unavailable or permission denied."],
     qrScanned: ["Code détecté :", "تم التعرف على الرمز:", "Code detected:"],
-    qrNotFoundInImg: ["Aucun code QR détecté dans cette image.", "لم يتم العور على رمز QR في هذه الصورة.", "No QR code detected in this image."],
+    qrNotFoundInImg: ["Aucun code QR détecté dans cette image.", "لم يتم العثور على رمز QR في هذه الصورة.", "No QR code detected in this image."],
     holidayMsg: ["Cette période peut avoir une forte demande (jours fériés ou vacances scolaires). Envoyez votre demande et notre équipe vous contactera pour vérifier la disponibilité.", "قد تشهد هذه الفترة طلباً مرتفعاً (أعياد أو عطل مدرسية). أرسل طلبك وسيتواصل معك فريقنا للتحقق من التوفر.", "This period may have high demand (public holidays or school vacations). Submit your request and our team will contact you to confirm vehicle availability."],
     errDates: ["Veuillez choisir une date de départ valide (aujourd'hui ou future) et une date de retour postérieure.", "يرجى اختيار تاريخ انطلاق صالح وتاريخ عودة لاحق له.", "Please choose a valid pick-up date (today or later) and a return date after pick-up."],
     errMinDays: ["La durée minimale de location est de {d} jours.", "الحد الأدنى للكراء هو {d} أيام.", "Minimum rental duration is {d} days."],
@@ -1554,7 +1566,28 @@ footer a:hover {
   const tr = (k) => (T[k] || [])[L()] || k;
 
   const S = { vat: 19, levy: 2, stamp: 1, eur: 3.4, min: 3 };
-  let CARS = [];
+
+  function htvaFromTtc(ttc) {
+    return (Number(ttc) - S.levy) / (1 + S.vat / 100);
+  }
+
+  function ttcFromHtva(htva) {
+    return Number(htva) * (1 + S.vat / 100) + S.levy;
+  }
+
+  function fmt3(n) {
+    return (Math.round(Number(n) * 1000) / 1000).toLocaleString("fr-FR", {
+      minimumFractionDigits: 3, maximumFractionDigits: 3
+    });
+  }
+
+  function money(n) {
+    if (cur === "EUR") return "≈ " + Math.round(Number(n) / S.eur).toLocaleString("fr-FR") + " €";
+    const r = Math.round(Number(n) * 1000) / 1000;
+    return (Number.isInteger(r) ? r.toLocaleString("fr-FR") : fmt3(r)) + " DT";
+  }
+
+  let CARS = DEFAULT_CARS.map((c) => ({ ...c, price: htvaFromTtc(c.ttc) }));
   let PAYM = [...PAY_LOGOS];
   let st = {
     tier: "all",
@@ -1589,26 +1622,6 @@ footer a:hover {
 
   function todayTunis() {
     return new Date().toLocaleDateString("sv-SE", { timeZone: "Africa/Tunis" });
-  }
-
-  function htvaFromTtc(ttc) {
-    return (Number(ttc) - S.levy) / (1 + S.vat / 100);
-  }
-
-  function ttcFromHtva(htva) {
-    return Number(htva) * (1 + S.vat / 100) + S.levy;
-  }
-
-  function fmt3(n) {
-    return (Math.round(Number(n) * 1000) / 1000).toLocaleString("fr-FR", {
-      minimumFractionDigits: 3, maximumFractionDigits: 3
-    });
-  }
-
-  function money(n) {
-    if (cur === "EUR") return "≈ " + Math.round(Number(n) / S.eur).toLocaleString("fr-FR") + " €";
-    const r = Math.round(Number(n) * 1000) / 1000;
-    return (Number.isInteger(r) ? r.toLocaleString("fr-FR") : fmt3(r)) + " DT";
   }
 
   function overlapsHoliday(sIso, eIso) {
@@ -1705,6 +1718,8 @@ footer a:hover {
 
       if (!vRes.error && Array.isArray(vRes.data) && vRes.data.length) {
         CARS = vRes.data.map(normalizeVehicle);
+      } else {
+        CARS = DEFAULT_CARS.map((c) => ({ ...c, price: htvaFromTtc(c.ttc) }));
       }
 
       if (!pRes.error && Array.isArray(pRes.data) && pRes.data.length) {
@@ -1726,7 +1741,6 @@ footer a:hover {
     } catch (_) {}
   }
 
-  // Hero Car Photo Slideshow (changes automatically across fleet types)
   function updateHeroCar(nextIdx) {
     if (!CARS.length) return;
     st.heroIdx = ((nextIdx % CARS.length) + CARS.length) % CARS.length;
@@ -1788,7 +1802,6 @@ footer a:hover {
     }).join("");
   }
 
-  // Fleet Cards WITH Prices
   function renderFleet() {
     const filtered = CARS
       .filter((c) => st.tier === "all" || c.tier === st.tier)
@@ -1829,7 +1842,6 @@ footer a:hover {
     }).join("");
   }
 
-  // Request Form Vehicle Dropdown WITHOUT Price
   function populateRequestSelects() {
     const safeIdx = Math.min(Math.max(st.selectedIdx, 0), Math.max(CARS.length - 1, 0));
     st.selectedIdx = safeIdx;
@@ -1950,7 +1962,6 @@ footer a:hover {
     $("formAlert").innerHTML = "";
   }
 
-  // QR Reader (Camera on demand only + Upload image)
   function stopCamera() {
     if (camRafId) {
       cancelAnimationFrame(camRafId);
@@ -2043,7 +2054,6 @@ footer a:hover {
     $("mCar").classList.add("open");
   }
 
-  // Event Listeners (once)
   $("tickBox").addEventListener("click", () => $("tickBox").classList.toggle("paused"));
 
   $("langSel").addEventListener("change", () => {
@@ -2301,13 +2311,15 @@ footer a:hover {
     if (document.visibilityState !== "visible") stopCamera();
   });
 
-  // Init
   const minDay = todayTunis();
   $("reqStart").min = minDay;
   $("reqStart").value = minDay;
   $("reqEnd").min = addDays(minDay, S.min);
   $("reqEnd").value = addDays(minDay, S.min);
   document.querySelectorAll("#curs button").forEach((b) => b.classList.toggle("on", b.dataset.c === cur));
+
+  applyLang();
+  startHeroRotation();
 
   (async () => {
     await loadRemoteData();
