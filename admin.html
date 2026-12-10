@@ -453,7 +453,8 @@ pre{
 </head>
 <body>
 
-<div id="login" hidden>
+<noscript><div style="padding:20px;font:600 14px system-ui;color:#b91c1c">JavaScript est désactivé ou bloqué dans ce navigateur. Ouvre cette page dans Chrome ou Safari (pas dans un aperçu de fichier) et active JavaScript.</div></noscript>
+<div id="login">
   <form id="lf">
     <div class="brand" style="padding:0">
       <div class="brand-badge">AR</div>
@@ -1285,10 +1286,15 @@ $("unlockBtn").onclick=async()=>{
 };
 ["click","keydown","mousemove","touchstart"].forEach(ev=>addEventListener(ev,resetIdleTimer,{passive:true}));
 
+const withTimeout=(p,ms,label)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error(label+" : délai dépassé ("+Math.round(ms/1000)+" s). Réseau ou Supabase injoignable.")),ms))]);
+
 async function boot(){
-  const{data:{session}}=await sb.auth.getSession();
-  if(!session){$("login").hidden=false;$("app").hidden=true;return}
-  const roleRes=await resolveUserRole(session);
+  $("login").hidden=false;$("app").hidden=true;
+  lerr("Vérification de la session…");
+  const{data:{session}}=await withTimeout(sb.auth.getSession(),8000,"Session");
+  if(!session){lerr("");$("login").hidden=false;$("app").hidden=true;return}
+  const roleRes=await withTimeout(resolveUserRole(session),10000,"Lecture du rôle");
+  lerr("");
   if(roleRes.blocked){
     await sb.auth.signOut();$("login").hidden=false;$("app").hidden=true;
     lerr("Compte désactivé. Contacte l'administrateur.");return;
@@ -2285,18 +2291,4 @@ $("csvInput").onchange=async e=>{
 
       if(start&&finish&&!days)days=Math.max(1,diffDaysIso(start,finish)||0);
       else if(start&&!finish&&days>0)finish=addDaysToIso(start,days);
-      else if(!start&&finish&&days>0)start=addDaysToIso(finish,-days);
-      const fin=computeContractFinancials(days,dayPrice);
-      const vehicle=[model,plate].filter(Boolean).join(" — ");
-      payloads.push({
-        contract_no:no||null,
-        start_date:start,
-        end_date:finish,
-        vehicle_model:String(model||"").trim()||null,
-        matricule:String(plate||"").trim()||null,
-        client_name:client||"—",
-        vehicle_name:vehicle||null,
-        total_amount:fin.ttc,
-        advance_amount:fin.ttc,
-        remaining_amount:0,
-        notes:packContractNotes(getCell(row,["notes","remarques","ob
+      else if(!start&&fini
