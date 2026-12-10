@@ -505,7 +505,7 @@ section.alt {
 .sh p {
   color: var(--mu);
   margin-top: 6px;
-  max-width: 64ch;
+  max-width: 66ch;
 }
 
 /* Fleet Section */
@@ -673,31 +673,49 @@ section.alt {
   margin-top: 4px;
 }
 
-/* Request Space (NO PRICE SHOWN HERE) + Strong QR + Reader Below */
+/* Request Space + Country Flag Badge + QR Linked to qr.html + Reader Below */
 .req-layout {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
-  gap: 20px;
+  gap: 22px;
   align-items: start;
 }
 
 .panel {
   background: #ffffff;
-  border: 1px solid var(--ln);
-  border-radius: var(--r);
-  padding: 22px;
+  border: 1.5px solid var(--ln);
+  border-radius: 20px;
+  padding: 24px;
   box-shadow: var(--shadow-sm);
 }
 
-.panel h2 {
-  font-size: 21px;
+.panel-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
   margin-bottom: 6px;
+}
+
+.panel h2 {
+  font-size: 22px;
+}
+
+.req-pill-tag {
+  background: #fff2f2;
+  color: var(--red-d);
+  border: 1px solid #f7c7ca;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 900;
 }
 
 .panel-sub {
   color: var(--mu);
   font-size: 13.5px;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .f2 {
@@ -707,7 +725,7 @@ section.alt {
 }
 
 .fl {
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .fl label {
@@ -715,7 +733,7 @@ section.alt {
   font-size: 12.5px;
   font-weight: 800;
   color: var(--mu);
-  margin-bottom: 5px;
+  margin-bottom: 6px;
 }
 
 .fl input,
@@ -728,12 +746,61 @@ section.alt {
   color: var(--ink);
   font-size: 15px;
   min-height: 44px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .fl input:focus,
 .fl select:focus {
   outline: none;
   border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(11, 15, 20, 0.08);
+}
+
+.phone-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1.5px solid var(--ln);
+  border-radius: 11px;
+  background: #ffffff;
+  padding: 3px 6px 3px 10px;
+  min-height: 44px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.phone-wrap:focus-within {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(11, 15, 20, 0.08);
+}
+
+.country-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--cl);
+  border: 1px solid var(--ln);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.country-flag {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.phone-wrap input {
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 6px 8px !important;
+  min-height: 36px !important;
+  flex: 1;
+  min-width: 0;
+  background: transparent;
 }
 
 .banner {
@@ -770,19 +837,19 @@ section.alt {
   margin-top: 8px;
 }
 
-/* Strong QR Code Card + Reader Directly Underneath */
+/* Strong QR Code Card Linked to qr.html + Reader Directly Underneath */
 .qr-card-strong {
-  background: #fafbfd;
+  background: linear-gradient(180deg, #fafbfd 0%, #f3f6fa 100%);
   border: 1.5px solid var(--ln);
   border-radius: 16px;
-  padding: 16px;
+  padding: 18px;
   text-align: center;
 }
 
 .qr-ref-pill {
   display: inline-block;
-  margin-top: 4px;
-  padding: 5px 12px;
+  margin-top: 6px;
+  padding: 5px 13px;
   border-radius: 999px;
   background: var(--ink);
   color: var(--amb);
@@ -792,7 +859,7 @@ section.alt {
 }
 
 .qr-frame {
-  margin: 12px auto;
+  margin: 14px auto;
   width: 216px;
   height: 216px;
   border-radius: 16px;
@@ -813,7 +880,7 @@ section.alt {
 .status-chip {
   display: inline-flex;
   align-items: center;
-  padding: 4px 10px;
+  padding: 4px 11px;
   border-radius: 999px;
   font-size: 12px;
   font-weight: 800;
@@ -822,14 +889,22 @@ section.alt {
   margin-top: 6px;
 }
 
+.qr-actions-grid {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
 .reader-box {
-  margin-top: 16px;
-  padding-top: 16px;
+  margin-top: 18px;
+  padding-top: 18px;
   border-top: 1.5px dashed var(--ln);
 }
 
 .reader-box h3 {
-  font-size: 16px;
+  font-size: 16.5px;
   margin-bottom: 4px;
 }
 
@@ -849,46 +924,72 @@ section.alt {
   margin-top: 10px;
 }
 
-/* Payment & Branches */
+/* Payment Methods Linked to Supabase Fleet / Payment Storage */
 .pay {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
 }
 
 .pt {
   background: #ffffff;
-  border: 1px solid var(--ln);
-  border-radius: 14px;
-  padding: 12px 14px;
+  border: 1.5px solid var(--ln);
+  border-radius: 16px;
+  padding: 14px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 76px;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 112px;
   box-shadow: var(--shadow-sm);
+  transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.pt img {
-  max-height: 34px;
-  max-width: 112px;
+.pt:hover {
+  transform: translateY(-2px);
+  border-color: var(--ink);
+  box-shadow: var(--shadow-md);
+}
+
+.pt-media {
+  width: 100%;
+  height: 54px;
+  border-radius: 10px;
+  background: var(--cl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  overflow: hidden;
+}
+
+.pt-media img {
+  max-height: 40px;
+  max-width: 116px;
   object-fit: contain;
 }
 
 .pt-lbl {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
-  color: var(--mu);
+  color: var(--ink);
   text-align: center;
+  line-height: 1.25;
+}
+
+.pt-sub {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--mu);
 }
 
 .pay-chip {
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 900;
-  padding: 4px 10px;
+  padding: 5px 11px;
   border-radius: 8px;
-  background: var(--cl);
+  background: #ffffff;
   color: var(--ink);
   border: 1px solid var(--ln);
 }
@@ -900,7 +1001,7 @@ section.alt {
   background: var(--ink);
   color: #ffffff;
   border-radius: 8px;
-  padding: 6px 12px;
+  padding: 7px 13px;
   font-weight: 900;
   font-size: 13.5px;
 }
@@ -1121,7 +1222,7 @@ footer a:hover {
     </nav>
 
     <div class="nav-c">
-      <a class="btn b-ln b-sm" href="compte.html" data-i="trackLink"></a>
+      <a class="btn b-ln b-sm" href="qr.html" data-i="qrPageLink"></a>
       <a class="btn b-red b-sm" href="#demande-rapide" data-i="bookNow"></a>
       <button type="button" class="burger" id="burgerBtn" aria-label="Menu" aria-expanded="false">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
@@ -1137,6 +1238,7 @@ footer a:hover {
     <a href="#flotte" data-i="nFleet"></a>
     <a href="#demande-rapide" data-i="nBook"></a>
     <a href="#agences" data-i="nBr"></a>
+    <a href="qr.html" data-i="qrPageLink"></a>
     <a href="compte.html" data-i="trackLink"></a>
     <a href="regles-conditions.html" data-i="nRules"></a>
   </div>
@@ -1157,7 +1259,7 @@ footer a:hover {
         <div class="hero-actions">
           <a class="btn b-amb" href="#flotte" data-i="ctaFleet"></a>
           <a class="btn b-red" href="#demande-rapide" data-i="ctaRequest"></a>
-          <a class="btn b-ln" href="compte.html" data-i="trackLink"></a>
+          <a class="btn b-ln" href="qr.html" data-i="qrPageLink"></a>
         </div>
         <div class="pts">
           <span data-i="p1"></span>
@@ -1191,11 +1293,14 @@ footer a:hover {
     </div>
   </section>
 
-  <!-- 2. DIRECT REQUEST SPACE (NO PRICE IN FORM) + STRONG QR + QR READER BELOW -->
+  <!-- 2. DIRECT REQUEST SPACE + COUNTRY BADGE + QR LINKED TO qr.html + READER BELOW -->
   <section class="page-sec alt" id="demande-rapide">
     <div class="wrap req-layout">
       <div class="panel">
-        <h2 data-i="reqTitle"></h2>
+        <div class="panel-head-row">
+          <h2 data-i="reqTitle"></h2>
+          <span class="req-pill-tag" data-i="reqBadge"></span>
+        </div>
         <p class="panel-sub" data-i="reqSub"></p>
 
         <form id="requestForm" novalidate>
@@ -1227,7 +1332,13 @@ footer a:hover {
             </div>
             <div class="fl">
               <label for="reqPhone" data-i="lblPhone"></label>
-              <input type="tel" id="reqPhone" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="21289073" required />
+              <div class="phone-wrap">
+                <span class="country-badge" id="countryBadge" title="Indicatif pays">
+                  <span class="country-flag" id="countryFlag">🇹🇳</span>
+                  <span id="countryLabel">+216 · Tunisie</span>
+                </span>
+                <input type="tel" id="reqPhone" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="21289073 ou +33612345678" required />
+              </div>
             </div>
           </div>
 
@@ -1246,7 +1357,7 @@ footer a:hover {
       </div>
 
       <aside class="panel">
-        <!-- Strong QR Code -->
+        <!-- Strong QR Code Linked to qr.html -->
         <div class="qr-card-strong">
           <div style="font-size:12.5px;font-weight:800;color:var(--mu)" data-i="qrLabel"></div>
           <div class="qr-ref-pill" id="qrRefBadge">ARC-REQUEST</div>
@@ -1258,13 +1369,14 @@ footer a:hover {
 
           <p style="font-size:13px;font-weight:700;color:var(--mu)" data-i="qrNote"></p>
 
-          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px">
+          <div class="qr-actions-grid">
             <button class="btn b-ln b-sm" type="button" id="btnDownloadQr" data-i="btnDownloadQr"></button>
-            <a class="btn b-amb b-sm" id="btnTrackDirect" href="compte.html" data-i="trackLink"></a>
+            <a class="btn b-amb b-sm" id="btnOpenQrPage" href="qr.html" data-i="openQrPage"></a>
+            <a class="btn b-sm" id="btnTrackDirect" href="compte.html" data-i="trackLink"></a>
           </div>
         </div>
 
-        <!-- QR Reader Directly Below -->
+        <!-- QR Reader Directly Below (Linked to qr.html) -->
         <div class="reader-box" id="qrReaderSection">
           <h3 data-i="readerTitle"></h3>
           <p style="font-size:13px;color:var(--mu)" data-i="readerSub"></p>
@@ -1285,8 +1397,8 @@ footer a:hover {
     </div>
   </section>
 
-  <!-- Payment Methods -->
-  <section class="page-sec">
+  <!-- Payment Methods Linked to Supabase Fleet / Payment Images -->
+  <section class="page-sec" id="paiement">
     <div class="wrap">
       <div class="sh">
         <h2 data-i="payT"></h2>
@@ -1332,6 +1444,7 @@ footer a:hover {
         <ul>
           <li><a href="#flotte" data-i="nFleet"></a></li>
           <li><a href="#demande-rapide" data-i="nBook"></a></li>
+          <li><a href="qr.html" data-i="qrPageLink"></a></li>
           <li><a href="compte.html" data-i="trackLink"></a></li>
           <li><a href="regles-conditions.html" data-i="nRules"></a></li>
         </ul>
@@ -1374,8 +1487,30 @@ footer a:hover {
     ? window.supabase.createClient(SBU, SBK, { auth: { persistSession: true, autoRefreshToken: true } })
     : null;
 
-  const IMGB = SBU + "/storage/v1/object/public/vehicle-images/";
-  const ph = (f) => IMGB + encodeURIComponent(String(f || "47672.png").replace(/^vehicle-images\//i, ""));
+  const FLEET_BUCKET = "vehicle-images";
+  const IMGB = `${SBU}/storage/v1/object/public/${FLEET_BUCKET}/`;
+  const ph = (f) => {
+    const raw = String(f || "47672.png").trim();
+    if (/^https?:\/\//i.test(raw)) return raw;
+    const clean = raw.replace(/^\/+/, "").replace(/^vehicle-images\//i, "");
+    return IMGB + clean.split("/").map(encodeURIComponent).join("/");
+  };
+
+  // Country calling codes detection (Tunisia 216, France 33, Germany 49, Italy 39, UK 44, Spain 34, USA/Canada 1, UAE 971, Qatar 974, Saudi 966, Algeria 213, Morocco 212)
+  const COUNTRY_CODES = [
+    { dial: "971", flag: "🇦🇪", fr: "Émirats", ar: "الإمارات", en: "UAE" },
+    { dial: "974", flag: "🇶🇦", fr: "Qatar", ar: "قطر", en: "Qatar" },
+    { dial: "966", flag: "🇸🇦", fr: "Arabie Saoudite", ar: "السعودية", en: "Saudi Arabia" },
+    { dial: "216", flag: "🇹🇳", fr: "Tunisie", ar: "تونس", en: "Tunisia" },
+    { dial: "213", flag: "🇩🇿", fr: "Algérie", ar: "الجزائر", en: "Algeria" },
+    { dial: "212", flag: "🇲🇦", fr: "Maroc", ar: "المغرب", en: "Morocco" },
+    { dial: "33",  flag: "🇫🇷", fr: "France", ar: "فرنسا", en: "France" },
+    { dial: "49",  flag: "🇩🇪", fr: "Allemagne", ar: "ألمانيا", en: "Germany" },
+    { dial: "39",  flag: "🇮🇹", fr: "Italie", ar: "إيطاليا", en: "Italy" },
+    { dial: "34",  flag: "🇪🇸", fr: "Espagne", ar: "إسبانيا", en: "Spain" },
+    { dial: "44",  flag: "🇬🇧", fr: "Royaume-Uni", ar: "بريطانيا", en: "UK" },
+    { dial: "1",   flag: "🇺🇸", fr: "USA / Canada", ar: "أمريكا / كندا", en: "USA / Canada" }
+  ];
 
   const MODEL_FILE_MAP = {
     "dacia logan": "47672.png",
@@ -1424,17 +1559,18 @@ footer a:hover {
     { name: "Kia Sportage", brand: "Kia", tier: "vip", ttc: 285, img: ph("kia-sportage-hev-gtl-my26-1920x1080 (1).png"), gallery: [ph("kia-sportage-hev-gtl-my26-1920x1080 (1).png")], logo: BRAND_LOGOS.kia, specs: { seats: 5, doors: 5, gearbox: "Automatique", fuel: "Hybride", trunk: "587 L", power: "230 ch" } }
   ];
 
+  // Payment methods linked to Supabase vehicle-images bucket or external logo fallback
   const PAY_LOGOS = [
-    { name: "TPE", type: "tpe", label: "Terminal TPE" },
-    { name: "VISA", type: "logo", label: "Carte VISA", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/330px-Visa_Inc._logo.svg.png" },
-    { name: "Mastercard", type: "logo", label: "Mastercard", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/330px-Mastercard-logo.svg.png" },
-    { name: "BIAT", type: "logo", label: "Banque BIAT", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Logo_BIAT.svg/320px-Logo_BIAT.svg.png" },
-    { name: "BTE", type: "chip", label: "Banque BTE", badge: "BTE · Banque" },
-    { name: "ATB", type: "chip", label: "Banque ATB", badge: "ATB · Banque" },
-    { name: "RIA", type: "chip", label: "Transfert RIA", badge: "RIA Transfer" },
-    { name: "Western Union", type: "logo", label: "Western Union", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Western_Union_logo.svg/320px-Western_Union_logo.svg.png" },
-    { name: "D17", type: "logo", label: "D17 Poste", logo: "https://play-lh.googleusercontent.com/eKwfMMr86vhBxUG6cGGVwXYR_fZqzLIJCTFXTI_JDD6VsBfYvvUHSuz-M9BC8Oy1cU5AXq4PkLre0bre3rmY" },
-    { name: "STB", type: "logo", label: "Banque STB", logo: "https://upload.wikimedia.org/wikipedia/commons/0/06/Logo_STB.png" }
+    { name: "TPE", type: "tpe", label: "Terminal TPE", sub: "Agence & Livraison" },
+    { name: "VISA", type: "logo", label: "Carte VISA", sub: "Carte Bancaire", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/330px-Visa_Inc._logo.svg.png" },
+    { name: "Mastercard", type: "logo", label: "Mastercard", sub: "Carte Bancaire", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/330px-Mastercard-logo.svg.png" },
+    { name: "BIAT", type: "logo", label: "Banque BIAT", sub: "Virement / Agence", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Logo_BIAT.svg/320px-Logo_BIAT.svg.png" },
+    { name: "BTE", type: "chip", label: "Banque BTE", sub: "Virement Bancaire", badge: "BTE · Banque" },
+    { name: "ATB", type: "chip", label: "Banque ATB", sub: "Virement Bancaire", badge: "ATB · Banque" },
+    { name: "RIA", type: "chip", label: "Transfert RIA", sub: "Transfert Rapide", badge: "RIA Transfer" },
+    { name: "Western Union", type: "logo", label: "Western Union", sub: "Transfert International", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Western_Union_logo.svg/320px-Western_Union_logo.svg.png" },
+    { name: "D17", type: "logo", label: "D17 Poste", sub: "Paiement Mobile", logo: "https://play-lh.googleusercontent.com/eKwfMMr86vhBxUG6cGGVwXYR_fZqzLIJCTFXTI_JDD6VsBfYvvUHSuz-M9BC8Oy1cU5AXq4PkLre0bre3rmY" },
+    { name: "STB", type: "logo", label: "Banque STB", sub: "Virement Bancaire", logo: "https://upload.wikimedia.org/wikipedia/commons/0/06/Logo_STB.png" }
   ];
 
   const LOCS = [
@@ -1448,7 +1584,6 @@ footer a:hover {
     vip: ["Privilège / VIP", "فخامة / VIP", "Privilege / VIP"]
   };
 
-  // Informational holiday / school vacation periods only (never blocks booking)
   const TUNISIA_HOLIDAY_WINDOWS = [
     { start: "2026-01-01", end: "2026-01-01" },
     { start: "2026-01-14", end: "2026-01-14" },
@@ -1471,11 +1606,13 @@ footer a:hover {
     nBr: ["Agences", "الفروع", "Branches"],
     nRules: ["Règles & Conditions", "القواعد والشروط", "Rules & Conditions"],
     trackLink: ["Suivre ma demande", "متابعة طلبي", "Track request"],
+    qrPageLink: ["Espace QR", "فضاء QR", "QR Space"],
+    openQrPage: ["Ouvrir qr.html", "فتح qr.html", "Open qr.html"],
     bookNow: ["Demander", "طلب", "Request"],
     ctaFleet: ["Voir la flotte", "تصفح الأسطول", "Browse fleet"],
     ctaRequest: ["Faire une demande", "تقديم طلب", "Make a request"],
     h1: ["Location automobile fiable en Tunisie.", "تأجير سيارات موثوق في تونس.", "Reliable car rental in Tunisia."],
-    lede: ["Consultez notre flotte, choisissez votre véhicule et envoyez votre demande en quelques secondes.", "تصفح أسطولنا، اختر سيارتك وأرسل طلبك في ثوانٍ معدودة."],
+    lede: ["Consultez notre flotte, choisissez votre véhicule et envoyez votre demande en quelques secondes.", "تصفح أسطولنا، اختر سيارتك وأرسل طلبك في ثوانٍ معدودة.", "Browse our fleet, pick your vehicle and send your request in seconds."],
     p1: ["GPS inclus", "نظام GPS متاح", "GPS included"],
     p2: ["Demande directe sans compte", "طلب مباشر دون حساب", "Direct request without account"],
     p3: ["Assistance continue", "دعم ومساعدة متواصلة", "24/7 assistance"],
@@ -1492,38 +1629,39 @@ footer a:hover {
     selectedBtn: ["Sélectionné ✓", "تم الاختيار ✓", "Selected ✓"],
     details: ["Détails", "التفاصيل", "Details"],
     reqTitle: ["2. Demande de location", "2. طلب الكراء", "2. Rental request"],
+    reqBadge: ["Validation agence", "مراجعة الوكالة", "Agency check"],
     reqSub: ["Aucune confirmation automatique : votre demande est envoyée à l'agence pour vérification de disponibilité.", "لا يوجد تأكيد تلقائي: يُرسل طلبك إلى الوكالة للتحقق من التوفر.", "No automatic confirmation: your request is sent to the agency for availability check."],
     lblVehicle: ["Véhicule sélectionné", "السيارة المختارة", "Selected vehicle"],
     lblPickupDate: ["Date de départ", "تاريخ الانطلاق", "Pick-up date"],
     lblReturnDate: ["Date de retour", "تاريخ العودة", "Return date"],
     lblPickupLoc: ["Lieu de prise en charge", "مكان الاستلام", "Pick-up location"],
     lblFullName: ["Nom complet", "الاسم الكامل", "Full name"],
-    lblPhone: ["Téléphone", "رقم الهاتف", "Phone number"],
+    lblPhone: ["Téléphone (avec indicatif ou 8 chiffres TN)", "رقم الهاتف (مع رمز الدولة أو 8 أرقام تونس)", "Phone (country code or 8-digit TN)"],
     lblEmailOpt: ["E-mail (optionnel)", "البريد الإلكتروني (اختياري)", "Email (optional)"],
     btnSubmit: ["Envoyer la demande", "إرسال الطلب", "Submit request"],
     btnSubmitting: ["Envoi en cours...", "جاري الإرسال...", "Submitting..."],
-    qrLabel: ["Code QR de la demande", "رمز QR للطلب", "Request QR Code"],
-    qrNote: ["Ce QR code identifie votre demande en attente de validation par l'agence.", "يعرّف رمز QR هذا طلبك الذي هو قيد المراجعة من طرف الوكالة.", "This QR code identifies your request pending agency review."],
+    qrLabel: ["Code QR lié à qr.html", "رمز QR مرتبط بـ qr.html", "QR Code linked to qr.html"],
+    qrNote: ["Ce QR code ouvre directement votre dossier sur qr.html pour suivi et vérification.", "يفتح رمز QR هذا ملفك مباشرة على qr.html للمتابعة والتحقق.", "This QR code opens your request directly on qr.html for tracking and verification."],
     stPending: ["Demande en attente", "طلب قيد الانتظار", "Request pending"],
     btnDownloadQr: ["Télécharger QR", "تحميل QR", "Download QR"],
-    readerTitle: ["Lecteur Code QR", "قارئ رمز QR", "QR Code Reader"],
-    readerSub: ["Activez la caméra ou importez une image QR pour suivre une demande.", "شغّل الكاميرا أو حمّل صورة QR لمتابعة طلب.", "Start camera or upload a QR image to track a request."],
+    readerTitle: ["Lecteur Code QR (qr.html)", "قارئ رمز QR (qr.html)", "QR Code Reader (qr.html)"],
+    readerSub: ["Scannez ou importez une image QR : le résultat se lie automatiquement à qr.html.", "امسح أو حمّل صورة QR: يتم ربط النتيجة تلقائياً بـ qr.html.", "Scan or upload a QR image: results link automatically to qr.html."],
     btnStartCam: ["Caméra", "الكاميرا", "Camera"],
     btnStopCam: ["Arrêter", "إيقاف", "Stop"],
     btnImportQr: ["Importer image QR", "تحميل صورة QR", "Upload QR image"],
     camErr: ["Caméra indisponible ou permission refusée.", "الكاميرا غير متوفرة أو لم يُسمح بالوصول إليها.", "Camera unavailable or permission denied."],
-    qrScanned: ["Code détecté :", "تم التعرف على الرمز:", "Code detected:"],
+    qrScanned: ["Code détecté (lié à qr.html) :", "تم التعرف على الرمز (مرتبط بـ qr.html):", "Code detected (linked to qr.html):"],
     qrNotFoundInImg: ["Aucun code QR détecté dans cette image.", "لم يتم العثور على رمز QR في هذه الصورة.", "No QR code detected in this image."],
     holidayMsg: ["Cette période peut avoir une forte demande (jours fériés ou vacances scolaires). Envoyez votre demande et notre équipe vous contactera pour vérifier la disponibilité.", "قد تشهد هذه الفترة طلباً مرتفعاً (أعياد أو عطل مدرسية). أرسل طلبك وسيتواصل معك فريقنا للتحقق من التوفر.", "This period may have high demand (public holidays or school vacations). Submit your request and our team will contact you to confirm vehicle availability."],
     errDates: ["Veuillez choisir une date de départ valide (aujourd'hui ou future) et une date de retour postérieure.", "يرجى اختيار تاريخ انطلاق صالح وتاريخ عودة لاحق له.", "Please choose a valid pick-up date (today or later) and a return date after pick-up."],
     errMinDays: ["La durée minimale de location est de {d} jours.", "الحد الأدنى للكراء هو {d} أيام.", "Minimum rental duration is {d} days."],
-    errIdentity: ["Veuillez saisir votre nom complet et un numéro de téléphone valide (8 chiffres).", "يرجى إدخال الاسم الكامل ورقم هاتف صحيح (8 أرقام).", "Please enter your full name and a valid phone number (8 digits)."],
+    errIdentity: ["Veuillez saisir votre nom complet et un numéro de téléphone valide (8 chiffres TN ou international avec indicatif).", "يرجى إدخال الاسم الكامل ورقم هاتف صحيح (8 أرقام أو رقم دولي برمز البلد).", "Please enter your full name and a valid phone number (8-digit TN or international with country code)."],
     errUnavailable: ["Ce véhicule est déjà réservé sur ces dates.", "هذه السيارة محجوزة بالفعل خلال هذه التواريخ.", "This vehicle is already reserved for these dates."],
     altLabel: ["Autres véhicules disponibles sur ces dates :", "سيارات أخرى متاحة خلال هذه التواريخ:", "Other available vehicles for these dates:"],
     errSave: ["Erreur lors de l'enregistrement de la demande. Veuillez réessayer.", "حدث خطأ أثناء تسجيل الطلب. يرجى المحاولة مرة أخرى.", "Error saving request. Please try again."],
     okSaved: ["Demande envoyée (en attente de validation). Référence :", "تم إرسال الطلب (في انتظار المراجعة). المرجع:"],
     payT: ["Moyens de paiement & transferts", "وسائل الدفع والتحويلات المعتمدة", "Payment methods & transfers"],
-    payD: ["Carte VISA, TPE, banques BIAT, BTE, ATB, STB et transferts RIA & Western Union.", "بطاقة فيزا، جهاز TPE، بنوك BIAT وBTE وATB وSTB وتحويلات RIA وWestern Union.", "VISA card, TPE, BIAT, BTE, ATB, STB banks and RIA & Western Union transfers."],
+    payD: ["Connecté à Supabase (flotte & moyens de paiement) : Carte VISA, TPE, BIAT, BTE, ATB, STB, D17, RIA & Western Union.", "مرتبط بـ Supabase (الأسطول ووسائل الدفع): فيزا، TPE، BIAT، BTE، ATB، STB، D17، RIA وWestern Union.", "Connected to Supabase (fleet & payment methods): VISA, TPE, BIAT, BTE, ATB, STB, D17, RIA & Western Union."],
     lT: ["Nos agences", "فروعنا", "Our branches"],
     loc0d: ["Cité Ezzouhour 4, Tunis.", "الزهور 4، تونس.", "Cité Ezzouhour 4, Tunis."],
     loc1d: ["Le Bardo, Tunis.", "باردو، تونس.", "Le Bardo, Tunis."],
@@ -1544,7 +1682,7 @@ footer a:hover {
   function safeUrl(u) {
     const str = String(u || "").trim();
     if (!str) return "";
-    if (/^https:\/\//i.test(str) || /^\.\//.test(str) || /^[a-zA-Z0-9_./-]+\.(png|jpe?g|webp|gif|svg)(\?.*)?$/i.test(str)) {
+    if (/^https?:\/\//i.test(str) || /^\.\//.test(str) || /^[a-zA-Z0-9_./-]+\.(png|jpe?g|webp|gif|svg)(\?.*)?$/i.test(str)) {
       return str;
     }
     return "";
@@ -1601,6 +1739,51 @@ footer a:hover {
   let heroTimer = null;
   let camStream = null;
   let camRafId = null;
+
+  // Detect country from phone input (supports +216 / 00216 / 216, +33 / 33, +49 / 49, +39 / 39, +1, etc.)
+  function detectCountryFromPhone(rawPhone) {
+    const cleaned = String(rawPhone || "").trim();
+    const digits = cleaned.replace(/\D+/g, "").replace(/^00/, "");
+    if (!digits) {
+      const tn = COUNTRY_CODES.find((c) => c.dial === "216");
+      return { ...tn, name: tn[lang] || tn.fr, isDefaultTn: true };
+    }
+
+    // 8-digit Tunisian local number starting with 2, 4, 5, 9
+    if (/^[2459][0-9]{7}$/.test(digits)) {
+      const tn = COUNTRY_CODES.find((c) => c.dial === "216");
+      return { ...tn, name: tn[lang] || tn.fr, isDefaultTn: true };
+    }
+
+    for (const c of COUNTRY_CODES) {
+      if (digits.startsWith(c.dial)) {
+        return { ...c, name: c[lang] || c.fr, isDefaultTn: c.dial === "216" };
+      }
+    }
+
+    const intlLabel = { fr: "International", ar: "دولي", en: "International" }[lang] || "International";
+    return { dial: digits.slice(0, 3), flag: "🌍", name: intlLabel, isDefaultTn: false };
+  }
+
+  function updatePhoneCountryBadge() {
+    const info = detectCountryFromPhone($("reqPhone").value);
+    $("countryFlag").textContent = info.flag;
+    $("countryLabel").textContent = `+${info.dial} · ${info.name}`;
+  }
+
+  function normalizePhoneForStorage(rawPhone) {
+    const digits = String(rawPhone || "").trim().replace(/\D+/g, "").replace(/^00/, "");
+    if (/^[2459][0-9]{7}$/.test(digits)) {
+      return `+216${digits}`;
+    }
+    return digits ? `+${digits}` : "";
+  }
+
+  function isValidPhoneInput(rawPhone) {
+    const digits = String(rawPhone || "").trim().replace(/\D+/g, "").replace(/^00/, "");
+    if (/^[2459][0-9]{7}$/.test(digits)) return true;
+    return digits.length >= 8 && digits.length <= 15;
+  }
 
   function utcDay(iso) {
     const p = String(iso || "").split("-").map(Number);
@@ -1696,6 +1879,39 @@ footer a:hover {
     };
   }
 
+  // Build payment list linked to Supabase fleet / payment_methods records
+  function buildPaymentsFromSupabase(payRows, fleetCars) {
+    const list = (Array.isArray(payRows) && payRows.length)
+      ? payRows.filter((r) => r.active !== false)
+      : PAY_LOGOS.map((p, i) => ({ name: p.name, label: p.label, sub: p.sub, logo_url: p.logo || "", sort: i }));
+
+    return list.map((r, idx) => {
+      const nameStr = String(r.name || `Méthode ${idx + 1}`).trim();
+      const fb = PAY_LOGOS.find((x) => x.name.toLowerCase() === nameStr.toLowerCase());
+      const isTpe = /tpe/i.test(nameStr);
+
+      // Prefer explicit logo_url from DB/bucket, else fallback logo, else link to a Supabase fleet image from vehicle-images bucket
+      const fleetAssetFallback = (fleetCars && fleetCars.length)
+        ? fleetCars[idx % fleetCars.length].img
+        : ph("47672.png");
+
+      const rawLogo = r.logo_url || r.image_url || "";
+      const resolvedLogo = rawLogo
+        ? resolveVehicleImage(rawLogo, "")
+        : (fb?.logo || "");
+
+      return {
+        name: nameStr,
+        label: r.label || fb?.label || nameStr,
+        sub: r.sub || fb?.sub || "Supabase",
+        type: isTpe ? "tpe" : (resolvedLogo ? "logo" : "fleet"),
+        logo: resolvedLogo,
+        fleetImg: fleetAssetFallback,
+        badge: fb?.badge || nameStr
+      };
+    });
+  }
+
   async function loadRemoteData() {
     if (!sb) return;
     try {
@@ -1722,23 +1938,10 @@ footer a:hover {
         CARS = DEFAULT_CARS.map((c) => ({ ...c, price: htvaFromTtc(c.ttc) }));
       }
 
-      if (!pRes.error && Array.isArray(pRes.data) && pRes.data.length) {
-        const cleanPay = pRes.data
-          .filter((r) => r.active !== false)
-          .map((r) => {
-            const isTpe = /tpe/i.test(r.name || "");
-            const fb = PAY_LOGOS.find((x) => x.name.toLowerCase() === String(r.name || "").toLowerCase());
-            return {
-              name: r.name,
-              label: fb?.label || r.name,
-              type: isTpe ? "tpe" : (safeUrl(r.logo_url) || fb?.logo ? "logo" : "chip"),
-              logo: safeUrl(r.logo_url) || fb?.logo || "",
-              badge: fb?.badge || r.name
-            };
-          });
-        if (cleanPay.length) PAYM = cleanPay;
-      }
-    } catch (_) {}
+      PAYM = buildPaymentsFromSupabase(!pRes.error ? pRes.data : null, CARS);
+    } catch (_) {
+      PAYM = buildPaymentsFromSupabase(null, CARS);
+    }
   }
 
   function updateHeroCar(nextIdx) {
@@ -1785,19 +1988,29 @@ footer a:hover {
     $("pay").innerHTML = PAYM.map((p) => {
       if (p.type === "tpe") {
         return `<div class="pt">
-          <span class="tpe-badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>TPE</span>
+          <div class="pt-media">
+            <span class="tpe-badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>TPE</span>
+          </div>
           <span class="pt-lbl">${esc(p.label || p.name)}</span>
+          <span class="pt-sub">${esc(p.sub || "")}</span>
         </div>`;
       }
       if (p.logo) {
         return `<div class="pt">
-          <img src="${esc(p.logo)}" alt="${esc(p.name)}" loading="lazy" decoding="async">
+          <div class="pt-media">
+            <img src="${esc(p.logo)}" alt="${esc(p.name)}" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'">
+            <span class="pay-chip" style="display:none">${esc(p.badge || p.name)}</span>
+          </div>
           <span class="pt-lbl">${esc(p.label || p.name)}</span>
+          <span class="pt-sub">${esc(p.sub || "")}</span>
         </div>`;
       }
       return `<div class="pt">
-        <span class="pay-chip">${esc(p.badge || p.name)}</span>
+        <div class="pt-media">
+          <span class="pay-chip">${esc(p.badge || p.name)}</span>
+        </div>
         <span class="pt-lbl">${esc(p.label || p.name)}</span>
+        <span class="pt-sub">${esc(p.sub || "")}</span>
       </div>`;
     }).join("");
   }
@@ -1861,12 +2074,24 @@ footer a:hover {
     if (show) $("holidayBanner").textContent = tr("holidayMsg");
   }
 
+  function buildQrHtmlUrl(codeStr, phoneStr) {
+    const params = new URLSearchParams();
+    if (codeStr) params.set("code", codeStr);
+    if (phoneStr) params.set("phone", phoneStr);
+    const qs = params.toString();
+    return qs ? `qr.html?${qs}` : "qr.html";
+  }
+
   function drawStrongQr(codeStr) {
     const canvas = $("mainQrCanvas");
     if (!canvas) return;
     const car = CARS[st.selectedIdx] || { name: "Vehicle" };
+    const qrTargetUrl = buildQrHtmlUrl(codeStr, st.lastPhone);
+
+    // Encode direct qr.html URL with code & metadata so any QR reader or qr.html opens directly
     const payload = JSON.stringify({
       ref: codeStr,
+      url: qrTargetUrl,
       agency: "Amine Rent A Car",
       vehicle: car.name,
       start: $("reqStart").value || "",
@@ -1885,7 +2110,9 @@ footer a:hover {
         }, () => {});
       } catch (_) {}
     }
+
     $("qrRefBadge").textContent = codeStr;
+    $("btnOpenQrPage").href = qrTargetUrl;
     $("btnTrackDirect").href = st.lastPhone
       ? `compte.html?code=${encodeURIComponent(codeStr)}&phone=${encodeURIComponent(st.lastPhone)}`
       : `compte.html?code=${encodeURIComponent(codeStr)}`;
@@ -1911,6 +2138,7 @@ footer a:hover {
       .map(([k, lbl]) => `<button type="button" class="tab${st.tier === k ? " on" : ""}" data-tier="${k}">${esc(lbl)}</button>`)
       .join("");
 
+    updatePhoneCountryBadge();
     updateHeroCar(st.heroIdx);
     renderTicker();
     renderPayments();
@@ -1980,7 +2208,16 @@ footer a:hover {
     try {
       const parsed = JSON.parse(txt);
       if (parsed && parsed.ref) return String(parsed.ref).trim();
+      if (parsed && parsed.code) return String(parsed.code).trim();
     } catch (_) {}
+
+    // If scanned text is a URL with ?code=...
+    try {
+      const urlObj = new URL(txt, window.location.origin);
+      const qCode = urlObj.searchParams.get("code") || urlObj.searchParams.get("ref");
+      if (qCode) return String(qCode).trim();
+    } catch (_) {}
+
     return txt;
   }
 
@@ -1988,8 +2225,10 @@ footer a:hover {
     const code = extractCodeFromQrText(raw);
     if (!code) return;
     stopCamera();
-    const targetUrl = `compte.html?code=${encodeURIComponent(code)}`;
-    $("readerFeedback").innerHTML = `<div class="banner ok">${esc(tr("qrScanned"))} <strong>${esc(code)}</strong> · <a href="${esc(targetUrl)}" style="text-decoration:underline">${esc(tr("trackLink"))}</a></div>`;
+    st.lastCode = code;
+    drawStrongQr(code);
+    const qrTargetUrl = buildQrHtmlUrl(code, st.lastPhone);
+    $("readerFeedback").innerHTML = `<div class="banner ok">${esc(tr("qrScanned"))} <strong>${esc(code)}</strong> · <a href="${esc(qrTargetUrl)}" style="text-decoration:underline">${esc(tr("openQrPage"))}</a></div>`;
   }
 
   async function startCamera() {
@@ -2053,6 +2292,17 @@ footer a:hover {
     ].map(([k, v]) => `<div class="spec-box"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join("");
     $("mCar").classList.add("open");
   }
+
+  // Delegated click handler for alternative vehicle buttons inside alert box (avoids duplicate listeners)
+  $("formAlert").addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-alt-idx]");
+    if (!b) return;
+    st.selectedIdx = Number(b.dataset.altIdx);
+    $("reqCar").value = String(st.selectedIdx);
+    hideAlert();
+    renderFleet();
+    drawStrongQr(st.lastCode);
+  });
 
   $("tickBox").addEventListener("click", () => $("tickBox").classList.toggle("paused"));
 
@@ -2138,6 +2388,11 @@ footer a:hover {
 
   document.querySelectorAll("[data-close]").forEach((btn) => {
     btn.addEventListener("click", () => $(btn.dataset.close).classList.remove("open"));
+  });
+
+  $("reqPhone").addEventListener("input", () => {
+    updatePhoneCountryBadge();
+    hideAlert();
   });
 
   $("reqCar").addEventListener("change", () => {
@@ -2226,11 +2481,12 @@ footer a:hover {
     }
 
     const fullName = $("reqName").value.trim();
-    const cleanPhone = $("reqPhone").value.replace(/\s+/g, "").replace(/^\+?216/, "");
-    if (fullName.length < 2 || !/^[2459][0-9]{7}$/.test(cleanPhone)) {
+    const rawPhone = $("reqPhone").value.trim();
+    if (fullName.length < 2 || !isValidPhoneInput(rawPhone)) {
       showAlert("err", esc(tr("errIdentity")));
       return;
     }
+    const cleanPhone = normalizePhoneForStorage(rawPhone);
 
     const car = CARS[st.selectedIdx];
     if (!car) {
@@ -2254,18 +2510,6 @@ footer a:hover {
             }</div></div>`
           : "";
         showAlert("err", `${esc(tr("errUnavailable"))}${altHtml}`);
-        const altWrap = $("formAlert").querySelector("[data-alt-idx]")?.parentElement;
-        if (altWrap) {
-          altWrap.addEventListener("click", (ev) => {
-            const b = ev.target.closest("[data-alt-idx]");
-            if (!b) return;
-            st.selectedIdx = Number(b.dataset.altIdx);
-            $("reqCar").value = String(st.selectedIdx);
-            hideAlert();
-            renderFleet();
-            drawStrongQr(st.lastCode);
-          });
-        }
         return;
       }
 
@@ -2298,7 +2542,8 @@ footer a:hover {
       st.lastCode = code;
       st.lastPhone = cleanPhone;
       drawStrongQr(code);
-      showAlert("ok", `${esc(tr("okSaved"))} <strong>${esc(code)}</strong>`);
+      const qrLink = buildQrHtmlUrl(code, cleanPhone);
+      showAlert("ok", `${esc(tr("okSaved"))} <strong>${esc(code)}</strong> · <a href="${esc(qrLink)}" style="text-decoration:underline">${esc(tr("openQrPage"))}</a>`);
     } finally {
       st.submitting = false;
       $("btnSubmit").disabled = false;
@@ -2334,6 +2579,10 @@ footer a:hover {
             applyLang();
           })
           .on("postgres_changes", { event: "*", schema: "public", table: "settings" }, async () => {
+            await loadRemoteData();
+            applyLang();
+          })
+          .on("postgres_changes", { event: "*", schema: "public", table: "payment_methods" }, async () => {
             await loadRemoteData();
             applyLang();
           })
