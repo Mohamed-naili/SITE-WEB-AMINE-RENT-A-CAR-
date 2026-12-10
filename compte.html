@@ -3,20 +3,17 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta http-equiv="X-Content-Type-Options" content="nosniff" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta http-equiv="X-Content-Type-Options" content="nosniff" />
 <meta name="theme-color" content="#0b0f14" />
-<title>Réservation &amp; Suivi | Amine Rent A Car</title>
+<title>Suivi & Paiement | Amine Rent A Car</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" crossorigin="anonymous"></script>
 <style>
 :root {
   --ink: #0b0f14;
-  --ink2: #141a22;
   --red: #d3202a;
   --red-d: #a6161e;
   --amb: #ffc629;
@@ -26,8 +23,13 @@
   --ln: #e2e6ec;
   --mu: #5c6675;
   --ok: #12814a;
+  --warn-bg: #fff8e6;
+  --warn-bd: #f5d061;
+  --warn-tx: #7c4a03;
+  --err-bg: #fdecec;
+  --err-bd: #f5b7ba;
   --r: 18px;
-  --sh-sm: 0 4px 16px rgba(11, 15, 20, 0.05);
+  --sh: 0 8px 24px rgba(11, 15, 20, 0.07);
 }
 
 *, *::before, *::after {
@@ -36,25 +38,18 @@
   padding: 0;
 }
 
-html {
-  scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
-}
-
 body {
-  font: 15.5px/1.6 "Archivo", "Cairo", system-ui, -apple-system, sans-serif;
+  font: 16px/1.6 "Archivo", "Cairo", system-ui, -apple-system, sans-serif;
   color: var(--ink);
   background: var(--bg);
   min-height: 100vh;
-  overflow-x: clip;
   padding-bottom: env(safe-area-inset-bottom);
 }
 
 [dir="rtl"] body,
 [dir="rtl"] button,
 [dir="rtl"] input,
-[dir="rtl"] select,
-[dir="rtl"] textarea {
+[dir="rtl"] select {
   font-family: "Cairo", "Archivo", system-ui, sans-serif;
 }
 
@@ -63,7 +58,7 @@ a {
   text-decoration: none;
 }
 
-button, input, select, textarea {
+button, input, select {
   font: inherit;
 }
 
@@ -73,15 +68,63 @@ button, input, select, textarea {
 
 .wrap {
   width: 100%;
-  max-width: 1120px;
+  max-width: 960px;
   margin: 0 auto;
-  padding-inline: 20px;
+  padding-inline: 18px;
 }
 
-h1, h2, h3 {
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+header.top-hd {
+  background: var(--ink);
+  color: #ffffff;
+  border-bottom: 3px solid var(--red);
+}
+
+.hd-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 66px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-weight: 900;
+  font-size: 19px;
+}
+
+.logo-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--red);
+  display: grid;
+  place-items: center;
+}
+
+.hd-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hd-actions select {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border: 1px solid #3c4654;
+  border-radius: 8px;
+  padding: 6px 10px;
+  min-height: 36px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.hd-actions option {
+  color: #0b0f14;
 }
 
 .btn {
@@ -90,28 +133,32 @@ h1, h2, h3 {
   justify-content: center;
   gap: 8px;
   border: 0;
-  border-radius: 12px;
-  padding: 12px 18px;
-  min-height: 44px;
+  border-radius: 11px;
+  padding: 11px 16px;
+  min-height: 42px;
   font-weight: 800;
   font-size: 14px;
-  line-height: 1.2;
   cursor: pointer;
-  color: #ffffff;
   background: var(--ink);
-  transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-  touch-action: manipulation;
-  white-space: nowrap;
+  color: #ffffff;
+  transition: transform 0.15s ease, background-color 0.2s ease;
 }
 
 .btn:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: var(--sh-sm);
 }
 
 .btn:disabled {
   opacity: 0.55;
   cursor: not-allowed;
+}
+
+.b-red {
+  background: var(--red);
+}
+
+.b-red:hover:not(:disabled) {
+  background: var(--red-d);
 }
 
 .b-amb {
@@ -123,258 +170,23 @@ h1, h2, h3 {
   background: var(--amb-d);
 }
 
-.b-red {
-  background: var(--red);
-}
-
-.b-red:hover:not(:disabled) {
-  background: var(--red-d);
-}
-
 .b-ln {
   background: #ffffff;
   color: var(--ink);
   border: 1.5px solid var(--ln);
 }
 
-.b-ln:hover:not(:disabled) {
-  background: #eef1f5;
-}
-
 .b-sm {
   padding: 8px 13px;
-  min-height: 38px;
-  font-size: 12.5px;
-  border-radius: 10px;
-}
-
-.util {
-  background: var(--ink);
-  color: #cfd4db;
+  min-height: 36px;
   font-size: 13px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9px;
 }
 
-.util .wrap {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding-block: 8px;
-  flex-wrap: wrap;
-}
-
-.util-r {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.util select {
-  background: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
-  border: 1px solid #38414d;
-  border-radius: 7px;
-  padding: 4px 9px;
-  min-height: 34px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.util option {
-  color: #0b0f14;
-}
-
-.curs {
-  display: inline-flex;
-  border: 1px solid #38414d;
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-.curs button {
-  border: 0;
-  background: transparent;
-  color: #ffffff;
-  padding: 5px 11px;
-  min-height: 34px;
-  font-weight: 800;
-  font-size: 12.5px;
-  cursor: pointer;
-}
-
-.curs button.on {
-  background: var(--amb);
-  color: var(--ink);
-}
-
-header.site-hd {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: rgba(255, 255, 255, 0.97);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--ln);
-}
-
-.nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  min-height: 68px;
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 900;
-  font-size: 20px;
-}
-
-.logo {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  background: var(--red);
+main {
+  padding: 28px 0 48px;
   display: grid;
-  place-items: center;
-}
-
-.nav-c {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.tick {
-  background: var(--ink2);
-  color: #e8ebef;
-  overflow: hidden;
-  border-bottom: 3px solid var(--red);
-  direction: ltr;
-}
-
-.tick-t {
-  display: flex;
-  gap: 16px;
-  width: max-content;
-  padding: 9px 0;
-  animation: mq 36s linear infinite;
-  font-weight: 800;
-  font-size: 13px;
-}
-
-.tick:hover .tick-t {
-  animation-play-state: paused;
-}
-
-.tick-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  padding: 5px 14px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-
-.tick-logo-box {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: #ffffff;
-  display: inline-grid;
-  place-items: center;
-  padding: 4px;
-  flex-shrink: 0;
-}
-
-.tick-logo-box img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-@keyframes mq {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.page-hd {
-  background: linear-gradient(125deg, var(--ink) 55%, #1c2636 100%);
-  color: #ffffff;
-  padding: 26px 0;
-}
-
-.page-hd h1 {
-  font-size: clamp(24px, 3.6vw, 35px);
-}
-
-.page-hd p {
-  color: #cbd2dc;
-  margin-top: 8px;
-  max-width: 64ch;
-}
-
-.mode-switch-bar {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 22px;
-}
-
-.mode-tab {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 14px 18px;
-  border-radius: 15px;
-  border: 2px solid var(--ln);
-  background: #ffffff;
-  color: var(--ink);
-  font-weight: 900;
-  font-size: 15px;
-  cursor: pointer;
-  box-shadow: var(--sh-sm);
-  transition: all 0.16s ease;
-}
-
-.mode-tab.active {
-  background: var(--ink);
-  color: #ffffff;
-  border-color: var(--ink);
-}
-
-.mode-tab.active .mode-pill {
-  background: var(--amb);
-  color: var(--ink);
-}
-
-.mode-pill {
-  background: #eef1f5;
-  color: var(--ink2);
-  padding: 3px 9px;
-  border-radius: 999px;
-  font-size: 11.5px;
-  font-weight: 800;
-}
-
-.section-zone {
-  margin: 20px 0 38px;
-}
-
-.booking-layout {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
   gap: 20px;
-  align-items: start;
 }
 
 .card {
@@ -382,28 +194,40 @@ header.site-hd {
   border: 1px solid var(--ln);
   border-radius: var(--r);
   padding: 22px;
-  box-shadow: var(--sh-sm);
+  box-shadow: var(--sh);
 }
 
-.card h2 {
-  font-size: 20px;
-  margin-bottom: 14px;
+.card h1, .card h2 {
+  font-size: 21px;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+.sub {
+  color: var(--mu);
+  font-size: 13.5px;
+  margin-bottom: 16px;
+}
+
+.f2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
 }
 
 .fl {
-  margin-bottom: 13px;
+  margin-bottom: 12px;
 }
 
 .fl label {
   display: block;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 800;
   color: var(--mu);
   margin-bottom: 5px;
 }
 
-.fl input,
-.fl select {
+.fl input, .fl select {
   width: 100%;
   padding: 11px 13px;
   border: 1.5px solid var(--ln);
@@ -414,189 +238,53 @@ header.site-hd {
   min-height: 44px;
 }
 
-.fl input:focus,
-.fl select:focus {
+.fl input:focus, .fl select:focus {
   outline: none;
   border-color: var(--ink);
 }
 
-/* Boutons Acompte 10 20 30 40 50 (+ 0%) */
-.acompte-pills {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 8px;
-}
-
-@media (max-width: 560px) {
-  .acompte-pills {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.ac-btn {
-  border: 1.5px solid var(--ln);
-  background: #f8f9fb;
-  color: var(--ink);
-  border-radius: 12px;
-  padding: 10px 6px;
-  min-height: 44px;
-  font-weight: 900;
-  font-size: 14px;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.ac-btn:hover {
-  border-color: var(--ink);
-  background: #eef1f5;
-}
-
-.ac-btn.active {
-  background: var(--ink);
-  color: var(--amb);
-  border-color: var(--ink);
-  box-shadow: 0 4px 12px rgba(11, 15, 20, 0.14);
-}
-
-.f2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.date-hint {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--mu);
-  margin-top: 5px;
-}
-
-.date-hint.warn {
-  color: var(--red);
-}
-
-.mini-invoice {
-  background: #f8f9fb;
-  border: 1.5px solid var(--ln);
-  border-radius: 14px;
-  padding: 12px 14px;
-  margin: 12px 0 14px;
-  max-width: 460px;
-}
-
-.mini-inv-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 11.5px;
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--mu);
-  padding-bottom: 6px;
-  margin-bottom: 6px;
-  border-bottom: 1px dashed var(--ln);
-}
-
-.mini-inv-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  padding-block: 3px;
-  font-size: 12.5px;
-}
-
-.mini-inv-row.tot {
-  border-top: 1px solid var(--ln);
-  margin-top: 5px;
-  padding-top: 7px;
-  font-size: 14.5px;
-  font-weight: 900;
-}
-
-.alert {
+.banner {
+  margin-top: 12px;
   padding: 12px 14px;
   border-radius: 12px;
-  font-weight: 700;
   font-size: 13.5px;
-  margin-top: 12px;
+  font-weight: 700;
 }
 
-.alert.ok {
-  background: #e8f7ef;
-  color: var(--ok);
-  border: 1px solid #b5e6cb;
+.banner.info {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-bd);
+  color: var(--warn-tx);
 }
 
-.alert.err {
-  background: #fdecec;
+.banner.err {
+  background: var(--err-bg);
+  border: 1px solid var(--err-bd);
   color: var(--red-d);
-  border: 1px solid #f5b7ba;
 }
 
-.qr-panel {
-  margin-top: 12px;
-  padding: 16px;
-  border: 1.5px dashed var(--ln);
-  border-radius: 16px;
-  background: #fafbfd;
-  text-align: center;
+.banner.ok {
+  background: #e8f7ef;
+  border: 1px solid #b5e6cb;
+  color: var(--ok);
 }
 
-.qr-canvas-wrap {
-  display: inline-flex;
-  padding: 10px;
-  background: #ffffff;
-  border-radius: 12px;
-  border: 1px solid var(--ln);
-  margin: 10px auto;
-}
-
-.track-card {
-  max-width: 780px;
-  margin: 0 auto;
-}
-
-.qr-scanner {
-  margin-top: 14px;
-  padding: 14px;
-  border: 1px solid var(--ln);
-  border-radius: 14px;
-  background: #f8f9fb;
-}
-
-.qr-video {
-  width: 100%;
-  max-height: 240px;
-  border-radius: 12px;
-  background: #0b0f14;
-  object-fit: cover;
-  margin-top: 10px;
-}
-
-.res-card {
-  background: #f8f9fb;
-  border: 1px solid var(--ln);
-  border-radius: 14px;
-  padding: 14px;
-  margin-top: 14px;
+.req-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
 }
 
 .badge {
   display: inline-flex;
   align-items: center;
-  padding: 4px 10px;
+  padding: 5px 12px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 800;
-  background: #eef1f5;
-  color: var(--ink);
-}
-
-.badge.accepted {
-  background: #e4f6ec;
-  color: var(--ok);
 }
 
 .badge.pending {
@@ -604,119 +292,85 @@ header.site-hd {
   color: #8c6200;
 }
 
-.badge.rejected {
+.badge.accepted {
+  background: #e6f7ee;
+  color: #12814a;
+}
+
+.badge.cancelled {
   background: #fdecec;
-  color: var(--red-d);
+  color: #a6161e;
 }
 
-.docs-box {
-  margin-top: 14px;
-  padding: 14px;
-  border-radius: 14px;
-  border: 1.5px solid #b5e6cb;
-  background: #f4fbf7;
-}
-
-.pay-strip {
-  background: #ffffff;
-  border-top: 1px solid var(--ln);
-  padding: 26px 0;
-}
-
-.pay {
+.info-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  gap: 12px;
-  margin-top: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
 }
 
-.pt {
-  background: #ffffff;
+.info-box {
+  background: var(--bg);
   border: 1px solid var(--ln);
-  border-radius: 14px;
-  padding: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 62px;
+  border-radius: 12px;
+  padding: 11px 13px;
 }
 
-.pt img {
-  max-height: 38px;
-  max-width: 102px;
-  object-fit: contain;
+.info-box span {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--mu);
 }
 
-.tpe-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--ink);
-  color: #ffffff;
-  border-radius: 8px;
-  padding: 7px 14px;
+.info-box strong {
+  font-size: 15px;
   font-weight: 900;
-  font-size: 14px;
 }
 
-.tpe-badge svg {
-  width: 18px;
-  height: 18px;
-  stroke: var(--amb);
+.pay-methods-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
 }
 
-@media (max-width: 900px) {
-  .booking-layout {
-    grid-template-columns: 1fr;
-  }
+.pm-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--ln);
+  font-size: 12.5px;
+  font-weight: 800;
 }
 
 @media (max-width: 640px) {
-  .wrap {
-    padding-inline: 14px;
-  }
-
-  .card {
-    padding: 16px;
-    border-radius: 15px;
-  }
-
-  .mode-switch-bar,
   .f2 {
     grid-template-columns: 1fr;
   }
-
-  .page-hd {
-    padding: 22px 0;
-  }
-
   .btn {
     width: 100%;
   }
-
-  .b-sm,
-  .curs button,
-  .ac-btn {
+  .hd-actions .btn, .b-sm {
     width: auto;
-  }
-
-  .acompte-pills .ac-btn {
-    width: 100%;
   }
 }
 </style>
 </head>
 <body>
 
-<div class="util">
-  <div class="wrap">
-    <span data-i="uTop"></span>
-    <div class="util-r">
-      <div class="curs" id="curs">
-        <button type="button" data-c="TND">TND</button>
-        <button type="button" data-c="EUR">EUR</button>
-      </div>
-      <a href="tel:+21621289073" dir="ltr">+216 21 289 073</a>
+<header class="top-hd">
+  <div class="wrap hd-row">
+    <a class="brand" href="index.html">
+      <span class="logo-box" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 120 120" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round">
+          <path d="M35 38v44M60 38v44M85 38v44M35 60h50" />
+        </svg>
+      </span>
+      <span>Amine</span>
+    </a>
+
+    <div class="hd-actions">
+      <a class="btn b-ln b-sm" href="index.html" data-i="backHome"></a>
       <select id="langSel" aria-label="Language">
         <option value="fr">FR</option>
         <option value="ar">العربية</option>
@@ -724,185 +378,89 @@ header.site-hd {
       </select>
     </div>
   </div>
-</div>
-
-<header class="site-hd">
-  <div class="wrap nav">
-    <a class="brand" href="index.html">
-      <span class="logo" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 120 120" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round">
-          <path d="M35 38v44M60 38v44M85 38v44M35 60h50" />
-        </svg>
-      </span>
-      <span>Amine</span>
-    </a>
-    <div class="nav-c">
-      <a class="btn b-ln b-sm" href="index.html" data-i="homeBtn"></a>
-      <a class="btn b-amb b-sm" href="regles-conditions.html" data-i="condBtn"></a>
-    </div>
-  </div>
 </header>
 
-<div class="tick" aria-label="Brands">
-  <div class="tick-t" id="tick"></div>
-</div>
-
-<section class="page-hd">
-  <div class="wrap">
-    <h1 data-i="pageTitle"></h1>
-    <p data-i="pageSub"></p>
-  </div>
-</section>
-
 <main class="wrap">
-  <!-- Deux espaces séparés : 1) Faire une demande / 2) Suivre une réservation -->
-  <div class="mode-switch-bar" role="tablist">
-    <button type="button" class="mode-tab active" id="tabBook" role="tab" aria-selected="true">
-      <span data-i="tabBookLabel"></span>
-      <span class="mode-pill" data-i="tabBookPill"></span>
-    </button>
-    <button type="button" class="mode-tab" id="tabTrack" role="tab" aria-selected="false">
-      <span data-i="tabTrackLabel"></span>
-      <span class="mode-pill" data-i="tabTrackPill"></span>
-    </button>
-  </div>
+  <!-- 1. SUIVI DE DEMANDE -->
+  <section class="card">
+    <h1 data-i="trackTitle"></h1>
+    <p class="sub" data-i="trackSub"></p>
 
-  <!-- ZONE 1 : DEMANDE DE LOCATION -->
-  <section class="section-zone" id="zoneBooking">
-    <div class="booking-layout">
-      <div class="card">
-        <h2 data-i="bookHeading"></h2>
-        <form id="bookingForm" novalidate>
-          <div class="fl">
-            <label for="carSel" data-i="lblCar"></label>
-            <select id="carSel"></select>
-          </div>
-
-          <div class="f2">
-            <div class="fl">
-              <label for="startDate" data-i="lblStart"></label>
-              <input type="date" id="startDate" required />
-              <div class="date-hint" id="startHint"></div>
-            </div>
-            <div class="fl">
-              <label for="endDate" data-i="lblEnd"></label>
-              <input type="date" id="endDate" required />
-              <div class="date-hint" id="endHint"></div>
-            </div>
-          </div>
-
-          <div class="fl">
-            <label for="pickupLoc" data-i="lblPickup"></label>
-            <select id="pickupLoc">
-              <option value="Aéroport Tunis-Carthage" data-i="locAirport"></option>
-              <option value="Cité Ezzouhour 4 (Tunis)" data-i="locEzzouhour"></option>
-              <option value="Le Bardo (Tunis)" data-i="locBardo"></option>
-            </select>
-          </div>
-
-          <!-- Choix à compte en boutons 0%, 10%, 20%, 30%, 40%, 50% -->
-          <div class="fl">
-            <label data-i="lblAcompteChoice"></label>
-            <div class="acompte-pills" id="acomptePills" role="group" aria-label="Acompte 0% à 50%">
-              <button type="button" class="ac-btn active" data-pct="0">0%</button>
-              <button type="button" class="ac-btn" data-pct="10">10%</button>
-              <button type="button" class="ac-btn" data-pct="20">20%</button>
-              <button type="button" class="ac-btn" data-pct="30">30%</button>
-              <button type="button" class="ac-btn" data-pct="40">40%</button>
-              <button type="button" class="ac-btn" data-pct="50">50%</button>
-            </div>
-          </div>
-
-          <div class="f2">
-            <div class="fl">
-              <label for="clientName" data-i="lblName"></label>
-              <input type="text" id="clientName" required />
-            </div>
-            <div class="fl">
-              <label for="clientPhone" data-i="lblPhone"></label>
-              <input type="tel" id="clientPhone" dir="ltr" required />
-            </div>
-          </div>
-
-          <div class="fl">
-            <label for="clientEmail" data-i="lblEmail"></label>
-            <input type="email" id="clientEmail" dir="ltr" />
-          </div>
-
-          <!-- Petite facture compacte placée juste au-dessus du bouton d'envoi -->
-          <div class="mini-invoice" id="miniInvoice"></div>
-
-          <button class="btn b-red" style="width:100%" type="submit" id="btnSubmitBook" data-i="btnSubmitBook"></button>
-          <div id="bookFeedback"></div>
-        </form>
-      </div>
-
-      <aside class="card" id="qrPanel">
-        <h2 data-i="qrHeading"></h2>
-        <p style="font-size:13.5px;color:var(--mu)" data-i="qrSub"></p>
-
-        <div class="qr-panel">
-          <div style="font-weight:800;font-size:13px;color:var(--mu)" data-i="qrRefLabel"></div>
-          <div id="qrRefCode" style="font-size:18px;font-weight:900;letter-spacing:0.04em;margin-top:2px">ARC-PREVIEW</div>
-          <div class="qr-canvas-wrap">
-            <canvas id="qrCanvas" width="180" height="180"></canvas>
-          </div>
-          <div id="qrSummaryText" style="font-size:13px;font-weight:700;color:var(--ink2)"></div>
-          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px">
-            <button class="btn b-ln b-sm" type="button" id="btnDownloadQr" data-i="btnDownloadQr"></button>
-            <button class="btn b-amb b-sm" type="button" id="btnCopyRef" data-i="btnCopyRef"></button>
-          </div>
-        </div>
-      </aside>
-    </div>
-  </section>
-
-  <!-- ZONE 2 : SUIVI DE RÉSERVATION SÉPARÉ -->
-  <section class="section-zone" id="zoneTracking" hidden>
-    <div class="card track-card">
-      <h2 data-i="trackHeading"></h2>
-      <p style="font-size:13.5px;color:var(--mu);margin-bottom:14px" data-i="trackDesc"></p>
-
+    <form id="trackForm" novalidate>
       <div class="f2">
         <div class="fl">
-          <label for="trackCode" data-i="lblTrackCode"></label>
-          <input type="text" id="trackCode" dir="ltr" placeholder="ARC-..." />
+          <label for="inCode" data-i="lblCode"></label>
+          <input type="text" id="inCode" dir="ltr" placeholder="ARC-..." required />
         </div>
         <div class="fl">
-          <label for="trackPhone" data-i="lblTrackPhone"></label>
-          <input type="tel" id="trackPhone" dir="ltr" />
+          <label for="inPhone" data-i="lblPhone"></label>
+          <input type="tel" id="inPhone" inputmode="tel" dir="ltr" placeholder="21289073" required />
         </div>
       </div>
+      <button class="btn b-red" type="submit" id="btnTrack" data-i="btnTrack"></button>
+    </form>
 
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <button class="btn b-amb b-sm" type="button" id="btnTrack" data-i="btnTrack"></button>
-        <button class="btn b-ln b-sm" type="button" id="btnToggleScan" data-i="btnScanQr"></button>
-      </div>
+    <div id="trackAlert" role="alert" hidden></div>
 
-      <div class="qr-scanner" id="qrScannerBox" hidden>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn b-sm" type="button" id="btnStartCam" data-i="btnStartCam"></button>
-          <button class="btn b-ln b-sm" type="button" id="btnStopCam" data-i="btnStopCam"></button>
-          <label class="btn b-ln b-sm" style="cursor:pointer">
-            <span data-i="btnUploadQr"></span>
-            <input type="file" id="qrFileInput" accept="image/*" hidden />
-          </label>
+    <div id="requestDetails" style="margin-top:18px" hidden>
+      <div class="req-top">
+        <div>
+          <strong style="font-size:17px" id="detCode"></strong>
+          <span style="color:var(--mu);font-size:13.5px;margin-inline-start:8px" id="detClient"></span>
         </div>
-        <video id="qrVideo" class="qr-video" playsinline muted hidden></video>
-        <div class="date-hint warn" id="scanStatus"></div>
+        <span class="badge pending" id="detStatus"></span>
       </div>
 
-      <div id="trackResult"></div>
+      <div class="info-grid">
+        <div class="info-box">
+          <span data-i="lblCar"></span>
+          <strong id="detCar">—</strong>
+        </div>
+        <div class="info-box">
+          <span data-i="lblDates"></span>
+          <strong id="detDates">—</strong>
+        </div>
+        <div class="info-box">
+          <span data-i="lblLoc"></span>
+          <strong id="detLoc">—</strong>
+        </div>
+        <div class="info-box">
+          <span data-i="lblTotal"></span>
+          <strong id="detTotal">—</strong>
+        </div>
+        <div class="info-box">
+          <span data-i="lblProof"></span>
+          <strong id="detProof">—</strong>
+        </div>
+      </div>
     </div>
   </section>
-</main>
 
-<div class="pay-strip">
-  <div class="wrap">
-    <h3 style="font-size:16px" data-i="payTitle"></h3>
-    <div class="pay" id="pay"></div>
-  </div>
-</div>
+  <!-- 2. PAIEMENT -->
+  <section class="card" id="paymentSection" hidden>
+    <h2 data-i="payTitle"></h2>
+    <p class="sub" data-i="paySub"></p>
+
+    <div class="pay-methods-list" id="payMethodsBox"></div>
+
+    <form id="payForm" novalidate>
+      <div class="f2">
+        <div class="fl">
+          <label for="payMethodSel" data-i="lblPayMethod"></label>
+          <select id="payMethodSel"></select>
+        </div>
+        <div class="fl">
+          <label for="payRefInput" data-i="lblPayRef"></label>
+          <input type="text" id="payRefInput" dir="ltr" placeholder="Réf virement / reçu / TPE" required />
+        </div>
+      </div>
+
+      <button class="btn b-amb" type="submit" id="btnSavePay" data-i="btnSavePay"></button>
+    </form>
+
+    <div id="payAlert" role="alert" hidden></div>
+  </section>
+</main>
 
 <script>
 (function () {
@@ -911,837 +469,215 @@ header.site-hd {
   const SBU = "https://tadaqaqvtjcnanspcboj.supabase.co";
   const SBK = "sb_publishable_fA2Est6rYrP6Sx1xfyhdOA_IA5TQ6MO";
   const sb = (window.supabase && typeof window.supabase.createClient === "function")
-    ? window.supabase.createClient(SBU, SBK)
+    ? window.supabase.createClient(SBU, SBK, { auth: { persistSession: true, autoRefreshToken: true } })
     : null;
 
-  const $ = (id) => document.getElementById(id);
-  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  }[c]));
-
-  const BRAND_LOGOS = {
-    dacia: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/dacia.png",
-    suzuki: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/suzuki.png",
-    kia: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/kia.png",
-    renault: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/renault.png",
-    seat: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/seat.png",
-    mercedes: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/mercedes-benz.png",
-    byd: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/byd.png"
-  };
-
-  const PAY_LOGOS = [
-    { name: "TPE", type: "tpe" },
-    { name: "Visa", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/330px-Visa_Inc._logo.svg.png" },
-    { name: "Mastercard", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/330px-Mastercard-logo.svg.png" },
-    { name: "MoneyGram", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/MoneyGram_Logo.svg/330px-MoneyGram_Logo.svg.png" },
-    { name: "D17", logo: "https://play-lh.googleusercontent.com/eKwfMMr86vhBxUG6cGGVwXYR_fZqzLIJCTFXTI_JDD6VsBfYvvUHSuz-M9BC8Oy1cU5AXq4PkLre0bre3rmY" },
-    { name: "STB", logo: "https://upload.wikimedia.org/wikipedia/commons/0/06/Logo_STB.png" },
-    { name: "BIAT", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Logo_BIAT.svg/320px-Logo_BIAT.svg.png" },
-    { name: "UIB", logo: "https://b2b.tn/files/2022/06/UIB.jpg" }
-  ];
-
-  const OFFICIAL = [
-    { name: "Dacia Logan", brand: "Dacia", ttc: 92 },
-    { name: "Suzuki Swift", brand: "Suzuki", ttc: 92 },
-    { name: "Kia Picanto", brand: "Kia", ttc: 92 },
-    { name: "Dacia Stepway", brand: "Dacia", ttc: 102 },
-    { name: "Renault Clio 5", brand: "Renault", ttc: 102 },
-    { name: "Seat Ibiza", brand: "Seat", ttc: 102 },
-    { name: "Kia Stonic", brand: "Kia", ttc: 102 },
-    { name: "Mercedes C200", brand: "Mercedes", ttc: 250 },
-    { name: "BYD", brand: "BYD", ttc: 250 },
-    { name: "Kia Sportage", brand: "Kia", ttc: 250 }
-  ];
-
-  const TUNISIA_CLOSED_DATES = new Map([
-    ["2026-01-01", "Jour de l'an / رأس السنة الإدارية"],
-    ["2026-01-14", "Fête de la Révolution et de la Jeunesse / عيد الثورة والشباب"],
-    ["2026-03-20", "Fête de l'Indépendance / عيد الاستقلال"],
-    ["2026-04-09", "Journée des Martyrs / عيد الشهداء"],
-    ["2026-05-01", "Fête du Travail / عيد الشغل"],
-    ["2026-07-25", "Fête de la République / عيد الجمهورية"],
-    ["2026-08-13", "Fête de la Femme / عيد المرأة"],
-    ["2026-10-15", "Fête de l'Évacuation / عيد الجلاء"],
-    ["2027-01-01", "Jour de l'an / رأس السنة الإدارية"],
-    ["2027-01-14", "Fête de la Révolution et de la Jeunesse / عيد الثورة والشباب"],
-    ["2027-03-20", "Fête de l'Indépendance / عيد الاستقلال"],
-    ["2027-04-09", "Journée des Martyrs / عيد الشهداء"],
-    ["2027-05-01", "Fête du Travail / عيد الشغل"],
-    ["2027-07-25", "Fête de la République / عيد الجمهورية"],
-    ["2027-08-13", "Fête de la Femme / عيد المرأة"],
-    ["2027-10-15", "Fête de l'Évacuation / عيد الجلاء"]
-  ]);
-
-  const TUNISIA_SCHOOL_BREAKS = [
-    { start: "2026-03-23", end: "2026-04-05", label: "Vacances de printemps (Tunisie) / عطلة الربيع" },
-    { start: "2026-06-27", end: "2026-09-14", label: "Vacances d'été (Tunisie) / العطلة الصيفية" },
-    { start: "2026-10-24", end: "2026-11-01", label: "Vacances d'automne (Tunisie) / عطلة الخريف" },
-    { start: "2026-12-19", end: "2027-01-03", label: "Vacances d'hiver (Tunisie) / عطلة الشتاء" }
-  ];
+  const FALLBACK_METHODS = ["TPE", "VISA", "Mastercard", "BIAT", "BTE", "ATB", "RIA", "Western Union", "D17", "STB"];
 
   const T = {
-    uTop: ["Location de voitures à Tunis", "كراء السيارات في تونس", "Car rental in Tunis"],
-    homeBtn: ["Accueil", "الرئيسية", "Home"],
-    condBtn: ["Règles & Conditions", "القواعد والشروط", "Rules & Terms"],
-    pageTitle: ["Espace Client — Demande & Suivi", "فضاء الحريف — طلب الكراء والمتابعة", "Client Area — Request & Tracking"],
-    pageSub: ["Deux espaces séparés : faites votre demande de location avec mini-facture et QR code, ou suivez une réservation existante.", "قسمان منفصلان: قدّم طلب الكراء مع فاتورة مصغرة ورمز QR، أو تابع حجزاً موجوداً."],
-    tabBookLabel: ["Faire une demande", "تقديم طلب كراء", "Make a request"],
-    tabBookPill: ["Devis & QR", "عرض و QR", "Quote & QR"],
-    tabTrackLabel: ["Suivre une réservation", "متابعة حجز", "Track booking"],
-    tabTrackPill: ["Code / QR", "رمز / QR", "Code / QR"],
-    bookHeading: ["1. Nouvelle demande de location", "1. طلب كراء جديد", "1. New rental request"],
-    lblCar: ["Véhicule", "السيارة", "Vehicle"],
-    lblStart: ["Date de départ", "تاريخ الانطلاق", "Pick-up date"],
-    lblEnd: ["Date de retour", "تاريخ العودة", "Return date"],
-    lblPickup: ["Lieu de prise en charge", "مكان الاستلام", "Pick-up location"],
-    lblAcompteChoice: ["Choisir l'acompte (10% à 50%)", "اختر نسبة التسبقة (10% إلى 50%)", "Choose deposit (10% to 50%)"],
-    locAirport: ["Aéroport Tunis-Carthage", "مطار تونس قرطاج", "Tunis-Carthage Airport"],
-    locEzzouhour: ["Cité Ezzouhour 4 (Tunis)", "الزهور 4 (تونس)", "Cité Ezzouhour 4 (Tunis)"],
-    locBardo: ["Le Bardo (Tunis)", "باردو (تونس)", "Le Bardo (Tunis)"],
-    lblName: ["Nom complet", "الاسم الكامل", "Full name"],
+    backHome: ["Accueil", "الرئيسية", "Home"],
+    trackTitle: ["Suivi de demande", "متابعة الطلب", "Request tracking"],
+    trackSub: ["Saisissez votre référence et votre numéro de téléphone pour consulter l'état de votre demande.", "أدخل مرجع الطلب ورقم الهاتف للاطلاع على حالة طلبك.", "Enter your request reference and phone number to check your request status."],
+    lblCode: ["Référence de demande", "مرجع الطلب", "Request reference"],
     lblPhone: ["Téléphone", "رقم الهاتف", "Phone number"],
-    lblEmail: ["E-mail (optionnel)", "البريد الإلكتروني (اختياري)", "Email (optional)"],
-    invMiniTitle: ["Mini-facture estimée", "فاتورة تقديرية مصغرة", "Mini estimated invoice"],
-    btnSubmitBook: ["Envoyer la demande", "إرسال الطلب", "Submit request"],
-    qrHeading: ["QR Code de la demande", "رمز QR للطلب", "Request QR Code"],
-    qrSub: ["Présentez ce QR code à l'agence ou à l'aéroport Tunis-Carthage.", "اعرض رمز QR هذا في الوكالة أو في مطار تونس قرطاج."],
-    qrRefLabel: ["Référence de réservation", "مرجع الحجز", "Booking reference"],
-    btnDownloadQr: ["Télécharger QR", "تحميل QR", "Download QR"],
-    btnCopyRef: ["Copier le code", "نسخ الرمز", "Copy code"],
-    trackHeading: ["2. Suivi de réservation", "2. متابعة الحجز", "2. Booking tracking"],
-    trackDesc: ["Saisissez le code de réservation et/ou le téléphone, ou utilisez le scan QR.", "أدخل رمز الحجز و/أو رقم الهاتف، أو استعمل مسح رمز QR."],
-    lblTrackCode: ["Code de réservation", "رمز الحجز", "Booking code"],
-    lblTrackPhone: ["Téléphone associé", "رقم الهاتف المرتبط", "Associated phone"],
-    btnTrack: ["Suivre la demande", "متابعة الطلب", "Track request"],
-    btnScanQr: ["Scanner un QR", "مسح رمز QR", "Scan QR"],
-    btnStartCam: ["Activer caméra", "تشغيل الكاميرا", "Start camera"],
-    btnStopCam: ["Arrêter caméra", "إيقاف الكاميرا", "Stop camera"],
-    btnUploadQr: ["Importer image QR", "تحميل صورة QR", "Upload QR image"],
-    camUnavailable: ["Caméra indisponible sur cet appareil ou navigateur.", "الكاميرا غير متوفرة على هذا الجهاز أو المتصفح.", "Camera unavailable on this device or browser."],
-    payTitle: ["Moyens de paiement acceptés", "وسائل الدفع المعتمدة", "Accepted payment methods"],
-    lblDaily: ["Tarif journalier TTC", "السعر اليومي TTC", "Daily rate TTC"],
-    lblStamp: ["Timbre fiscal", "معلوم الطابع الجبائي", "Stamp duty"],
-    lblTotal: ["Total estimé", "المجموع التقديري", "Estimated total"],
-    lblDeposit: ["Acompte", "التسبقة", "Deposit"],
-    lblRemaining: ["Reste à payer", "المتبقي للدفع", "Remaining balance"],
-    daysUnit: ["jours", "أيام", "days"],
-    msgSentCloud: ["Réservation enregistrée sur Supabase. Code :", "تم تسجيل الحجز في Supabase. الرمز:"],
-    msgSentLocal: ["Réservation enregistrée en local (vérifiez Supabase si besoin). Code :", "تم تسجيل الحجز محلياً. الرمز:"],
-    msgRequiredFields: ["Veuillez remplir le nom complet et le téléphone.", "يرجى إدخال الاسم الكامل ورقم الهاتف.", "Please enter full name and phone number."],
-    msgNotFound: ["Aucune réservation trouvée pour ces informations.", "لم يتم العثور على أي حجز بهذه البيانات."],
-    msgAcceptedDocs: ["Demande acceptée : veuillez renseigner votre CIN/Passeport, votre permis et votre acompte.", "تم قبول الطلب: يرجى إدخال رقم بطاقة التعريف أو الجواز والرخصة والتسبقة."],
-    lblIdDoc: ["CIN ou Passeport", "بطاقة التعريف أو الجواز", "ID / Passport"],
-    lblLicense: ["Numéro du permis de conduire", "رقم رخصة السياقة", "Driver's license number"],
-    lblDepositPct: ["Acompte (0% à 50%)", "التسبقة (0% إلى 50%)", "Deposit (0% to 50%)"],
-    lblProofRef: ["Référence ou preuve de paiement", "مرجع أو إثبات الدفع", "Payment reference or proof"],
-    btnSaveDocs: ["Enregistrer dossier & acompte", "حفظ الملف والتسبقة", "Save documents & deposit"],
-    msgDocsSaved: ["Documents et acompte enregistrés pour le dossier.", "تم حفظ الوثائق والتسبقة للملف."]
+    btnTrack: ["Rechercher", "بحث", "Search"],
+    btnSearching: ["Recherche...", "جاري البحث...", "Searching..."],
+    lblCar: ["Véhicule", "السيارة", "Vehicle"],
+    lblDates: ["Période", "الفترة", "Dates"],
+    lblLoc: ["Lieu", "المكان", "Location"],
+    lblTotal: ["Montant", "المبلغ", "Amount"],
+    lblProof: ["Référence paiement", "مرجع الدفع", "Payment reference"],
+    payTitle: ["Paiement de la demande", "دفع الطلب", "Request payment"],
+    paySub: ["Enregistrez le moyen de paiement et la référence de transaction pour votre dossier.", "سجّل وسيلة الدفع ومرجع العملية لملف طلبك.", "Record your payment method and transaction reference for your request."],
+    lblPayMethod: ["Moyen de paiement", "وسيلة الدفع", "Payment method"],
+    lblPayRef: ["Référence / reçu de paiement", "مرجع / وصل الدفع", "Payment reference / receipt"],
+    btnSavePay: ["Valider le paiement", "تأكيد الدفع", "Save payment"],
+    btnSavingPay: ["Enregistrement...", "جاري التسجيل...", "Saving..."],
+    errNotFound: ["Aucune demande trouvée avec cette référence et ce téléphone.", "لم يتم العثور على أي طلب بهذا المرجع ورقم الهاتف.", "No request found for this reference and phone number."],
+    errFillSearch: ["Veuillez saisir la référence et un numéro de téléphone valide.", "يرجى إدخال مرجع الطلب ورقم هاتف صحيح.", "Please enter the reference and a valid phone number."],
+    errFillPay: ["Veuillez saisir une référence de paiement valide.", "يرجى إدخال مرجع دفع صحيح.", "Please enter a valid payment reference."],
+    okPaySaved: ["Paiement enregistré avec succès.", "تم تسجيل الدفع بنجاح.", "Payment recorded successfully."],
+    errPaySave: ["Erreur lors de l'enregistrement du paiement.", "حدث خطأ أثناء تسجيل الدفع.", "Error saving payment."],
+    stPending: ["En attente", "قيد الانتظار", "Pending"],
+    stAccepted: ["Acceptée", "مقبولة", "Accepted"],
+    stCancelled: ["Annulée", "ملغاة", "Cancelled"]
   };
 
   let lang = localStorage.getItem("lang") || "fr";
-  let cur = localStorage.getItem("cur") || "TND";
   if (!["fr", "ar", "en"].includes(lang)) lang = "fr";
-  if (cur !== "EUR") cur = "TND";
-
   const L = () => ["fr", "ar", "en"].indexOf(lang);
   const tr = (k) => (T[k] || [])[L()] || k;
 
-  const S = { vat: 19, levy: 2, stamp: 1, eur: 3.4, min: 3 };
-  let CARS = [...OFFICIAL];
-  let selectedAcomptePct = 0;
-  let camStream = null;
-  let camRafId = null;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
 
-  const fmt3 = (n) => (Math.round(Number(n) * 1000) / 1000).toLocaleString("fr-FR", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
-  const utc = (i) => { const [a, b, c] = String(i || "").split("-").map(Number); return Date.UTC(a, b - 1, c); };
-  const diff = (a, b) => Math.round((utc(b) - utc(a)) / 864e5);
-  const addD = (i, n) => new Date(utc(i) + n * 864e5).toISOString().slice(0, 10);
-  const today = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Africa/Tunis" });
-
-  function money(n) {
-    if (cur === "EUR") return "≈ " + Math.round(Number(n) / S.eur).toLocaleString("fr-FR") + " €";
-    const r = Math.round(Number(n) * 1000) / 1000;
-    return (Number.isInteger(r) ? r.toLocaleString("fr-FR") : fmt3(r)) + " DT";
-  }
-
-  function setAcomptePct(pct) {
-    selectedAcomptePct = Math.min(50, Math.max(0, Number(pct) || 0));
-    document.querySelectorAll("#acomptePills .ac-btn").forEach((btn) => {
-      btn.classList.toggle("active", Number(btn.dataset.pct) === selectedAcomptePct);
-    });
-    updateSummaryAndQr();
-  }
-
-  function setActiveMode(mode) {
-    const isBook = mode === "book";
-    $("tabBook").classList.toggle("active", isBook);
-    $("tabTrack").classList.toggle("active", !isBook);
-    $("tabBook").setAttribute("aria-selected", String(isBook));
-    $("tabTrack").setAttribute("aria-selected", String(!isBook));
-    $("zoneBooking").hidden = !isBook;
-    $("zoneTracking").hidden = isBook;
-    if (isBook) {
-      stopCameraScanner();
-      updateSummaryAndQr();
-    }
-  }
-
-  function getClosedReason(dateStr) {
-    if (!dateStr) return "";
-    const minDay = today();
-    if (utc(dateStr) < utc(minDay)) {
-      return lang === "ar"
-        ? "لا يمكن اختيار تاريخ في الماضي."
-        : (lang === "en" ? "Past dates cannot be selected." : "Aucune date passée n'est autorisée.");
-    }
-    if (TUNISIA_CLOSED_DATES.has(dateStr)) {
-      return TUNISIA_CLOSED_DATES.get(dateStr);
-    }
-    for (const br of TUNISIA_SCHOOL_BREAKS) {
-      if (utc(dateStr) >= utc(br.start) && utc(dateStr) <= utc(br.end)) {
-        return br.label;
-      }
-    }
-    return "";
-  }
-
-  function validateDatePair(sVal, eVal) {
-    const minDay = today();
-    if (!sVal || !eVal || utc(sVal) < utc(minDay) || utc(eVal) < utc(minDay)) {
-      return { ok: false, days: 0, msg: getClosedReason(sVal || minDay) || getClosedReason(eVal || minDay) };
-    }
-    const rStart = getClosedReason(sVal);
-    if (rStart) return { ok: false, days: 0, msg: rStart };
-    const rEnd = getClosedReason(eVal);
-    if (rEnd) return { ok: false, days: 0, msg: rEnd };
-
-    const days = diff(sVal, eVal);
-    if (days < S.min) {
-      return {
-        ok: false,
-        days,
-        msg: lang === "ar"
-          ? `أدنى مدة للكراء هي ${S.min} أيام.`
-          : (lang === "en" ? `Minimum rental duration is ${S.min} days.` : `La durée minimale est de ${S.min} jours.`)
-      };
-    }
-    return { ok: true, days, msg: "" };
-  }
-
-  function renderTickPay() {
-    const seen = new Set();
-    const items = [];
-    CARS.forEach((c) => {
-      const k = (c.brand || "").toLowerCase();
-      if (!seen.has(k)) {
-        seen.add(k);
-        items.push({ brand: c.brand, logo: BRAND_LOGOS[k] || "" });
-      }
-    });
-    const h = items.map((it) =>
-      `<span class="tick-item"><span class="tick-logo-box">${
-        it.logo ? `<img src="${esc(it.logo)}" alt="${esc(it.brand)}">` : `<span>${esc((it.brand || "").slice(0, 3).toUpperCase())}</span>`
-      }</span><span>${esc(it.brand)}</span></span>`
-    ).join("");
-    $("tick").innerHTML = h + h;
-
-    $("pay").innerHTML = PAY_LOGOS.map((p) => {
-      if (p.type === "tpe") {
-        return `<div class="pt"><span class="tpe-badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>TPE</span></div>`;
-      }
-      return `<div class="pt"><img src="${esc(p.logo)}" alt="${esc(p.name)}" loading="lazy" onerror="this.closest('.pt').remove()"></div>`;
-    }).join("");
-  }
-
-  function populateCarsSelect() {
-    const prevIdx = Number($("carSel").value || 0);
-    $("carSel").innerHTML = CARS.map((c, i) => `<option value="${i}">${esc(c.name)}</option>`).join("");
-    $("carSel").value = String(Math.min(Math.max(prevIdx, 0), CARS.length - 1));
-  }
-
-  function drawQrFallback(canvas, text, refLabel) {
-    const ctx = canvas.getContext("2d");
-    const w = canvas.width;
-    const h = canvas.height;
-    ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = "#0b0f14";
-    ctx.lineWidth = 3;
-    ctx.strokeRect(6, 6, w - 12, h - 12);
-
-    // Finder squares (QR style)
-    const drawFinder = (fx, fy) => {
-      ctx.fillStyle = "#0b0f14";
-      ctx.fillRect(fx, fy, 28, 28);
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(fx + 4, fy + 4, 20, 20);
-      ctx.fillStyle = "#d3202a";
-      ctx.fillRect(fx + 8, fy + 8, 12, 12);
-    };
-    drawFinder(16, 16);
-    drawFinder(w - 44, 16);
-    drawFinder(16, h - 44);
-
-    // Deterministic matrix from payload string
-    let seed = 2166136261;
-    for (let i = 0; i < text.length; i++) {
-      seed ^= text.charCodeAt(i);
-      seed = Math.imul(seed, 16777619);
-    }
-    ctx.fillStyle = "#0b0f14";
-    for (let r = 0; r < 11; r++) {
-      for (let c = 0; c < 11; c++) {
-        seed = (seed * 1664525 + 1013904223) >>> 0;
-        if ((seed & 1) === 0) {
-          ctx.fillRect(52 + c * 6, 52 + r * 6, 5, 5);
-        }
-      }
-    }
-
-    ctx.fillStyle = "#0b0f14";
-    ctx.font = "bold 11px sans-serif";
-    ctx.fillText(refLabel || "ARC", 52, h - 16);
-  }
-
-  function renderQrNow(payloadStr, refLabel) {
-    const canvas = $("qrCanvas");
-    if (!canvas) return;
-    drawQrFallback(canvas, payloadStr, refLabel);
-    if (window.QRCode && typeof window.QRCode.toCanvas === "function") {
-      try {
-        window.QRCode.toCanvas(canvas, payloadStr, { width: 180, margin: 1 }, (err) => {
-          if (err) drawQrFallback(canvas, payloadStr, refLabel);
-        });
-      } catch (_) {
-        drawQrFallback(canvas, payloadStr, refLabel);
-      }
-    }
-  }
-
-  function updateSummaryAndQr() {
-    const idx = Number($("carSel").value || 0);
-    const car = CARS[idx] || OFFICIAL[0];
-    const sVal = $("startDate").value || today();
-    const eVal = $("endDate").value || addD(sVal, S.min);
-    const vRes = validateDatePair(sVal, eVal);
-    const days = vRes.ok ? vRes.days : Math.max(S.min, diff(sVal, eVal) || S.min);
-    const pct = selectedAcomptePct;
-    const total = car.ttc * days + S.stamp;
-    const deposit = (total * pct) / 100;
-    const remaining = Math.max(0, total - deposit);
-
-    $("startHint").textContent = getClosedReason(sVal) || "";
-    $("startHint").className = "date-hint" + (getClosedReason(sVal) ? " warn" : "");
-    $("endHint").textContent = getClosedReason(eVal) || vRes.msg || "";
-    $("endHint").className = "date-hint" + ((getClosedReason(eVal) || vRes.msg) ? " warn" : "");
-
-    $("miniInvoice").innerHTML = `
-      <div class="mini-inv-head">
-        <span>${esc(tr("invMiniTitle"))}</span>
-        <span>${esc(car.name)}</span>
-      </div>
-      <div class="mini-inv-row"><span>${esc(tr("lblDaily"))} × ${days} ${esc(tr("daysUnit"))}</span><strong>${esc(money(car.ttc * days))}</strong></div>
-      <div class="mini-inv-row"><span>${esc(tr("lblStamp"))}</span><strong>${esc(money(S.stamp))}</strong></div>
-      <div class="mini-inv-row"><span>${esc(tr("lblDeposit"))} (${pct}%)</span><strong>${esc(money(deposit))}</strong></div>
-      <div class="mini-inv-row"><span>${esc(tr("lblRemaining"))}</span><strong>${esc(money(remaining))}</strong></div>
-      <div class="mini-inv-row tot"><span>${esc(tr("lblTotal"))}</span><span>${esc(money(total))}</span></div>
-    `;
-
-    const refCode = ($("qrRefCode").textContent || "ARC-PREVIEW").trim();
-    const qrPayload = JSON.stringify({
-      ref: refCode,
-      agency: "Amine Rent A Car",
-      vehicle: car.name,
-      start: sVal,
-      end: eVal,
-      pickup: $("pickupLoc").value,
-      depositPct: pct,
-      depositTnd: Number(deposit.toFixed(3)),
-      remainingTnd: Number(remaining.toFixed(3)),
-      totalTnd: Number(total.toFixed(3))
-    });
-
-    renderQrNow(qrPayload, refCode);
-    $("qrSummaryText").textContent = `${refCode} • ${car.name} • ${pct}% (${money(deposit)}) • ${money(total)}`;
-  }
+  let currentReq = null;
+  let payMethods = [...FALLBACK_METHODS];
 
   function applyLang() {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     $("langSel").value = lang;
-    document.querySelectorAll("[data-i]").forEach((e) => {
-      e.textContent = tr(e.dataset.i);
+    document.querySelectorAll("[data-i]").forEach((el) => {
+      el.textContent = tr(el.dataset.i);
     });
-    document.querySelectorAll("#curs button").forEach((b) => {
-      b.classList.toggle("on", b.dataset.c === cur);
-    });
-    renderTickPay();
-    populateCarsSelect();
-    updateSummaryAndQr();
+    if (currentReq) renderRequest(currentReq);
   }
 
-  async function refreshPricingFromSupabase() {
-    if (!sb) return;
-    try {
-      const [v, st] = await Promise.all([
-        sb.from("vehicles").select("*").eq("status", "active").order("sort"),
-        sb.from("settings").select("key,value")
-      ]);
-      if (st.data) {
-        st.data.forEach((r) => {
-          const n = Number(r.value);
-          if (r.key === "vat_rate" && n >= 0) S.vat = n;
-          if (r.key === "rental_levy" && n >= 0) S.levy = n;
-          if (r.key === "stamp_fee" && n >= 0) S.stamp = n;
-          if (r.key === "eur_rate" && n > 0) S.eur = n;
-          if (r.key === "min_days" && n > 0) S.min = n;
-        });
-      }
-      if (v.data && v.data.length) {
-        const f = v.data.filter((x) => !/mazda/i.test(x.name || ""));
-        if (f.length) {
-          CARS = f.map((x) => ({
-            id: x.id,
-            name: x.name,
-            brand: x.brand || (x.name || "").split(" ")[0],
-            ttc: Number(x.daily_price_ttc) || (Number(x.daily_price_htva || 92) * (1 + S.vat / 100) + S.levy)
-          }));
-        }
-      }
-    } catch (_) {}
+  function statusMeta(raw) {
+    const s = String(raw || "pending").toLowerCase();
+    if (s.includes("accept") || s.includes("confirm")) return { cls: "accepted", label: tr("stAccepted") };
+    if (s.includes("cancel") || s.includes("reject") || s.includes("refus")) return { cls: "cancelled", label: tr("stCancelled") };
+    return { cls: "pending", label: tr("stPending") };
   }
 
-  function loadLocalBookings() {
-    try {
-      return JSON.parse(localStorage.getItem("amine_rac_bookings_v1") || "[]");
-    } catch (_) {
-      return [];
+  function renderRequest(row) {
+    currentReq = row;
+    $("requestDetails").hidden = false;
+    $("paymentSection").hidden = false;
+
+    $("detCode").textContent = row.code || "";
+    $("detClient").textContent = row.client_name ? `· ${row.client_name}` : "";
+
+    const stInfo = statusMeta(row.status);
+    $("detStatus").className = `badge ${stInfo.cls}`;
+    $("detStatus").textContent = stInfo.label;
+
+    $("detCar").textContent = row.vehicle_name || "—";
+    $("detDates").textContent = `${row.start_date || "—"} → ${row.end_date || "—"}`;
+    $("detLoc").textContent = row.pickup_location || "—";
+    $("detTotal").textContent = row.total_tnd != null ? `${Number(row.total_tnd).toFixed(3)} DT` : "—";
+    $("detProof").textContent = row.payment_proof || "—";
+
+    if (row.payment_proof) {
+      $("payRefInput").value = row.payment_proof;
     }
   }
 
-  function saveLocalBookings(list) {
-    try {
-      localStorage.setItem("amine_rac_bookings_v1", JSON.stringify(list));
-    } catch (_) {}
-  }
-
-  async function insertReservationWithFallback(payload) {
-    if (!sb) return { ok: false, reason: "no_client" };
-
-    // 1. Tentative complète avec code + deposit_pct + deposit_tnd + remaining_tnd + total_tnd
-    let res = await sb.from("reservations").insert([payload]).select();
-    if (!res.error) return { ok: true, data: res.data };
-
-    // 2. Fallback si certaines colonnes n'existent pas encore dans la table reservations
-    const minimalPayload = {
-      code: payload.code,
-      vehicle_name: payload.vehicle_name,
-      start_date: payload.start_date,
-      end_date: payload.end_date,
-      pickup_location: payload.pickup_location,
-      client_name: payload.client_name,
-      client_phone: payload.client_phone,
-      client_email: payload.client_email,
-      deposit_pct: payload.deposit_pct,
-      total_tnd: payload.total_tnd,
-      status: payload.status
-    };
-    res = await sb.from("reservations").insert([minimalPayload]).select();
-    if (!res.error) return { ok: true, data: res.data };
-
-    return { ok: false, reason: res.error.message || "insert_error" };
-  }
-
-  function renderTrackedBooking(rec) {
-    if (!rec) {
-      $("trackResult").innerHTML = `<div class="alert err">${esc(tr("msgNotFound"))}</div>`;
-      return;
-    }
-    const statusKey = String(rec.status || "pending").toLowerCase();
-    const badgeClass = statusKey.includes("accept") ? "accepted" : (statusKey.includes("reject") || statusKey.includes("refus") ? "rejected" : "pending");
-    const isAccepted = badgeClass === "accepted";
-    const pct = Math.min(50, Math.max(0, Number(rec.deposit_pct ?? 0)));
-    const totalVal = Number(rec.total_tnd || 0);
-    const depositVal = Number(rec.deposit_tnd ?? ((totalVal * pct) / 100));
-    const remainingVal = Math.max(0, totalVal - depositVal);
-
-    $("qrRefCode").textContent = rec.code || "ARC-PREVIEW";
-    setAcomptePct(pct);
-
-    const docsHtml = isAccepted ? `
-      <div class="docs-box" id="acceptedDocsBox">
-        <div style="font-weight:800;font-size:13.5px;color:var(--ok);margin-bottom:10px">${esc(tr("msgAcceptedDocs"))}</div>
-        <div class="f2">
-          <div class="fl">
-            <label for="docIdNumber">${esc(tr("lblIdDoc"))}</label>
-            <input type="text" id="docIdNumber" value="${esc(rec.id_number || "")}" required />
-          </div>
-          <div class="fl">
-            <label for="docLicenseNumber">${esc(tr("lblLicense"))}</label>
-            <input type="text" id="docLicenseNumber" value="${esc(rec.license_number || "")}" required />
-          </div>
-        </div>
-        <div class="f2">
-          <div class="fl">
-            <label for="docDepositPct">${esc(tr("lblDepositPct"))}</label>
-            <input type="number" id="docDepositPct" min="0" max="50" step="10" value="${esc(pct)}" required />
-          </div>
-          <div class="fl">
-            <label for="docProofRef">${esc(tr("lblProofRef"))}</label>
-            <input type="text" id="docProofRef" value="${esc(rec.payment_proof || "")}" required />
-          </div>
-        </div>
-        <button class="btn b-red b-sm" type="button" id="btnSaveDocs">${esc(tr("btnSaveDocs"))}</button>
-        <div id="docsFeedback"></div>
-      </div>
-    ` : "";
-
-    $("trackResult").innerHTML = `
-      <div class="res-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-          <strong>${esc(rec.code)}</strong>
-          <span class="badge ${badgeClass}">${esc(rec.status || "pending")}</span>
-        </div>
-        <div style="margin-top:8px;font-size:13.5px">
-          <div><strong>${esc(rec.vehicle_name)}</strong> • ${esc(rec.start_date)} → ${esc(rec.end_date)}</div>
-          <div style="color:var(--mu)">${esc(rec.client_name)} • ${esc(rec.client_phone)} • ${esc(rec.pickup_location)}</div>
-          <div style="margin-top:4px;font-weight:800">${esc(tr("lblTotal"))}: ${esc(money(totalVal))} • ${esc(tr("lblDeposit"))} (${pct}%): ${esc(money(depositVal))} • ${esc(tr("lblRemaining"))}: ${esc(money(remainingVal))}</div>
-        </div>
-        ${docsHtml}
-      </div>
-    `;
-
-    const saveBtn = $("btnSaveDocs");
-    if (saveBtn) {
-      saveBtn.onclick = async () => {
-        const idNum = $("docIdNumber").value.trim();
-        const licNum = $("docLicenseNumber").value.trim();
-        const depPct = Math.min(50, Math.max(0, Number($("docDepositPct").value || 0)));
-        const proof = $("docProofRef").value.trim();
-        if (!idNum || !licNum || !proof) {
-          $("docsFeedback").innerHTML = `<div class="alert err">${esc(tr("msgAcceptedDocs"))}</div>`;
-          return;
-        }
-        const depTnd = Number(((totalVal * depPct) / 100).toFixed(3));
-        const remTnd = Number(Math.max(0, totalVal - depTnd).toFixed(3));
-        rec.id_number = idNum;
-        rec.license_number = licNum;
-        rec.deposit_pct = depPct;
-        rec.deposit_tnd = depTnd;
-        rec.remaining_tnd = remTnd;
-        rec.payment_proof = proof;
-
-        const all = loadLocalBookings().map((item) => item.code === rec.code ? rec : item);
-        saveLocalBookings(all);
-
-        if (sb) {
-          try {
-            await sb.from("reservations").update({
-              id_number: idNum,
-              license_number: licNum,
-              deposit_pct: depPct,
-              deposit_tnd: depTnd,
-              remaining_tnd: remTnd,
-              payment_proof: proof
-            }).eq("code", rec.code);
-          } catch (_) {}
-        }
-        $("docsFeedback").innerHTML = `<div class="alert ok">${esc(tr("msgDocsSaved"))}</div>`;
-      };
-    }
-  }
-
-  async function findReservation(codeVal, phoneVal) {
-    const cleanCode = String(codeVal || "").trim().toUpperCase();
-    const cleanPhone = String(phoneVal || "").replace(/\s+/g, "").trim();
-
+  async function loadPaymentMethods() {
     if (sb) {
       try {
-        let q = sb.from("reservations").select("*");
-        if (cleanCode) q = q.eq("code", cleanCode);
-        else if (cleanPhone) q = q.eq("client_phone", cleanPhone);
-        const { data } = await q.limit(1);
-        if (data && data.length) {
-          const row = data[0];
-          if (!cleanPhone || String(row.client_phone || "").replace(/\s+/g, "").includes(cleanPhone)) {
-            return row;
-          }
+        const { data, error } = await sb.from("payment_methods").select("name,active").order("sort", { ascending: true });
+        if (!error && Array.isArray(data) && data.length) {
+          const list = data.filter((r) => r.active !== false && r.name).map((r) => String(r.name).trim());
+          if (list.length) payMethods = list;
         }
       } catch (_) {}
     }
 
-    const localList = loadLocalBookings();
-    return localList.find((item) => {
-      const matchCode = cleanCode ? String(item.code || "").toUpperCase() === cleanCode : true;
-      const matchPhone = cleanPhone ? String(item.client_phone || "").replace(/\s+/g, "").includes(cleanPhone) : true;
-      return matchCode && matchPhone && (cleanCode || cleanPhone);
-    }) || null;
+    $("payMethodsBox").innerHTML = payMethods.map((m) => `<span class="pm-pill">${esc(m)}</span>`).join("");
+    $("payMethodSel").innerHTML = payMethods.map((m) => `<option value="${esc(m)}">${esc(m)}</option>`).join("");
   }
 
-  function decodeQrFromCanvas(canvas) {
-    if (!window.jsQR) return "";
-    const ctx = canvas.getContext("2d", { willReadFrequently: true });
-    const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
-    const code = window.jsQR(img.data, img.width, img.height);
-    return code && code.data ? code.data : "";
-  }
+  async function searchRequest(codeVal, phoneVal) {
+    $("trackAlert").hidden = true;
+    const cleanCode = String(codeVal || "").trim().toUpperCase();
+    const cleanPhone = String(phoneVal || "").replace(/\s+/g, "").replace(/^\+?216/, "");
 
-  function handleDecodedQrText(rawText) {
-    if (!rawText) return;
-    let extractedCode = rawText.trim();
-    try {
-      const parsed = JSON.parse(rawText);
-      if (parsed && parsed.ref) extractedCode = String(parsed.ref).trim();
-    } catch (_) {}
-    $("trackCode").value = extractedCode;
-    $("scanStatus").textContent = extractedCode;
-    $("btnTrack").click();
-  }
-
-  function stopCameraScanner() {
-    if (camRafId) {
-      cancelAnimationFrame(camRafId);
-      camRafId = null;
-    }
-    if (camStream) {
-      camStream.getTracks().forEach((t) => t.stop());
-      camStream = null;
-    }
-    $("qrVideo").hidden = true;
-  }
-
-  async function startCameraScanner() {
-    stopCameraScanner();
-    if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
-      $("scanStatus").textContent = tr("camUnavailable");
+    if (!cleanCode || !/^[2459][0-9]{7}$/.test(cleanPhone)) {
+      $("trackAlert").className = "banner err";
+      $("trackAlert").textContent = tr("errFillSearch");
+      $("trackAlert").hidden = false;
       return;
     }
+
+    if (!sb) return;
+    $("btnTrack").disabled = true;
+    $("btnTrack").textContent = tr("btnSearching");
+
     try {
-      camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
-      const video = $("qrVideo");
-      video.srcObject = camStream;
-      video.hidden = false;
-      await video.play();
-      $("scanStatus").textContent = "";
+      const { data, error } = await sb
+        .from("reservations")
+        .select("*")
+        .eq("code", cleanCode)
+        .eq("client_phone", cleanPhone)
+        .limit(1);
 
-      const tempCanvas = document.createElement("canvas");
-      const tempCtx = tempCanvas.getContext("2d", { willReadFrequently: true });
-
-      const tickScan = () => {
-        if (!camStream || video.paused || video.ended) return;
-        if (video.readyState === video.HAVE_ENOUGH_DATA) {
-          tempCanvas.width = video.videoWidth || 320;
-          tempCanvas.height = video.videoHeight || 240;
-          tempCtx.drawImage(video, 0, 0, tempCanvas.width, tempCanvas.height);
-          const decoded = decodeQrFromCanvas(tempCanvas);
-          if (decoded) {
-            stopCameraScanner();
-            handleDecodedQrText(decoded);
-            return;
-          }
-        }
-        camRafId = requestAnimationFrame(tickScan);
-      };
-      camRafId = requestAnimationFrame(tickScan);
-    } catch (_) {
-      $("qrVideo").hidden = true;
-      $("scanStatus").textContent = tr("camUnavailable");
-    }
-  }
-
-  const minToday = today();
-  $("startDate").min = minToday;
-  $("startDate").value = minToday;
-  $("endDate").min = addD(minToday, S.min);
-  $("endDate").value = addD(minToday, S.min);
-
-  $("acomptePills").addEventListener("click", (e) => {
-    const btn = e.target.closest(".ac-btn");
-    if (!btn) return;
-    setAcomptePct(btn.dataset.pct);
-  });
-
-  $("tabBook").onclick = () => setActiveMode("book");
-  $("tabTrack").onclick = () => setActiveMode("track");
-
-  ["carSel", "startDate", "endDate", "pickupLoc"].forEach((id) => {
-    $(id).addEventListener("change", () => {
-      if (id === "startDate") {
-        const floorDay = today();
-        $("startDate").min = floorDay;
-        if (!$("startDate").value || utc($("startDate").value) < utc(floorDay)) {
-          $("startDate").value = floorDay;
-        }
-        $("endDate").min = addD($("startDate").value, S.min);
-        if (!$("endDate").value || diff($("startDate").value, $("endDate").value) < S.min) {
-          $("endDate").value = addD($("startDate").value, S.min);
-        }
+      if (error || !Array.isArray(data) || !data.length) {
+        currentReq = null;
+        $("requestDetails").hidden = true;
+        $("paymentSection").hidden = true;
+        $("trackAlert").className = "banner err";
+        $("trackAlert").textContent = tr("errNotFound");
+        $("trackAlert").hidden = false;
+        return;
       }
-      updateSummaryAndQr();
-    });
-  });
 
-  $("bookingForm").onsubmit = async (e) => {
-    e.preventDefault();
-    const sVal = $("startDate").value;
-    const eVal = $("endDate").value;
-    const vRes = validateDatePair(sVal, eVal);
-    if (!vRes.ok) {
-      $("bookFeedback").innerHTML = `<div class="alert err">${esc(vRes.msg)}</div>`;
-      return;
+      renderRequest(data[0]);
+    } finally {
+      $("btnTrack").disabled = false;
+      $("btnTrack").textContent = tr("btnTrack");
     }
+  }
 
-    const nameVal = $("clientName").value.trim();
-    const phoneVal = $("clientPhone").value.trim();
-    if (!nameVal || !phoneVal) {
-      $("bookFeedback").innerHTML = `<div class="alert err">${esc(tr("msgRequiredFields"))}</div>`;
-      return;
-    }
-
-    const idx = Number($("carSel").value || 0);
-    const car = CARS[idx] || OFFICIAL[0];
-    const pct = selectedAcomptePct;
-    const total = car.ttc * vRes.days + S.stamp;
-    const deposit = (total * pct) / 100;
-    const remaining = Math.max(0, total - deposit);
-    const code = "ARC-" + Math.random().toString(36).slice(2, 8).toUpperCase();
-
-    const payload = {
-      code,
-      vehicle_name: car.name,
-      start_date: sVal,
-      end_date: eVal,
-      pickup_location: $("pickupLoc").value,
-      client_name: nameVal,
-      client_phone: phoneVal,
-      client_email: $("clientEmail").value.trim() || null,
-      deposit_pct: pct,
-      deposit_tnd: Number(deposit.toFixed(3)),
-      remaining_tnd: Number(remaining.toFixed(3)),
-      total_tnd: Number(total.toFixed(3)),
-      status: "pending",
-      created_at: new Date().toISOString()
-    };
-
-    const list = loadLocalBookings();
-    list.unshift(payload);
-    saveLocalBookings(list);
-
-    $("qrRefCode").textContent = code;
-    $("trackCode").value = code;
-    updateSummaryAndQr();
-
-    const cloudRes = await insertReservationWithFallback(payload);
-    if (cloudRes.ok) {
-      $("bookFeedback").innerHTML = `<div class="alert ok">${esc(tr("msgSentCloud"))} <strong>${esc(code)}</strong> (${pct}%)</div>`;
-    } else {
-      $("bookFeedback").innerHTML = `<div class="alert err">${esc(tr("msgSentLocal"))} <strong>${esc(code)}</strong> — ${esc(cloudRes.reason)}</div>`;
-    }
-  };
-
-  $("btnTrack").onclick = async () => {
-    const rec = await findReservation($("trackCode").value, $("trackPhone").value);
-    renderTrackedBooking(rec);
-  };
-
-  $("btnToggleScan").onclick = () => {
-    const box = $("qrScannerBox");
-    const nextHidden = !box.hidden;
-    box.hidden = nextHidden;
-    if (nextHidden) {
-      stopCameraScanner();
-    } else {
-      startCameraScanner();
-    }
-  };
-
-  $("btnStartCam").onclick = startCameraScanner;
-  $("btnStopCam").onclick = () => {
-    stopCameraScanner();
-    $("scanStatus").textContent = "";
-  };
-
-  $("qrFileInput").onchange = (ev) => {
-    const file = ev.target.files && ev.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const img = new Image();
-      img.onload = () => {
-        const c = document.createElement("canvas");
-        c.width = img.naturalWidth || 300;
-        c.height = img.naturalHeight || 300;
-        const ctx = c.getContext("2d", { willReadFrequently: true });
-        ctx.drawImage(img, 0, 0, c.width, c.height);
-        handleDecodedQrText(decodeQrFromCanvas(c));
-      };
-      img.src = reader.result;
-    };
-    reader.readAsDataURL(file);
-  };
-
-  $("btnDownloadQr").onclick = () => {
-    updateSummaryAndQr();
-    const canvas = $("qrCanvas");
-    if (!canvas) return;
-    const link = document.createElement("a");
-    link.download = ($("qrRefCode").textContent || "reservation") + ".png";
-    link.href = canvas.toDataURL("image/png");
-    link.click();
-  };
-
-  $("btnCopyRef").onclick = () => {
-    const txt = $("qrRefCode").textContent.trim();
-    if (txt && txt !== "—" && navigator.clipboard) {
-      navigator.clipboard.writeText(txt).catch(() => {});
-    }
-  };
-
-  $("langSel").onchange = () => {
+  $("langSel").addEventListener("change", () => {
     lang = $("langSel").value;
     localStorage.setItem("lang", lang);
     applyLang();
-  };
+  });
 
-  $("curs").onclick = (e) => {
-    const b = e.target.closest("[data-c]");
-    if (!b) return;
-    cur = b.dataset.c;
-    localStorage.setItem("cur", cur);
-    applyLang();
-  };
+  $("trackForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    await searchRequest($("inCode").value, $("inPhone").value);
+  });
 
-  (async () => {
-    applyLang();
-    await refreshPricingFromSupabase();
-    applyLang();
+  $("payForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!currentReq || !sb) return;
 
-    if (sb) {
-      try {
-        sb.channel("compte-rates-live")
-          .on("postgres_changes", { event: "*", schema: "public", table: "vehicles" }, async () => {
-            await refreshPricingFromSupabase();
-            applyLang();
-          })
-          .on("postgres_changes", { event: "*", schema: "public", table: "settings" }, async () => {
-            await refreshPricingFromSupabase();
-            applyLang();
-          })
-          .subscribe();
-      } catch (_) {}
+    $("payAlert").hidden = true;
+    const method = $("payMethodSel").value;
+    const ref = $("payRefInput").value.trim();
+
+    if (!ref) {
+      $("payAlert").className = "banner err";
+      $("payAlert").textContent = tr("errFillPay");
+      $("payAlert").hidden = false;
+      return;
     }
 
-    addEventListener("storage", async (ev) => {
-      if (ev.key === "amine_rac_force_sync") {
-        await refreshPricingFromSupabase();
-        applyLang();
+    $("btnSavePay").disabled = true;
+    $("btnSavePay").textContent = tr("btnSavingPay");
+
+    try {
+      const combinedProof = `${method}: ${ref}`;
+      const { error } = await sb
+        .from("reservations")
+        .update({ payment_proof: combinedProof })
+        .eq("id", currentReq.id);
+
+      if (error) {
+        $("payAlert").className = "banner err";
+        $("payAlert").textContent = `${tr("errPaySave")} (${error.message})`;
+        $("payAlert").hidden = false;
+        return;
       }
-    });
+
+      currentReq.payment_proof = combinedProof;
+      $("detProof").textContent = combinedProof;
+      $("payAlert").className = "banner ok";
+      $("payAlert").textContent = tr("okPaySaved");
+      $("payAlert").hidden = false;
+    } finally {
+      $("btnSavePay").disabled = false;
+      $("btnSavePay").textContent = tr("btnSavePay");
+    }
+  });
+
+  (async () => {
+    await loadPaymentMethods();
+    applyLang();
+
+    const params = new URLSearchParams(location.search);
+    const qCode = params.get("code");
+    const qPhone = params.get("phone");
+    if (qCode) $("inCode").value = qCode;
+    if (qPhone) $("inPhone").value = qPhone;
+    if (qCode && qPhone) {
+      await searchRequest(qCode, qPhone);
+    }
   })();
 })();
 </script>
