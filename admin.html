@@ -929,6 +929,33 @@ pre{
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
+/* Garde-fou : affiche toute erreur à l'écran (au lieu d'une page vide) */
+window.__showFatal=function(title,detail){
+  try{
+    var b=document.getElementById("fatalBanner");
+    if(!b){
+      b=document.createElement("div");b.id="fatalBanner";b.setAttribute("role","alert");
+      b.style.cssText="position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:#7f1d1d;color:#fff;padding:12px 14px;border-radius:12px;font:600 12.5px/1.45 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35)";
+      document.body.appendChild(b);
+    }
+    b.innerHTML="";
+    var t=document.createElement("b");t.textContent=title;t.style.display="block";
+    var d=document.createElement("div");d.textContent=detail||"";d.style.cssText="font-weight:500;opacity:.9;margin-top:3px;word-break:break-word";
+    var x=document.createElement("button");x.textContent="Fermer";x.style.cssText="margin-top:8px;border:0;border-radius:8px;padding:5px 10px;font-weight:700;cursor:pointer";
+    x.onclick=function(){b.remove()};
+    b.appendChild(t);b.appendChild(d);b.appendChild(x);
+  }catch(_){}
+};
+window.addEventListener("DOMContentLoaded",function(){
+  if(typeof window.supabase==="undefined"){
+    window.__showFatal("Bibliothèque Supabase non chargée","Le script cdn.jsdelivr.net est bloqué ou le réseau est coupé. Vérifie ta connexion / bloqueur de pub, puis recharge la page.");
+  }
+});
+window.addEventListener("error",function(e){
+  window.__showFatal("Erreur JavaScript",(e.message||"")+" ("+String(e.filename||"").split("/").pop()+":"+(e.lineno||"?")+")");
+});
+</script>
+<script>
 (()=>{"use strict";
 const SBU="https://tadaqaqvtjcnanspcboj.supabase.co";
 const SBK="sb_publishable_fA2Est6rYrP6Sx1xfyhdOA_IA5TQ6MO";
@@ -1114,6 +1141,7 @@ addEventListener("unhandledrejection",e=>{
   recordLiveError("Promise",msg);
   setServerBadge(false,srvState.ms,msg);
   pushTelemetry("api_error",{t:msg,w:"promise"},500,srvState.ms||null);
+  if(window.__showFatal)window.__showFatal("Erreur réseau / Supabase",msg);
 });
 
 function toast(m,t){
@@ -1180,28 +1208,33 @@ async function pingServer(){
 
 async function resolveUserRole(session){
   const uid=session.user.id;
+  let adm=null;
   try{
-    const {data:adm,error:aErr}=await sb.from("admin_users")
+    const {data,error:aErr}=await sb.from("admin_users")
       .select("role,active").eq("user_id",uid).maybeSingle();
     if(aErr)throw aErr;
-    if(adm){
-      if(adm.active===false)return {blocked:true,role:""};
-      const r=normRole(adm.role);
-      return VALID_ROLES.has(r)?{blocked:false,role:r}:{blocked:true,role:""};
-    }
+    adm=data;
   }catch(e){
-    recordLiveError("admin_users",e.message||String(e));
-    return {blocked:true,role:""};
+    const m=(e&&e.message)||String(e);
+    recordLiveError("admin_users",m);
+    return {blocked:false,role:"",error:"Lecture admin_users impossible : "+m+(hint(e)?" — "+hint(e):"")};
+  }
+  if(adm){
+    if(adm.active===false)return {blocked:true,role:""};
+    const r=normRole(adm.role);
+    return VALID_ROLES.has(r)?{blocked:false,role:r}:{blocked:false,role:"",error:"Rôle invalide dans admin_users : « "+(adm.role||"vide")+" »."};
   }
   try{
     const {data:prof,error:pErr}=await sb.from("profiles")
       .select("role").eq("id",uid).maybeSingle();
     if(pErr)throw pErr;
-    const r=normRole(prof?.role);
-    return VALID_ROLES.has(r)?{blocked:false,role:r}:{blocked:true,role:""};
+    const r=normRole(prof&&prof.role);
+    if(VALID_ROLES.has(r))return {blocked:false,role:r};
+    return {blocked:false,role:"",error:"Aucun rôle trouvé pour ce compte (ni dans admin_users, ni dans profiles). Demande à l'owner de t'ajouter."};
   }catch(e){
-    recordLiveError("profiles",e.message||String(e));
-    return {blocked:true,role:""};
+    const m=(e&&e.message)||String(e);
+    recordLiveError("profiles",m);
+    return {blocked:false,role:"",error:"Lecture profiles impossible : "+m+(hint(e)?" — "+hint(e):"")};
   }
 }
 
@@ -1259,6 +1292,12 @@ async function boot(){
   if(roleRes.blocked){
     await sb.auth.signOut();$("login").hidden=false;$("app").hidden=true;
     lerr("Compte désactivé. Contacte l'administrateur.");return;
+  }
+  if(roleRes.error){
+    $("login").hidden=false;$("app").hidden=true;
+    lerr(roleRes.error);
+    if(window.__showFatal)window.__showFatal("Connexion impossible",roleRes.error);
+    return;
   }
   const dev=localStorage.getItem(DEVICE_STORAGE)||"Session";
   me={id:session.user.id,email:session.user.email,role:roleRes.role,device:dev};
@@ -2260,59 +2299,4 @@ $("csvInput").onchange=async e=>{
         total_amount:fin.ttc,
         advance_amount:fin.ttc,
         remaining_amount:0,
-        notes:packContractNotes(getCell(row,["notes","remarques","observation"]),fin,cType),
-        sort_order:extractContractOrderNum(no)
-      });
-    }
-    if(!payloads.length)throw new Error(dupCount?`Tous les numéros (${dupCount}) existent déjà.`:`Aucune ligne exploitable.`);
-    const {error}=await sb.from("cargo_contracts").insert(payloads).select("id");if(error)throw error;
-    const totalAmount=payloads.reduce((a,x)=>a+x.total_amount,0);
-    const label=$("csvPeriod").value.trim()||f.name;
-    await sb.from("excel_summaries").insert([{sheet_title:f.name,period_label:label,rows_count:payloads.length,total_income:totalAmount,net_balance:totalAmount,summary_notes:`Import de ${payloads.length} contrats (${dupCount} doublon(s) ignoré(s)).`}]);
-    $("csvResult").textContent=`Import terminé : ${payloads.length} ajouté(s), ${dupCount} doublon(s) bloqué(s).`;
-    toast(`${payloads.length} contrat(s) importé(s).`);await rCargo();
-  }catch(err){$("csvResult").textContent="Erreur import : "+(err.message||err);fail(err,"Import Excel contrats");}
-  finally{e.target.value="";}
-};
-
-function getSortedContractsDesc(){
-  return [...CONTRACTS].sort((a,b)=>{
-    const na=extractContractOrderNum(a.contract_no)||Number(a.sort_order)||0;
-    const nb=extractContractOrderNum(b.contract_no)||Number(b.sort_order)||0;
-    if(nb!==na)return nb-na;
-    return String(b.contract_no||"").localeCompare(String(a.contract_no||""),"fr",{numeric:true});
-  });
-}
-
-function renderBatchDetailPanel(sortedGroups){
-  const panel=$("batchDetailPanel");
-  if(!panel)return;
-  if(!selectedBatchNum||!sortedGroups.length){
-    panel.hidden=true;
-    return;
-  }
-  const found=sortedGroups.find(([n])=>n===selectedBatchNum);
-  if(!found){
-    panel.hidden=true;
-    return;
-  }
-  const [batchIdx,grp]=found;
-  const fromN=(batchIdx-1)*10+1;
-  const toN=batchIdx*10;
-
-  const presentNums=new Set(
-    grp.items.map(r=>extractContractOrderNum(r.contract_no)).filter(num=>num>=fromN&&num<=toN)
-  );
-  const maxPresent=presentNums.size?Math.max(...presentNums):0;
-  const missing=[];
-  if(maxPresent>fromN){
-    for(let k=fromN;k<maxPresent;k++){
-      if(!presentNums.has(k))missing.push(k);
-    }
-  }
-
-  panel.hidden=false;
-  panel.innerHTML=`
-    <div class="page-head" style="margin-bottom:10px">
-      <div>
-        <h2 style="margin:0
+        notes:packContractNotes(getCell(row,["notes","remarques","ob
