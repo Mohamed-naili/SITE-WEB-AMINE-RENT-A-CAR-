@@ -102,7 +102,6 @@ nav{display:flex;flex-direction:column;gap:4px;flex:1}
   color:var(--muted);padding:10px 10px 3px;
 }
 
-/* Menu Parc X2 repliable (maghti) */
 .x2-folder{
   border:1px solid var(--border);
   border-radius:13px;
@@ -332,6 +331,54 @@ tr:last-child td{border:0}
 .p-blocked,.p-hidden,.p-archived{background:#1e293b;color:#f8fafc}
 .l-info{background:var(--primary-soft);color:var(--primary);border:1px solid #bfdbfe}
 
+/* Espace Dossiers Clients (Passeport / Acompte Photos) */
+.docs-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+  gap:16px;
+}
+.doc-client-card{
+  background:var(--card);
+  border:1.5px solid var(--border);
+  border-radius:16px;
+  padding:16px;
+  box-shadow:var(--sh);
+  display:grid;
+  gap:12px;
+}
+.doc-client-head{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:8px;
+  border-bottom:1px solid var(--border);padding-bottom:10px;
+}
+.doc-photos-pair{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+}
+.doc-slot{
+  border:1px solid var(--border);border-radius:12px;padding:8px;
+  background:var(--soft);display:grid;gap:6px;text-align:center;
+}
+.doc-slot-lbl{font-size:11px;font-weight:800;color:var(--ink-2)}
+.doc-thumb{
+  width:100%;height:122px;object-fit:contain;border-radius:8px;
+  background:#fff;border:1px solid var(--border);cursor:pointer;
+}
+.doc-empty{
+  height:122px;display:grid;place-items:center;border-radius:8px;
+  background:#fff;border:1px dashed var(--border-2);color:var(--muted);font-size:11.5px;
+}
+
+/* Lightbox Zoom Photo */
+#imgLightbox{
+  position:fixed;inset:0;background:rgba(15,23,42,.86);
+  z-index:200;display:grid;place-items:center;padding:20px;
+}
+.lb-box{
+  background:#fff;border-radius:16px;padding:16px;max-width:920px;width:100%;
+  max-height:92vh;display:flex;flex-direction:column;gap:12px;box-shadow:var(--sh-lg);
+}
+.lb-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lb-img{max-height:74vh;width:100%;object-fit:contain;border-radius:10px;background:#0f172a}
+
 /* Calendrier Parc X2 */
 .x2-cal-wrap{overflow-x:auto}
 .x2-cal-grid{
@@ -386,7 +433,7 @@ tr:last-child td{border:0}
 .dos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:4px 9px;margin-top:4px}
 .proof-img{
   margin-top:6px;max-width:150px;max-height:90px;object-fit:contain;
-  border-radius:8px;border:1px solid #6ee7b7;background:#fff;padding:2px;
+  border-radius:8px;border:1px solid #6ee7b7;background:#fff;padding:2px;cursor:pointer;
 }
 
 .prev-box{
@@ -396,7 +443,6 @@ tr:last-child td{border:0}
 }
 .prev-box img{width:80px;height:50px;object-fit:cover;border-radius:8px;border:1px solid var(--border)}
 
-/* Cartes Méthodes de Paiement */
 .pay-card-grid{
   display:grid;
   grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
@@ -486,7 +532,7 @@ tr:last-child td{border:0}
   main{padding:16px 14px}
 }
 @media print{
-  aside,#toast,#login,#lockScreen,.acts,.bar,.drop-zone,.x2-grid,.side-actions,.quick-chips{display:none!important}
+  aside,#toast,#login,#lockScreen,#imgLightbox,.acts,.bar,.drop-zone,.x2-grid,.side-actions,.quick-chips{display:none!important}
   .app{display:block}
   main{padding:0;max-width:none}
   .card{box-shadow:none;border:1px solid #cbd5e1}
@@ -529,6 +575,20 @@ tr:last-child td{border:0}
       <button type="button" class="btn" id="unlockBtn">Déverrouiller</button>
       <button type="button" class="btn ghost" id="lockLogoutBtn">Déconnexion</button>
     </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX APERÇU PHOTO PASSEPORT / ACOMPTE -->
+<div id="imgLightbox" hidden>
+  <div class="lb-box">
+    <div class="lb-top">
+      <b id="lbTitle">Aperçu Document</b>
+      <div class="acts">
+        <a id="lbOpenTab" href="#" target="_blank" rel="noopener noreferrer" class="btn ghost sm">Ouvrir original</a>
+        <button type="button" class="btn danger sm" id="lbCloseBtn">Fermer ✕</button>
+      </div>
+    </div>
+    <img id="lbImg" class="lb-img" alt="Document client">
   </div>
 </div>
 
@@ -583,6 +643,33 @@ tr:last-child td{border:0}
       </div>
     </section>
 
+    <!-- 1B. ESPACE DOSSIERS CLIENTS (PHOTOS PASSEPORT / CIN & PREUVE ACOMPTE) -->
+    <section id="t-docs" hidden>
+      <div class="top-bar">
+        <div>
+          <h1>Espace Dossiers Clients — Passeport &amp; Acomptes</h1>
+          <div class="top-bar-sub">Toutes les photos déposées sur qr.html ou index.html (Passeport / CIN, Permis &amp; Preuve Acompte)</div>
+        </div>
+        <button type="button" class="btn ok" id="refreshDocsBtn">Actualiser les dossiers</button>
+      </div>
+
+      <div id="docsKpis" class="kpis"></div>
+
+      <div class="bar">
+        <input class="in" id="docSearch" type="search" placeholder="Rechercher client, réf, téléphone…">
+        <select class="in" id="docFilterMode">
+          <option value="ALL">Tous les dossiers</option>
+          <option value="WITH_ID">Avec photo Passeport / CIN</option>
+          <option value="WITH_PAY">Avec preuve acompte</option>
+          <option value="MISSING_ID">Sans photo Passeport / CIN</option>
+        </select>
+      </div>
+
+      <div class="docs-grid" id="docsGalleryGrid">
+        <p class="mu">Chargement des dossiers clients…</p>
+      </div>
+    </section>
+
     <!-- 2. CATALOGUE INDEX -->
     <section id="t-fleet" hidden>
       <div class="top-bar">
@@ -626,7 +713,7 @@ tr:last-child td{border:0}
       </div>
     </section>
 
-    <!-- 3. MÉTHODES DE PAIEMENT (PHOTOS + QR + RIB POUR INDEX.HTML) -->
+    <!-- 3. MÉTHODES DE PAIEMENT -->
     <section id="t-pay" hidden>
       <div class="top-bar">
         <div>
@@ -1165,10 +1252,10 @@ const LV={viewer:1,partner:2,agent:2,staff:2,manager:3,admin:4,owner:5};
 const VALID_ROLES=new Set(Object.keys(LV));
 
 const ROLE_NAV={
-  owner:["book","fleet","pay","cargo","cal","maint","arch","alerts","gps","diag"],
-  admin:["book","fleet","pay","cargo","cal","maint","arch","alerts","gps","diag"],
-  manager:["book","fleet","pay","cargo","cal","maint","arch","alerts","gps","diag"],
-  agent:["book","arch","alerts"],
+  owner:["book","docs","fleet","pay","cargo","cal","maint","arch","alerts","gps","diag"],
+  admin:["book","docs","fleet","pay","cargo","cal","maint","arch","alerts","gps","diag"],
+  manager:["book","docs","fleet","pay","cargo","cal","maint","arch","alerts","gps","diag"],
+  agent:["book","docs","arch","alerts"],
   partner:["cargo","cal","maint","alerts"],
   viewer:["cargo","cal","maint","alerts"]
 };
@@ -1181,6 +1268,7 @@ const X2_SUB_ITEMS=[
 
 const MAIN_ITEMS=[
   ["book","Réservations Site"],
+  ["docs","Dossiers & Passeports"],
   ["fleet","Catalogue Index"],
   ["pay","Méthodes de Paiement"],
   ["arch","Archives"],
@@ -1241,6 +1329,17 @@ const fmtFr=d=>{
 };
 const dt=d=>d?new Date(d).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"}):"—";
 const pill=s=>`<span class="pill p-${esc(s)}">${esc(s)}</span>`;
+
+function openLightbox(src, title){
+  if(!src)return;
+  const url=safeUrl(src);
+  $("lbTitle").textContent=title||"Aperçu Document Client";
+  $("lbImg").src=url;
+  $("lbOpenTab").href=url;
+  $("imgLightbox").hidden=false;
+}
+$("lbCloseBtn").onclick=()=>{$("imgLightbox").hidden=true;$("lbImg").src="";};
+$("imgLightbox").onclick=e=>{if(e.target===$("imgLightbox")){$("imgLightbox").hidden=true;$("lbImg").src="";}};
 
 function getTodayIsoLocal(){
   const now=new Date();
@@ -1517,6 +1616,16 @@ async function boot(){
   go(startTab);
 }
 
+function extractClientPhotos(b){
+  const notesStr=String(b.notes||"");
+  const mId=notesStr.match(/\[ID_PHOTO:([^\]]+)\]/);
+  const mPay=notesStr.match(/\[PAY_PHOTO:([^\]]+)\]/);
+  const idPhoto=mId?decodeURIComponent(mId[1]):"";
+  const payPhotoFromNotes=mPay?decodeURIComponent(mPay[1]):"";
+  const payPhoto=payPhotoFromNotes || String(b.payment_proof_url||"").trim();
+  return {idPhoto,payPhoto};
+}
+
 function normalizeReservationRow(r, sourceTable){
   return {
     ...r,
@@ -1660,6 +1769,11 @@ async function loadAll(){
   }
   const p=B.filter(x=>!x.archived_at&&!x.archived&&(x.status==="pending"||x.status==="cancellation_requested")).length;
   if($("c-book"))$("c-book").textContent=p||"";
+  const docsWithPhotos=B.filter(x=>{
+    const ph=extractClientPhotos(x);
+    return Boolean(ph.idPhoto || ph.payPhoto);
+  }).length;
+  if($("c-docs"))$("c-docs").textContent=docsWithPhotos||"";
   updateAlertBadge();
 }
 
@@ -1678,13 +1792,163 @@ function go(t){
   }
   document.querySelectorAll("#nav button.nav-item").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
   ({
-    book:rBook,fleet:rFleet,pay:rPay,cargo:rCargo,cal:rCal,maint:rMaint,
+    book:rBook,docs:rDocs,fleet:rFleet,pay:rPay,cargo:rCargo,cal:rCal,maint:rMaint,
     arch:rArch,alerts:rAlerts,gps:initGps,diag:()=>diag()
   })[t]();
 }
 $("ref").onclick=async()=>{await pingServer();await loadAll();go(cur)};
 
-/* ---------- Méthodes de Paiement (Ajout + Photos pour Index) ---------- */
+/* ---------- Espace Dossiers Clients (Photos Passeport / CIN & Acompte) ---------- */
+function rDocs(){
+  const q=($("docSearch").value||"").toLowerCase().trim();
+  const mode=$("docFilterMode").value||"ALL";
+
+  const enriched=B.map(b=>{
+    const ph=extractClientPhotos(b);
+    return {b,idPhoto:ph.idPhoto,payPhoto:ph.payPhoto};
+  });
+
+  const totalId=enriched.filter(x=>Boolean(x.idPhoto)).length;
+  const totalPay=enriched.filter(x=>Boolean(x.payPhoto)).length;
+  const totalMissingId=enriched.filter(x=>!x.idPhoto).length;
+
+  $("docsKpis").innerHTML=`
+    <div class="kpi info"><span>Total Dossiers</span><b>${enriched.length}</b><small>Réservations &amp; QR</small></div>
+    <div class="kpi ok"><span>Photos Passeport / CIN</span><b>${totalId}</b><small>Dossiers avec pièce</small></div>
+    <div class="kpi warn"><span>Preuves Acompte</span><b>${totalPay}</b><small>Captures / reçus joints</small></div>
+    <div class="kpi bad"><span>Sans Passeport / CIN</span><b>${totalMissingId}</b><small>À compléter sur qr.html</small></div>
+  `;
+
+  const filtered=enriched.filter(({b,idPhoto,payPhoto})=>{
+    if(mode==="WITH_ID" && !idPhoto)return false;
+    if(mode==="WITH_PAY" && !payPhoto)return false;
+    if(mode==="MISSING_ID" && idPhoto)return false;
+    if(!q)return true;
+    return [b.guest_name,b.guest_phone,b.booking_code,b.pickup_text,b.client_cin,b.client_permit_no]
+      .some(v=>String(v||"").toLowerCase().includes(q));
+  });
+
+  const grid=$("docsGalleryGrid");
+  if(!filtered.length){
+    grid.innerHTML=`<p class="mu">Aucun dossier client ne correspond au filtre.</p>`;
+    return;
+  }
+
+  grid.innerHTML=filtered.map(({b,idPhoto,payPhoto})=>{
+    const ref=b.booking_code||("#"+String(b.id).slice(0,8));
+    const clientName=b.guest_name||b.client_name||"Client";
+    const phone=b.guest_phone||b.client_phone||"—";
+    const car=b.pickup_text||b.vehicle_name||"—";
+    const qrLink=`qr.html?ref=${encodeURIComponent(b.booking_code||"")}&client=${encodeURIComponent(clientName)}&vehicule=${encodeURIComponent(car)}`;
+
+    const idHtml=idPhoto
+      ? `<img class="doc-thumb" src="${esc(safeUrl(idPhoto))}" alt="Passeport / CIN ${esc(clientName)}" data-zoom-src="${esc(safeUrl(idPhoto))}" data-zoom-title="Passeport / CIN — ${esc(clientName)} (${esc(ref)})" onerror="this.style.opacity='.3'">
+         <button type="button" class="btn ghost sm" data-zoom-src="${esc(safeUrl(idPhoto))}" data-zoom-title="Passeport / CIN — ${esc(clientName)} (${esc(ref)})">Agrandir</button>`
+      : `<div class="doc-empty">Pas de photo Passeport / CIN</div>`;
+
+    const payHtml=payPhoto
+      ? `<img class="doc-thumb" src="${esc(safeUrl(payPhoto))}" alt="Preuve acompte ${esc(clientName)}" data-zoom-src="${esc(safeUrl(payPhoto))}" data-zoom-title="Preuve Acompte — ${esc(clientName)} (${esc(ref)})" onerror="this.style.opacity='.3'">
+         <button type="button" class="btn ghost sm" data-zoom-src="${esc(safeUrl(payPhoto))}" data-zoom-title="Preuve Acompte — ${esc(clientName)} (${esc(ref)})">Agrandir</button>`
+      : `<div class="doc-empty">Pas de preuve acompte</div>`;
+
+    return `<div class="doc-client-card" data-doc-id="${esc(b.id)}" data-doc-tbl="${esc(b._sourceTable||"bookings")}">
+      <div class="doc-client-head">
+        <div>
+          <b style="font:800 14.5px 'Plus Jakarta Sans',sans-serif">${esc(clientName)}</b>
+          <div class="mu">Réf : <b>${esc(ref)}</b> · Tél : ${esc(phone)}</div>
+          <div class="mu">${esc(car)} · ${esc(fmtFr(b.start_at))} → ${esc(fmtFr(b.end_at))}</div>
+        </div>
+        ${pill(b.status||"pending")}
+      </div>
+
+      <div class="doc-photos-pair">
+        <div class="doc-slot">
+          <span class="doc-slot-lbl">Passeport / CIN</span>
+          ${idHtml}
+        </div>
+        <div class="doc-slot">
+          <span class="doc-slot-lbl">Preuve Acompte</span>
+          ${payHtml}
+        </div>
+      </div>
+
+      ${canEditBookings()?`<div class="grid" style="gap:8px">
+        <div class="fl">
+          <label style="font-size:10.5px">Ajouter / Remplacer Passeport</label>
+          <input type="file" accept="image/*" class="up-id-file" style="padding:5px;font-size:11.5px">
+        </div>
+        <div class="fl">
+          <label style="font-size:10.5px">Ajouter / Remplacer Acompte</label>
+          <input type="file" accept="image/*" class="up-pay-file" style="padding:5px;font-size:11.5px">
+        </div>
+      </div>`:""}
+
+      <div class="acts" style="justify-content:space-between">
+        <a href="${esc(qrLink)}" target="_blank" rel="noopener noreferrer" class="btn ghost sm">Ouvrir Dossier QR →</a>
+        ${canEditBookings()?`<button type="button" class="btn ok sm" data-docsave="1">Enregistrer photos</button>`:""}
+      </div>
+    </div>`;
+  }).join("");
+}
+
+$("docsGalleryGrid").onclick=async e=>{
+  const zoomEl=e.target.closest("[data-zoom-src]");
+  if(zoomEl){
+    openLightbox(zoomEl.dataset.zoomSrc, zoomEl.dataset.zoomTitle);
+    return;
+  }
+  const saveBtn=e.target.closest("[data-docsave]");
+  if(!saveBtn)return;
+  if(!canEditBookings())return toast("Accès refusé.","err");
+  const card=saveBtn.closest(".doc-client-card");
+  if(!card)return;
+  const id=card.dataset.docId;
+  const tbl=card.dataset.docTbl||"bookings";
+  const rec=B.find(x=>String(x.id)===String(id));
+  if(!rec)return;
+
+  const fId=card.querySelector(".up-id-file")?.files?.[0];
+  const fPay=card.querySelector(".up-pay-file")?.files?.[0];
+  if(!fId && !fPay)return toast("Choisissez une photo Passeport ou Preuve Acompte d'abord.","err");
+
+  saveBtn.disabled=true;
+  try{
+    const curPh=extractClientPhotos(rec);
+    let nextId=curPh.idPhoto;
+    let nextPay=curPh.payPhoto;
+    if(fId)nextId=await up(fId);
+    if(fPay)nextPay=await up(fPay);
+
+    const baseNotes=String(rec.notes||"")
+      .replace(/\s*\[ID_PHOTO:[^\]]+\]/g,"")
+      .replace(/\s*\[PAY_PHOTO:[^\]]+\]/g,"").trim();
+    const extra=[
+      nextId?`[ID_PHOTO:${encodeURIComponent(nextId)}]`:"" ,
+      nextPay?`[PAY_PHOTO:${encodeURIComponent(nextPay)}]`:""
+    ].filter(Boolean).join(" ");
+    const mergedNotes=[baseNotes,extra].filter(Boolean).join(" ");
+
+    const updPayload = tbl==="reservations"
+      ? {notes:mergedNotes}
+      : {notes:mergedNotes, payment_proof_url:nextPay||rec.payment_proof_url||null};
+
+    const {error}=await sb.from(tbl).update(updPayload).eq("id",id);
+    if(error)throw error;
+    toast("Photos du dossier client enregistrées.");
+    await loadAll();
+    rDocs();
+  }catch(err){
+    fail(err,"Enregistrement photos dossier");
+  }finally{
+    saveBtn.disabled=false;
+  }
+};
+
+$("docSearch").oninput=rDocs;
+$("docFilterMode").onchange=rDocs;
+$("refreshDocsBtn").onclick=async()=>{await loadAll();rDocs();toast("Dossiers clients actualisés.");};
+
+/* ---------- Méthodes de Paiement ---------- */
 function syncPayPreview(){
   const rawUrl=$("payPhotoUrl").value.trim()||$("payExistingImg").value.trim();
   const imgEl=$("payPreviewImg");
@@ -1825,6 +2089,7 @@ $("reloadPayBtn").onclick=async()=>{await loadAll();rPay();toast("Méthodes de p
 
 /* ---------- Réservations Site Index ---------- */
 function getDossierObj(b){
+  const ph=extractClientPhotos(b);
   const cin=b.client_cin||b.cin_or_passport||b.id_number||"";
   const permit=b.client_permit_no||b.permit_number||b.license_number||"";
   const permitDate=b.client_permit_date||b.permit_date||"";
@@ -1835,8 +2100,9 @@ function getDossierObj(b){
   const rem=b.remaining_amount ?? b.remaining_tnd ?? (total>0 ? Number(Math.max(0,total-(Number(adv)||0)).toFixed(3)) : "");
   const method=b.payment_method||"";
   const ref=b.payment_ref||b.payment_proof_ref||b.booking_code||"";
-  const proofImg=b.payment_proof_url||"";
-  return {cin,permit,permitDate,pct,adv,rem,total,method,ref,proofImg};
+  const proofImg=ph.payPhoto || b.payment_proof_url || "";
+  const idImg=ph.idPhoto || "";
+  return {cin,permit,permitDate,pct,adv,rem,total,method,ref,proofImg,idImg};
 }
 
 function dossier(b){
@@ -1852,12 +2118,16 @@ function dossier(b){
     ["Mode paiement",d.method],
     ["Réf",d.ref]
   ].filter(a=>a[1]!=="");
-  if(!items.length && !d.proofImg)return "";
-  const safeProof=d.proofImg && /^(https?:\/\/|data:image\/(png|jpeg|jpg|gif|webp);base64,)/i.test(d.proofImg)?d.proofImg:"";
+  if(!items.length && !d.proofImg && !d.idImg)return "";
+  const safeProof=d.proofImg && /^(https?:\/\/|data:image\/(png|jpeg|jpg|gif|webp);base64,)/i.test(safeUrl(d.proofImg))?safeUrl(d.proofImg):"";
+  const safeId=d.idImg && /^(https?:\/\/|data:image\/(png|jpeg|jpg|gif|webp);base64,)/i.test(safeUrl(d.idImg))?safeUrl(d.idImg):"";
   return `<div class="dos">
     <b>Dossier client</b>
     <div class="dos-grid">${items.map(a=>`<div>${esc(a[0])} : <b>${esc(a[1])}</b></div>`).join("")}</div>
-    ${safeProof?`<img class="proof-img" src="${esc(safeProof)}" alt="Preuve">`:""}
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+      ${safeId?`<img class="proof-img" src="${esc(safeId)}" alt="Passeport / CIN" data-zoom-src="${esc(safeId)}" data-zoom-title="Passeport / CIN — ${esc(b.guest_name||"")}">`:""}
+      ${safeProof?`<img class="proof-img" src="${esc(safeProof)}" alt="Preuve acompte" data-zoom-src="${esc(safeProof)}" data-zoom-title="Preuve Acompte — ${esc(b.guest_name||"")}">`:""}
+    </div>
   </div>`;
 }
 
@@ -1922,6 +2192,11 @@ $("bookingQuickChips").onclick=e=>{
 };
 
 async function onBk(e){
+  const zoomEl=e.target.closest("[data-zoom-src]");
+  if(zoomEl){
+    openLightbox(zoomEl.dataset.zoomSrc, zoomEl.dataset.zoomTitle);
+    return;
+  }
   const tplBtn=e.target.closest("[data-tpl]");
   if(tplBtn){
     const tr=tplBtn.closest("tr");
@@ -2104,7 +2379,7 @@ $("syncIndexBtn").onclick=async()=>{
   toast("Catalogue Index actualisé.");
 };
 
-/* ---------- Calendrier Parc X2 (Page séparée) ---------- */
+/* ---------- Calendrier Parc X2 ---------- */
 function rCal(){
   if(!$("calStartDate").value)$("calStartDate").value=getTodayIsoLocal();
   const baseStart=$("calStartDate").value||getTodayIsoLocal();
@@ -2149,7 +2424,7 @@ $("calStartDate").onchange=rCal;
 $("calTodayBtn").onclick=()=>{$("calStartDate").value=getTodayIsoLocal();rCal()};
 $("refreshCalBtn").onclick=async()=>{await loadAll();rCal();toast("Calendrier Parc X2 actualisé.");};
 
-/* ---------- Maintenance Parc X2 (Page séparée) ---------- */
+/* ---------- Maintenance Parc X2 ---------- */
 function populateMaintVehicles(){
   const sel=$("mtVehicle");
   if(sel){
@@ -2392,7 +2667,7 @@ async function callGeminiWithFallback({apiKey,prompt,base64="",mimeType="image/j
   throw lastErr||new Error("Tous les modèles Gemini ont échoué.");
 }
 
-/* ---------- Contrats & Calculs Parc X2 (Page séparée) ---------- */
+/* ---------- Contrats & Calculs Parc X2 ---------- */
 function parseTypedDateToIso(raw){
   const s=String(raw||"").trim();
   if(!s)return "";
