@@ -113,7 +113,7 @@ aside{
 nav{display:flex;flex-direction:column;gap:4px;flex:1}
 nav button,nav a.nav-link{
   background:transparent;border:0;color:#94a3b8;text-align:left;
-  padding:11px 12px;border-radius:10px;
+  padding:10px 12px;border-radius:10px;
   font:600 13px "Inter",sans-serif;
   cursor:pointer;display:flex;justify-content:space-between;align-items:center;
   transition:all .15s ease;text-decoration:none;
@@ -161,7 +161,7 @@ main{padding:28px 34px;max-width:1480px;width:100%}
   box-shadow:var(--shadow);
 }
 
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin-bottom:20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:20px}
 .kpi{
   background:var(--surface);border:1px solid var(--line);
   border-radius:13px;padding:16px 18px;box-shadow:var(--shadow);
@@ -323,6 +323,15 @@ tr:last-child td{border:0}
 .p-blocked,.p-hidden,.p-archived{background:#1e293b;color:#f8fafc}
 .l-info{background:var(--info-bg);color:var(--info);border:1px solid #bae6fd}
 
+.cal-grid{display:grid;grid-template-columns:220px repeat(14,minmax(44px,1fr));gap:4px;min-width:860px}
+.cal-head{font-size:10.5px;font-weight:700;color:var(--muted);text-align:center;padding:6px 2px;background:var(--surface-2);border-radius:6px}
+.cal-car{font-size:12px;font-weight:700;padding:8px 10px;background:var(--surface-2);border-radius:8px;display:flex;align-items:center}
+.cal-cell{height:34px;border-radius:6px;font-size:10px;font-weight:700;display:grid;place-items:center;border:1px solid var(--line)}
+.cal-avail{background:#ecfdf5;color:#065f46}
+.cal-booked{background:#fee2e2;color:#991b1b}
+.cal-maint{background:#fffbeb;color:#92400e}
+.cal-conflict{background:#dc2626;color:#fff;outline:2px solid #7f1d1d}
+
 .batch-btn{text-align:left;cursor:pointer;transition:.15s;border:1px solid var(--line)}
 .batch-btn:hover{border-color:var(--ink);transform:translateY(-1px)}
 .batch-btn.on{border-color:var(--accent);box-shadow:0 0 0 2px rgba(220,38,38,.18)}
@@ -453,8 +462,7 @@ pre{
 </head>
 <body>
 
-<noscript><div style="padding:20px;font:600 14px system-ui;color:#b91c1c">JavaScript est désactivé ou bloqué dans ce navigateur. Ouvre cette page dans Chrome ou Safari (pas dans un aperçu de fichier) et active JavaScript.</div></noscript>
-<div id="login">
+<div id="login" hidden>
   <form id="lf">
     <div class="brand" style="padding:0">
       <div class="brand-badge">AR</div>
@@ -519,7 +527,7 @@ pre{
 
     <section id="t-book" hidden>
       <div class="page-head">
-        <h1>Réservations &amp; Dossiers Clients</h1>
+        <h1>Réservations, Paiements &amp; Dossiers Clients</h1>
         <button class="btn dark" id="auto" hidden>Archiver l'ancien (&gt;30j)</button>
       </div>
       <div class="quick-chips" id="bookingQuickChips">
@@ -534,9 +542,169 @@ pre{
       </div>
       <div class="tw">
         <table>
-          <thead><tr><th>Réf</th><th>Client &amp; Dossier</th><th>Lieu &amp; dates</th><th>Statut</th><th>Réponse au client</th><th></th></tr></thead>
+          <thead><tr><th>Réf</th><th>Client &amp; Dossier</th><th>Lieu, dates &amp; Solde</th><th>Statut &amp; Acompte</th><th>Réponse au client</th><th></th></tr></thead>
           <tbody id="bb"></tbody>
         </table>
+      </div>
+    </section>
+
+    <section id="t-cal" hidden>
+      <div class="page-head">
+        <h1>Calendrier Interactif de la Flotte (14 jours)</h1>
+        <button type="button" class="btn ghost sm" id="refreshCalBtn">Actualiser le calendrier</button>
+      </div>
+      <div class="bar">
+        <select class="in" id="calCatFilter">
+          <option value="ALL">Toutes catégories</option>
+          <option value="normal">normal</option>
+          <option value="vip">vip</option>
+          <option value="cargo_x2">Parc X2</option>
+        </select>
+        <input class="in" id="calCarSearch" type="search" placeholder="Filtrer par véhicule…">
+        <input class="in" id="calStartDate" type="date">
+      </div>
+      <div class="card">
+        <div class="bar" style="margin-bottom:10px">
+          <span class="pill p-confirmed">Disponible</span>
+          <span class="pill p-cancelled">Réservé / Loué</span>
+          <span class="pill p-pending">Maintenance / Bloqué</span>
+          <span class="pill p-archived">Conflit détecté</span>
+        </div>
+        <div class="tw" style="padding:12px">
+          <div id="fleetCalendarGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="t-handover" hidden>
+      <div class="page-head">
+        <h1>Check-in &amp; Check-out Véhicules</h1>
+        <span class="mu">Le dépassement de date de fin ne marque jamais un véhicule comme retourné sans confirmation explicite.</span>
+      </div>
+      <form class="card" id="handoverForm">
+        <h2>Fiche de remise / restitution véhicule</h2>
+        <div class="grid">
+          <div class="fl">
+            <label for="hoType">Type d'opération</label>
+            <select id="hoType">
+              <option value="CHECK_OUT">Check-out (Départ / Remise client)</option>
+              <option value="CHECK_IN">Check-in (Retour / Restitution confirmée)</option>
+            </select>
+          </div>
+          <div class="fl">
+            <label for="hoVehicle">Véhicule *</label>
+            <select id="hoVehicle"></select>
+          </div>
+          <div class="fl">
+            <label for="hoClient">Client / Contrat / Réf</label>
+            <input id="hoClient" placeholder="Nom client ou N° contrat">
+          </div>
+          <div class="fl">
+            <label for="hoDate">Date opération *</label>
+            <input id="hoDate" type="date" required>
+          </div>
+          <div class="fl">
+            <label for="hoKm">Kilométrage (km) *</label>
+            <input id="hoKm" type="number" min="0" step="1" placeholder="Ex: 48250" required>
+          </div>
+          <div class="fl">
+            <label for="hoFuel">Niveau carburant</label>
+            <select id="hoFuel">
+              <option value="Plein (8/8)">Plein (8/8)</option>
+              <option value="3/4 (6/8)">3/4 (6/8)</option>
+              <option value="1/2 (4/8)">1/2 (4/8)</option>
+              <option value="1/4 (2/8)">1/4 (2/8)</option>
+              <option value="Réserve">Réserve</option>
+            </select>
+          </div>
+          <div class="fl">
+            <label for="hoCond">État général</label>
+            <select id="hoCond">
+              <option value="Bon état">Bon état</option>
+              <option value="Propre / RAS">Propre / RAS</option>
+              <option value="À nettoyer">À nettoyer</option>
+              <option value="Incident / Dommage">Incident / Dommage</option>
+            </select>
+          </div>
+          <div class="fl">
+            <label for="hoPhotos">Photos avant / après (bucket vehicle-images)</label>
+            <input id="hoPhotos" type="file" accept="image/*" multiple>
+          </div>
+        </div>
+        <div class="grid" style="margin-top:12px">
+          <div class="fl"><label for="hoExistingDmg">Dommages existants constatés</label><input id="hoExistingDmg" placeholder="Rayure aile AVG, jante…"></div>
+          <div class="fl"><label for="hoNewDmg">Nouveaux dommages constatés</label><input id="hoNewDmg" placeholder="Aucun / détail nouveau dommage"></div>
+          <div class="fl"><label for="hoNotes">Observations client &amp; notes</label><input id="hoNotes" placeholder="Remarques livraison / restitution"></div>
+        </div>
+        <div class="acts" style="margin-top:14px">
+          <button type="submit" class="btn ok" id="saveHandoverBtn">Enregistrer la fiche</button>
+          <button type="button" class="btn ghost" id="printHandoverBtn">Imprimer la fiche</button>
+        </div>
+      </form>
+      <div class="card">
+        <h2>Historique récent des Check-in / Check-out</h2>
+        <div class="tw">
+          <table>
+            <thead><tr><th>Date</th><th>Type</th><th>Véhicule</th><th>Client / Réf</th><th>KM &amp; Carburant</th><th>État &amp; Dommages</th><th>Photos</th></tr></thead>
+            <tbody id="handoverTbody"><tr><td colspan="7" class="mu">Aucune fiche enregistrée.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="t-maint" hidden>
+      <div class="page-head">
+        <h1>Maintenance, Vidange, Assurances &amp; Frais</h1>
+      </div>
+      <form class="card" id="maintForm">
+        <h2>Enregistrer une opération / alerte maintenance</h2>
+        <div class="grid">
+          <div class="fl">
+            <label for="mtVehicle">Véhicule *</label>
+            <select id="mtVehicle"></select>
+          </div>
+          <div class="fl">
+            <label for="mtKind">Type de maintenance</label>
+            <select id="mtKind">
+              <option value="Vidange & Filtres">Vidange &amp; Filtres</option>
+              <option value="Pneus & Freins">Pneus &amp; Freins</option>
+              <option value="Mécanique générale">Mécanique générale</option>
+              <option value="Assurance / Visite / Vignette">Assurance / Visite / Vignette</option>
+            </select>
+          </div>
+          <div class="fl">
+            <label for="mtDate">Date intervention *</label>
+            <input id="mtDate" type="date" required>
+          </div>
+          <div class="fl">
+            <label for="mtNextKm">Prochaine vidange / échéance (km)</label>
+            <input id="mtNextKm" type="number" min="0" step="100" placeholder="Ex: 55000">
+          </div>
+          <div class="fl">
+            <label for="mtExpiry">Date expiration assurance / contrôle</label>
+            <input id="mtExpiry" type="date">
+          </div>
+          <div class="fl">
+            <label for="mtCost">Coût / Dépense (DT)</label>
+            <input id="mtCost" type="number" min="0" step="0.001" placeholder="0.000">
+          </div>
+        </div>
+        <div class="fl" style="margin-top:12px">
+          <label for="mtNotes">Détails / Pièces / Remarques</label>
+          <input id="mtNotes" placeholder="Huile 5W30, filtre à air, 2 pneus avant…">
+        </div>
+        <div class="acts" style="margin-top:14px">
+          <button type="submit" class="btn">Enregistrer la maintenance</button>
+        </div>
+      </form>
+      <div class="card">
+        <h2>Suivi Maintenance &amp; Échéances Véhicules</h2>
+        <div class="tw">
+          <table>
+            <thead><tr><th>Date</th><th>Véhicule</th><th>Type</th><th>Échéance / Expiration</th><th class="num">Coût</th><th>Détails</th></tr></thead>
+            <tbody id="maintTbody"><tr><td colspan="6" class="mu">Aucune opération enregistrée.</td></tr></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -561,7 +729,6 @@ pre{
         <h2 id="ft">Nouveau véhicule</h2><input type="hidden" id="fid">
         <div class="grid">
           <div class="fl"><label for="fn">Modèle *</label><input id="fn" placeholder="Ex: Volkswagen Virtus"></div>
-          <div class="fl"><label for="fplate">Immatriculation</label><input id="fplate" maxlength="32" placeholder="Ex: 123 TU 4567" autocomplete="off"></div>
           <div class="fl"><label for="fc">Catégorie</label><select id="fc"><option value="normal">normal</option><option value="vip">vip</option></select></div>
           <div class="fl"><label for="fp">Prix / jour HTVA *</label><input id="fp" type="number" step="0.001" min="0.001"></div>
           <div class="fl"><label for="fst">Statut</label><select id="fst"><option value="active">active</option><option value="hidden">hidden</option><option value="disabled">disabled</option><option value="archived">archived</option></select></div>
@@ -584,10 +751,9 @@ pre{
           <button class="btn ghost" id="frs" type="button">Annuler</button>
         </div>
       </form>
-      <div class="bar"><input class="in" id="fleetSearch" type="search" placeholder="Rechercher modèle, matricule ou statut…" aria-label="Rechercher dans la flotte"></div>
       <div class="tw">
         <table>
-          <thead><tr><th></th><th>Modèle / Immatriculation</th><th>Prix HTVA</th><th>Statut</th><th></th></tr></thead>
+          <thead><tr><th></th><th>Modèle</th><th>Prix HTVA</th><th>Statut</th><th></th></tr></thead>
           <tbody id="fb"></tbody>
         </table>
       </div>
@@ -605,7 +771,7 @@ pre{
         <div class="acts">
           <a href="compta.html" class="btn ok sm">Comptabilité &amp; Export (compta.html) →</a>
           <button type="button" class="btn ghost sm" id="partnerModeBtn">Vue Partenaire</button>
-          <button type="button" class="btn ghost sm" id="printCargoBtn">Imprimer</button>
+          <button type="button" class="btn ghost sm" id="printCargoBtn">Imprimer / PDF</button>
           <button type="button" class="btn ghost sm" id="reloadCargoBtn">Actualiser</button>
         </div>
       </div>
@@ -794,7 +960,6 @@ pre{
 
     <section id="t-gps" hidden>
       <h1>Suivi GPS des Véhicules (2 Plateformes)</h1>
-      <p class="mu" style="margin:-8px 0 14px">Configuration temporaire de cette session uniquement. Les identifiants ne sont pas enregistrés dans Supabase ni dans le navigateur.</p>
       <div class="gps-tabs" id="gpsTabs">
         <button type="button" class="btn ghost on" data-gps="1">GPS 1 — Traci (Cargo)</button>
         <button type="button" class="btn ghost" data-gps="2">GPS 2 — BMC Track</button>
@@ -916,8 +1081,7 @@ pre{
     </section>
 
     <section id="t-diag" hidden>
-      <h1>Diagnostic Live &amp; Contrôles techniques</h1>
-      <p class="mu" style="margin:-8px 0 14px">Les contrôles automatiques donnent des indices techniques, pas une certification de sécurité ni un audit complet du dépôt GitHub.</p>
+      <h1>Diagnostic Live &amp; Audit Complet (GitHub, Site, Compte &amp; Supabase)</h1>
       <div class="bar">
         <button class="btn" id="rd">Lancer le diagnostic complet</button>
         <button type="button" class="btn ghost" id="clearLiveErrsBtn">Effacer les erreurs live</button>
@@ -929,33 +1093,6 @@ pre{
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script>
-/* Garde-fou : affiche toute erreur à l'écran (au lieu d'une page vide) */
-window.__showFatal=function(title,detail){
-  try{
-    var b=document.getElementById("fatalBanner");
-    if(!b){
-      b=document.createElement("div");b.id="fatalBanner";b.setAttribute("role","alert");
-      b.style.cssText="position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:#7f1d1d;color:#fff;padding:12px 14px;border-radius:12px;font:600 12.5px/1.45 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35)";
-      document.body.appendChild(b);
-    }
-    b.innerHTML="";
-    var t=document.createElement("b");t.textContent=title;t.style.display="block";
-    var d=document.createElement("div");d.textContent=detail||"";d.style.cssText="font-weight:500;opacity:.9;margin-top:3px;word-break:break-word";
-    var x=document.createElement("button");x.textContent="Fermer";x.style.cssText="margin-top:8px;border:0;border-radius:8px;padding:5px 10px;font-weight:700;cursor:pointer";
-    x.onclick=function(){b.remove()};
-    b.appendChild(t);b.appendChild(d);b.appendChild(x);
-  }catch(_){}
-};
-window.addEventListener("DOMContentLoaded",function(){
-  if(typeof window.supabase==="undefined"){
-    window.__showFatal("Bibliothèque Supabase non chargée","Le script cdn.jsdelivr.net est bloqué ou le réseau est coupé. Vérifie ta connexion / bloqueur de pub, puis recharge la page.");
-  }
-});
-window.addEventListener("error",function(e){
-  window.__showFatal("Erreur JavaScript",(e.message||"")+" ("+String(e.filename||"").split("/").pop()+":"+(e.lineno||"?")+")");
-});
-</script>
 <script>
 (()=>{"use strict";
 const SBU="https://tadaqaqvtjcnanspcboj.supabase.co";
@@ -983,12 +1120,12 @@ const normRole=r=>String(r||"").trim().toLowerCase();
 const LV={viewer:1,partner:2,agent:2,staff:2,manager:3,admin:4,owner:5};
 const VALID_ROLES=new Set(Object.keys(LV));
 const ROLE_NAV={
-  owner:["dash","book","arch","fleet","cargo","gps","alerts","logs","team","diag"],
-  admin:["dash","book","arch","fleet","cargo","gps","alerts","logs","team","diag"],
-  manager:["dash","book","arch","fleet","cargo","gps","alerts","logs","diag"],
-  agent:["dash","book","arch","alerts"],
-  partner:["dash","cargo","alerts"],
-  viewer:["dash","alerts"]
+  owner:["dash","book","cal","handover","maint","arch","fleet","cargo","gps","alerts","logs","team","diag"],
+  admin:["dash","book","cal","handover","maint","arch","fleet","cargo","gps","alerts","logs","team","diag"],
+  manager:["dash","book","cal","handover","maint","arch","fleet","cargo","gps","alerts","logs","diag"],
+  agent:["dash","book","cal","handover","arch","alerts"],
+  partner:["dash","cal","cargo","alerts"],
+  viewer:["dash","cal","alerts"]
 };
 const ST=["pending","confirmed","cancellation_requested","cancelled","expired","blocked"];
 const CATEGORIES=["normal","vip"];
@@ -1007,6 +1144,9 @@ const FLEET_7=[
 const NAV=[
   ["dash","Tableau de bord",1],
   ["book","Réservations",1],
+  ["cal","Calendrier Flotte",1],
+  ["handover","Check-in / Out",2],
+  ["maint","Maintenance",3],
   ["arch","Archives",1],
   ["fleet","Flotte (Index)",1],
   ["cargo","Parc X2 Contrats",1],
@@ -1033,7 +1173,7 @@ const GEMINI_MODELS_CHAIN=[
 const DEVICE_STORAGE="amine_rac_device_label";
 const IDLE_MS=15*60*1000;
 
-let me=null,V=[],B=[],L=[],ACOMPTE_LOGS=[],CONTRACTS=[],EXCEL_SUMS=[];
+let me=null,V=[],B=[],L=[],ACOMPTE_LOGS=[],CONTRACTS=[],EXCEL_SUMS=[],HANDOVERS=[],MAINT_RECS=[];
 let batchPhotos=[],activePhotoIdx=-1,errs=[],last=null,cur="dash";
 let activeGpsSlot=1,showPass=false,partnerView=false,idleTimer=null;
 let selectedCarTab="ALL",selectedTypeFilter="ALL",selectedBatchNum=null;
@@ -1046,6 +1186,7 @@ const canEditPrices=()=>["manager","admin","owner"].includes(role());
 const canManageFleet=()=>["manager","admin","owner"].includes(role());
 const canManageCargo=()=>["manager","admin","owner"].includes(role());
 const canManageTeam=()=>["admin","owner"].includes(role());
+const canDoHandover=()=>["agent","manager","admin","owner"].includes(role());
 
 const fmt=d=>d?String(d).slice(0,10):"—";
 const fmtFr=d=>{
@@ -1072,6 +1213,12 @@ function getTomorrowIsoLocal(){
   const m=String(now.getMonth()+1).padStart(2,"0");
   const d=String(now.getDate()).padStart(2,"0");
   return `${y}-${m}-${d}`;
+}
+
+function addDaysIsoLocal(baseIso, offsetDays){
+  const parts=String(baseIso||getTodayIsoLocal()).split("-").map(Number);
+  const d=new Date(Date.UTC(parts[0],(parts[1]||1)-1,(parts[2]||1)+offsetDays));
+  return d.toISOString().slice(0,10);
 }
 
 function recordLiveError(source,msg){
@@ -1142,7 +1289,6 @@ addEventListener("unhandledrejection",e=>{
   recordLiveError("Promise",msg);
   setServerBadge(false,srvState.ms,msg);
   pushTelemetry("api_error",{t:msg,w:"promise"},500,srvState.ms||null);
-  if(window.__showFatal)window.__showFatal("Erreur réseau / Supabase",msg);
 });
 
 function toast(m,t){
@@ -1209,33 +1355,28 @@ async function pingServer(){
 
 async function resolveUserRole(session){
   const uid=session.user.id;
-  let adm=null;
   try{
-    const {data,error:aErr}=await sb.from("admin_users")
+    const {data:adm,error:aErr}=await sb.from("admin_users")
       .select("role,active").eq("user_id",uid).maybeSingle();
     if(aErr)throw aErr;
-    adm=data;
+    if(adm){
+      if(adm.active===false)return {blocked:true,role:""};
+      const r=normRole(adm.role);
+      return VALID_ROLES.has(r)?{blocked:false,role:r}:{blocked:true,role:""};
+    }
   }catch(e){
-    const m=(e&&e.message)||String(e);
-    recordLiveError("admin_users",m);
-    return {blocked:false,role:"",error:"Lecture admin_users impossible : "+m+(hint(e)?" — "+hint(e):"")};
-  }
-  if(adm){
-    if(adm.active===false)return {blocked:true,role:""};
-    const r=normRole(adm.role);
-    return VALID_ROLES.has(r)?{blocked:false,role:r}:{blocked:false,role:"",error:"Rôle invalide dans admin_users : « "+(adm.role||"vide")+" »."};
+    recordLiveError("admin_users",e.message||String(e));
+    return {blocked:true,role:""};
   }
   try{
     const {data:prof,error:pErr}=await sb.from("profiles")
       .select("role").eq("id",uid).maybeSingle();
     if(pErr)throw pErr;
-    const r=normRole(prof&&prof.role);
-    if(VALID_ROLES.has(r))return {blocked:false,role:r};
-    return {blocked:false,role:"",error:"Aucun rôle trouvé pour ce compte (ni dans admin_users, ni dans profiles). Demande à l'owner de t'ajouter."};
+    const r=normRole(prof?.role);
+    return VALID_ROLES.has(r)?{blocked:false,role:r}:{blocked:true,role:""};
   }catch(e){
-    const m=(e&&e.message)||String(e);
-    recordLiveError("profiles",m);
-    return {blocked:false,role:"",error:"Lecture profiles impossible : "+m+(hint(e)?" — "+hint(e):"")};
+    recordLiveError("profiles",e.message||String(e));
+    return {blocked:true,role:""};
   }
 }
 
@@ -1286,24 +1427,13 @@ $("unlockBtn").onclick=async()=>{
 };
 ["click","keydown","mousemove","touchstart"].forEach(ev=>addEventListener(ev,resetIdleTimer,{passive:true}));
 
-const withTimeout=(p,ms,label)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error(label+" : délai dépassé ("+Math.round(ms/1000)+" s). Réseau ou Supabase injoignable.")),ms))]);
-
 async function boot(){
-  $("login").hidden=false;$("app").hidden=true;
-  lerr("Vérification de la session…");
-  const{data:{session}}=await withTimeout(sb.auth.getSession(),8000,"Session");
-  if(!session){lerr("");$("login").hidden=false;$("app").hidden=true;return}
-  const roleRes=await withTimeout(resolveUserRole(session),10000,"Lecture du rôle");
-  lerr("");
+  const{data:{session}}=await sb.auth.getSession();
+  if(!session){$("login").hidden=false;$("app").hidden=true;return}
+  const roleRes=await resolveUserRole(session);
   if(roleRes.blocked){
     await sb.auth.signOut();$("login").hidden=false;$("app").hidden=true;
     lerr("Compte désactivé. Contacte l'administrateur.");return;
-  }
-  if(roleRes.error){
-    $("login").hidden=false;$("app").hidden=true;
-    lerr(roleRes.error);
-    if(window.__showFatal)window.__showFatal("Connexion impossible",roleRes.error);
-    return;
   }
   const dev=localStorage.getItem(DEVICE_STORAGE)||"Session";
   me={id:session.user.id,email:session.user.email,role:roleRes.role,device:dev};
@@ -1344,24 +1474,48 @@ function normalizeReservationRow(r, sourceTable){
   };
 }
 
-async function fetchAllRows(table, orderColumn="created_at", pageSize=500){
-  const rows=[];
-  for(let from=0; ; from+=pageSize){
-    const q=await sb.from(table).select("*").order(orderColumn,{ascending:false}).range(from,from+pageSize-1);
-    if(q.error)return {data:rows,error:q.error};
-    const page=Array.isArray(q.data)?q.data:[];
-    rows.push(...page);
-    if(page.length<pageSize)break;
+function hydrateOperationalLogs(rows){
+  HANDOVERS=[];
+  MAINT_RECS=[];
+  for(const x of rows){
+    const d=x.details||{};
+    if(x.action_type==="HANDOVER_CHECKOUT"||x.action_type==="HANDOVER_CHECKIN"){
+      HANDOVERS.push({
+        id:x.id,
+        date:d.date||fmt(x.created_at),
+        type:x.action_type==="HANDOVER_CHECKIN"?"CHECK_IN":"CHECK_OUT",
+        vehicle:x.vehicle_name||d.vehicle||"—",
+        client:x.client_name||d.client||"—",
+        km:d.km??"—",
+        fuel:d.fuel||"—",
+        cond:d.cond||"—",
+        existingDmg:d.existingDmg||"",
+        newDmg:d.newDmg||"",
+        notes:d.notes||"",
+        photos:Array.isArray(d.photos)?d.photos:[]
+      });
+    }else if(x.action_type==="MAINTENANCE_LOG"){
+      MAINT_RECS.push({
+        id:x.id,
+        date:d.date||fmt(x.created_at),
+        vehicle:x.vehicle_name||d.vehicle||"—",
+        kind:d.kind||"Maintenance",
+        nextKm:d.nextKm||"",
+        expiry:d.expiry||"",
+        cost:Number(d.cost||0),
+        notes:d.notes||""
+      });
+    }
   }
-  return {data:rows,error:null};
 }
 
 async function loadAll(){
-  const[a,b,resQ,cQ]=await Promise.all([
+  const[a,b,resQ,cQ,rLogQ]=await Promise.all([
     sb.from("vehicles").select("*").order("sort",{ascending:true}),
-    fetchAllRows("bookings"),
-    fetchAllRows("reservations"),
-    fetchAllRows("cargo_contracts")
+    sb.from("bookings").select("*").order("created_at",{ascending:false}).limit(500),
+    sb.from("reservations").select("*").order("created_at",{ascending:false}).limit(500),
+    sb.from("cargo_contracts").select("*").order("created_at",{ascending:false}).limit(500),
+    sb.from("reservation_logs").select("*").order("created_at",{ascending:false}).limit(150)
   ]);
   if(a.error)fail(a.error,"Véhicules");
   if(b.error)fail(b.error,"Réservations (bookings)");
@@ -1371,14 +1525,17 @@ async function loadAll(){
   const seenKeys=new Set();
   const merged=[];
   for(const item of [...rRows, ...bRows]){
-    const identity=[item.booking_code,item.guest_phone,item.start_at,item.end_at].map(v=>String(v||"").trim().toLowerCase()).join("|");
-    const k=item.booking_code && (item.guest_phone||item.start_at||item.end_at) ? ("booking:"+identity) : (item._sourceTable+":"+item.id);
+    const k=item.booking_code ? ("code:"+item.booking_code) : (item._sourceTable+":"+item.id);
     if(seenKeys.has(k))continue;
     seenKeys.add(k);
     merged.push(item);
   }
   B=merged;
   if(!cQ.error && Array.isArray(cQ.data))CONTRACTS=cQ.data;
+  if(!rLogQ.error && Array.isArray(rLogQ.data)){
+    ACOMPTE_LOGS=rLogQ.data;
+    hydrateOperationalLogs(rLogQ.data);
+  }
   const p=B.filter(x=>!x.archived_at&&!x.archived&&(x.status==="pending"||x.status==="cancellation_requested")).length;
   if($("c-book"))$("c-book").textContent=p||"";
   updateAlertBadge();
@@ -1389,25 +1546,70 @@ function go(t){
   document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!=="t-"+t);
   document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
   ({
-    dash:rDash,book:rBook,arch:rArch,fleet:rFleet,
-    cargo:rCargo,gps:initGps,alerts:rAlerts,logs:rLogs,team:rTeam,
-    diag:()=>diag()
+    dash:rDash,book:rBook,cal:rCal,handover:rHandover,maint:rMaint,
+    arch:rArch,fleet:rFleet,cargo:rCargo,gps:initGps,alerts:rAlerts,
+    logs:rLogs,team:rTeam,diag:()=>diag()
   })[t]();
 }
 $("ref").onclick=async()=>{await pingServer();await loadAll();go(cur)};
 
 /* ---------- Tableau de bord ---------- */
+function getAllFleetUnits(){
+  const activeV=V.filter(v=>v.status!=="archived");
+  const vNames=activeV.map(v=>({name:v.name,category:sanitizeCategory(v.category),status:v.status}));
+  const x2Names=FLEET_7.map(c=>({name:c,category:"cargo_x2",status:"active"}));
+  return [...vNames,...x2Names];
+}
+
+function isVehicleCurrentlyRented(vehicleName, todayIso){
+  const target=String(vehicleName||"").toLowerCase();
+  if(!target)return false;
+  const inBookings=B.some(b=>{
+    if(b.archived_at||b.archived)return false;
+    if(b.status!=="confirmed")return false;
+    const pickup=String(b.pickup_text||"").toLowerCase();
+    if(!pickup.includes(target)&&!target.includes(pickup))return false;
+    const s=fmt(b.start_at),e=fmt(b.end_at);
+    if(!s||s==="—")return false;
+    return (!e||e==="—") ? (s<=todayIso) : (s<=todayIso && todayIso<=e);
+  });
+  if(inBookings)return true;
+  return CONTRACTS.some(c=>{
+    const car=getContractVehicleLabel(c).toLowerCase();
+    if(!car||(!car.includes(target)&&!target.includes(car)))return false;
+    const s=fmt(c.start_date),e=fmt(c.end_date);
+    if(!s||s==="—")return false;
+    return (!e||e==="—") ? (s<=todayIso) : (s<=todayIso && todayIso<=e);
+  });
+}
+
 function rDash(){
+  const today=getTodayIsoLocal();
   const act=B.filter(b=>!b.archived_at&&!b.archived);
   const p=act.filter(b=>b.status==="pending");
   const c=act.filter(b=>b.status==="cancellation_requested");
-  const up=act.filter(b=>b.status==="confirmed"&&b.start_at&&new Date(b.start_at)>=new Date());
+  const units=getAllFleetUnits();
+  const rentedCount=units.filter(u=>isVehicleCurrentlyRented(u.name,today)).length;
+  const totalVehicles=units.length;
+  const availCount=Math.max(0,totalVehicles-rentedCount);
+  const alerts=computeAlertGroups();
+  const outstanding=act.reduce((acc,b)=>{
+    const d=getDossierObj(b);
+    return acc+(Number(d.rem)||0);
+  },0);
+  const maintAlerts=MAINT_RECS.filter(m=>{
+    if(m.expiry && m.expiry<=addDaysIsoLocal(today,30))return true;
+    return false;
+  }).length;
+
   const k=[
+    ["Total véhicules",totalVehicles,"info"],
+    ["Disponibles aujourd'hui",availCount,"ok"],
+    ["En location",rentedCount,"warn"],
     ["En attente",p.length,"warn"],
-    ["Annulation demandée",c.length,"bad"],
-    ["Confirmées à venir",up.length,"ok"],
-    ["Contrats enregistrés",CONTRACTS.length,"info"],
-    ["Véhicules visibles (Index)",V.filter(v=>v.status==="active").length,"info"],
+    ["Départs / Retours jour",`${alerts.departToday.length} / ${alerts.dueToday.length}`,"info"],
+    ["Soldes restants",`${outstanding.toFixed(3)} DT`,outstanding>0?"bad":"ok"],
+    ["Alertes maintenance",maintAlerts,maintAlerts?"bad":"ok"],
     ["Erreurs Live",errs.length,errs.length?"bad":"ok"]
   ];
   $("t-dash").innerHTML=`
@@ -1416,13 +1618,13 @@ function rDash(){
       <div class="big-logo">AR</div>
       <div>
         <div class="hero-brand-title">Amine Rent A Car</div>
-        <div class="hero-brand-sub">Tableau de bord Direction · Réservations, Flotte, Parc X2 &amp; Retours</div>
+        <div class="hero-brand-sub">Tableau de bord Direction · Réservations, Calendrier, Check-in/Out &amp; Parc X2</div>
       </div>
     </div>
     <a href="compta.html" class="btn ok">Comptabilité &amp; Export (compta.html) →</a>
   </div>
   <div class="kpis">${k.map(x=>`<div class="kpi ${x[2]}"><span>${esc(x[0])}</span><b>${esc(x[1])}</b></div>`).join("")}</div>
-  <div class="card"><h2>À traiter maintenant</h2>${p.concat(c).slice(0,8).map(b=>`<div class="line"><span><b>${esc(b.guest_name||"Sans nom")}</b> <span class="mu">${esc(fmt(b.start_at))} → ${esc(fmt(b.end_at))}</span></span>${pill(b.status)}</div>`).join("")||'<p class="mu">Rien en attente. Tout est à jour.</p>'}</div>`;
+  <div class="card"><h2>À traiter maintenant &amp; Demandes d'annulation (${c.length})</h2>${p.concat(c).slice(0,8).map(b=>`<div class="line"><span><b>${esc(b.guest_name||"Sans nom")}</b> <span class="mu">${esc(b.pickup_text||"")} · ${esc(fmt(b.start_at))} → ${esc(fmt(b.end_at))}</span></span>${pill(b.status)}</div>`).join("")||'<p class="mu">Rien en attente. Tout est à jour.</p>'}</div>`;
 }
 
 /* ---------- Dossier client & Acompte (0% à 50%) ---------- */
@@ -1433,12 +1635,28 @@ function getDossierObj(b){
   const pctRaw=b.advance_pct ?? b.deposit_pct ?? 0;
   const pct=clampAcomptePct(pctRaw);
   const total=Number(b.total_amount ?? b.total_tnd ?? 0) || 0;
-  const adv=b.advance_amount ?? b.paid_amount ?? b.deposit_amount ?? b.deposit_tnd ?? (total>0 ? Number(((total*pct)/100).toFixed(3)) : "");
-  const rem=b.remaining_amount ?? b.remaining_tnd ?? (total>0 ? Number(Math.max(0,total-(Number(adv)||0)).toFixed(3)) : "");
+  const adv=b.advance_amount ?? b.paid_amount ?? b.deposit_amount ?? b.deposit_tnd ?? (total>0 ? Number(((total*pct)/100).toFixed(3)) : 0);
+  const rem=b.remaining_amount ?? b.remaining_tnd ?? (total>0 ? Number(Math.max(0,total-(Number(adv)||0)).toFixed(3)) : 0);
   const method=b.payment_method||"";
   const ref=b.payment_ref||b.payment_proof_ref||b.booking_code||"";
   const proofImg=b.payment_proof_url||"";
-  return {cin,permit,permitDate,pct,adv,rem,total,method,ref,proofImg};
+  return {cin,permit,permitDate,pct,adv:Number(adv)||0,rem:Number(rem)||0,total,method,ref,proofImg};
+}
+
+function hasBookingOverlapConflict(candidate, excludeId){
+  const cPickup=String(candidate.pickup_text||"").trim().toLowerCase();
+  const cStart=fmt(candidate.start_at),cEnd=fmt(candidate.end_at);
+  if(!cPickup||!cStart||cStart==="—"||!cEnd||cEnd==="—")return false;
+  return B.some(other=>{
+    if(String(other.id)===String(excludeId))return false;
+    if(other.archived_at||other.archived)return false;
+    if(other.status!=="confirmed")return false;
+    const oPickup=String(other.pickup_text||"").trim().toLowerCase();
+    if(!oPickup||(!oPickup.includes(cPickup)&&!cPickup.includes(oPickup)))return false;
+    const oStart=fmt(other.start_at),oEnd=fmt(other.end_at);
+    if(!oStart||oStart==="—"||!oEnd||oEnd==="—")return false;
+    return (cStart<=oEnd && cEnd>=oStart);
+  });
 }
 
 function dossier(b){
@@ -1448,16 +1666,16 @@ function dossier(b){
     ["N° Permis",d.permit],
     ["Date permis",d.permitDate?fmt(d.permitDate):""],
     ["Acompte",d.pct+"%"],
-    ["Payé / Acompte",d.adv!==""?d.adv+" DT":""],
-    ["Reste",d.rem!==""?d.rem+" DT":""],
-    ["Total",d.total>0?d.total+" DT":""],
+    ["Payé / Acompte",d.adv.toFixed(3)+" DT"],
+    ["Reste",d.rem.toFixed(3)+" DT"],
+    ["Total",d.total>0?d.total.toFixed(3)+" DT":""],
     ["Mode",d.method],
     ["Réf paiement",d.ref]
   ].filter(a=>a[1]!=="");
   if(!items.length && !d.proofImg)return "";
   const safeProof=d.proofImg && /^(https?:\/\/|data:image\/(png|jpeg|jpg|gif|webp);base64,)/i.test(d.proofImg)?d.proofImg:"";
   return `<div class="dos">
-    <b>Dossier &amp; Preuve client</b>
+    <b>Dossier, Paiement &amp; Preuve client</b>
     <div class="dos-grid">${items.map(a=>`<div>${esc(a[0])} : <b>${esc(a[1])}</b></div>`).join("")}</div>
     ${safeProof?`<img class="proof-img" src="${esc(safeProof)}" alt="Preuve client">`:""}
   </div>`;
@@ -1469,10 +1687,16 @@ function row(b,arch){
   const pctOpts=[0,10,20,30,40,50].map(p=>`<option value="${p}"${p===d.pct?" selected":""}>${p}%</option>`).join("");
   const tbl=b._sourceTable||"bookings";
   const codeLabel=b.booking_code?esc(b.booking_code):("#"+esc(String(b.id).slice(0,8)));
+  const conflict=b.status==="confirmed" && hasBookingOverlapConflict(b,b.id);
   return `<tr data-id="${esc(b.id)}" data-tbl="${esc(tbl)}">
     <td><b>${codeLabel}</b><div class="mu">${esc(tbl)} · ${esc(dt(b.created_at))}</div></td>
     <td>${ed?`<input class="in n" value="${esc(b.guest_name)}">`:`<b>${esc(b.guest_name||"—")}</b>`}<div class="mu" dir="ltr">${esc(b.guest_phone||"—")}</div>${dossier(b)}</td>
-    <td>${esc(b.pickup_text||"—")}<div class="mu">${esc(fmt(b.start_at))} → ${esc(fmt(b.end_at))}</div></td>
+    <td>
+      ${esc(b.pickup_text||"—")}
+      <div class="mu">${esc(fmt(b.start_at))} → ${esc(fmt(b.end_at))}</div>
+      <div class="mu">Payé: <b>${d.adv.toFixed(3)} DT</b> · Reste: <b style="color:${d.rem>0?"var(--accent)":"var(--ok)"}">${d.rem.toFixed(3)} DT</b></div>
+      ${conflict?`<div style="margin-top:4px"><span class="pill p-archived">Chevauchement dates</span></div>`:""}
+    </td>
     <td>
       ${ed?`<select class="in s">${ST.map(s=>`<option value="${esc(s)}"${s===b.status?" selected":""}>${esc(s)}</option>`).join("")}</select>`:pill(b.status)}
       ${ed?`<div style="margin-top:6px"><label class="mu" style="display:block;font-size:11px;font-weight:700">Acompte (0%–50%)</label><select class="in ac-sel" style="padding:6px 9px;min-width:86px">${pctOpts}</select></div>`:""}
@@ -1546,6 +1770,9 @@ async function onBk(e){
     const gName=tr.querySelector(".n").value.trim();
     const gReply=tr.querySelector(".r").value.trim();
     const gStatus=tr.querySelector(".s").value;
+    if(gStatus==="confirmed" && hasBookingOverlapConflict({...curBk,start_at:curBk.start_at,end_at:curBk.end_at,pickup_text:curBk.pickup_text},id)){
+      toast("Attention : conflit de dates détecté avec une autre réservation confirmée sur ce véhicule.","warn");
+    }
     const updObj = tbl==="reservations"
       ? {status:gStatus,client_name:gName,notes:gReply,deposit_pct:newPct,deposit_tnd:advAmt,remaining_tnd:remAmt}
       : {status:gStatus,guest_name:gName,admin_reply:gReply,advance_pct:newPct,deposit_pct:newPct,advance_amount:advAmt,deposit_amount:advAmt,remaining_amount:remAmt};
@@ -1588,6 +1815,205 @@ $("auto").onclick=async()=>{
   toast("Archivage exécuté.");await loadAll();rBook();
 };
 
+/* ---------- Calendrier Interactif de la Flotte ---------- */
+function rCal(){
+  if(!$("calStartDate").value)$("calStartDate").value=getTodayIsoLocal();
+  const baseStart=$("calStartDate").value||getTodayIsoLocal();
+  const catSel=$("calCatFilter").value||"ALL";
+  const q=($("calCarSearch").value||"").toLowerCase().trim();
+  const days=Array.from({length:14},(_,i)=>addDaysIsoLocal(baseStart,i));
+
+  let units=getAllFleetUnits();
+  if(catSel!=="ALL")units=units.filter(u=>u.category===catSel);
+  if(q)units=units.filter(u=>u.name.toLowerCase().includes(q));
+
+  const headerHtml=`<div class="cal-head">Véhicule</div>`+days.map(d=>`<div class="cal-head">${esc(d.slice(5))}</div>`).join("");
+
+  const rowsHtml=units.map(u=>{
+    const low=u.name.toLowerCase();
+    const cells=days.map(dayIso=>{
+      const bkHits=B.filter(b=>{
+        if(b.archived_at||b.archived)return false;
+        if(b.status!=="confirmed"&&b.status!=="pending")return false;
+        const p=String(b.pickup_text||"").toLowerCase();
+        if(!p||(!p.includes(low)&&!low.includes(p)))return false;
+        const s=fmt(b.start_at),e=fmt(b.end_at);
+        return s&&s!=="—"&&e&&e!=="—"&&(s<=dayIso && dayIso<=e);
+      });
+      const ctHits=CONTRACTS.filter(c=>{
+        const car=getContractVehicleLabel(c).toLowerCase();
+        if(!car||(!car.includes(low)&&!low.includes(car)))return false;
+        const s=fmt(c.start_date),e=fmt(c.end_date);
+        return s&&s!=="—"&&e&&e!=="—"&&(s<=dayIso && dayIso<=e);
+      });
+      const mtHits=MAINT_RECS.filter(m=>{
+        const mv=String(m.vehicle||"").toLowerCase();
+        return mv && (mv.includes(low)||low.includes(mv)) && m.date===dayIso;
+      });
+      const totalHits=bkHits.length+ctHits.length;
+      if(totalHits>1||(totalHits>0&&mtHits.length>0)){
+        return `<div class="cal-cell cal-conflict" title="Conflit / chevauchement le ${esc(dayIso)}">!</div>`;
+      }
+      if(totalHits>0){
+        return `<div class="cal-cell cal-booked" title="Réservé / Contrat actif le ${esc(dayIso)}">LOUÉ</div>`;
+      }
+      if(mtHits.length>0||u.status==="disabled"||u.status==="hidden"){
+        return `<div class="cal-cell cal-maint" title="Maintenance / Indisponible le ${esc(dayIso)}">MAINT</div>`;
+      }
+      return `<div class="cal-cell cal-avail" title="Disponible le ${esc(dayIso)}">OK</div>`;
+    }).join("");
+    return `<div class="cal-car">${esc(u.name)}</div>${cells}`;
+  }).join("");
+
+  $("fleetCalendarGrid").innerHTML=units.length
+    ? `<div class="cal-grid">${headerHtml}${rowsHtml}</div>`
+    : `<p class="mu">Aucun véhicule ne correspond aux filtres.</p>`;
+}
+$("calCatFilter").onchange=rCal;
+$("calCarSearch").oninput=rCal;
+$("calStartDate").onchange=rCal;
+$("refreshCalBtn").onclick=async()=>{await loadAll();rCal();toast("Calendrier actualisé.");};
+
+/* ---------- Check-in & Check-out Véhicules ---------- */
+function populateVehicleSelects(){
+  const units=getAllFleetUnits().map(u=>u.name);
+  const opts=`<option value="">— Choisir un véhicule —</option>`+units.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join("");
+  if($("hoVehicle"))$("hoVehicle").innerHTML=opts;
+  if($("mtVehicle"))$("mtVehicle").innerHTML=opts;
+}
+
+function rHandover(){
+  populateVehicleSelects();
+  if(!$("hoDate").value)$("hoDate").value=getTodayIsoLocal();
+  const body=$("handoverTbody");
+  if(!body)return;
+  if(!HANDOVERS.length){
+    body.innerHTML=`<tr><td colspan="7" class="mu">Aucune fiche Check-in / Check-out enregistrée.</td></tr>`;
+    return;
+  }
+  body.innerHTML=HANDOVERS.map(h=>`<tr>
+    <td>${esc(fmtFr(h.date))}</td>
+    <td><span class="pill ${h.type==="CHECK_IN"?"p-active":"p-pending"}">${esc(h.type)}</span></td>
+    <td><b>${esc(h.vehicle)}</b></td>
+    <td>${esc(h.client)}</td>
+    <td><b>${esc(h.km)} km</b> · ${esc(h.fuel)}</td>
+    <td><b>${esc(h.cond)}</b>${h.existingDmg?`<div class="mu">Existant : ${esc(h.existingDmg)}</div>`:""}${h.newDmg?`<div class="mu" style="color:var(--accent)">Nouveau : ${esc(h.newDmg)}</div>`:""}${h.notes?`<div class="mu">Note : ${esc(h.notes)}</div>`:""}</td>
+    <td>${h.photos.length?h.photos.map(u=>`<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener noreferrer"><img class="th" src="${esc(safeUrl(u))}" alt="Photo"></a>`).join(" "):`<span class="mu">—</span>`}</td>
+  </tr>`).join("");
+}
+
+$("handoverForm").onsubmit=async e=>{
+  e.preventDefault();
+  if(!canDoHandover())return toast("Accès refusé : fiche Check-in / Check-out.","err");
+  const vehicle=$("hoVehicle").value.trim();
+  const date=$("hoDate").value.trim();
+  const km=parseNum($("hoKm").value,true);
+  if(!vehicle)return toast("Sélectionnez un véhicule.","err");
+  if(!date)return toast("Saisissez une date.","err");
+  if(km===null)return toast("Saisissez un kilométrage valide.","err");
+
+  const type=$("hoType").value==="CHECK_IN"?"CHECK_IN":"CHECK_OUT";
+  const client=$("hoClient").value.trim()||"—";
+  const fuel=$("hoFuel").value;
+  const cond=$("hoCond").value;
+  const existingDmg=$("hoExistingDmg").value.trim();
+  const newDmg=$("hoNewDmg").value.trim();
+  const notes=$("hoNotes").value.trim();
+
+  $("saveHandoverBtn").disabled=true;
+  try{
+    const photos=[];
+    for(const f of Array.from($("hoPhotos").files||[])){
+      photos.push(await up(f));
+    }
+    const payload={
+      booking_code: type+"-"+date,
+      action_type: type==="CHECK_IN"?"HANDOVER_CHECKIN":"HANDOVER_CHECKOUT",
+      client_name: client,
+      vehicle_name: vehicle,
+      deposit_pct: 0,
+      total_tnd: 0,
+      deposit_tnd: 0,
+      remaining_tnd: 0,
+      status: type==="CHECK_IN"?"returned":"checked_out",
+      details: {date,vehicle,client,km,fuel,cond,existingDmg,newDmg,notes,photos}
+    };
+    const {error}=await sb.from("reservation_logs").insert([payload]);
+    if(error)throw error;
+    await log("handover_"+type.toLowerCase(),{vehicle,date,km,cond,newDmg},"info");
+    toast(type==="CHECK_IN"?"Retour véhicule confirmé et enregistré.":"Départ véhicule enregistré.");
+    $("hoPhotos").value="";
+    $("hoExistingDmg").value="";
+    $("hoNewDmg").value="";
+    $("hoNotes").value="";
+    await loadAll();
+    rHandover();
+  }catch(err){
+    fail(err,"Check-in / Check-out");
+  }finally{
+    $("saveHandoverBtn").disabled=false;
+  }
+};
+$("printHandoverBtn").onclick=()=>window.print();
+
+/* ---------- Maintenance ---------- */
+function rMaint(){
+  populateVehicleSelects();
+  if(!$("mtDate").value)$("mtDate").value=getTodayIsoLocal();
+  const body=$("maintTbody");
+  if(!body)return;
+  if(!MAINT_RECS.length){
+    body.innerHTML=`<tr><td colspan="6" class="mu">Aucune opération de maintenance enregistrée.</td></tr>`;
+    return;
+  }
+  body.innerHTML=MAINT_RECS.map(m=>`<tr>
+    <td>${esc(fmtFr(m.date))}</td>
+    <td><b>${esc(m.vehicle)}</b></td>
+    <td><span class="pill l-info">${esc(m.kind)}</span></td>
+    <td>${m.nextKm?`Prochain : <b>${esc(m.nextKm)} km</b>`:""}${m.expiry?`<div>Exp. : <b>${esc(fmtFr(m.expiry))}</b></div>`:""}${!m.nextKm&&!m.expiry?"—":""}</td>
+    <td class="num"><b>${Number(m.cost||0).toFixed(3)} DT</b></td>
+    <td>${esc(m.notes||"—")}</td>
+  </tr>`).join("");
+}
+
+$("maintForm").onsubmit=async e=>{
+  e.preventDefault();
+  if(!canManageFleet())return toast("Accès refusé : gestion de la maintenance.","err");
+  const vehicle=$("mtVehicle").value.trim();
+  const date=$("mtDate").value.trim();
+  if(!vehicle||!date)return toast("Véhicule et date requis.","err");
+  const kind=$("mtKind").value;
+  const nextKm=$("mtNextKm").value.trim();
+  const expiry=$("mtExpiry").value.trim();
+  const cost=parseNum($("mtCost").value,true)??0;
+  const notes=$("mtNotes").value.trim();
+  try{
+    const {error}=await sb.from("reservation_logs").insert([{
+      booking_code: "MAINT-"+date,
+      action_type: "MAINTENANCE_LOG",
+      client_name: kind,
+      vehicle_name: vehicle,
+      deposit_pct: 0,
+      total_tnd: cost,
+      deposit_tnd: cost,
+      remaining_tnd: 0,
+      status: "maintenance",
+      details: {date,vehicle,kind,nextKm,expiry,cost,notes}
+    }]);
+    if(error)throw error;
+    await log("maintenance_log",{vehicle,kind,cost,expiry},"info");
+    toast("Maintenance enregistrée.");
+    $("mtNextKm").value="";
+    $("mtExpiry").value="";
+    $("mtCost").value="";
+    $("mtNotes").value="";
+    await loadAll();
+    rMaint();
+  }catch(err){
+    fail(err,"Maintenance");
+  }
+};
+
 /* ---------- Flotte (Catalogue Index) ---------- */
 function syncFleetPreview(){
   const rawExt=$("fim").value.trim();
@@ -1602,25 +2028,21 @@ function syncFleetPreview(){
 ["fim","fint"].forEach(id=>$(id).oninput=syncFleetPreview);
 
 function rFleet(){
-  const q=String($("fleetSearch")?.value||"").trim().toLowerCase();
-  const rows=V.filter(v=>!q||[v.name,v.plate,v.status,v.transmission,v.fuel].some(x=>String(x||"").toLowerCase().includes(q)));
-  $("fb").innerHTML=rows.map(v=>{
+  $("fb").innerHTML=V.map(v=>{
     const m=canManageFleet();
     return `<tr data-id="${esc(v.id)}">
       <td><img class="th" src="${esc(safeUrl(v.image_url))}" alt="" onerror="this.onerror=null;this.src='${esc(FB_IMG)}'"></td>
-      <td><b>${esc(v.name)}</b> <span class="pill">${esc(sanitizeCategory(v.category))}</span><div class="mu">${esc(v.plate||"Matricule non renseigné")} · ${esc([v.transmission,v.fuel,v.seats?v.seats+" places":""].filter(Boolean).join(" · "))}</div></td>
+      <td><b>${esc(v.name)}</b> <span class="pill">${esc(sanitizeCategory(v.category))}</span><div class="mu">${esc([v.transmission,v.fuel,v.seats?v.seats+" places":""].filter(Boolean).join(" · "))}</div></td>
       <td><b>${esc(v.daily_price_htva??"—")}</b> DT</td>
       <td><span class="pill p-${esc(v.status)}">${esc(v.status)}</span></td>
       <td class="acts">${m?`<button class="btn ghost sm" data-a="edit">Modifier</button><button class="btn ghost sm" data-a="tog">${v.status==="active"?"Masquer":"Activer"}</button><button class="btn ghost sm" data-a="va">Archiver</button>`:""}${lv()>=4?'<button class="btn dark sm" data-a="vdel">Supprimer</button>':""}</td>
     </tr>`;
-  }).join("")||`<tr><td colspan="5">${q?"Aucun résultat pour cette recherche.":"Aucun véhicule."}</td></tr>`;
+  }).join("")||'<tr><td colspan="5">Aucun véhicule.</td></tr>';
 }
-$("fleetSearch").oninput=()=>rFleet();
 
 function rf(){
   $("ff").reset();
   $("fid").value="";
-  $("fplate").value="";
   $("fp").disabled=!canEditPrices();
   $("ft").textContent="Nouveau véhicule";
   syncFleetPreview();
@@ -1635,7 +2057,6 @@ $("fb").onclick=async e=>{
     $("fid").value=v.id;
     $("ft").textContent="Modifier : "+v.name;
     $("fn").value=v.name||"";
-    $("fplate").value=v.plate||"";
     $("fc").value=sanitizeCategory(v.category);
     $("fp").value=v.daily_price_htva??"";
     $("fp").disabled=!canEditPrices();
@@ -1653,7 +2074,7 @@ $("fb").onclick=async e=>{
   let r;
   if(a==="tog"||a==="va"){
     const nextSt=a==="va"?"archived":(v.status==="active"?"hidden":"active");
-    r=await sb.from("vehicles").update({status:nextSt,category:sanitizeCategory(v.category)}).eq("id",id).select();
+    r=await sb.from("vehicles").update({status:nextSt,category:sanitizeCategory(v.category),plate:null}).eq("id",id).select();
   }else{
     if(!confirm("Supprimer ce véhicule ? Préfère « Archiver » pour garder l'historique."))return;
     r=await sb.from("vehicles").delete().eq("id",id).select();
@@ -1697,6 +2118,7 @@ $("ff").onsubmit=async e=>{
     const o={
       name,
       category:cat,
+      plate:null,
       status:$("fst").value||"active",
       sort:sortNum===null?999:sortNum,
       transmission:$("ftr").value||"Manuelle",
@@ -1708,9 +2130,6 @@ $("ff").onsubmit=async e=>{
     if(!$("fp").disabled && p!==null){
       o.daily_price_htva=p;
     }
-
-    const plateValue=$("fplate").value.trim();
-    if(plateValue)o.plate=plateValue;
 
     const r=id
       ? await sb.from("vehicles").update(o).eq("id",id).select()
@@ -1779,7 +2198,7 @@ async function callGeminiWithFallback({apiKey,prompt,base64="",mimeType="image/j
   throw lastErr||new Error("Tous les modèles Gemini ont échoué.");
 }
 
-/* ---------- Parc X2 Contrats (100% Supabase · 7 kraheb · bla Etat) ---------- */
+/* ---------- Parc X2 Contrats (100% Supabase · 7 kraheb) ---------- */
 function parseTypedDateToIso(raw){
   const s=String(raw||"").trim();
   if(!s)return "";
@@ -1965,7 +2384,6 @@ function getContractVehicleLabel(r){
   return [r.vehicle_model,r.matricule].filter(Boolean).join(" — ")||r.vehicle_name||"";
 }
 
-/* 7 Kraheb akhw mta3 Parc X2 */
 function renderCarPacks(){
   const carStats=new Map();
   for(const c of FLEET_7){
@@ -2291,4 +2709,542 @@ $("csvInput").onchange=async e=>{
 
       if(start&&finish&&!days)days=Math.max(1,diffDaysIso(start,finish)||0);
       else if(start&&!finish&&days>0)finish=addDaysToIso(start,days);
-      else if(!start&&fini
+      else if(!start&&finish&&days>0)start=addDaysToIso(finish,-days);
+      const fin=computeContractFinancials(days,dayPrice);
+      const vehicle=[model,plate].filter(Boolean).join(" — ");
+      payloads.push({
+        contract_no:no||null,
+        start_date:start,
+        end_date:finish,
+        vehicle_model:String(model||"").trim()||null,
+        matricule:String(plate||"").trim()||null,
+        client_name:client||"—",
+        vehicle_name:vehicle||null,
+        total_amount:fin.ttc,
+        advance_amount:fin.ttc,
+        remaining_amount:0,
+        notes:packContractNotes(getCell(row,["notes","remarques","observation"]),fin,cType),
+        sort_order:extractContractOrderNum(no)
+      });
+    }
+    if(!payloads.length)throw new Error(dupCount?`Tous les numéros (${dupCount}) existent déjà.`:`Aucune ligne exploitable.`);
+    const {error}=await sb.from("cargo_contracts").insert(payloads).select("id");if(error)throw error;
+    const totalAmount=payloads.reduce((a,x)=>a+x.total_amount,0);
+    const label=$("csvPeriod").value.trim()||f.name;
+    await sb.from("excel_summaries").insert([{sheet_title:f.name,period_label:label,rows_count:payloads.length,total_income:totalAmount,net_balance:totalAmount,summary_notes:`Import de ${payloads.length} contrats (${dupCount} doublon(s) ignoré(s)).`}]);
+    $("csvResult").textContent=`Import terminé : ${payloads.length} ajouté(s), ${dupCount} doublon(s) bloqué(s).`;
+    toast(`${payloads.length} contrat(s) importé(s).`);await rCargo();
+  }catch(err){$("csvResult").textContent="Erreur import : "+(err.message||err);fail(err,"Import Excel contrats");}
+  finally{e.target.value="";}
+};
+
+function getSortedContractsDesc(){
+  return [...CONTRACTS].sort((a,b)=>{
+    const na=extractContractOrderNum(a.contract_no)||Number(a.sort_order)||0;
+    const nb=extractContractOrderNum(b.contract_no)||Number(b.sort_order)||0;
+    if(nb!==na)return nb-na;
+    return String(b.contract_no||"").localeCompare(String(a.contract_no||""),"fr",{numeric:true});
+  });
+}
+
+function renderBatchDetailPanel(sortedGroups){
+  const panel=$("batchDetailPanel");
+  if(!panel)return;
+  if(!selectedBatchNum||!sortedGroups.length){
+    panel.hidden=true;
+    return;
+  }
+  const found=sortedGroups.find(([n])=>n===selectedBatchNum);
+  if(!found){
+    panel.hidden=true;
+    return;
+  }
+  const [batchIdx,grp]=found;
+  const fromN=(batchIdx-1)*10+1;
+  const toN=batchIdx*10;
+
+  const presentNums=new Set(
+    grp.items.map(r=>extractContractOrderNum(r.contract_no)).filter(num=>num>=fromN&&num<=toN)
+  );
+  const maxPresent=presentNums.size?Math.max(...presentNums):0;
+  const missing=[];
+  if(maxPresent>fromN){
+    for(let k=fromN;k<maxPresent;k++){
+      if(!presentNums.has(k))missing.push(k);
+    }
+  }
+
+  panel.hidden=false;
+  panel.innerHTML=`
+    <div class="page-head" style="margin-bottom:10px">
+      <div>
+        <h2 style="margin:0">Détails Page Contrats N° ${fromN} à ${toN} (${grp.items.length} enregistré(s))</h2>
+        <div class="mu">Total HT : <b>${grp.ht.toFixed(3)} DT</b> · Taxe : <b>${grp.tax.toFixed(3)} DT</b> · <b>Total Page : <span style="color:var(--ok);font-size:14px">${grp.ttc.toFixed(3)} DT</span></b></div>
+      </div>
+      <button type="button" class="btn ghost sm" id="closeBatchPanelBtn">Fermer</button>
+    </div>
+    ${missing.length
+      ? `<div class="missing-alert">Numéros manquants dans cette série (${fromN}..${maxPresent}) : ${missing.map(x=>"N° "+x).join(", ")}</div>`
+      : `<div class="missing-ok">Aucun numéro manquant détecté dans la série ${fromN}..${maxPresent||toN}.</div>`
+    }
+    <div class="tw">
+      <table>
+        <thead>
+          <tr>
+            <th>N°</th><th>Type</th><th>Client</th><th>Véhicule</th><th>Dates</th><th class="num">Jours</th><th class="num">HT</th><th class="num">Taxe</th><th class="num">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${grp.items.map(r=>{
+            const m=unpackContractMeta(r);
+            return `<tr>
+              <td><b>${esc(r.contract_no||"—")}</b></td>
+              <td>${m.contractType?`<span class="pill ${m.contractType==="AN"?"l-info":"l-warn"}">${esc(m.contractType)}</span>`:`<span class="mu">—</span>`}</td>
+              <td>${esc(r.client_name||"—")}</td>
+              <td>${esc(getContractVehicleLabel(r)||"—")}</td>
+              <td>${esc(fmtFr(r.start_date))} → ${esc(fmtFr(r.end_date))}</td>
+              <td class="num">${m.days} j</td>
+              <td class="num">${m.ht.toFixed(3)}</td>
+              <td class="num">${m.tax.toFixed(3)}</td>
+              <td class="num"><b>${m.ttc.toFixed(3)} DT</b></td>
+            </tr>`;
+          }).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+  const closeBtn=$("closeBatchPanelBtn");
+  if(closeBtn)closeBtn.onclick=()=>{selectedBatchNum=null;renderContractsTable()};
+}
+
+function renderContractsTable(){
+  const q=($("cargoSearch").value||"").toLowerCase().trim();
+  const typeSel=selectedTypeFilter||"ALL";
+  const sorted=getSortedContractsDesc();
+
+  let list=sorted;
+  if(selectedCarTab!=="ALL"){
+    list=list.filter(r=>getContractVehicleLabel(r).toLowerCase()===selectedCarTab.toLowerCase());
+  }
+  if(typeSel!=="ALL"){
+    list=list.filter(r=>unpackContractMeta(r).contractType===typeSel);
+  }
+  if(q){
+    list=list.filter(r=>[r.contract_no,r.client_name,r.vehicle_name,r.vehicle_model,r.matricule,r.notes,unpackContractMeta(r).contractType]
+      .some(x=>String(x||"").toLowerCase().includes(q)));
+  }
+
+  $("contractsListTitle").textContent=`Liste des Contrats (${list.length})`;
+
+  const grouped=new Map();
+  sorted.forEach((r,i)=>{
+    const num=extractContractOrderNum(r.contract_no);
+    const g=num>0?Math.ceil(num/10):(Math.floor(i/10)+1);
+    const m=unpackContractMeta(r);
+    if(!grouped.has(g))grouped.set(g,{items:[],ht:0,tax:0,ttc:0});
+    const x=grouped.get(g);
+    x.items.push(r);
+    x.ht+=m.ht;
+    x.tax+=m.tax;
+    x.ttc+=m.ttc;
+  });
+  const sortedGroups=[...grouped.entries()].sort((a,b)=>b[0]-a[0]);
+
+  $("contractBatchSummary").innerHTML=sortedGroups.length?sortedGroups.map(([n,x])=>{
+    const fromN=(n-1)*10+1,toN=n*10;
+    const isSel=selectedBatchNum===n;
+    return `<button type="button" class="kpi batch-btn${isSel?" on":""}" data-batch="${n}">
+      <span>Page ${fromN} à ${toN} (${x.items.length})</span>
+      <b>${x.ttc.toFixed(3)} DT</b>
+      <small>HT ${x.ht.toFixed(3)} · Taxe ${x.tax.toFixed(3)}</small>
+    </button>`;
+  }).join(""):`<div class="mu">Aucun contrat enregistré.</div>`;
+
+  renderBatchDetailPanel(sortedGroups);
+
+  $("contractsTbody").innerHTML=list.length?list.map(r=>{
+    const m=unpackContractMeta(r);
+    return `<tr>
+      <td><b style="font-size:14px;color:var(--accent)">${esc(r.contract_no||"—")}</b></td>
+      <td>${m.contractType?`<span class="pill ${m.contractType==="AN"?"l-info":"l-warn"}">${esc(m.contractType==="AN"?"AN (Sana)":m.contractType)}</span>`:`<span class="mu">—</span>`}</td>
+      <td><b>${esc(r.client_name||"—")}</b>${m.cleanNotes?`<div class="mu">${esc(m.cleanNotes)}</div>`:""}</td>
+      <td>${esc(getContractVehicleLabel(r)||"—")}</td>
+      <td>${esc(fmtFr(r.start_date))}</td>
+      <td><b>${esc(fmtFr(r.end_date))}</b></td>
+      <td class="num"><b>${m.days} j</b></td>
+      <td class="num">${m.dayPrice.toFixed(3)}</td>
+      <td class="num">${m.ht.toFixed(3)}</td>
+      <td class="num" style="color:var(--warn);font-weight:700">${m.tax.toFixed(3)}</td>
+      <td class="num" style="color:var(--ok);font-weight:800">${m.ttc.toFixed(3)} DT</td>
+      <td class="acts">${canManageCargo()?`<button type="button" class="btn ghost sm" data-id="${esc(r.id)}" data-cact="edit">Modifier</button><button type="button" class="btn dark sm" data-id="${esc(r.id)}" data-cact="del">Supprimer</button>`:""}</td>
+    </tr>`;
+  }).join(""):`<tr><td colspan="12" class="mu">Aucun contrat.</td></tr>`;
+}
+
+$("contractBatchSummary").onclick=e=>{
+  const card=e.target.closest("[data-batch]");
+  if(!card)return;
+  const n=Number(card.dataset.batch);
+  selectedBatchNum=(selectedBatchNum===n)?null:n;
+  renderContractsTable();
+};
+$("cargoSearch").oninput=renderContractsTable;
+$("cargoTypeFilter").onchange=e=>{
+  selectedTypeFilter=e.target.value||"ALL";
+  renderContractsTable();
+};
+
+async function rCargo(){
+  const[cRes,eRes]=await Promise.all([
+    sb.from("cargo_contracts").select("*").order("created_at",{ascending:false}),
+    sb.from("excel_summaries").select("*").order("created_at",{ascending:false}).limit(50)
+  ]);
+  if(cRes.error)fail(cRes.error,"Contrats Cargo");
+  CONTRACTS=cRes.data||[];
+  EXCEL_SUMS=eRes.error?[]:(eRes.data||[]);
+  updateAlertBadge();
+
+  let anCount=0,persoCount=0;
+  for(const r of CONTRACTS){
+    const m=unpackContractMeta(r);
+    if(m.contractType==="AN")anCount+=1;
+    else if(m.contractType==="Perso")persoCount+=1;
+  }
+
+  $("cargoKpis").innerHTML=`
+    <div class="kpi info"><span>Contrats enregistrés</span><b>${CONTRACTS.length}</b><small>Liste complète</small></div>
+    <div class="kpi ok"><span>Parc X2</span><b>${FLEET_7.length}</b><small>Véhicules X2</small></div>
+    <div class="kpi warn"><span>Contrats Sana (AN)</span><b>${anCount}</b><small>Année</small></div>
+    <div class="kpi"><span>Perso</span><b>${persoCount}</b><small>Personnels</small></div>
+  `;
+
+  renderCarPacks();
+  renderContractsTable();
+
+  if(EXCEL_SUMS.length){
+    $("excelHistCard").hidden=false;
+    $("excelTbody").innerHTML=EXCEL_SUMS.map(x=>`<tr>
+      <td>${esc(dt(x.created_at))}</td>
+      <td><b>${esc(x.period_label||x.sheet_title||"—")}</b></td>
+      <td>${esc(x.rows_count??0)}</td>
+      <td><b>${Number(x.total_income||0).toFixed(3)} DT</b></td>
+      <td class="mu">${esc(x.summary_notes||"—")}</td>
+    </tr>`).join("");
+  }else{
+    $("excelHistCard").hidden=true;
+  }
+}
+$("reloadCargoBtn").onclick=rCargo;
+
+/* ---------- Suivi GPS ---------- */
+function getGpsCfg(slot){
+  const base=DEFAULT_GPS[slot]||DEFAULT_GPS[1];
+  const cached=gpsCfgCache[slot];
+  return cached?{...base,...cached}:{...base};
+}
+function saveGpsCfg(slot,cfg){
+  gpsCfgCache[slot]={...cfg};
+}
+function initGps(){
+  document.querySelectorAll("#gpsTabs button").forEach(b=>b.classList.toggle("on",Number(b.dataset.gps)===activeGpsSlot));
+  const cfg=getGpsCfg(activeGpsSlot);
+  $("gpsFormTitle").textContent="Paramètres — GPS "+activeGpsSlot+" ("+cfg.label+")";
+  $("gpsViewTitle").textContent="Affichage direct — "+cfg.label;
+  $("gpsLabelInput").value=cfg.label;
+  $("gpsUrlInput").value=cfg.url;
+  $("gpsUserInput").value=cfg.user;
+  $("gpsPassInput").value=cfg.pass;
+  $("gpsPassInput").type=showPass?"text":"password";
+  $("chipUser").textContent=cfg.user||"—";
+  $("chipPass").textContent=cfg.pass?(showPass?cfg.pass:"••••••••"):"—";
+  const clean=/^https?:\/\//i.test(cfg.url)?cfg.url:"";
+  $("gpsExtLink").href=clean||"#";
+  $("gpsFrame").src=clean||"about:blank";
+}
+$("gpsTabs").onclick=e=>{const b=e.target.closest("[data-gps]");if(!b)return;activeGpsSlot=Number(b.dataset.gps)||1;initGps()};
+$("togglePassBtn").onclick=()=>{showPass=!showPass;initGps()};
+$("copyUserBtn").onclick=async()=>{const u=$("gpsUserInput").value;try{await navigator.clipboard.writeText(u);toast("Utilisateur copié : "+u)}catch(_){toast("User : "+u)}};
+$("copyPassBtn").onclick=async()=>{const p=$("gpsPassInput").value;try{await navigator.clipboard.writeText(p);toast("Mot de passe copié.")}catch(_){toast("Mot de passe : "+p)}};
+$("gpsForm").onsubmit=e=>{
+  e.preventDefault();
+  const u=$("gpsUrlInput").value.trim();
+  if(u && !/^https?:\/\//i.test(u))return toast("Le lien doit commencer par http:// ou https://","err");
+  saveGpsCfg(activeGpsSlot,{label:$("gpsLabelInput").value.trim()||("GPS "+activeGpsSlot),url:u,user:$("gpsUserInput").value.trim(),pass:$("gpsPassInput").value});
+  initGps();
+  toast("Paramètres GPS "+activeGpsSlot+" enregistrés.");
+};
+
+/* ---------- Retours & Départs (Date Retour) ---------- */
+function computeAlertGroups(){
+  const today=getTodayIsoLocal();
+  const tomorrow=getTomorrowIsoLocal();
+  const dueToday=[];
+  const dueTomorrow=[];
+  const returnedPast=[];
+  const departToday=[];
+
+  for(const r of CONTRACTS){
+    const sIso=fmt(r.start_date);
+    const eIso=fmt(r.end_date);
+    if(sIso===today)departToday.push(r);
+    if(eIso && eIso!=="—"){
+      if(eIso===today)dueToday.push(r);
+      else if(eIso===tomorrow)dueTomorrow.push(r);
+      else if(eIso<today)returnedPast.push(r);
+    }
+  }
+  return {today,tomorrow,dueToday,dueTomorrow,returnedPast,departToday};
+}
+
+function updateAlertBadge(){
+  if(!$("c-alerts"))return;
+  const g=computeAlertGroups();
+  const count=g.dueToday.length+g.dueTomorrow.length;
+  $("c-alerts").textContent=count||"";
+}
+
+function renderPlainMessageList(list, mode, emptyText){
+  if(!list.length)return `<p class="mu">${esc(emptyText)}</p>`;
+  return list.map(r=>{
+    const car=getContractVehicleLabel(r)||"Véhicule non précisé";
+    const cNo=r.contract_no||"—";
+    const client=(r.client_name&&r.client_name!=="—")?` · Client : ${r.client_name}`:"";
+    const retDate=fmtFr(r.end_date);
+    let phrase="";
+    if(mode==="today")phrase=`Raw el karhba hedi (${car}) tarja3 lyoum — Contrat N° ${cNo}${client} (Date retour : ${retDate})`;
+    else if(mode==="tomorrow")phrase=`Raw el karhba hedi (${car}) tarja3 ghodwa — Contrat N° ${cNo}${client} (Date retour : ${retDate})`;
+    else if(mode==="past")phrase=`Raw el karhba hedi (${car}) fatet date retour mte3ha (${retDate}) ma3neha ray raja3at — Contrat N° ${cNo}${client}`;
+    else if(mode==="depart")phrase=`Raw el karhba hedi (${car}) tekhroj lyoum — Contrat N° ${cNo}${client} (Date départ : ${fmtFr(r.start_date)})`;
+
+    return `<div class="msg-row ${esc(mode)}">
+      <div>
+        <div class="msg-main">${esc(phrase)}</div>
+        <div class="msg-sub">Contrat N° ${esc(cNo)} · ${esc(car)}${esc(client)}</div>
+      </div>
+      <span class="pill ${mode==="past"?"p-active":mode==="tomorrow"?"p-pending":mode==="depart"?"p-cancelled":"l-info"}">${mode==="today"?"Lyoum":mode==="tomorrow"?"Ghodwa":mode==="past"?"Ray raja3at":"Départ lyoum"}</span>
+    </div>`;
+  }).join("");
+}
+
+async function rAlerts(){
+  if(!CONTRACTS.length){
+    const cRes=await sb.from("cargo_contracts").select("*").order("created_at",{ascending:false});
+    if(!cRes.error && Array.isArray(cRes.data))CONTRACTS=cRes.data;
+  }
+  const g=computeAlertGroups();
+  $("alertsTodaySub").textContent=`Lyoum : ${fmtFr(g.today)} · Ghodwa : ${fmtFr(g.tomorrow)}`;
+
+  $("alertsKpis").innerHTML=`
+    <div class="kpi info"><span>Tarja3 Lyoum</span><b>${g.dueToday.length}</b><small>Date retour = ${fmtFr(g.today)}</small></div>
+    <div class="kpi warn"><span>Tarja3 Ghodwa</span><b>${g.dueTomorrow.length}</b><small>Date retour = ${fmtFr(g.tomorrow)}</small></div>
+    <div class="kpi ok"><span>Ray Raja3at</span><b>${g.returnedPast.length}</b><small>Date retour fatet</small></div>
+    <div class="kpi bad"><span>Départs Lyoum</span><b>${g.departToday.length}</b><small>Date D = ${fmtFr(g.today)}</small></div>
+  `;
+
+  $("dueTodayList").innerHTML=renderPlainMessageList(g.dueToday,"today","Ma fama 7atta karhba tarja3 lyoum.");
+  $("dueTomorrowList").innerHTML=renderPlainMessageList(g.dueTomorrow,"tomorrow","Ma fama 7atta karhba tarja3 ghodwa.");
+  $("returnedPastList").innerHTML=renderPlainMessageList(g.returnedPast,"past","Ma fama 7atta karhba fatet date retour mte3ha.");
+  $("departTodayList").innerHTML=renderPlainMessageList(g.departToday,"depart","Ma fama 7atta départ lyoum.");
+  updateAlertBadge();
+}
+
+$("refreshAlertsBtn").onclick=async()=>{
+  const cRes=await sb.from("cargo_contracts").select("*").order("created_at",{ascending:false});
+  if(cRes.error)return fail(cRes.error,"Actualisation retours");
+  CONTRACTS=cRes.data||[];
+  toast("Liste des retours actualisée.");
+  rAlerts();
+};
+
+/* ---------- Journal + Log Acompte (0% à 50%) ---------- */
+function renderAcompteLogTable(){
+  const body=$("acompteLogBody");
+  if(!body)return;
+  const finLogs=ACOMPTE_LOGS.filter(x=>x.action_type!=="HANDOVER_CHECKOUT"&&x.action_type!=="HANDOVER_CHECKIN"&&x.action_type!=="MAINTENANCE_LOG");
+  if(!finLogs.length){
+    body.innerHTML=`<tr><td colspan="9" class="mu">Aucun log d'acompte enregistré dans reservation_logs.</td></tr>`;
+    return;
+  }
+  body.innerHTML=finLogs.map(x=>{
+    const pct=clampAcomptePct(x.deposit_pct ?? x.advance_pct ?? 0);
+    const tot=Number(x.total_tnd ?? x.total_amount ?? 0);
+    const dep=Number(x.deposit_tnd ?? x.advance_amount ?? (tot>0?(tot*pct)/100:0));
+    const rem=Number(x.remaining_tnd ?? x.remaining_amount ?? Math.max(0,tot-dep));
+    const refCode=x.booking_code || x.code || (x.reservation_id ? String(x.reservation_id).slice(0,8) : "—");
+    return `<tr>
+      <td>${esc(dt(x.created_at))}</td>
+      <td><b>${esc(refCode)}</b></td>
+      <td><span class="pill l-info">${esc(x.action_type||"LOG")}</span></td>
+      <td>${esc(x.client_name||"—")} <span class="mu" dir="ltr">${esc(x.client_phone||"")}</span></td>
+      <td>${esc(x.vehicle_name||"—")}</td>
+      <td><b>${pct}%</b> <span class="mu">(${dep.toFixed(3)} DT)</span></td>
+      <td>${rem.toFixed(3)} DT</td>
+      <td><b>${tot.toFixed(3)} DT</b></td>
+      <td>${pill(x.status||"pending")}</td>
+    </tr>`;
+  }).join("");
+}
+
+async function loadAcompteLogs(){
+  ACOMPTE_LOGS=[];
+  try{
+    const {data,error}=await sb
+      .from("reservation_logs")
+      .select("*")
+      .order("created_at",{ascending:false})
+      .limit(150);
+    if(!error && Array.isArray(data)){
+      ACOMPTE_LOGS=data;
+      hydrateOperationalLogs(data);
+    }
+  }catch(_){}
+  renderAcompteLogTable();
+}
+
+async function rLogs(){
+  await loadAcompteLogs();
+  const r=await sb.from("audit_logs").select("*").order("created_at",{ascending:false}).limit(300);
+  if(r.error)return fail(r.error,"Journal");
+  L=r.data||[];drawLogs();
+}
+function drawLogs(){
+  const l=$("ll").value,q=$("lq").value.toLowerCase();
+  $("lgb").innerHTML=L.filter(x=>(!l||(x.level||"info")===l)&&(!q||JSON.stringify(x).toLowerCase().includes(q)))
+    .map(x=>`<tr><td>${esc(dt(x.created_at||x.at))}</td><td>${esc(x.actor_email||"—")}</td><td><span class="pill l-${esc(x.level||"info")}">${esc(x.level||"info")}</span></td><td><b>${esc(x.action)}</b> <span class="mu">${esc(x.target_table||x.entity||"")}</span></td><td><details><summary>Voir</summary><pre>${esc(JSON.stringify(x.details,null,1))}</pre></details></td></tr>`)
+    .join("")||'<tr><td colspan="5">Aucune entrée.</td></tr>';
+}
+$("ll").oninput=drawLogs;$("lq").oninput=drawLogs;
+if($("refreshLogsBtn"))$("refreshLogsBtn").onclick=rLogs;
+
+/* ---------- Équipe ---------- */
+async function rTeam(){
+  if(!canManageTeam())return toast("Accès réservé à l’owner/admin.","err");
+  const r=await sb.from("admin_users").select("*").order("created_at");
+  if(r.error)return fail(r.error,"Équipe");
+  const roleOptions=["viewer","agent","partner","manager","admin","owner"];
+  $("tb").innerHTML=(r.data||[]).map(u=>{
+    const uid=u.user_id||u.id;
+    const curR=normRole(u.role);
+    return `<tr data-u="${esc(uid)}" data-row-id="${esc(u.id||uid)}">
+      <td>${esc(u.email||uid)}</td>
+      <td><select class="in ro">${roleOptions.map(k=>`<option value="${esc(k)}"${k===curR?" selected":""}>${esc(k)}</option>`).join("")}</select></td>
+      <td><label><input type="checkbox" class="ac"${(u.active??u.is_active)?" checked":""}> actif</label></td>
+      <td><button class="btn sm" data-a="su">Appliquer</button></td>
+    </tr>`;
+  }).join("");
+}
+$("tb").onclick=async e=>{
+  if(!canManageTeam())return toast("Accès refusé.","err");
+  const b=e.target.closest("[data-a]");if(!b)return;
+  const tr=b.closest("tr"),u=tr.dataset.u,rowId=tr.dataset.rowId,role=normRole(tr.querySelector(".ro").value),active=tr.querySelector(".ac").checked;
+  if(u===me.id&&(lv()<4||!active))return toast("Tu ne peux pas retirer ton propre accès admin/owner.","err");
+  const r=await sb.from("admin_users").update({role,active}).eq("id",rowId).select();
+  if(r.error)return fail(r.error);
+  await log("staff_update",{user:u,role,active},"warn");toast("Permissions mises à jour.");rTeam();
+};
+$("sf").onsubmit=async e=>{
+  e.preventDefault();
+  if(!canManageTeam())return toast("Accès refusé.","err");
+  const r=await sb.rpc("add_staff",{p_email:$("se").value.trim(),p_role:$("sr").value});
+  if(r.error)return fail(r.error);
+  toast("Accès accordé.");$("se").value="";rTeam();
+};
+
+/* ---------- Diagnostic Live (GitHub, Site, Compte & Supabase) ---------- */
+async function diag(){
+  const R=[],add=(c,l,t,d,f)=>R.push({c,l,t,d:d||"",f:f||""}),nm=x=>x.name||x.guest_name||String(x.id).slice(0,8);
+  const chk=(c,a,l,t,f)=>add(c,a.length?l:"ok",t,a.length?a.length+" : "+a.slice(0,6).map(nm).join(", "):"0 anomalie",a.length?f:"");
+  $("rd").disabled=true;$("dr").innerHTML='<p class="mu">Analyse live en cours…</p>';
+  try{
+    add("Admin","ok","Session",me.email+" · "+me.device+" · rôle "+me.role);
+    errs.length
+      ? add("Admin","fail",errs.length+" erreur(s) live détectée(s)",errs.slice(0,6).map(x=>`[${x.w}] ${x.t}`).join(" | "),"Corrige l'erreur signalée ou vérifie le réseau / table Supabase.")
+      : add("Admin","ok","Erreurs live","Aucune erreur active détectée");
+
+    const ping=await pingServer();
+    !ping.ok
+      ? add("Supabase","fail","Connexion Supabase interrompue",ping.err,hint({message:ping.err})||"Vérifie l'URL Supabase, la clé publique et la connexion internet.")
+      : add("Supabase",ping.ms>1500?"warn":"ok","Connexion Supabase active",ping.ms+" ms");
+
+    for(const[t,c]of[["vehicles","id,name,category,daily_price_htva,status,sort,image_url,interior_images"],["bookings","id,guest_name,guest_phone,status,start_at,end_at,admin_reply,archived_at"],["cargo_contracts","id,contract_no,total_amount"],["audit_logs","id,created_at,action"],["admin_users","id,role"]]){
+      const r=await sb.from(t).select(c).limit(1);
+      if(r.error){
+        recordLiveError("Table "+t,r.error.message);
+        add("Supabase","fail","Table "+t+" : liaison ou colonne en erreur",r.error.message,hint(r.error));
+      }else{
+        add("Supabase","ok","Table "+t,"Accessible et synchronisée");
+      }
+    }
+
+    const so=await sb.storage.from(BK).list("",{limit:5});
+    if(so.error){
+      recordLiveError("Bucket "+BK,so.error.message);
+      add("Supabase","fail","Bucket "+BK,so.error.message,"Vérifie que le bucket existe et que la lecture est publique.");
+    }else{
+      const f=(so.data||[]).find(x=>x.name&&x.id);
+      if(!f)add("Supabase","warn","Bucket "+BK,"Aucun fichier trouvé","Envoie des photos depuis Flotte.");
+      else{
+        const ok=await new Promise(r=>{const i=new Image,t=setTimeout(()=>r(0),5000);i.onload=()=>{clearTimeout(t);r(1)};i.onerror=()=>{clearTimeout(t);r(0)};i.src=IMG+encodeURIComponent(f.name)});
+        add("Supabase",ok?"ok":"fail","Lecture publique des photos",ok?"OK":"La photo ne se charge pas depuis le site","Rends le bucket public en lecture.");
+      }
+    }
+
+    const s=await sb.rpc("security_audit");
+    if(s.error)add("Sécurité","fail","Audit des policies",s.error.message,hint(s.error)||"Réservé aux rôles autorisés.");
+    else add("Sécurité","ok","Audit sécurité","Fonction security_audit exécutée avec succès");
+
+    for(const[f,m,c]of[["index.html",["supabase","vehicles"],"Index"],["compte.html",["supabase","bookings"],"Compte"],["compta.html",["supabase","cargo_contracts"],"Comptabilité"]]){
+      try{
+        const r=await fetch(f,{cache:"no-store"});
+        if(!r.ok){
+          recordLiveError("Site/"+f,"HTTP "+r.status);
+          add(c,"fail",f+" inaccessible ou n'atteint plus Supabase","HTTP "+r.status,"Vérifie que "+f+" est déployé à côté de admin.html.");
+          continue;
+        }
+        const x=await r.text(),miss=m.filter(k=>!x.includes(k));
+        if(miss.length){
+          recordLiveError("Code "+f,"Manque : "+miss.join(", "));
+          add(c,"fail",f+" ne lit plus Supabase correctement","Introuvable dans le code : "+miss.join(", "),"Vérifie le code poussé sur GitHub pour "+f+".");
+        }else if(!x.includes(SBU)){
+          add(c,"warn","Projet Supabase sur "+f,f+" n'utilise pas la même URL Supabase","Aligne l'URL Supabase entre "+f+" et admin.html.");
+        }else{
+          add(c,"ok",f+" → Supabase","Liaison site / Supabase vérifiée");
+        }
+        if(/service_role|sb_secret_/.test(x)){
+          add(c,"fail","Clé secrète exposée dans "+f,"service_role ou sb_secret détecté","Retire-la de GitHub et régénère la clé immédiatement.");
+        }
+      }catch(e){
+        recordLiveError("Fetch "+f,e.message);
+        add(c,"warn",f+" : vérification site impossible",e.message,"Ouvre admin.html depuis le même domaine/dossier que "+f+".");
+      }
+    }
+
+    const act=V.filter(v=>v.status==="active"),ba=B.filter(b=>!isArch(b)),now=Date.now();
+    chk("Index",act.filter(v=>!(Number(v.daily_price_htva)>0)),"fail","Véhicules visibles sans prix","Renseigne le prix ou masque-les.");
+    chk("Index",act.filter(v=>!v.image_url),"warn","Véhicules visibles sans photo","Ajoute une photo dans Flotte.");
+    chk("Compte",ba.filter(b=>!(b.guest_name||"").trim()||!(b.guest_phone||"").trim()),"warn","Demandes sans nom ou téléphone","Contacte le client ou bloque la demande.");
+    chk("Compte",ba.filter(b=>b.start_at&&b.end_at&&new Date(b.end_at)<new Date(b.start_at)),"fail","Dates incohérentes (fin avant début)","Corrige ou annule la demande.");
+    chk("Compte",ba.filter(b=>b.status==="pending"&&now-new Date(b.created_at)>48*36e5),"warn","Demandes en attente depuis plus de 48 h","Réponds au client.");
+    chk("Compte",ba.filter(b=>b.status==="cancelled"&&!(b.admin_reply||"").trim()),"warn","Annulations sans message au client","Ajoute un motif.");
+    chk("Compte",ba.filter(b=>b.end_at&&now-new Date(b.end_at)>30*864e5),"warn","Demandes terminées depuis plus de 30 jours","Clique « Archiver l'ancien ».");
+  }catch(x){
+    recordLiveError("Diagnostic",x.message);
+    add("Admin","fail","Le diagnostic a planté",x.message,"Vérifie la console et la connexion Supabase.");
+  }
+  const F=R.filter(r=>r.l==="fail").length,W=R.filter(r=>r.l==="warn").length;
+  last={fail:F,warn:W,score:Math.max(0,Math.round(100*(1-(F+W*.4)/R.length)))};
+  log("diagnostic",{fail:F,warn:W,score:last.score},F?"warn":"info");
+  const ic={ok:"✓",warn:"!",fail:"✕"};
+  $("dr").innerHTML=`<div class="sum"><b>${esc(last.score)}%</b><span>${esc(F)} problème(s) critique(s) · ${esc(W)} avertissement(s) · ${esc(R.length-F-W)} contrôle(s) OK</span></div>`+
+    ["Sécurité","Supabase","Index","Compte","Admin"].map(c=>`<div class="card"><h2>${esc(c)}</h2>${R.filter(r=>r.c===c).sort((a,b)=>"fail,warn,ok".indexOf(a.l)-"fail,warn,ok".indexOf(b.l)).map(r=>`<div class="dg ${esc(r.l)}"><b>${ic[r.l]} ${esc(r.t)}</b><div class="mu">${esc(r.d)}</div>${r.f?`<div class="fx">Correction : ${esc(r.f)}</div>`:""}</div>`).join("")}</div>`).join("");
+  $("rd").disabled=false;$("rd").textContent="Relancer le diagnostic";
+}
+$("rd").onclick=diag;
+
+sb.auth.onAuthStateChange(ev=>{if(ev==="SIGNED_OUT"&&me){me=null;location.reload()}});
+syncFleetPreview();
+boot();
+})();
+</script>
+</body>
+</html>
