@@ -1,2346 +1,719 @@
 <!DOCTYPE html>
-<html lang="fr" dir="ltr">
+<html lang="fr">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="referrer" content="strict-origin-when-cross-origin" />
-<meta http-equiv="X-Content-Type-Options" content="nosniff" />
-<meta name="theme-color" content="#0b0f14" />
-<title>Amine Rent A Car | Location de voitures en Tunisie</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Amine Rent A Car — Location de Voitures en Tunisie</title>
+<meta name="description" content="Location de voitures en Tunisie avec Amine Rent A Car : flotte moderne, réservation rapide en ligne avec code de suivi, acompte 0% à 50% et assistance 24/7.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
-:root {
-  --ink: #0b0f14;
-  --ink2: #141b24;
-  --red: #d3202a;
-  --red-d: #a6161e;
-  --amb: #ffc629;
-  --amb-d: #e5ad12;
-  --cl: #f4f5f7;
-  --ln: #e2e6ec;
-  --mu: #5c6675;
-  --ok: #12814a;
-  --warn-bg: #fff8e6;
-  --warn-bd: #f5d061;
-  --warn-tx: #7c4a03;
-  --err-bg: #fdecec;
-  --err-bd: #f5b7ba;
-  --r: 18px;
-  --shadow-sm: 0 4px 16px rgba(11, 15, 20, 0.06);
-  --shadow-md: 0 14px 36px rgba(11, 15, 20, 0.12);
-  --shadow-lg: 0 24px 64px rgba(11, 15, 20, 0.22);
-}
-
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 84px;
-  -webkit-text-size-adjust: 100%;
-}
-
-body {
-  font: 16px/1.6 "Archivo", "Cairo", system-ui, -apple-system, sans-serif;
-  color: var(--ink);
-  background: #ffffff;
-  overflow-x: clip;
-  text-rendering: optimizeSpeed;
-  padding-bottom: env(safe-area-inset-bottom);
-}
-
-[dir="rtl"] body,
-[dir="rtl"] button,
-[dir="rtl"] input,
-[dir="rtl"] select {
-  font-family: "Cairo", "Archivo", system-ui, sans-serif;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-}
-
-button, input, select {
-  font: inherit;
-}
-
-[hidden] {
-  display: none !important;
-}
-
-.wrap {
-  width: 100%;
-  max-width: 1220px;
-  margin: 0 auto;
-  padding-inline: 20px;
-}
-
-h1, h2, h3, h4 {
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  font-weight: 900;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border: 0;
-  border-radius: 12px;
-  padding: 12px 18px;
-  min-height: 44px;
-  font-weight: 800;
-  font-size: 14.5px;
-  line-height: 1.2;
-  cursor: pointer;
-  color: #ffffff;
-  background: var(--ink);
-  transition: transform 0.16s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-  touch-action: manipulation;
-  white-space: nowrap;
-}
-
-.btn:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-sm);
-}
-
-.btn:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-.b-amb {
-  background: var(--amb);
-  color: var(--ink);
-}
-
-.b-amb:hover:not(:disabled) {
-  background: var(--amb-d);
-}
-
-.b-red {
-  background: var(--red);
-}
-
-.b-red:hover:not(:disabled) {
-  background: var(--red-d);
-}
-
-.b-ln {
-  background: #ffffff;
-  color: var(--ink);
-  border: 1.5px solid var(--ln);
-}
-
-.b-ln:hover:not(:disabled) {
-  background: var(--cl);
-}
-
-.b-sm {
-  padding: 8px 13px;
-  min-height: 38px;
-  font-size: 13px;
-  border-radius: 10px;
-}
-
-/* Top Utility Bar */
-.util {
-  background: var(--ink);
-  color: #d4dae2;
-  font-size: 13px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.util .wrap {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding-block: 8px;
-  flex-wrap: wrap;
-}
-
-.util-l, .util-r {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.util select {
-  background: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
-  border: 1px solid #3c4654;
-  border-radius: 7px;
-  padding: 3px 8px;
-  min-height: 34px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.util option {
-  color: #0b0f14;
-}
-
-.curs {
-  display: inline-flex;
-  border: 1px solid #3c4654;
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-.curs button {
-  border: 0;
-  background: transparent;
-  color: #ffffff;
-  padding: 3px 10px;
-  min-height: 34px;
-  font-weight: 800;
-  font-size: 12.5px;
-  cursor: pointer;
-}
-
-.curs button.on {
-  background: var(--amb);
-  color: var(--ink);
-}
-
-/* Sticky Header */
-header.site-hd {
-  position: sticky;
-  top: 0;
-  z-index: 60;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--ln);
-}
-
-.nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  min-height: 70px;
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 900;
-  font-size: 20px;
-  flex-shrink: 0;
-}
-
-.logo-box {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  background: var(--red);
-  display: grid;
-  place-items: center;
-  box-shadow: 0 6px 16px rgba(211, 32, 42, 0.25);
-}
-
-.nav-l {
-  display: flex;
-  gap: 20px;
-  font-weight: 700;
-  font-size: 14.5px;
-}
-
-.nav-l a {
-  padding: 6px 0;
-  border-bottom: 2px solid transparent;
-  transition: border-color 0.2s ease, color 0.2s ease;
-}
-
-.nav-l a:hover {
-  border-color: var(--red);
-  color: var(--red);
-}
-
-.nav-c {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
-
-.burger {
-  display: none;
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
-  border: 1.5px solid var(--ln);
-  background: #ffffff;
-  color: var(--ink);
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-
-.mob-drawer {
-  display: none;
-  background: #ffffff;
-  border-bottom: 1px solid var(--ln);
-  padding: 14px 20px 18px;
-}
-
-.mob-drawer.open {
-  display: grid;
-  gap: 10px;
-}
-
-.mob-drawer a {
-  padding: 11px 13px;
-  border-radius: 11px;
-  background: var(--cl);
-  font-weight: 800;
-  font-size: 14.5px;
-}
-
-/* Moving Brand Logos Ticker */
-.tick {
-  background: var(--ink2);
-  color: #eef1f5;
-  overflow: hidden;
-  border-bottom: 3px solid var(--red);
-  direction: ltr;
-  cursor: pointer;
-}
-
-.tick-t {
-  display: flex;
-  gap: 16px;
-  width: max-content;
-  padding: 10px 0;
-  animation: mq 38s linear infinite;
-  font-weight: 800;
-  font-size: 13px;
-  will-change: transform;
-}
-
-.tick:hover .tick-t,
-.tick:focus-within .tick-t,
-.tick.paused .tick-t {
-  animation-play-state: paused;
-}
-
-.tick-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  padding: 5px 14px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-
-.tick-logo-box {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: #ffffff;
-  display: inline-grid;
-  place-items: center;
-  padding: 4px;
-  flex-shrink: 0;
-}
-
-.tick-logo-box img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.tick-fb {
-  font-size: 10.5px;
-  font-weight: 900;
-  color: var(--ink);
-}
-
-@keyframes mq {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-/* Hero with Rotating Fleet Photo */
-.hero {
-  background:
-    radial-gradient(circle at 80% 25%, rgba(211, 32, 42, 0.24), transparent 55%),
-    linear-gradient(125deg, var(--ink) 50%, #17202b 100%);
-  color: #ffffff;
-  padding: 46px 0 58px;
-  overflow: hidden;
-}
-
-.hg {
-  display: grid;
-  grid-template-columns: 1fr 1.08fr;
-  gap: 32px;
-  align-items: center;
-}
-
-.hero h1 {
-  font-size: clamp(32px, 4.8vw, 56px);
-  max-width: 14ch;
-}
-
-.hero .lead {
-  margin: 14px 0 20px;
-  color: #cbd2dc;
-  max-width: 48ch;
-  font-size: 16px;
-}
-
-.hero-actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 18px;
-}
-
-.pts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 20px;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.pts span::before {
-  content: "✓";
-  color: var(--amb);
-  margin-inline-end: 7px;
-  font-weight: 900;
-}
-
-.hcar {
-  position: relative;
-  border-radius: 22px;
-  background: var(--ink2);
-  overflow: hidden;
-  box-shadow: var(--shadow-lg);
-}
-
-.hcar img {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-}
-
-.htag {
-  position: absolute;
-  bottom: 14px;
-  inset-inline-start: 14px;
-  background: var(--amb);
-  color: var(--ink);
-  border-radius: 11px;
-  padding: 8px 14px;
-  font-weight: 900;
-  font-size: 14px;
-  box-shadow: var(--shadow-sm);
-}
-
-.hcar-nav {
-  position: absolute;
-  bottom: 14px;
-  inset-inline-end: 14px;
-  display: flex;
-  gap: 6px;
-}
-
-.hcar-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(11, 15, 20, 0.72);
-  color: #ffffff;
-  font-weight: 900;
-  cursor: pointer;
-}
-
-.hcar-btn:hover {
-  background: var(--red);
-}
-
-/* Sections */
-section.page-sec {
-  padding: 48px 0;
-}
-
-section.alt {
-  background: var(--cl);
-  border-block: 1px solid var(--ln);
-}
-
-.sh {
-  margin-bottom: 22px;
-}
-
-.sh h2 {
-  font-size: clamp(25px, 3.3vw, 38px);
-}
-
-.sh p {
-  color: var(--mu);
-  margin-top: 6px;
-  max-width: 64ch;
-}
-
-/* Fleet Section */
-.tools {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 20px;
-}
-
-.tabs {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 4px;
-}
-
-.tab {
-  flex-shrink: 0;
-  border: 1.5px solid var(--ln);
-  background: #ffffff;
-  color: var(--ink);
-  border-radius: 999px;
-  padding: 8px 16px;
-  font-weight: 800;
-  font-size: 13.5px;
-  cursor: pointer;
-  min-height: 38px;
-}
-
-.tab.on {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #ffffff;
-}
-
-.tools select {
-  padding: 9px 12px;
-  border: 1.5px solid var(--ln);
-  border-radius: 11px;
-  background: #ffffff;
-  font-weight: 700;
-  min-height: 40px;
-}
-
-.cars {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
-  gap: 20px;
-  align-items: stretch;
-}
-
-.car {
-  background: #ffffff;
-  border: 1px solid var(--ln);
-  border-radius: var(--r);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.18s ease, box-shadow 0.2s ease;
-}
-
-.car:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-}
-
-.car.selected-car {
-  border-color: var(--red);
-  box-shadow: 0 0 0 2px rgba(211, 32, 42, 0.18);
-}
-
-.ci {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  background: #eef1f5;
-  position: relative;
-  overflow: hidden;
-  flex-shrink: 0;
-}
-
-.ci img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.tg {
-  position: absolute;
-  top: 10px;
-  inset-inline-start: 10px;
-  background: rgba(255, 255, 255, 0.95);
-  color: var(--ink);
-  border-radius: 8px;
-  padding: 4px 10px;
-  font-size: 12px;
-  font-weight: 800;
-}
-
-.st-chip {
-  position: absolute;
-  top: 10px;
-  inset-inline-end: 10px;
-  border-radius: 8px;
-  padding: 4px 9px;
-  font-size: 11px;
-  font-weight: 800;
-  color: #ffffff;
-  background: var(--ok);
-}
-
-.cb {
-  padding: 16px 18px 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  flex: 1;
-}
-
-.cb h3 {
-  font-size: 19px;
-}
-
-.meta-line {
-  font-size: 12.5px;
-  color: var(--mu);
-  font-weight: 700;
-}
-
-.pr {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin-top: auto;
-  padding-top: 10px;
-  border-top: 1px solid var(--cl);
-}
-
-.pr b {
-  font-size: 24px;
-  font-weight: 900;
-}
-
-.pr small {
-  color: var(--mu);
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.ttc-sub {
-  font-size: 12.5px;
-  color: var(--mu);
-  font-weight: 700;
-}
-
-.car-actions {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 8px;
-  margin-top: 4px;
-}
-
-/* Request Space (NO PRICE SHOWN HERE) + Strong QR + Reader Below */
-.req-layout {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 20px;
-  align-items: start;
-}
-
-.panel {
-  background: #ffffff;
-  border: 1px solid var(--ln);
-  border-radius: var(--r);
-  padding: 22px;
-  box-shadow: var(--shadow-sm);
-}
-
-.panel h2 {
-  font-size: 21px;
-  margin-bottom: 6px;
-}
-
-.panel-sub {
-  color: var(--mu);
-  font-size: 13.5px;
-  margin-bottom: 16px;
-}
-
-.f2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.fl {
-  margin-bottom: 12px;
-}
-
-.fl label {
-  display: block;
-  font-size: 12.5px;
-  font-weight: 800;
-  color: var(--mu);
-  margin-bottom: 5px;
-}
-
-.fl input,
-.fl select {
-  width: 100%;
-  padding: 11px 13px;
-  border: 1.5px solid var(--ln);
-  border-radius: 11px;
-  background: #ffffff;
-  color: var(--ink);
-  font-size: 15px;
-  min-height: 44px;
-}
-
-.fl input:focus,
-.fl select:focus {
-  outline: none;
-  border-color: var(--ink);
-}
-
-.banner {
-  margin-top: 12px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  font-size: 13.5px;
-  font-weight: 700;
-  line-height: 1.45;
-}
-
-.banner.info {
-  background: var(--warn-bg);
-  border: 1px solid var(--warn-bd);
-  color: var(--warn-tx);
-}
-
-.banner.err {
-  background: var(--err-bg);
-  border: 1px solid var(--err-bd);
-  color: var(--red-d);
-}
-
-.banner.ok {
-  background: #e8f7ef;
-  border: 1px solid #b5e6cb;
-  color: var(--ok);
-}
-
-.alt-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 8px;
-}
-
-/* Strong QR Code Card + Reader Directly Underneath */
-.qr-card-strong {
-  background: #fafbfd;
-  border: 1.5px solid var(--ln);
-  border-radius: 16px;
-  padding: 16px;
-  text-align: center;
-}
-
-.qr-ref-pill {
-  display: inline-block;
-  margin-top: 4px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--amb);
-  font-weight: 900;
-  font-size: 15px;
-  letter-spacing: 0.04em;
-}
-
-.qr-frame {
-  margin: 12px auto;
-  width: 216px;
-  height: 216px;
-  border-radius: 16px;
-  background: #ffffff;
-  border: 2px solid var(--ink);
-  display: grid;
-  place-items: center;
-  padding: 10px;
-  box-shadow: var(--shadow-sm);
-}
-
-.qr-frame canvas {
-  width: 192px;
-  height: 192px;
-  display: block;
-}
-
-.status-chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 800;
-  background: #fff4d1;
-  color: #8c6200;
-  margin-top: 6px;
-}
-
-.reader-box {
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1.5px dashed var(--ln);
-}
-
-.reader-box h3 {
-  font-size: 16px;
-  margin-bottom: 4px;
-}
-
-.reader-controls {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: 10px;
-}
-
-.qr-video {
-  width: 100%;
-  max-height: 230px;
-  border-radius: 12px;
-  background: var(--ink);
-  object-fit: cover;
-  margin-top: 10px;
-}
-
-/* Payment & Branches */
-.pay {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-  gap: 12px;
-}
-
-.pt {
-  background: #ffffff;
-  border: 1px solid var(--ln);
-  border-radius: 14px;
-  padding: 12px 14px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 76px;
-  box-shadow: var(--shadow-sm);
-}
-
-.pt img {
-  max-height: 34px;
-  max-width: 112px;
-  object-fit: contain;
-}
-
-.pt-lbl {
-  font-size: 11px;
-  font-weight: 800;
-  color: var(--mu);
-  text-align: center;
-}
-
-.pay-chip {
-  font-size: 12px;
-  font-weight: 900;
-  padding: 4px 10px;
-  border-radius: 8px;
-  background: var(--cl);
-  color: var(--ink);
-  border: 1px solid var(--ln);
-}
-
-.tpe-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--ink);
-  color: #ffffff;
-  border-radius: 8px;
-  padding: 6px 12px;
-  font-weight: 900;
-  font-size: 13.5px;
-}
-
-.tpe-badge svg {
-  width: 17px;
-  height: 17px;
-  stroke: var(--amb);
-}
-
-.locs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-
-.loc {
-  background: #ffffff;
-  border: 1px solid var(--ln);
-  border-radius: var(--r);
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.loc p {
-  color: var(--mu);
-  font-size: 13.5px;
-}
-
-footer.site-ft {
-  background: var(--ink);
-  color: #c8cfd8;
-  padding: 42px 0 30px;
-  font-size: 14px;
-}
-
-.fg {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1fr;
-  gap: 24px;
-}
-
-footer h4 {
-  color: #ffffff;
-  margin-bottom: 10px;
-  font-size: 15px;
-}
-
-footer li {
-  list-style: none;
-  margin-bottom: 7px;
-}
-
-footer a:hover {
-  color: var(--amb);
-}
-
-/* Modal Gallery */
-.modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  background: rgba(11, 15, 20, 0.76);
-  align-items: center;
-  justify-content: center;
-  padding: 14px;
-}
-
-.modal.open {
-  display: flex;
-}
-
-.mc {
-  position: relative;
-  background: #ffffff;
-  border-radius: 20px;
-  padding: 22px;
-  width: 100%;
-  max-width: 560px;
-  max-height: 90vh;
-  overflow-y: auto;
-  box-shadow: var(--shadow-lg);
-}
-
-.mx {
-  position: absolute;
-  top: 12px;
-  inset-inline-end: 12px;
-  width: 36px;
-  height: 36px;
-  border: 0;
-  border-radius: 50%;
-  background: var(--cl);
-  font-size: 21px;
-  cursor: pointer;
-  font-weight: 800;
-}
-
-.gal-main {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  border-radius: 14px;
-  margin-bottom: 10px;
-}
-
-.gal-thumbs {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
-  gap: 8px;
-  margin-bottom: 14px;
-}
-
-.gal-thumb {
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  border-radius: 9px;
-  border: 2px solid transparent;
-  cursor: pointer;
-  opacity: 0.72;
-}
-
-.gal-thumb.on {
-  border-color: var(--red);
-  opacity: 1;
-}
-
-.specs-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 14px;
-}
-
-.spec-box {
-  background: var(--cl);
-  border-radius: 10px;
-  padding: 8px 10px;
-  font-size: 12.5px;
-}
-
-.spec-box span {
-  display: block;
-  color: var(--mu);
-  font-size: 11px;
-  font-weight: 700;
-}
-
-@media (max-width: 980px) {
-  .hg, .req-layout, .locs, .fg {
-    grid-template-columns: 1fr;
-  }
-  .nav-l {
-    display: none;
-  }
-  .burger {
-    display: inline-flex;
-  }
-}
-
-@media (max-width: 640px) {
-  .wrap {
-    padding-inline: 14px;
-  }
-  .f2, .specs-grid, .car-actions {
-    grid-template-columns: 1fr;
-  }
-  .btn {
-    width: 100%;
-  }
-  .nav-c .btn, .b-sm, .curs button, .tab {
-    width: auto;
-  }
+:root{
+  --bg:#f3f5f9;
+  --card:#ffffff;
+  --soft:#f8fafc;
+  --soft-2:#eef2f7;
+  --ink:#0f172a;
+  --ink-2:#334155;
+  --muted:#64748b;
+  --border:#e2e8f0;
+  --border-2:#cbd5e1;
+  --primary:#2563eb;
+  --primary-h:#1d4ed8;
+  --primary-soft:#eff6ff;
+  --crimson:#e11d48;
+  --crimson-soft:#fff1f2;
+  --ok:#059669;
+  --ok-soft:#ecfdf5;
+  --warn:#d97706;
+  --warn-soft:#fffbeb;
+  --r:18px;
+  --r-md:13px;
+  --r-sm:10px;
+  --sh:0 4px 18px -2px rgba(15,23,42,.05),0 1px 4px rgba(15,23,42,.03);
+  --sh-lg:0 24px 48px -12px rgba(15,23,42,.18);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font:14px/1.6 "Inter",system-ui,-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+}
+[hidden]{display:none!important}
+
+h1,h2,h3{font-family:"Plus Jakarta Sans",sans-serif;color:var(--ink);letter-spacing:-.02em}
+.mu{color:var(--muted);font-size:12.5px}
+.container{max-width:1320px;margin:0 auto;padding:0 20px}
+
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.hdr-in{
+  max-width:1320px;margin:0 auto;padding:12px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+.brand-logo{
+  width:42px;height:42px;border-radius:12px;
+  background:linear-gradient(135deg,#2563eb 0%,#e11d48 100%);
+  color:#fff;font:800 15px "Plus Jakarta Sans",sans-serif;
+  display:grid;place-items:center;flex-shrink:0;
+}
+.brand b{font:800 15px "Plus Jakarta Sans",sans-serif;color:var(--ink);display:block;line-height:1.2}
+.brand small{font-size:11px;font-weight:600;color:var(--muted)}
+
+nav.top-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+nav.top-nav a{
+  text-decoration:none;color:var(--ink-2);font-weight:600;font-size:13px;
+  padding:8px 12px;border-radius:10px;transition:.14s ease;
+}
+nav.top-nav a:hover{background:var(--soft);color:var(--ink)}
+nav.top-nav a.cta{background:var(--primary);color:#fff}
+nav.top-nav a.cta:hover{background:var(--primary-h)}
+
+.btn{
+  border:1px solid transparent;border-radius:var(--r-sm);
+  padding:9px 15px;font:600 13px "Inter",sans-serif;
+  background:var(--primary);color:#fff;cursor:pointer;
+  transition:all .14s ease;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+.btn:hover:not(:disabled){background:var(--primary-h);transform:translateY(-1px)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn.ok{background:var(--ok)}.btn.ok:hover:not(:disabled){background:#047857}
+.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--border-2)}
+.btn.ghost:hover:not(:disabled){background:var(--soft);border-color:#94a3b8}
+.btn.sm{padding:6px 11px;font-size:12px;border-radius:8px}
+
+.hero{padding:28px 0 18px}
+.hero-card{
+  background:linear-gradient(135deg,#eff6ff 0%,#ffffff 52%,#fff1f2 100%);
+  border:1px solid var(--border);border-radius:var(--r);
+  padding:28px 26px;box-shadow:var(--sh);
+  display:grid;grid-template-columns:1.35fr .95fr;gap:22px;align-items:center;
+}
+.hero h1{font-size:clamp(24px,3.4vw,36px);line-height:1.15;font-weight:800;margin-bottom:10px}
+.hero p{color:var(--ink-2);font-size:14.5px;margin-bottom:16px}
+.hero-badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.badge{
+  background:#fff;border:1px solid var(--border);border-radius:999px;
+  padding:5px 12px;font-size:12px;font-weight:700;color:var(--ink-2);
+}
+.hero-box{
+  background:#fff;border:1px solid var(--border);border-radius:15px;
+  padding:18px;box-shadow:var(--sh);display:grid;gap:10px;
+}
+.hero-box b{font:800 15px "Plus Jakarta Sans",sans-serif}
+.sos-line{
+  padding:10px 12px;border-radius:11px;background:var(--crimson-soft);
+  border:1px solid #fecdd3;color:#9f1239;font-size:12.5px;font-weight:700;
+}
+
+.section{padding:18px 0}
+.sec-head{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  gap:12px;flex-wrap:wrap;margin-bottom:14px;
+}
+.sec-head h2{font-size:20px;font-weight:800}
+
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{
+  border:1px solid var(--border-2);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;cursor:pointer;
+}
+.chip.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.in,.fl input,.fl select,.fl textarea{
+  width:100%;padding:9px 12px;border:1px solid var(--border-2);
+  border-radius:var(--r-sm);font:inherit;background:#fff;color:var(--ink);
+}
+.in:focus,.fl input:focus,.fl select:focus,.fl textarea:focus{
+  outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.12);
+}
+.filters .in{width:auto;min-width:210px}
+
+.fleet-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;
+}
+.car-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column;
+  transition:.16s ease;
+}
+.car-card:hover{transform:translateY(-2px);border-color:#93c5fd}
+.car-media{position:relative;height:185px;background:var(--soft-2)}
+.car-media img{width:100%;height:100%;object-fit:cover;display:block}
+.cat-tag{
+  position:absolute;top:10px;left:10px;
+  padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;
+  background:rgba(15,23,42,.82);color:#fff;text-transform:uppercase;
+}
+.cat-tag.vip{background:linear-gradient(135deg,#2563eb,#e11d48)}
+.car-body{padding:15px 16px;display:grid;gap:10px;flex:1}
+.car-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.car-name{font:800 16px "Plus Jakarta Sans",sans-serif}
+.car-price{text-align:right}
+.car-price b{font:800 17px "Plus Jakarta Sans",sans-serif;color:var(--primary);display:block}
+.car-price small{font-size:11px;color:var(--muted)}
+.car-specs{display:flex;gap:6px;flex-wrap:wrap}
+.spec{
+  background:var(--soft);border:1px solid var(--border);
+  border-radius:8px;padding:4px 8px;font-size:11.5px;font-weight:600;color:var(--ink-2);
+}
+.car-foot{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+
+.pay-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.pay-box{
+  background:var(--card);border:1px solid var(--border);border-radius:15px;
+  padding:15px;box-shadow:var(--sh);display:grid;gap:8px;
+}
+.pay-box img{
+  width:100%;height:125px;object-fit:contain;background:var(--soft);
+  border:1px solid var(--border);border-radius:10px;padding:6px;
+}
+
+.card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:22px;box-shadow:var(--sh);
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.fl label{display:block;font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:4px}
+
+.sum-bar{
+  margin-top:14px;padding:14px 16px;border-radius:13px;
+  background:var(--primary-soft);border:1px solid #bfdbfe;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;
+}
+.sum-bar span{display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase}
+.sum-bar b{font:800 17px "Plus Jakarta Sans",sans-serif;color:var(--ink)}
+
+.success-box{
+  margin-top:16px;padding:18px;border-radius:15px;
+  background:var(--ok-soft);border:1.5px solid #6ee7b7;color:#065f46;
+}
+.code-pill{
+  display:inline-block;margin:6px 0;padding:6px 14px;border-radius:10px;
+  background:#fff;border:1.5px solid #059669;color:#065f46;
+  font:800 18px "Plus Jakarta Sans",sans-serif;letter-spacing:.04em;
+}
+
+footer{
+  margin-top:28px;background:var(--card);border-top:1px solid var(--border);
+  padding:24px 0;
+}
+.ft-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.ft-links{display:grid;gap:6px;margin-top:6px}
+.ft-links a{color:var(--ink-2);text-decoration:none;font-size:13px;font-weight:600}
+.ft-links a:hover{color:var(--primary)}
+
+#toast{
+  position:fixed;right:18px;bottom:18px;max-width:380px;
+  padding:12px 16px;border-radius:11px;font-weight:700;font-size:12.5px;
+  color:#fff;background:var(--ok);transform:translateY(140%);
+  transition:transform .22s ease;z-index:120;box-shadow:var(--sh-lg);
+}
+#toast.show{transform:none}
+#toast.err{background:var(--crimson)}
+
+@media(max-width:860px){
+  .hero-card{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
 
-<div class="util">
-  <div class="wrap">
-    <div class="util-l">
-      <span data-i="uTop"></span>
-    </div>
-    <div class="util-r">
-      <div class="curs" id="curs" role="group" aria-label="Currency">
-        <button type="button" data-c="TND" class="on">TND</button>
-        <button type="button" data-c="EUR">EUR</button>
-      </div>
-      <a href="tel:+21621289073" dir="ltr">+216 21 289 073</a>
-      <select id="langSel" aria-label="Language">
-        <option value="fr">FR</option>
-        <option value="ar">العربية</option>
-        <option value="en">EN</option>
-      </select>
-    </div>
-  </div>
-</div>
-
-<header class="site-hd">
-  <div class="wrap nav">
+<header>
+  <div class="hdr-in">
     <a class="brand" href="#top">
-      <span class="logo-box" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 120 120" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round">
-          <path d="M35 38v44M60 38v44M85 38v44M35 60h50" />
-        </svg>
-      </span>
-      <span>Amine</span>
+      <div class="brand-logo">AR</div>
+      <div>
+        <b>Amine Rent A Car</b>
+        <small>Location de voitures · Tunisie</small>
+      </div>
     </a>
-
-    <nav class="nav-l" aria-label="Primary">
-      <a href="#flotte" data-i="nFleet"></a>
-      <a href="#demande-rapide" data-i="nBook"></a>
-      <a href="#agences" data-i="nBr"></a>
-      <a href="regles-conditions.html" data-i="nRules"></a>
+    <nav class="top-nav" aria-label="Navigation principale">
+      <a href="#fleet">Véhicules</a>
+      <a href="#payments">Paiements</a>
+      <a href="#reserve">Réserver</a>
+      <a href="compte.html">Mon Suivi</a>
+      <a href="qr.html">Dossier QR</a>
+      <a href="regles-conditions.html">Conditions</a>
+      <a href="admin.html" class="cta">Admin</a>
     </nav>
-
-    <div class="nav-c">
-      <a class="btn b-ln b-sm" href="compte.html" data-i="trackLink"></a>
-      <a class="btn b-red b-sm" href="#demande-rapide" data-i="bookNow"></a>
-      <button type="button" class="burger" id="burgerBtn" aria-label="Menu" aria-expanded="false">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-          <line x1="3" y1="6" x2="21" y2="6" />
-          <line x1="3" y1="12" x2="21" y2="12" />
-          <line x1="3" y1="18" x2="21" y2="18" />
-        </svg>
-      </button>
-    </div>
-  </div>
-
-  <div class="mob-drawer" id="mobDrawer">
-    <a href="#flotte" data-i="nFleet"></a>
-    <a href="#demande-rapide" data-i="nBook"></a>
-    <a href="#agences" data-i="nBr"></a>
-    <a href="compte.html" data-i="trackLink"></a>
-    <a href="regles-conditions.html" data-i="nRules"></a>
   </div>
 </header>
 
-<!-- Moving Brand Logos Ticker -->
-<div class="tick" id="tickBox" tabindex="0" aria-label="Marques automobiles">
-  <div class="tick-t" id="tick"></div>
-</div>
-
-<main id="top">
-  <!-- Hero with Rotating Fleet Photo -->
-  <div class="hero">
-    <div class="wrap hg">
+<main id="top" class="container">
+  <section class="hero">
+    <div class="hero-card">
       <div>
-        <h1 data-i="h1"></h1>
-        <p class="lead" data-i="lede"></p>
-        <div class="hero-actions">
-          <a class="btn b-amb" href="#flotte" data-i="ctaFleet"></a>
-          <a class="btn b-red" href="#demande-rapide" data-i="ctaRequest"></a>
-          <a class="btn b-ln" href="compte.html" data-i="trackLink"></a>
+        <div class="hero-badges">
+          <span class="badge">Acompte 0% à 50%</span>
+          <span class="badge">Code de suivi immédiat</span>
+          <span class="badge">Tunis · Aéroport · Yasmine Hammamet</span>
         </div>
-        <div class="pts">
-          <span data-i="p1"></span>
-          <span data-i="p2"></span>
-          <span data-i="p3"></span>
-        </div>
-      </div>
-      <div class="hcar">
-        <img id="heroImg" alt="" />
-        <span class="htag" id="heroTag"></span>
-        <div class="hcar-nav">
-          <button type="button" class="hcar-btn" id="heroPrev" aria-label="Previous">&#8249;</button>
-          <button type="button" class="hcar-btn" id="heroNext" aria-label="Next">&#8250;</button>
+        <h1>Louez votre voiture en toute confiance avec Amine Rent A Car</h1>
+        <p>Choisissez parmi notre flotte récente, envoyez votre demande en quelques clics et suivez l'état de votre dossier avec votre code de suivi sans créer de compte permanent.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a href="#reserve" class="btn">Faire une demande</a>
+          <a href="compte.html" class="btn ghost">Suivre mon code</a>
+          <a href="regles-conditions.html" class="btn ghost">Règles &amp; conditions</a>
         </div>
       </div>
-    </div>
-  </div>
-
-  <!-- 1. FLEET FIRST (WITH PRICES KEPT) -->
-  <section class="page-sec" id="flotte">
-    <div class="wrap">
-      <div class="sh">
-        <h2 data-i="fTitle"></h2>
-        <p data-i="fDesc"></p>
+      <div class="hero-box">
+        <b>Assistance &amp; Contacts directs</b>
+        <div class="sos-line">Urgence / SOS 24/7 : +216 29 855 924</div>
+        <div class="mu">WhatsApp / Réservation : <b>+216 21 289 073</b></div>
+        <div class="mu">Agences : Cité Ezzouhour 4 · Le Bardo · Yasmine Hammamet · Aéroport Tunis-Carthage</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+          <a href="https://wa.me/21621289073" target="_blank" rel="noopener noreferrer" class="btn ok sm">WhatsApp</a>
+          <a href="qr.html" class="btn ghost sm">Scanner / Dossier QR</a>
+        </div>
       </div>
-      <div class="tools">
-        <div class="tabs" id="tabs"></div>
-        <select id="sortSel" aria-label="Tri"></select>
-      </div>
-      <div class="cars" id="cars"></div>
     </div>
   </section>
 
-  <!-- 2. DIRECT REQUEST SPACE (NO PRICE IN FORM) + STRONG QR + QR READER BELOW -->
-  <section class="page-sec alt" id="demande-rapide">
-    <div class="wrap req-layout">
-      <div class="panel">
-        <h2 data-i="reqTitle"></h2>
-        <p class="panel-sub" data-i="reqSub"></p>
-
-        <form id="requestForm" novalidate>
-          <div class="fl">
-            <label for="reqCar" data-i="lblVehicle"></label>
-            <select id="reqCar"></select>
-          </div>
-
-          <div class="f2">
-            <div class="fl">
-              <label for="reqStart" data-i="lblPickupDate"></label>
-              <input type="date" id="reqStart" required />
-            </div>
-            <div class="fl">
-              <label for="reqEnd" data-i="lblReturnDate"></label>
-              <input type="date" id="reqEnd" required />
-            </div>
-          </div>
-
-          <div class="fl">
-            <label for="reqLoc" data-i="lblPickupLoc"></label>
-            <select id="reqLoc"></select>
-          </div>
-
-          <div class="f2">
-            <div class="fl">
-              <label for="reqName" data-i="lblFullName"></label>
-              <input type="text" id="reqName" autocomplete="name" required />
-            </div>
-            <div class="fl">
-              <label for="reqPhone" data-i="lblPhone"></label>
-              <input type="tel" id="reqPhone" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="21289073" required />
-            </div>
-          </div>
-
-          <div class="fl">
-            <label for="reqEmail" data-i="lblEmailOpt"></label>
-            <input type="email" id="reqEmail" autocomplete="email" dir="ltr" />
-          </div>
-
-          <div id="holidayBanner" class="banner info" hidden></div>
-          <div id="formAlert" role="alert" hidden></div>
-
-          <div style="margin-top:14px">
-            <button class="btn b-red" style="width:100%" type="submit" id="btnSubmit" data-i="btnSubmit"></button>
-          </div>
-        </form>
+  <section id="fleet" class="section">
+    <div class="sec-head">
+      <div>
+        <h2>Flotte disponible</h2>
+        <div class="mu">Véhicules actifs synchronisés depuis Supabase</div>
       </div>
-
-      <aside class="panel">
-        <!-- Strong QR Code -->
-        <div class="qr-card-strong">
-          <div style="font-size:12.5px;font-weight:800;color:var(--mu)" data-i="qrLabel"></div>
-          <div class="qr-ref-pill" id="qrRefBadge">ARC-REQUEST</div>
-          <div><span class="status-chip" id="qrStatusChip" data-i="stPending"></span></div>
-
-          <div class="qr-frame">
-            <canvas id="mainQrCanvas" width="192" height="192"></canvas>
-          </div>
-
-          <p style="font-size:13px;font-weight:700;color:var(--mu)" data-i="qrNote"></p>
-
-          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px">
-            <button class="btn b-ln b-sm" type="button" id="btnDownloadQr" data-i="btnDownloadQr"></button>
-            <a class="btn b-amb b-sm" id="btnTrackDirect" href="compte.html" data-i="trackLink"></a>
-          </div>
-        </div>
-
-        <!-- QR Reader Directly Below -->
-        <div class="reader-box" id="qrReaderSection">
-          <h3 data-i="readerTitle"></h3>
-          <p style="font-size:13px;color:var(--mu)" data-i="readerSub"></p>
-
-          <div class="reader-controls">
-            <button class="btn b-sm" type="button" id="btnStartCam" data-i="btnStartCam"></button>
-            <button class="btn b-ln b-sm" type="button" id="btnStopCam" data-i="btnStopCam"></button>
-            <label class="btn b-amb b-sm" style="cursor:pointer">
-              <span data-i="btnImportQr"></span>
-              <input type="file" id="qrFileInput" accept="image/*" hidden />
-            </label>
-          </div>
-
-          <video id="qrVideo" class="qr-video" playsinline muted hidden></video>
-          <div id="readerFeedback" role="status"></div>
-        </div>
-      </aside>
+      <div class="filters">
+        <button type="button" class="chip on" data-cat="all">Tous</button>
+        <button type="button" class="chip" data-cat="normal">Normal</button>
+        <button type="button" class="chip" data-cat="vip">VIP</button>
+        <input id="searchCar" class="in" type="search" placeholder="Rechercher un modèle…">
+      </div>
+    </div>
+    <div id="fleetGrid" class="fleet-grid">
+      <p class="mu">Chargement des véhicules…</p>
     </div>
   </section>
 
-  <!-- Payment Methods -->
-  <section class="page-sec">
-    <div class="wrap">
-      <div class="sh">
-        <h2 data-i="payT"></h2>
-        <p data-i="payD"></p>
+  <section id="payments" class="section">
+    <div class="sec-head">
+      <div>
+        <h2>Moyens de paiement &amp; acompte</h2>
+        <div class="mu">Acompte possible de 0% à 50% selon la méthode configurée par l'administration</div>
       </div>
-      <div class="pay" id="pay"></div>
+    </div>
+    <div id="paymentsGrid" class="pay-grid">
+      <p class="mu">Chargement des moyens de paiement…</p>
     </div>
   </section>
 
-  <!-- Branches -->
-  <section class="page-sec alt" id="agences">
-    <div class="wrap">
-      <div class="sh">
-        <h2 data-i="lT"></h2>
-      </div>
-      <div class="locs">
-        <div class="loc">
-          <h3 data-loc="0"></h3>
-          <p data-i="loc0d"></p>
-        </div>
-        <div class="loc">
-          <h3 data-loc="1"></h3>
-          <p data-i="loc1d"></p>
-        </div>
-        <div class="loc">
-          <h3 data-loc="2"></h3>
-          <p data-i="loc2d"></p>
-        </div>
+  <section id="reserve" class="section">
+    <div class="sec-head">
+      <div>
+        <h2>Demande de réservation</h2>
+        <div class="mu">Un code de suivi unique vous sera remis immédiatement après l'envoi</div>
       </div>
     </div>
+    <form id="bookingForm" class="card" novalidate>
+      <div class="grid">
+        <div class="fl">
+          <label for="bCar">Véhicule souhaité *</label>
+          <select id="bCar" required></select>
+        </div>
+        <div class="fl">
+          <label for="bName">Nom &amp; prénom *</label>
+          <input id="bName" type="text" placeholder="Ex: Karim Ben Ali" required>
+        </div>
+        <div class="fl">
+          <label for="bPhone">Téléphone / WhatsApp *</label>
+          <input id="bPhone" type="tel" placeholder="Ex: +216 21 289 073" required>
+        </div>
+        <div class="fl">
+          <label for="bPickup">Lieu de prise en charge *</label>
+          <select id="bPickup">
+            <option value="Aéroport Tunis-Carthage">Aéroport Tunis-Carthage</option>
+            <option value="Agence Cité Ezzouhour 4">Agence Cité Ezzouhour 4</option>
+            <option value="Agence Le Bardo">Agence Le Bardo</option>
+            <option value="Agence Yasmine Hammamet">Agence Yasmine Hammamet</option>
+          </select>
+        </div>
+        <div class="fl">
+          <label for="bStart">Date de départ *</label>
+          <input id="bStart" type="date" required>
+        </div>
+        <div class="fl">
+          <label for="bEnd">Date de retour *</label>
+          <input id="bEnd" type="date" required>
+        </div>
+        <div class="fl">
+          <label for="bCin">CIN ou Passeport</label>
+          <input id="bCin" type="text" placeholder="Optionnel à cette étape">
+        </div>
+        <div class="fl">
+          <label for="bPermit">N° Permis de conduire</label>
+          <input id="bPermit" type="text" placeholder="Optionnel à cette étape">
+        </div>
+        <div class="fl">
+          <label for="bMethod">Méthode de paiement</label>
+          <select id="bMethod">
+            <option value="Espèces">Espèces</option>
+            <option value="D17 / Flouci">D17 / Flouci</option>
+            <option value="Virement / RIB">Virement / RIB</option>
+            <option value="Carte Bancaire">Carte Bancaire</option>
+          </select>
+        </div>
+        <div class="fl">
+          <label for="bPct">Acompte souhaité (0% à 50%)</label>
+          <select id="bPct">
+            <option value="0">0%</option>
+            <option value="10">10%</option>
+            <option value="20" selected>20%</option>
+            <option value="30">30%</option>
+            <option value="40">40%</option>
+            <option value="50">50%</option>
+          </select>
+        </div>
+        <div class="fl">
+          <label for="bProof">Preuve d'acompte (photo / capture)</label>
+          <input id="bProof" type="file" accept="image/*">
+        </div>
+        <div class="fl">
+          <label for="bNotes">Remarques / Vol / Heure</label>
+          <input id="bNotes" type="text" placeholder="Ex: arrivée vol 14h30…">
+        </div>
+      </div>
+
+      <div class="sum-bar" aria-live="polite">
+        <div><span>Durée estimée</span><b id="sumDays">0 jour(s)</b></div>
+        <div><span>Total estimé</span><b id="sumTotal">0.000 DT</b></div>
+        <div><span>Acompte</span><b id="sumAdv">0.000 DT</b></div>
+        <div><span>Reste à régler</span><b id="sumRem">0.000 DT</b></div>
+      </div>
+
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <button type="submit" id="bSubmit" class="btn ok">Envoyer ma demande</button>
+        <span class="mu">En envoyant votre demande, vous acceptez nos <a href="regles-conditions.html">conditions générales</a>.</span>
+      </div>
+
+      <div id="bookingSuccess" class="success-box" hidden></div>
+    </form>
   </section>
 </main>
 
-<footer class="site-ft">
-  <div class="wrap">
-    <div class="fg">
-      <div>
-        <h4>Amine Rent A Car</h4>
-        <p dir="ltr">+216 21 289 073 · +216 29 855 924</p>
+<footer>
+  <div class="container ft-grid">
+    <div>
+      <b>Amine Rent A Car</b>
+      <p class="mu" style="margin-top:6px">Location de voitures en Tunisie. Suivi simple par code sans création de compte permanent.</p>
+    </div>
+    <div>
+      <b>Pages &amp; Services</b>
+      <div class="ft-links">
+        <a href="compte.html">Suivre ma réservation (Code)</a>
+        <a href="qr.html">Dossier &amp; Scanner QR</a>
+        <a href="regles-conditions.html">Conditions &amp; Règles</a>
+        <a href="verify.html">Vérification</a>
+        <a href="admin.html">Administration</a>
       </div>
-      <div>
-        <h4 data-i="nFleet"></h4>
-        <ul>
-          <li><a href="#flotte" data-i="nFleet"></a></li>
-          <li><a href="#demande-rapide" data-i="nBook"></a></li>
-          <li><a href="compte.html" data-i="trackLink"></a></li>
-          <li><a href="regles-conditions.html" data-i="nRules"></a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>RNE</h4>
-        <ul><li>1170155X</li></ul>
-      </div>
-      <div>
-        <h4 data-i="nBr"></h4>
-        <ul>
-          <li data-loc="0"></li>
-          <li data-loc="1"></li>
-          <li data-loc="2"></li>
-        </ul>
+    </div>
+    <div>
+      <b>Contact &amp; Urgence</b>
+      <div class="ft-links">
+        <a href="tel:+21629855924">SOS 24/7 : +216 29 855 924</a>
+        <a href="https://wa.me/21621289073" target="_blank" rel="noopener noreferrer">WhatsApp : +216 21 289 073</a>
       </div>
     </div>
   </div>
 </footer>
 
-<!-- Vehicle Details Modal -->
-<div class="modal" id="mCar" role="dialog" aria-modal="true" aria-labelledby="gTitle">
-  <div class="mc">
-    <button class="mx" type="button" data-close="mCar" aria-label="Close">&times;</button>
-    <h3 id="gTitle" style="margin-bottom:12px"></h3>
-    <img class="gal-main" id="gMain" alt="" />
-    <div class="gal-thumbs" id="gThumbs"></div>
-    <div class="specs-grid" id="gSpecs"></div>
-    <button class="btn b-red" style="width:100%" type="button" id="gSelectBtn" data-i="chooseCarBtn"></button>
-  </div>
-</div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
-(function () {
-  "use strict";
+(()=>{"use strict";
+const SBU="https://tadaqaqvtjcnanspcboj.supabase.co";
+const SBK="sb_publishable_fA2Est6rYrP6Sx1xfyhdOA_IA5TQ6MO";
+const BK="vehicle-images";
+const IMG=SBU+"/storage/v1/object/public/"+BK+"/";
+const FB_IMG=IMG+"47672.png";
 
-  const SBU = "https://tadaqaqvtjcnanspcboj.supabase.co";
-  const SBK = "sb_publishable_fA2Est6rYrP6Sx1xfyhdOA_IA5TQ6MO";
-  const sb = (window.supabase && typeof window.supabase.createClient === "function")
-    ? window.supabase.createClient(SBU, SBK, { auth: { persistSession: true, autoRefreshToken: true } })
-    : null;
+const $=id=>document.getElementById(id);
+const sb=(window.supabase && typeof window.supabase.createClient==="function")
+  ? window.supabase.createClient(SBU,SBK)
+  : null;
 
-  const IMGB = SBU + "/storage/v1/object/public/vehicle-images/";
-  const ph = (f) => IMGB + encodeURIComponent(String(f || "47672.png").replace(/^vehicle-images\//i, ""));
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
 
-  const MODEL_FILE_MAP = {
-    "dacia logan": "47672.png",
-    "suzuki swift": "image51.png",
-    "kia picanto": "kia-picanto-my25-gtl-AdventurousGreen.png",
-    "dacia stepway": "47670.png",
-    "renault clio 5": "images (1).jpeg",
-    "seat ibiza": "images (2).jpeg",
-    "kia stonic": "47738.jpg",
-    "mercedes c200": "mercedes-benz-c200-01.png",
-    "byd": "images (4).jpeg",
-    "kia sportage": "kia-sportage-hev-gtl-my26-1920x1080 (1).png",
-    "i20": "i20-exterior-right-front-three-quarter-13 (1).webp",
-    "hyundai i20": "i20-exterior-right-front-three-quarter-13 (1).webp",
-    "c3": "C3_Max_trim-card.png",
-    "citroen c3": "C3_Max_trim-card.png",
-    "volkswagen virtus": "46905.jpg",
-    "volkswagen vertus": "46905.jpg",
-    "golf 7": "images (5).jpeg",
-    "land rover defender": "images (3).jpeg"
-  };
+const safeUrl=u=>{
+  const s=String(u||"").trim();
+  if(!s)return FB_IMG;
+  if(/^(https?:\/\/|data:image\/(png|jpeg|jpg|gif|webp|svg\+xml);base64,)/i.test(s))return s;
+  if(s.startsWith("/"))return s;
+  return IMG+encodeURIComponent(s.replace(/^\/+/,"").replace(/^vehicle-images\//,""));
+};
 
-  const BRAND_LOGOS = {
-    dacia: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/dacia.png",
-    suzuki: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/suzuki.png",
-    kia: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/kia.png",
-    renault: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/renault.png",
-    seat: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/seat.png",
-    mercedes: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/mercedes-benz.png",
-    byd: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/byd.png",
-    volkswagen: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/volkswagen.png",
-    hyundai: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/hyundai.png",
-    citroen: "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@master/logos/optimized/citroen.png"
-  };
+let vehicles=[];
+let selectedCat="all";
 
-  const DEFAULT_CARS = [
-    { name: "Dacia Logan", brand: "Dacia", tier: "normal", ttc: 92, img: ph("47672.png"), gallery: [ph("47672.png")], logo: BRAND_LOGOS.dacia, specs: { seats: 5, doors: 4, gearbox: "Manuelle", fuel: "Essence", trunk: "510 L", power: "75 ch" } },
-    { name: "Suzuki Swift", brand: "Suzuki", tier: "normal", ttc: 105, img: ph("image51.png"), gallery: [ph("image51.png")], logo: BRAND_LOGOS.suzuki, specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "265 L", power: "83 ch" } },
-    { name: "Kia Picanto", brand: "Kia", tier: "normal", ttc: 98, img: ph("kia-picanto-my25-gtl-AdventurousGreen.png"), gallery: [ph("kia-picanto-my25-gtl-AdventurousGreen.png")], logo: BRAND_LOGOS.kia, specs: { seats: 4, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "255 L", power: "84 ch" } },
-    { name: "Dacia Stepway", brand: "Dacia", tier: "normal", ttc: 118, img: ph("47670.png"), gallery: [ph("47670.png")], logo: BRAND_LOGOS.dacia, specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "328 L", power: "100 ch" } },
-    { name: "Renault Clio 5", brand: "Renault", tier: "normal", ttc: 122, img: ph("images (1).jpeg"), gallery: [ph("images (1).jpeg")], logo: BRAND_LOGOS.renault, specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "391 L", power: "100 ch" } },
-    { name: "Seat Ibiza", brand: "Seat", tier: "normal", ttc: 128, img: ph("images (2).jpeg"), gallery: [ph("images (2).jpeg")], logo: BRAND_LOGOS.seat, specs: { seats: 5, doors: 5, gearbox: "Manuelle", fuel: "Essence", trunk: "355 L", power: "110 ch" } },
-    { name: "Kia Stonic", brand: "Kia", tier: "normal", ttc: 135, img: ph("47738.jpg"), gallery: [ph("47738.jpg")], logo: BRAND_LOGOS.kia, specs: { seats: 5, doors: 5, gearbox: "Automatique", fuel: "Essence", trunk: "352 L", power: "100 ch" } },
-    { name: "Mercedes C200", brand: "Mercedes", tier: "vip", ttc: 490, img: ph("mercedes-benz-c200-01.png"), gallery: [ph("mercedes-benz-c200-01.png")], logo: BRAND_LOGOS.mercedes, specs: { seats: 5, doors: 4, gearbox: "Automatique", fuel: "Hybride", trunk: "455 L", power: "204 ch" } },
-    { name: "BYD", brand: "BYD", tier: "vip", ttc: 320, img: ph("images (4).jpeg"), gallery: [ph("images (4).jpeg")], logo: BRAND_LOGOS.byd, specs: { seats: 5, doors: 5, gearbox: "Automatique", fuel: "Hybride", trunk: "440 L", power: "197 ch" } },
-    { name: "Kia Sportage", brand: "Kia", tier: "vip", ttc: 285, img: ph("kia-sportage-hev-gtl-my26-1920x1080 (1).png"), gallery: [ph("kia-sportage-hev-gtl-my26-1920x1080 (1).png")], logo: BRAND_LOGOS.kia, specs: { seats: 5, doors: 5, gearbox: "Automatique", fuel: "Hybride", trunk: "587 L", power: "230 ch" } }
-  ];
+function toast(msg,type){
+  const el=$("toast");
+  el.textContent=msg;
+  el.className="show "+(type||"ok");
+  clearTimeout(el._t);
+  el._t=setTimeout(()=>el.className="",4200);
+}
 
-  const PAY_LOGOS = [
-    { name: "TPE", type: "tpe", label: "Terminal TPE" },
-    { name: "VISA", type: "logo", label: "Carte VISA", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/330px-Visa_Inc._logo.svg.png" },
-    { name: "Mastercard", type: "logo", label: "Mastercard", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/330px-Mastercard-logo.svg.png" },
-    { name: "BIAT", type: "logo", label: "Banque BIAT", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Logo_BIAT.svg/320px-Logo_BIAT.svg.png" },
-    { name: "BTE", type: "chip", label: "Banque BTE", badge: "BTE · Banque" },
-    { name: "ATB", type: "chip", label: "Banque ATB", badge: "ATB · Banque" },
-    { name: "RIA", type: "chip", label: "Transfert RIA", badge: "RIA Transfer" },
-    { name: "Western Union", type: "logo", label: "Western Union", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Western_Union_logo.svg/320px-Western_Union_logo.svg.png" },
-    { name: "D17", type: "logo", label: "D17 Poste", logo: "https://play-lh.googleusercontent.com/eKwfMMr86vhBxUG6cGGVwXYR_fZqzLIJCTFXTI_JDD6VsBfYvvUHSuz-M9BC8Oy1cU5AXq4PkLre0bre3rmY" },
-    { name: "STB", type: "logo", label: "Banque STB", logo: "https://upload.wikimedia.org/wikipedia/commons/0/06/Logo_STB.png" }
-  ];
+function calcDays(){
+  const s=$("bStart").value,e=$("bEnd").value;
+  if(!s||!e)return 0;
+  const d1=new Date(s+"T00:00:00Z"),d2=new Date(e+"T00:00:00Z");
+  if(isNaN(d1)||isNaN(d2))return 0;
+  const diff=Math.round((d2-d1)/86400000);
+  return diff<=0?1:diff;
+}
 
-  const LOCS = [
-    ["Cité Ezzouhour 4", "حي الزهور 4، تونس", "Cité Ezzouhour 4"],
-    ["Le Bardo", "باردو، تونس", "Le Bardo"],
-    ["Aéroport Tunis-Carthage", "مطار تونس قرطاج الدولي", "Tunis-Carthage Airport"]
-  ];
+function updateSummary(){
+  const days=calcDays();
+  const v=vehicles.find(x=>String(x.id)===String($("bCar").value));
+  const rate=v?Number(v.daily_price_htva||0):0;
+  const pct=Math.min(50,Math.max(0,Number($("bPct").value||0)));
+  const total=Number((days*rate).toFixed(3));
+  const adv=Number(((total*pct)/100).toFixed(3));
+  const rem=Number(Math.max(0,total-adv).toFixed(3));
+  $("sumDays").textContent=days+" jour(s)";
+  $("sumTotal").textContent=total.toFixed(3)+" DT";
+  $("sumAdv").textContent=adv.toFixed(3)+" DT ("+pct+"%)";
+  $("sumRem").textContent=rem.toFixed(3)+" DT";
+  return {days,rate,pct,total,adv,rem};
+}
 
-  const TIER = {
-    normal: ["Standard / Économique", "عادية / اقتصادية", "Standard / Economy"],
-    vip: ["Privilège / VIP", "فخامة / VIP", "Privilege / VIP"]
-  };
+function renderFleet(){
+  const q=($("searchCar").value||"").toLowerCase().trim();
+  const list=vehicles.filter(v=>{
+    if(v.status!=="active")return false;
+    const cat=String(v.category||"normal").toLowerCase();
+    if(selectedCat!=="all" && cat!==selectedCat)return false;
+    if(q && !String(v.name||"").toLowerCase().includes(q))return false;
+    return true;
+  });
 
-  // Informational holiday / school vacation periods only (never blocks booking)
-  const TUNISIA_HOLIDAY_WINDOWS = [
-    { start: "2026-01-01", end: "2026-01-01" },
-    { start: "2026-01-14", end: "2026-01-14" },
-    { start: "2026-03-20", end: "2026-03-20" },
-    { start: "2026-03-23", end: "2026-04-05" },
-    { start: "2026-04-09", end: "2026-04-09" },
-    { start: "2026-05-01", end: "2026-05-01" },
-    { start: "2026-06-27", end: "2026-09-14" },
-    { start: "2026-07-25", end: "2026-07-25" },
-    { start: "2026-08-13", end: "2026-08-13" },
-    { start: "2026-10-15", end: "2026-10-15" },
-    { start: "2026-10-24", end: "2026-11-01" },
-    { start: "2026-12-19", end: "2027-01-03" }
-  ];
-
-  const T = {
-    uTop: ["Réservation 7j/7 en Tunisie", "حجز متاح طوال الأسبوع في تونس", "7/7 Car Rental in Tunisia"],
-    nFleet: ["Flotte", "الأسطول", "Fleet"],
-    nBook: ["Demander", "طلب كراء", "Request"],
-    nBr: ["Agences", "الفروع", "Branches"],
-    nRules: ["Règles & Conditions", "القواعد والشروط", "Rules & Conditions"],
-    trackLink: ["Suivre ma demande", "متابعة طلبي", "Track request"],
-    bookNow: ["Demander", "طلب", "Request"],
-    ctaFleet: ["Voir la flotte", "تصفح الأسطول", "Browse fleet"],
-    ctaRequest: ["Faire une demande", "تقديم طلب", "Make a request"],
-    h1: ["Location automobile fiable en Tunisie.", "تأجير سيارات موثوق في تونس.", "Reliable car rental in Tunisia."],
-    lede: ["Consultez notre flotte, choisissez votre véhicule et envoyez votre demande en quelques secondes.", "تصفح أسطولنا، اختر سيارتك وأرسل طلبك في ثوانٍ معدودة."],
-    p1: ["GPS inclus", "نظام GPS متاح", "GPS included"],
-    p2: ["Demande directe sans compte", "طلب مباشر دون حساب", "Direct request without account"],
-    p3: ["Assistance continue", "دعم ومساعدة متواصلة", "24/7 assistance"],
-    fTitle: ["1. Notre flotte disponible", "1. أسطول المركبات المتاحة", "1. Available fleet"],
-    fDesc: ["Tarifs synchronisés avec notre flotte. Cliquez sur un véhicule pour le sélectionner dans votre demande.", "الأسعار متزامنة مع الأسطول. اضغط على مركبة لاختيارها في طلبك.", "Synced fleet rates. Click a vehicle to select it for your request."],
-    all: ["Toutes les catégories", "جميع الفئات", "All categories"],
-    sortA: ["Tarif : croissant", "السعر: من الأقل إلى الأعلى", "Price: low to high"],
-    sortD: ["Tarif : décroissant", "السعر: من الأعلى إلى الأقل", "Price: high to low"],
-    fromL: ["À partir de", "ابتداءً من", "From"],
-    perDay: ["/ jour (HT)", "/ اليوم (قبل الضريبة)", "/ day (HT)"],
-    ttcDay: ["DT TTC / jour", "د.ت شامل الضرائب / اليوم", "DT TTC / day"],
-    availOk: ["Disponible", "متاحة", "Available"],
-    chooseCarBtn: ["Choisir ce véhicule", "اختيار هذه السيارة", "Choose vehicle"],
-    selectedBtn: ["Sélectionné ✓", "تم الاختيار ✓", "Selected ✓"],
-    details: ["Détails", "التفاصيل", "Details"],
-    reqTitle: ["2. Demande de location", "2. طلب الكراء", "2. Rental request"],
-    reqSub: ["Aucune confirmation automatique : votre demande est envoyée à l'agence pour vérification de disponibilité.", "لا يوجد تأكيد تلقائي: يُرسل طلبك إلى الوكالة للتحقق من التوفر.", "No automatic confirmation: your request is sent to the agency for availability check."],
-    lblVehicle: ["Véhicule sélectionné", "السيارة المختارة", "Selected vehicle"],
-    lblPickupDate: ["Date de départ", "تاريخ الانطلاق", "Pick-up date"],
-    lblReturnDate: ["Date de retour", "تاريخ العودة", "Return date"],
-    lblPickupLoc: ["Lieu de prise en charge", "مكان الاستلام", "Pick-up location"],
-    lblFullName: ["Nom complet", "الاسم الكامل", "Full name"],
-    lblPhone: ["Téléphone", "رقم الهاتف", "Phone number"],
-    lblEmailOpt: ["E-mail (optionnel)", "البريد الإلكتروني (اختياري)", "Email (optional)"],
-    btnSubmit: ["Envoyer la demande", "إرسال الطلب", "Submit request"],
-    btnSubmitting: ["Envoi en cours...", "جاري الإرسال...", "Submitting..."],
-    qrLabel: ["Code QR de la demande", "رمز QR للطلب", "Request QR Code"],
-    qrNote: ["Ce QR code identifie votre demande en attente de validation par l'agence.", "يعرّف رمز QR هذا طلبك الذي هو قيد المراجعة من طرف الوكالة.", "This QR code identifies your request pending agency review."],
-    stPending: ["Demande en attente", "طلب قيد الانتظار", "Request pending"],
-    btnDownloadQr: ["Télécharger QR", "تحميل QR", "Download QR"],
-    readerTitle: ["Lecteur Code QR", "قارئ رمز QR", "QR Code Reader"],
-    readerSub: ["Activez la caméra ou importez une image QR pour suivre une demande.", "شغّل الكاميرا أو حمّل صورة QR لمتابعة طلب.", "Start camera or upload a QR image to track a request."],
-    btnStartCam: ["Caméra", "الكاميرا", "Camera"],
-    btnStopCam: ["Arrêter", "إيقاف", "Stop"],
-    btnImportQr: ["Importer image QR", "تحميل صورة QR", "Upload QR image"],
-    camErr: ["Caméra indisponible ou permission refusée.", "الكاميرا غير متوفرة أو لم يُسمح بالوصول إليها.", "Camera unavailable or permission denied."],
-    qrScanned: ["Code détecté :", "تم التعرف على الرمز:", "Code detected:"],
-    qrNotFoundInImg: ["Aucun code QR détecté dans cette image.", "لم يتم العثور على رمز QR في هذه الصورة.", "No QR code detected in this image."],
-    holidayMsg: ["Cette période peut avoir une forte demande (jours fériés ou vacances scolaires). Envoyez votre demande et notre équipe vous contactera pour vérifier la disponibilité.", "قد تشهد هذه الفترة طلباً مرتفعاً (أعياد أو عطل مدرسية). أرسل طلبك وسيتواصل معك فريقنا للتحقق من التوفر.", "This period may have high demand (public holidays or school vacations). Submit your request and our team will contact you to confirm vehicle availability."],
-    errDates: ["Veuillez choisir une date de départ valide (aujourd'hui ou future) et une date de retour postérieure.", "يرجى اختيار تاريخ انطلاق صالح وتاريخ عودة لاحق له.", "Please choose a valid pick-up date (today or later) and a return date after pick-up."],
-    errMinDays: ["La durée minimale de location est de {d} jours.", "الحد الأدنى للكراء هو {d} أيام.", "Minimum rental duration is {d} days."],
-    errIdentity: ["Veuillez saisir votre nom complet et un numéro de téléphone valide (8 chiffres).", "يرجى إدخال الاسم الكامل ورقم هاتف صحيح (8 أرقام).", "Please enter your full name and a valid phone number (8 digits)."],
-    errUnavailable: ["Ce véhicule est déjà réservé sur ces dates.", "هذه السيارة محجوزة بالفعل خلال هذه التواريخ.", "This vehicle is already reserved for these dates."],
-    altLabel: ["Autres véhicules disponibles sur ces dates :", "سيارات أخرى متاحة خلال هذه التواريخ:", "Other available vehicles for these dates:"],
-    errSave: ["Erreur lors de l'enregistrement de la demande. Veuillez réessayer.", "حدث خطأ أثناء تسجيل الطلب. يرجى المحاولة مرة أخرى.", "Error saving request. Please try again."],
-    okSaved: ["Demande envoyée (en attente de validation). Référence :", "تم إرسال الطلب (في انتظار المراجعة). المرجع:"],
-    payT: ["Moyens de paiement & transferts", "وسائل الدفع والتحويلات المعتمدة", "Payment methods & transfers"],
-    payD: ["Carte VISA, TPE, banques BIAT, BTE, ATB, STB et transferts RIA & Western Union.", "بطاقة فيزا، جهاز TPE، بنوك BIAT وBTE وATB وSTB وتحويلات RIA وWestern Union.", "VISA card, TPE, BIAT, BTE, ATB, STB banks and RIA & Western Union transfers."],
-    lT: ["Nos agences", "فروعنا", "Our branches"],
-    loc0d: ["Cité Ezzouhour 4, Tunis.", "الزهور 4، تونس.", "Cité Ezzouhour 4, Tunis."],
-    loc1d: ["Le Bardo, Tunis.", "باردو، تونس.", "Le Bardo, Tunis."],
-    loc2d: ["Aéroport International Tunis-Carthage.", "مطار تونس قرطاج الدولي.", "Tunis-Carthage International Airport."],
-    spSeats: ["Places", "المقاعد", "Seats"],
-    spDoors: ["Portes", "الأبواب", "Doors"],
-    spGear: ["Boîte", "ناقل الحركة", "Gearbox"],
-    spFuel: ["Énergie", "نوع الوقود", "Fuel"],
-    spTrunk: ["Coffre", "سعة الصندوق", "Trunk"],
-    spPower: ["Puissance", "القدرة", "Power"]
-  };
-
-  const $ = (id) => document.getElementById(id);
-  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  }[c]));
-
-  function safeUrl(u) {
-    const str = String(u || "").trim();
-    if (!str) return "";
-    if (/^https:\/\//i.test(str) || /^\.\//.test(str) || /^[a-zA-Z0-9_./-]+\.(png|jpe?g|webp|gif|svg)(\?.*)?$/i.test(str)) {
-      return str;
-    }
-    return "";
+  if(!list.length){
+    $("fleetGrid").innerHTML=`<p class="mu">Aucun véhicule disponible pour ce filtre.</p>`;
+    return;
   }
 
-  function resolveVehicleImage(rawVal, fallbackFile) {
-    const str = String(rawVal || "").trim();
-    if (!str) return ph(fallbackFile || "47672.png");
-    if (/^https?:\/\//i.test(str)) return str;
-    return ph(str.replace(/^\/+/, "").replace(/^vehicle-images\//i, ""));
-  }
-
-  let lang = localStorage.getItem("lang") || "fr";
-  let cur = localStorage.getItem("cur") || "TND";
-  if (!["fr", "ar", "en"].includes(lang)) lang = "fr";
-  if (cur !== "EUR") cur = "TND";
-
-  const L = () => ["fr", "ar", "en"].indexOf(lang);
-  const tr = (k) => (T[k] || [])[L()] || k;
-
-  const S = { vat: 19, levy: 2, stamp: 1, eur: 3.4, min: 3 };
-
-  function htvaFromTtc(ttc) {
-    return (Number(ttc) - S.levy) / (1 + S.vat / 100);
-  }
-
-  function ttcFromHtva(htva) {
-    return Number(htva) * (1 + S.vat / 100) + S.levy;
-  }
-
-  function fmt3(n) {
-    return (Math.round(Number(n) * 1000) / 1000).toLocaleString("fr-FR", {
-      minimumFractionDigits: 3, maximumFractionDigits: 3
-    });
-  }
-
-  function money(n) {
-    if (cur === "EUR") return "≈ " + Math.round(Number(n) / S.eur).toLocaleString("fr-FR") + " €";
-    const r = Math.round(Number(n) * 1000) / 1000;
-    return (Number.isInteger(r) ? r.toLocaleString("fr-FR") : fmt3(r)) + " DT";
-  }
-
-  let CARS = DEFAULT_CARS.map((c) => ({ ...c, price: htvaFromTtc(c.ttc) }));
-  let PAYM = [...PAY_LOGOS];
-  let st = {
-    tier: "all",
-    sort: "a",
-    selectedIdx: 0,
-    heroIdx: 0,
-    submitting: false,
-    lastCode: "ARC-REQUEST",
-    lastPhone: ""
-  };
-  let heroTimer = null;
-  let camStream = null;
-  let camRafId = null;
-
-  function utcDay(iso) {
-    const p = String(iso || "").split("-").map(Number);
-    if (p.length !== 3 || p.some(Number.isNaN)) return NaN;
-    return Date.UTC(p[0], p[1] - 1, p[2]);
-  }
-
-  function diffDays(a, b) {
-    const ua = utcDay(a), ub = utcDay(b);
-    if (Number.isNaN(ua) || Number.isNaN(ub)) return 0;
-    return Math.round((ub - ua) / 86400000);
-  }
-
-  function addDays(iso, n) {
-    const u = utcDay(iso);
-    if (Number.isNaN(u)) return "";
-    return new Date(u + n * 86400000).toISOString().slice(0, 10);
-  }
-
-  function todayTunis() {
-    return new Date().toLocaleDateString("sv-SE", { timeZone: "Africa/Tunis" });
-  }
-
-  function overlapsHoliday(sIso, eIso) {
-    const us = utcDay(sIso), ue = utcDay(eIso);
-    if (Number.isNaN(us) || Number.isNaN(ue)) return false;
-    return TUNISIA_HOLIDAY_WINDOWS.some((w) => {
-      const ws = utcDay(w.start), we = utcDay(w.end);
-      return us <= we && ue >= ws;
-    });
-  }
-
-  function datesOverlap(aS, aE, bS, bE) {
-    const us1 = utcDay(aS), ue1 = utcDay(aE);
-    const us2 = utcDay(bS), ue2 = utcDay(bE);
-    if ([us1, ue1, us2, ue2].some(Number.isNaN)) return false;
-    return us1 < ue2 && ue1 > us2;
-  }
-
-  function guessImageFile(row) {
-    for (const c of [row.image_url, row.image]) {
-      if (c != null && String(c).trim() !== "") return String(c).trim();
-    }
-    const key = String(row.name || "").trim().toLowerCase().replace(/\s+/g, " ");
-    if (MODEL_FILE_MAP[key]) return MODEL_FILE_MAP[key];
-    for (const k of Object.keys(MODEL_FILE_MAP)) {
-      if (key.includes(k)) return MODEL_FILE_MAP[k];
-    }
-    return "47672.png";
-  }
-
-  function normalizeVehicle(row) {
-    const nameStr = String(row.name || "Véhicule").trim();
-    const brandName = String(row.brand || nameStr.split(" ")[0] || "Vehicle");
-    const mainImg = resolveVehicleImage(guessImageFile(row), "47672.png");
-    const gallery = [mainImg];
-    if (Array.isArray(row.interior_images)) {
-      row.interior_images.forEach((item) => {
-        if (typeof item === "string") {
-          const u = safeUrl(resolveVehicleImage(item, "47672.png"));
-          if (u && !gallery.includes(u)) gallery.push(u);
-        }
-      });
-    }
-
-    const htva = Number(row.daily_price_htva || 0);
-    let ttc = Number(row.daily_price_ttc || 0);
-    if (htva > 0) ttc = Math.round(ttcFromHtva(htva) * 1000) / 1000;
-    else if (!(ttc > 0)) ttc = 92;
-    const price = htva > 0 ? htva : htvaFromTtc(ttc);
-
-    const catRaw = String(row.category || "normal").trim().toLowerCase();
-    const tier = (catRaw === "vip" || ["privilege", "privilège", "luxe", "luxury"].includes(catRaw)) ? "vip" : "normal";
-
-    return {
-      id: row.id || null,
-      name: nameStr,
-      brand: brandName,
-      tier,
-      ttc,
-      price,
-      img: mainImg,
-      gallery,
-      logo: safeUrl(row.brand_logo) || BRAND_LOGOS[brandName.toLowerCase()] || "",
-      specs: {
-        seats: row.seats || 5,
-        doors: row.doors || 5,
-        gearbox: row.transmission || "Manuelle",
-        fuel: row.fuel || "Essence",
-        trunk: row.trunk || "—",
-        power: row.power || "—"
-      }
-    };
-  }
-
-  async function loadRemoteData() {
-    if (!sb) return;
-    try {
-      const [vRes, sRes, pRes] = await Promise.all([
-        sb.from("vehicles").select("*").eq("status", "active").order("sort", { ascending: true }),
-        sb.from("settings").select("key,value"),
-        sb.from("payment_methods").select("*").order("sort", { ascending: true })
-      ]);
-
-      if (sRes.data && Array.isArray(sRes.data)) {
-        sRes.data.forEach((r) => {
-          const n = Number(r.value);
-          if (r.key === "vat_rate" && n >= 0) S.vat = n;
-          if (r.key === "rental_levy" && n >= 0) S.levy = n;
-          if (r.key === "stamp_fee" && n >= 0) S.stamp = n;
-          if (r.key === "eur_rate" && n > 0) S.eur = n;
-          if (r.key === "min_days" && n > 0) S.min = n;
-        });
-      }
-
-      if (!vRes.error && Array.isArray(vRes.data) && vRes.data.length) {
-        CARS = vRes.data.map(normalizeVehicle);
-      } else {
-        CARS = DEFAULT_CARS.map((c) => ({ ...c, price: htvaFromTtc(c.ttc) }));
-      }
-
-      if (!pRes.error && Array.isArray(pRes.data) && pRes.data.length) {
-        const cleanPay = pRes.data
-          .filter((r) => r.active !== false)
-          .map((r) => {
-            const isTpe = /tpe/i.test(r.name || "");
-            const fb = PAY_LOGOS.find((x) => x.name.toLowerCase() === String(r.name || "").toLowerCase());
-            return {
-              name: r.name,
-              label: fb?.label || r.name,
-              type: isTpe ? "tpe" : (safeUrl(r.logo_url) || fb?.logo ? "logo" : "chip"),
-              logo: safeUrl(r.logo_url) || fb?.logo || "",
-              badge: fb?.badge || r.name
-            };
-          });
-        if (cleanPay.length) PAYM = cleanPay;
-      }
-    } catch (_) {}
-  }
-
-  function updateHeroCar(nextIdx) {
-    if (!CARS.length) return;
-    st.heroIdx = ((nextIdx % CARS.length) + CARS.length) % CARS.length;
-    const car = CARS[st.heroIdx];
-    const img = $("heroImg");
-    img.src = car.img;
-    img.alt = car.name;
-    $("heroTag").textContent = `${car.name} · ${TIER[car.tier][L()]}`;
-  }
-
-  function startHeroRotation() {
-    if (heroTimer) clearInterval(heroTimer);
-    if (CARS.length <= 1) return;
-    heroTimer = setInterval(() => {
-      if (document.visibilityState === "visible") {
-        updateHeroCar(st.heroIdx + 1);
-      }
-    }, 4500);
-  }
-
-  function renderTicker() {
-    const seen = new Set();
-    const items = [];
-    CARS.forEach((c) => {
-      const k = c.brand.toLowerCase();
-      if (!seen.has(k)) {
-        seen.add(k);
-        items.push({ brand: c.brand, logo: c.logo });
-      }
-    });
-    const html = items.map((it) =>
-      `<span class="tick-item"><span class="tick-logo-box">${
-        it.logo
-          ? `<img src="${esc(it.logo)}" alt="${esc(it.brand)}" decoding="async" onerror="this.parentElement.innerHTML='<span class=\\'tick-fb\\'>${esc(it.brand.slice(0, 3).toUpperCase())}</span>'">`
-          : `<span class="tick-fb">${esc(it.brand.slice(0, 3).toUpperCase())}</span>`
-      }</span><span>${esc(it.brand)}</span></span>`
-    ).join("");
-    $("tick").innerHTML = html + html;
-  }
-
-  function renderPayments() {
-    $("pay").innerHTML = PAYM.map((p) => {
-      if (p.type === "tpe") {
-        return `<div class="pt">
-          <span class="tpe-badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>TPE</span>
-          <span class="pt-lbl">${esc(p.label || p.name)}</span>
-        </div>`;
-      }
-      if (p.logo) {
-        return `<div class="pt">
-          <img src="${esc(p.logo)}" alt="${esc(p.name)}" loading="lazy" decoding="async">
-          <span class="pt-lbl">${esc(p.label || p.name)}</span>
-        </div>`;
-      }
-      return `<div class="pt">
-        <span class="pay-chip">${esc(p.badge || p.name)}</span>
-        <span class="pt-lbl">${esc(p.label || p.name)}</span>
-      </div>`;
-    }).join("");
-  }
-
-  function renderFleet() {
-    const filtered = CARS
-      .filter((c) => st.tier === "all" || c.tier === st.tier)
-      .sort((a, b) => (st.sort === "a" ? a.ttc - b.ttc : b.ttc - a.ttc));
-
-    $("cars").innerHTML = filtered.map((c) => {
-      const idx = CARS.indexOf(c);
-      const isSelected = idx === st.selectedIdx;
-      const mainPrice = cur === "EUR"
-        ? Math.round(c.price / S.eur).toLocaleString("fr-FR")
-        : fmt3(c.price);
-      const unitSym = cur === "EUR" ? "€" : "DT";
-      const metaBits = [c.specs?.gearbox, c.specs?.fuel, c.specs?.seats ? c.specs.seats + "p" : ""].filter(Boolean);
-
-      return `<article class="car${isSelected ? " selected-car" : ""}">
-        <div class="ci">
-          <img src="${esc(c.img)}" alt="${esc(c.name)}" loading="lazy" decoding="async" onerror="if(this.dataset.fb)return;this.dataset.fb='1';this.src='${esc(ph("47672.png"))}'" />
-          <span class="tg">${esc(TIER[c.tier][L()])}</span>
-          <span class="st-chip">${esc(tr("availOk"))}</span>
-        </div>
-        <div class="cb">
-          <h3>${esc(c.name)}</h3>
-          <p class="meta-line">${esc(metaBits.join(" · "))}</p>
-          <div class="pr">
-            <small>${esc(tr("fromL"))}</small>
-            <b>${esc(mainPrice)}</b>
-            <small>${esc(unitSym)} ${esc(tr("perDay"))}</small>
-          </div>
-          <p class="ttc-sub">${esc(money(c.ttc))} ${esc(tr("ttcDay"))}</p>
-          <div class="car-actions">
-            <button type="button" class="btn ${isSelected ? "b-amb" : "b-red"} b-sm" data-pick-car="${idx}">
-              ${esc(isSelected ? tr("selectedBtn") : tr("chooseCarBtn"))}
-            </button>
-            <button type="button" class="btn b-ln b-sm" data-gal-car="${idx}">${esc(tr("details"))}</button>
+  $("fleetGrid").innerHTML=list.map(v=>{
+    const isVip=String(v.category||"").toLowerCase()==="vip";
+    const specs=[v.transmission,v.fuel,v.seats?v.seats+" places":""].filter(Boolean);
+    return `<article class="car-card">
+      <div class="car-media">
+        <img src="${esc(safeUrl(v.image_url))}" alt="${esc(v.name)}" onerror="this.onerror=null;this.src='${esc(FB_IMG)}'">
+        <span class="cat-tag${isVip?" vip":""}">${esc(v.category||"normal")}</span>
+      </div>
+      <div class="car-body">
+        <div class="car-top">
+          <div class="car-name">${esc(v.name)}</div>
+          <div class="car-price">
+            <b>${Number(v.daily_price_htva||0).toFixed(3)} DT</b>
+            <small>/ jour HTVA</small>
           </div>
         </div>
-      </article>`;
-    }).join("");
+        <div class="car-specs">
+          ${specs.map(s=>`<span class="spec">${esc(s)}</span>`).join("")}
+        </div>
+        <div class="car-foot">
+          <button type="button" class="btn sm" style="flex:1" data-pick="${esc(v.id)}">Choisir ce véhicule</button>
+          <a href="regles-conditions.html" class="btn ghost sm">Détails</a>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+function populateCarSelect(preferredId=""){
+  const active=vehicles.filter(v=>v.status==="active");
+  $("bCar").innerHTML=active.length
+    ? active.map(v=>`<option value="${esc(v.id)}">${esc(v.name)} — ${Number(v.daily_price_htva||0).toFixed(3)} DT/j</option>`).join("")
+    : `<option value="">Véhicule à préciser</option>`;
+  if(preferredId && active.some(v=>String(v.id)===String(preferredId))){
+    $("bCar").value=preferredId;
   }
+  updateSummary();
+}
 
-  function populateRequestSelects() {
-    const safeIdx = Math.min(Math.max(st.selectedIdx, 0), Math.max(CARS.length - 1, 0));
-    st.selectedIdx = safeIdx;
-    $("reqCar").innerHTML = CARS.map((c, i) => `<option value="${i}">${esc(c.name)}</option>`).join("");
-    $("reqCar").value = String(safeIdx);
-
-    const curLoc = $("reqLoc").value;
-    $("reqLoc").innerHTML = LOCS.map((l) => `<option value="${esc(l[0])}">${esc(l[L()] || l[0])}</option>`).join("");
-    if (curLoc) $("reqLoc").value = curLoc;
-  }
-
-  function updateHolidayNotice() {
-    const sVal = $("reqStart").value;
-    const eVal = $("reqEnd").value;
-    const show = Boolean(sVal && eVal && overlapsHoliday(sVal, eVal));
-    $("holidayBanner").hidden = !show;
-    if (show) $("holidayBanner").textContent = tr("holidayMsg");
-  }
-
-  function drawStrongQr(codeStr) {
-    const canvas = $("mainQrCanvas");
-    if (!canvas) return;
-    const car = CARS[st.selectedIdx] || { name: "Vehicle" };
-    const payload = JSON.stringify({
-      ref: codeStr,
-      agency: "Amine Rent A Car",
-      vehicle: car.name,
-      start: $("reqStart").value || "",
-      end: $("reqEnd").value || "",
-      pickup: $("reqLoc").value || "",
-      status: "pending"
+function renderPayments(rows){
+  const methods=[];
+  for(const x of (rows||[])){
+    if(x.action_type!=="PAYMENT_METHOD_CFG")continue;
+    let d={};
+    const m=String(x.notes||"").match(/\[PAY_META:([^\]]+)\]/);
+    if(m){try{d=JSON.parse(decodeURIComponent(m[1]))}catch(_){}}
+    const status=d.status||x.status||"active";
+    if(status!=="active")continue;
+    methods.push({
+      title:d.title||x.vehicle_name||"Paiement",
+      badge:d.badge||x.client_name||"",
+      account:d.account||x.booking_code||"",
+      image:d.image||"",
+      desc:d.desc||String(x.notes||"").replace(/\[PAY_META:[^\]]+\]\s*/g,"").trim()
     });
-
-    if (window.QRCode && typeof window.QRCode.toCanvas === "function") {
-      try {
-        window.QRCode.toCanvas(canvas, payload, {
-          width: 192,
-          margin: 1,
-          errorCorrectionLevel: "H",
-          color: { dark: "#0b0f14", light: "#ffffff" }
-        }, () => {});
-      } catch (_) {}
-    }
-    $("qrRefBadge").textContent = codeStr;
-    $("btnTrackDirect").href = st.lastPhone
-      ? `compte.html?code=${encodeURIComponent(codeStr)}&phone=${encodeURIComponent(st.lastPhone)}`
-      : `compte.html?code=${encodeURIComponent(codeStr)}`;
   }
 
-  function applyLang() {
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-    $("langSel").value = lang;
+  if(!methods.length){
+    $("paymentsGrid").innerHTML=`
+      <div class="pay-box"><b>Espèces / Agence</b><span class="mu">Règlement à la prise en charge ou acompte 0% à 50%.</span></div>
+      <div class="pay-box"><b>D17 / Virement</b><span class="mu">Coordonnées communiquées ou configurées dans l'administration.</span></div>
+    `;
+    return;
+  }
 
-    document.querySelectorAll("[data-i]").forEach((el) => {
-      el.textContent = tr(el.dataset.i);
-    });
-    document.querySelectorAll("[data-loc]").forEach((el) => {
-      const idx = Number(el.dataset.loc);
-      el.textContent = (LOCS[idx] && (LOCS[idx][L()] || LOCS[idx][0])) || "";
-    });
+  $("paymentsGrid").innerHTML=methods.map(pm=>`
+    <div class="pay-box">
+      ${pm.image?`<img src="${esc(safeUrl(pm.image))}" alt="${esc(pm.title)}" onerror="this.onerror=null;this.src='${esc(FB_IMG)}'">`:""}
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+        <b>${esc(pm.title)}</b>
+        ${pm.badge?`<span class="badge">${esc(pm.badge)}</span>`:""}
+      </div>
+      ${pm.account?`<div class="mu">Réf / Compte : <b>${esc(pm.account)}</b></div>`:""}
+      ${pm.desc?`<div class="mu">${esc(pm.desc)}</div>`:""}
+    </div>
+  `).join("");
+}
 
-    $("sortSel").innerHTML = `<option value="a">${esc(tr("sortA"))}</option><option value="d">${esc(tr("sortD"))}</option>`;
-    $("sortSel").value = st.sort;
-
-    $("tabs").innerHTML = [["all", tr("all")], ...Object.keys(TIER).map((k) => [k, TIER[k][L()]])]
-      .map(([k, lbl]) => `<button type="button" class="tab${st.tier === k ? " on" : ""}" data-tier="${k}">${esc(lbl)}</button>`)
-      .join("");
-
-    updateHeroCar(st.heroIdx);
-    renderTicker();
-    renderPayments();
-    populateRequestSelects();
+async function loadData(){
+  if(!sb){
+    $("fleetGrid").innerHTML=`<p class="mu">Connexion Supabase indisponible.</p>`;
+    return;
+  }
+  const [vRes,pRes]=await Promise.all([
+    sb.from("vehicles").select("*").order("sort",{ascending:true}),
+    sb.from("reservation_logs").select("*").eq("action_type","PAYMENT_METHOD_CFG").order("created_at",{ascending:false}).limit(100)
+  ]);
+  if(!vRes.error){
+    vehicles=vRes.data||[];
     renderFleet();
-    updateHolidayNotice();
-    drawStrongQr(st.lastCode);
+    populateCarSelect($("bCar").value);
   }
+  renderPayments(!pRes.error ? pRes.data : []);
+}
 
-  async function checkAvailability(car, sIso, eIso) {
-    if (!sb || !car) return { available: true, alternatives: [] };
-    try {
-      const { data, error } = await sb
-        .from("reservations")
-        .select("vehicle_name,start_date,end_date,status")
-        .gte("end_date", sIso);
+async function uploadProof(file){
+  const cleanName=Date.now()+"-"+file.name.replace(/[^\w.-]/g,"_");
+  const {error}=await sb.storage.from(BK).upload(cleanName,file,{cacheControl:"3600"});
+  if(error)throw new Error("Envoi preuve : "+error.message);
+  return cleanName;
+}
 
-      if (error) {
-        return { available: true, alternatives: CARS.filter((x) => x.name !== car.name) };
-      }
+function genTrackingCode(){
+  const rnd=Math.floor(100000+Math.random()*900000);
+  return "ARC-"+rnd;
+}
 
-      const bookedNames = new Set(
-        (data || [])
-          .filter((r) => {
-            const stNorm = String(r.status || "").toLowerCase();
-            const blocks = stNorm.includes("accept") || stNorm.includes("confirm") || stNorm === "active";
-            return blocks && datesOverlap(sIso, eIso, r.start_date, r.end_date);
-          })
-          .map((r) => String(r.vehicle_name || "").trim().toLowerCase())
-      );
+$("fleetGrid").onclick=e=>{
+  const btn=e.target.closest("[data-pick]");
+  if(!btn)return;
+  populateCarSelect(btn.dataset.pick);
+  $("reserve").scrollIntoView({behavior:"smooth"});
+};
 
-      const isBooked = bookedNames.has(car.name.trim().toLowerCase());
-      const alternatives = CARS.filter((c) => !bookedNames.has(c.name.trim().toLowerCase()) && c.name !== car.name);
-      return { available: !isBooked, alternatives };
-    } catch (_) {
-      return { available: true, alternatives: CARS.filter((x) => x.name !== car.name) };
-    }
-  }
-
-  function showAlert(type, html) {
-    const box = $("formAlert");
-    box.className = `banner ${type}`;
-    box.innerHTML = html;
-    box.hidden = false;
-  }
-
-  function hideAlert() {
-    $("formAlert").hidden = true;
-    $("formAlert").innerHTML = "";
-  }
-
-  function stopCamera() {
-    if (camRafId) {
-      cancelAnimationFrame(camRafId);
-      camRafId = null;
-    }
-    if (camStream) {
-      camStream.getTracks().forEach((t) => t.stop());
-      camStream = null;
-    }
-    $("qrVideo").hidden = true;
-  }
-
-  function extractCodeFromQrText(raw) {
-    const txt = String(raw || "").trim();
-    if (!txt) return "";
-    try {
-      const parsed = JSON.parse(txt);
-      if (parsed && parsed.ref) return String(parsed.ref).trim();
-    } catch (_) {}
-    return txt;
-  }
-
-  function handleQrScanResult(raw) {
-    const code = extractCodeFromQrText(raw);
-    if (!code) return;
-    stopCamera();
-    const targetUrl = `compte.html?code=${encodeURIComponent(code)}`;
-    $("readerFeedback").innerHTML = `<div class="banner ok">${esc(tr("qrScanned"))} <strong>${esc(code)}</strong> · <a href="${esc(targetUrl)}" style="text-decoration:underline">${esc(tr("trackLink"))}</a></div>`;
-  }
-
-  async function startCamera() {
-    stopCamera();
-    if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
-      $("readerFeedback").innerHTML = `<div class="banner err">${esc(tr("camErr"))}</div>`;
-      return;
-    }
-    try {
-      camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
-      const video = $("qrVideo");
-      video.srcObject = camStream;
-      video.hidden = false;
-      await video.play();
-      $("readerFeedback").innerHTML = "";
-
-      const canvas = document.createElement("canvas");
-      const ctx = canvas.getContext("2d", { willReadFrequently: true });
-
-      const scanFrame = () => {
-        if (!camStream || video.paused || video.ended) return;
-        if (video.readyState === video.HAVE_ENOUGH_DATA && window.jsQR) {
-          canvas.width = video.videoWidth || 320;
-          canvas.height = video.videoHeight || 240;
-          ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-          const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-          const found = window.jsQR(imgData.data, imgData.width, imgData.height);
-          if (found && found.data) {
-            handleQrScanResult(found.data);
-            return;
-          }
-        }
-        camRafId = requestAnimationFrame(scanFrame);
-      };
-      camRafId = requestAnimationFrame(scanFrame);
-    } catch (_) {
-      $("qrVideo").hidden = true;
-      $("readerFeedback").innerHTML = `<div class="banner err">${esc(tr("camErr"))}</div>`;
-    }
-  }
-
-  function openGallery(idx) {
-    const c = CARS[idx];
-    if (!c) return;
-    st.selectedIdx = idx;
-    $("gTitle").textContent = c.name;
-    const imgs = c.gallery.length ? c.gallery : [c.img];
-    $("gMain").src = imgs[0];
-    $("gMain").alt = c.name;
-    $("gThumbs").innerHTML = imgs.map((u, i) =>
-      `<img class="gal-thumb${i === 0 ? " on" : ""}" src="${esc(u)}" alt="${esc(c.name)} ${i + 1}" data-th="${esc(u)}" />`
-    ).join("");
-    const sp = c.specs || {};
-    $("gSpecs").innerHTML = [
-      [tr("spSeats"), sp.seats],
-      [tr("spDoors"), sp.doors],
-      [tr("spGear"), sp.gearbox],
-      [tr("spFuel"), sp.fuel],
-      [tr("spTrunk"), sp.trunk],
-      [tr("spPower"), sp.power]
-    ].map(([k, v]) => `<div class="spec-box"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join("");
-    $("mCar").classList.add("open");
-  }
-
-  $("tickBox").addEventListener("click", () => $("tickBox").classList.toggle("paused"));
-
-  $("langSel").addEventListener("change", () => {
-    lang = $("langSel").value;
-    localStorage.setItem("lang", lang);
-    applyLang();
-  });
-
-  $("curs").addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-c]");
-    if (!btn) return;
-    cur = btn.dataset.c === "EUR" ? "EUR" : "TND";
-    localStorage.setItem("cur", cur);
-    document.querySelectorAll("#curs button").forEach((b) => b.classList.toggle("on", b.dataset.c === cur));
-    applyLang();
-  });
-
-  $("burgerBtn").addEventListener("click", () => {
-    const open = !$("mobDrawer").classList.contains("open");
-    $("mobDrawer").classList.toggle("open", open);
-    $("burgerBtn").setAttribute("aria-expanded", String(open));
-  });
-
-  $("mobDrawer").addEventListener("click", (e) => {
-    if (e.target.closest("a")) {
-      $("mobDrawer").classList.remove("open");
-      $("burgerBtn").setAttribute("aria-expanded", "false");
-    }
-  });
-
-  $("heroPrev").addEventListener("click", () => {
-    updateHeroCar(st.heroIdx - 1);
-    startHeroRotation();
-  });
-
-  $("heroNext").addEventListener("click", () => {
-    updateHeroCar(st.heroIdx + 1);
-    startHeroRotation();
-  });
-
-  $("tabs").addEventListener("click", (e) => {
-    const tab = e.target.closest("[data-tier]");
-    if (!tab) return;
-    st.tier = tab.dataset.tier;
-    applyLang();
-  });
-
-  $("sortSel").addEventListener("change", () => {
-    st.sort = $("sortSel").value === "d" ? "d" : "a";
+document.querySelectorAll(".chip[data-cat]").forEach(btn=>{
+  btn.onclick=()=>{
+    selectedCat=btn.dataset.cat;
+    document.querySelectorAll(".chip[data-cat]").forEach(b=>b.classList.toggle("on",b===btn));
     renderFleet();
-  });
+  };
+});
 
-  $("cars").addEventListener("click", (e) => {
-    const pickBtn = e.target.closest("[data-pick-car]");
-    if (pickBtn) {
-      st.selectedIdx = Number(pickBtn.dataset.pickCar);
-      $("reqCar").value = String(st.selectedIdx);
-      hideAlert();
-      renderFleet();
-      drawStrongQr(st.lastCode);
-      $("demande-rapide").scrollIntoView({ behavior: "smooth" });
-      return;
-    }
-    const galBtn = e.target.closest("[data-gal-car]");
-    if (galBtn) openGallery(Number(galBtn.dataset.galCar));
-  });
+$("searchCar").oninput=renderFleet;
+["bCar","bStart","bEnd","bPct"].forEach(id=>$(id).addEventListener("change",updateSummary));
+$("bStart").addEventListener("input",updateSummary);
+$("bEnd").addEventListener("input",updateSummary);
 
-  $("gThumbs").addEventListener("click", (e) => {
-    const th = e.target.closest("[data-th]");
-    if (!th) return;
-    $("gMain").src = th.dataset.th;
-    document.querySelectorAll(".gal-thumb").forEach((el) => el.classList.toggle("on", el === th));
-  });
+$("bookingForm").onsubmit=async e=>{
+  e.preventDefault();
+  if(!sb)return toast("Service indisponible.","err");
 
-  $("gSelectBtn").addEventListener("click", () => {
-    $("mCar").classList.remove("open");
-    $("reqCar").value = String(st.selectedIdx);
-    renderFleet();
-    drawStrongQr(st.lastCode);
-    $("demande-rapide").scrollIntoView({ behavior: "smooth" });
-  });
+  const name=$("bName").value.trim();
+  const phone=$("bPhone").value.trim();
+  const start=$("bStart").value;
+  const end=$("bEnd").value;
+  const pickup=$("bPickup").value;
+  const v=vehicles.find(x=>String(x.id)===String($("bCar").value));
+  const carLabel=v ? v.name : ($("bCar").selectedOptions[0]?.textContent||"Véhicule");
 
-  document.querySelectorAll("[data-close]").forEach((btn) => {
-    btn.addEventListener("click", () => $(btn.dataset.close).classList.remove("open"));
-  });
+  if(!name||!phone||!start||!end){
+    return toast("Veuillez remplir le nom, téléphone et dates.","err");
+  }
 
-  $("reqCar").addEventListener("change", () => {
-    st.selectedIdx = Number($("reqCar").value || 0);
-    hideAlert();
-    renderFleet();
-    drawStrongQr(st.lastCode);
-  });
+  const sum=updateSummary();
+  const code=genTrackingCode();
+  const cin=$("bCin").value.trim();
+  const permit=$("bPermit").value.trim();
+  const method=$("bMethod").value;
+  const userNote=$("bNotes").value.trim();
 
-  $("reqStart").addEventListener("change", () => {
-    const minDay = todayTunis();
-    if ($("reqStart").value && utcDay($("reqStart").value) < utcDay(minDay)) {
-      $("reqStart").value = minDay;
-    }
-    $("reqEnd").min = addDays($("reqStart").value || minDay, S.min);
-    if ($("reqEnd").value && diffDays($("reqStart").value, $("reqEnd").value) < S.min) {
-      $("reqEnd").value = addDays($("reqStart").value, S.min);
-    }
-    hideAlert();
-    updateHolidayNotice();
-    drawStrongQr(st.lastCode);
-  });
+  $("bSubmit").disabled=true;
+  try{
+    let proofFile="";
+    const f=$("bProof").files[0];
+    if(f)proofFile=await uploadProof(f);
 
-  $("reqEnd").addEventListener("change", () => {
-    hideAlert();
-    updateHolidayNotice();
-    drawStrongQr(st.lastCode);
-  });
+    const packedNotes=[
+      userNote,
+      proofFile?`[PAY_PHOTO:${encodeURIComponent(proofFile)}]`:""
+    ].filter(Boolean).join(" ");
 
-  $("reqLoc").addEventListener("change", () => drawStrongQr(st.lastCode));
-
-  $("btnDownloadQr").addEventListener("click", () => {
-    const canvas = $("mainQrCanvas");
-    if (!canvas) return;
-    const link = document.createElement("a");
-    link.download = `${st.lastCode || "request"}.png`;
-    link.href = canvas.toDataURL("image/png");
-    link.click();
-  });
-
-  $("btnStartCam").addEventListener("click", startCamera);
-  $("btnStopCam").addEventListener("click", stopCamera);
-
-  $("qrFileInput").addEventListener("change", (ev) => {
-    const file = ev.target.files && ev.target.files[0];
-    if (!file || !window.jsQR) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const img = new Image();
-      img.onload = () => {
-        const c = document.createElement("canvas");
-        c.width = img.naturalWidth || 300;
-        c.height = img.naturalHeight || 300;
-        const ctx = c.getContext("2d", { willReadFrequently: true });
-        ctx.drawImage(img, 0, 0, c.width, c.height);
-        const data = ctx.getImageData(0, 0, c.width, c.height);
-        const found = window.jsQR(data.data, data.width, data.height);
-        if (found && found.data) {
-          handleQrScanResult(found.data);
-        } else {
-          $("readerFeedback").innerHTML = `<div class="banner err">${esc(tr("qrNotFoundInImg"))}</div>`;
-        }
-      };
-      img.src = reader.result;
+    const payload={
+      booking_code:code,
+      vehicle_id:v?v.id:null,
+      guest_name:name,
+      guest_phone:phone,
+      pickup_text:`${carLabel} — ${pickup}`,
+      start_at:start,
+      end_at:end,
+      status:"pending",
+      client_cin:cin||null,
+      client_permit_no:permit||null,
+      payment_method:method,
+      advance_pct:sum.pct,
+      deposit_pct:sum.pct,
+      total_amount:sum.total,
+      advance_amount:sum.adv,
+      remaining_amount:sum.rem,
+      payment_proof_url:proofFile||null,
+      notes:packedNotes||null
     };
-    reader.readAsDataURL(file);
-  });
 
-  $("requestForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    if (st.submitting) return;
-    hideAlert();
+    const {error}=await sb.from("bookings").insert([payload]);
+    if(error)throw error;
 
-    const todayStr = todayTunis();
-    const sVal = $("reqStart").value;
-    const eVal = $("reqEnd").value;
-    if (!sVal || !eVal || utcDay(sVal) < utcDay(todayStr) || utcDay(eVal) <= utcDay(sVal)) {
-      showAlert("err", esc(tr("errDates")));
-      return;
-    }
+    $("bookingSuccess").hidden=false;
+    $("bookingSuccess").innerHTML=`
+      <b>Demande envoyée avec succès !</b>
+      <div>Conservez votre code de suivi pour vérifier la validation par l'administration :</div>
+      <div class="code-pill">${esc(code)}</div>
+      <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+        <a href="compte.html?code=${encodeURIComponent(code)}" class="btn ok sm">Ouvrir mon suivi</a>
+        <a href="qr.html?ref=${encodeURIComponent(code)}&client=${encodeURIComponent(name)}&vehicule=${encodeURIComponent(carLabel)}" class="btn ghost sm">Voir dossier QR</a>
+      </div>
+    `;
+    toast("Demande enregistrée · Code : "+code);
+    $("bookingForm").reset();
+    populateCarSelect(v?v.id:"");
+  }catch(err){
+    toast("Erreur : "+(err.message||err),"err");
+  }finally{
+    $("bSubmit").disabled=false;
+  }
+};
 
-    const days = diffDays(sVal, eVal);
-    if (days < S.min) {
-      showAlert("err", esc(tr("errMinDays").replace("{d}", String(S.min))));
-      return;
-    }
-
-    const fullName = $("reqName").value.trim();
-    const cleanPhone = $("reqPhone").value.replace(/\s+/g, "").replace(/^\+?216/, "");
-    if (fullName.length < 2 || !/^[2459][0-9]{7}$/.test(cleanPhone)) {
-      showAlert("err", esc(tr("errIdentity")));
-      return;
-    }
-
-    const car = CARS[st.selectedIdx];
-    if (!car) {
-      showAlert("err", esc(tr("errSave")));
-      return;
-    }
-
-    st.submitting = true;
-    $("btnSubmit").disabled = true;
-    $("btnSubmit").textContent = tr("btnSubmitting");
-
-    try {
-      const avail = await checkAvailability(car, sVal, eVal);
-      if (!avail.available) {
-        const altHtml = avail.alternatives.length
-          ? `<div style="margin-top:8px"><strong>${esc(tr("altLabel"))}</strong><div class="alt-list">${
-              avail.alternatives.slice(0, 4).map((alt) => {
-                const idx = CARS.indexOf(alt);
-                return `<button type="button" class="btn b-ln b-sm" data-alt-idx="${idx}">${esc(alt.name)}</button>`;
-              }).join("")
-            }</div></div>`
-          : "";
-        showAlert("err", `${esc(tr("errUnavailable"))}${altHtml}`);
-        const altWrap = $("formAlert").querySelector("[data-alt-idx]")?.parentElement;
-        if (altWrap) {
-          altWrap.addEventListener("click", (ev) => {
-            const b = ev.target.closest("[data-alt-idx]");
-            if (!b) return;
-            st.selectedIdx = Number(b.dataset.altIdx);
-            $("reqCar").value = String(st.selectedIdx);
-            hideAlert();
-            renderFleet();
-            drawStrongQr(st.lastCode);
-          });
-        }
-        return;
-      }
-
-      if (!sb) {
-        showAlert("err", esc(tr("errSave")));
-        return;
-      }
-
-      const code = `ARC-${Date.now().toString(36).slice(-4).toUpperCase()}${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
-      const backendTotalTnd = Math.round((car.ttc * days + S.stamp) * 1000) / 1000;
-
-      const { error } = await sb.from("reservations").insert([{
-        code,
-        vehicle_name: car.name,
-        start_date: sVal,
-        end_date: eVal,
-        pickup_location: $("reqLoc").value,
-        client_name: fullName,
-        client_phone: cleanPhone,
-        client_email: $("reqEmail").value.trim() || null,
-        total_tnd: backendTotalTnd,
-        status: "pending"
-      }]);
-
-      if (error) {
-        showAlert("err", `${esc(tr("errSave"))} (${esc(error.message)})`);
-        return;
-      }
-
-      st.lastCode = code;
-      st.lastPhone = cleanPhone;
-      drawStrongQr(code);
-      showAlert("ok", `${esc(tr("okSaved"))} <strong>${esc(code)}</strong>`);
-    } finally {
-      st.submitting = false;
-      $("btnSubmit").disabled = false;
-      $("btnSubmit").textContent = tr("btnSubmit");
-    }
-  });
-
-  addEventListener("pagehide", stopCamera);
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState !== "visible") stopCamera();
-  });
-
-  const minDay = todayTunis();
-  $("reqStart").min = minDay;
-  $("reqStart").value = minDay;
-  $("reqEnd").min = addDays(minDay, S.min);
-  $("reqEnd").value = addDays(minDay, S.min);
-  document.querySelectorAll("#curs button").forEach((b) => b.classList.toggle("on", b.dataset.c === cur));
-
-  applyLang();
-  startHeroRotation();
-
-  (async () => {
-    await loadRemoteData();
-    applyLang();
-    startHeroRotation();
-
-    if (sb) {
-      try {
-        sb.channel("public-fleet-live")
-          .on("postgres_changes", { event: "*", schema: "public", table: "vehicles" }, async () => {
-            await loadRemoteData();
-            applyLang();
-          })
-          .on("postgres_changes", { event: "*", schema: "public", table: "settings" }, async () => {
-            await loadRemoteData();
-            applyLang();
-          })
-          .subscribe();
-      } catch (_) {}
-    }
-  })();
+loadData();
 })();
 </script>
 </body>
