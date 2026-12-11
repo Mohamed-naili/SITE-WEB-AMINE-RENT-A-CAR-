@@ -141,6 +141,17 @@
   const SBK = "sb_publishable_fA2Est6rYrP6Sx1xfyhdOA_IA5TQ6MO";
   const KEY_STORAGE = "amine_rac_gemini_api_key";
   const sb = supabase.createClient(SBU, SBK);
+
+  /* Accès réservé à l'administration : session Supabase partagée avec admin.html */
+  (async () => {
+    let ok = false;
+    try { const { data } = await sb.auth.getSession(); ok = Boolean(data && data.session); } catch (_) {}
+    if (ok) return;
+    const d = document.createElement("div");
+    d.style.cssText = "position:fixed;inset:0;z-index:99999;background:#0f172a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font-family:system-ui,sans-serif";
+    d.innerHTML = '<div style="font-size:18px;font-weight:700">Accès réservé à l\'administration</div><div style="opacity:.8">Connectez-vous d\'abord sur admin.html, puis revenez ici.</div><a href="admin.html" style="background:#059669;color:#fff;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:700">Ouvrir admin.html</a>';
+    document.body.appendChild(d);
+  })();
   const $ = (id) => document.getElementById(id);
 
   let selectedImageBase64 = "";
