@@ -817,37 +817,114 @@ function go(t){
 }
 
 async function loadAll(){
-  // Chargement large pour récupérer tous les contrats (187+), dépenses, leasing et véhicules
-  const[allRes]=await Promise.all([
-    sb.from("reservation_logs").select("*").order("created_at",{ascending:false}).limit(2000)
+  // Chargement depuis reservation_logs ET table cargo_contracts (189+ contrats)
+  const[allRes,cargoRes]=await Promise.all([
+    sb.from("reservation_logs").select("*").order("created_at",{ascending:false}).limit(2500),
+    sb.from("cargo_contracts").select("*").order("created_at",{ascending:false}).limit(2000)
   ]);
 
   RAW_LOGS=allRes.data||[];
+  const cargoRows=(!cargoRes.error && Array.isArray(cargoRes.data)) ? cargoRes.data : [];
 
-  X2_VEHICLES=RAW_LOGS.filter(x=>x.action_type==="X2_VEHICLE_CFG").map(x=>{
+  const cfgVehs=RAW_LOGS.filter(x=>x.action_type==="X2_VEHICLE_CFG").map(x=>{
     let d={};
     const m=String(x.notes||"").match(/\[X2_VEH:([^\]]+)\]/);
     if(m){try{d=JSON.parse(decodeURIComponent(m[1]))}catch(_){}}
+    const fullName=d.name||x.vehicle_name||"Véhicule X2";
+    const plateVal=d.plate||(String(fullName).includes("—")?String(fullName).split("—").slice(1).join("—").trim():"");
     return{
-      id:x.id,name:d.name||x.vehicle_name||"Véhicule X2",plate:d.plate||"",
+      id:x.id,name:fullName,plate:plateVal,
       rate:Number(d.rate||0),status:d.status||x.status||"available",
       km:Number(d.km||0),vidangeKm:Number(d.vidangeKm||0),
       assuranceDate:d.assuranceDate||"",occ:Number(d.occ||70)
     };
   });
 
-  // Chargement depuis Supabase uniquement (aucune donnée enregistrée dans le code)
-  X2_CONTRACTS=RAW_LOGS.filter(x=>x.action_type==="X2_CONTRACT_CFG" || x.action_type==="CONTRACT_CFG").map(x=>{
+  // Fallback / complément automatique depuis les véhicules déjà présents dans MAINTENANCE_LOG
+  const byVehKey=new Map();
+  for(const v of cfgVehs){
+    const k=String(v.name||"").trim().toLowerCase();
+    if(k)byVehKey.set(k,v);
+  }
+  for(const logRow of RAW_LOGS){
+    if(logRow.action_type==="MAINTENANCE_LOG" && logRow.vehicle_name && String(logRow.vehicle_name).trim()){
+      const vName=String(logRow.vehicle_name).trim();
+      const k=vName.toLowerCase();
+      if(!byVehKey.has(k)){
+        const plateGuess=vName.includes("—")?vName.split("—").slice(1).join("—").trim():(logRow.booking_code||"");
+        byVehKey.set(k,{
+          id:"maint_v_"+encodeURIComponent(vName),
+          name:vName,
+          plate:plateGuess,
+          rate:0,
+          status:"available",
+          km:0,
+          vidangeKm:0,
+          assuranceDate:"",
+          occ:70,
+          fromMaintLog:true
+        });
+      }
+    }
+  }
+  X2_VEHICLES=Array.from(byVehKey.values());
+
+  const logContracts=RAW_LOGS.filter(x=>x.action_type==="X2_CONTRACT_CFG" || x.action_type==="CONTRACT_CFG").map(x=>{
     let d={};
     const m=String(x.notes||"").match(/\[X2_CTR:([^\]]+)\]/);
     if(m){try{d=JSON.parse(decodeURIComponent(m[1]))}catch(_){}}
     return{
-      id:x.id,num:d.num||x.booking_code||"",ctype:d.ctype||"normal",vehicle:d.vehicle||x.vehicle_name||"",client:d.client||x.client_name||"",
+      id:x.id,source:"reservation_logs",
+      num:d.num||x.booking_code||"",ctype:d.ctype||"normal",vehicle:d.vehicle||x.vehicle_name||"",client:d.client||x.client_name||"",
       phone:d.phone||"",start:d.start||"",end:d.end||"",days:Number(d.days||1),rate:Number(d.rate||0),
       vat:Number(d.vat||19),levy:Number(d.levy||2),stamp:Number(d.stamp||1),total:Number(d.total||0),
       paid:Number(d.paid||0),status:d.status||x.status||"active",notes:d.notes||""
     };
   });
+
+  const mappedCargoContracts=cargoRows.map(r=>{
+    const stRaw=String(r.status||r.state||"").toLowerCase();
+    const status=(stRaw==="closed"||stRaw==="cloture"||stRaw==="clôturé"||stRaw==="archived"||r.is_closed===true)?"closed":"active";
+    const startVal=r.start_date||r.departure_date||r.date_debut||"";
+    const endVal=r.end_date||r.return_date||r.date_fin||"";
+    const vehVal=r.vehicle_name||[r.vehicle_model,r.matricule].filter(Boolean).join(" — ")||"";
+    const totVal=Number(r.total_amount??r.total_tnd??r.amount??0);
+    const paidVal=Number(r.advance_amount??r.paid_amount??r.deposit_tnd??0);
+    return{
+      id:r.id,source:"cargo_contracts",
+      num:String(r.contract_no||r.contract_number||r.num||r.id||""),
+      ctype:r.contract_type||"normal",
+      vehicle:vehVal,
+      client:r.client_name||r.customer_name||"",
+      phone:r.client_phone||r.phone||"",
+      start:String(startVal).slice(0,10),
+      end:String(endVal).slice(0,10),
+      days:Number(r.days||diffDays(startVal,endVal)||1),
+      rate:Number(r.daily_rate||r.rate||0),
+      vat:19,levy:2,stamp:1,
+      total:totVal,
+      paid:paidVal,
+      status,
+      notes:String(r.notes||"").replace(/\[TAX_META:[^\]]+\]/g,"").trim()
+    };
+  });
+
+  // Fusion sans doublon par numéro de contrat (priorité aux contrats enrichis de reservation_logs si même numéro)
+  const byNum=new Map();
+  for(const item of mappedCargoContracts){
+    const key=String(item.num||"").trim().toUpperCase()||("id:"+item.id);
+    byNum.set(key,item);
+  }
+  for(const item of logContracts){
+    const key=String(item.num||"").trim().toUpperCase()||("id:"+item.id);
+    if(!byNum.has(key)){
+      byNum.set(key,item);
+    } else {
+      const prev=byNum.get(key);
+      byNum.set(key,{...prev,...item,total:item.total||prev.total,paid:item.paid||prev.paid});
+    }
+  }
+  X2_CONTRACTS=Array.from(byNum.values());
 
   EXPENSES=RAW_LOGS.filter(x=>x.action_type==="EXPENSE_CFG").map(x=>{
     let d={};
