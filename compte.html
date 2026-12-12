@@ -1,37 +1,45 @@
 <!DOCTYPE html>
-<html lang="fr" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+<meta http-equiv="Permissions-Policy" content="camera=(self), microphone=(), geolocation=()" />
 <meta name="theme-color" content="#0b0f14" />
-<title>Espace Client | Amine Rent A Car</title>
+<title>فضاء الحريف | Amine Rent A Car</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js" crossorigin="anonymous"></script>
 <style>
 :root {
   --ink: #0b0f14;
-  --ink2: #141c26;
+  --ink2: #151e29;
+  --ink3: #1f2b3a;
   --red: #d3202a;
   --red-d: #a6161e;
   --amb: #ffc629;
   --amb-d: #e5ad12;
-  --cl: #f4f5f7;
-  --ln: #e2e6ec;
-  --mu: #5c6675;
-  --ok: #12814a;
-  --ok-bg: #e7f6ee;
-  --ok-bd: #b2e3c8;
+  --cl: #f3f5f8;
+  --ln: #dfe4ec;
+  --mu: #596475;
+  --ok: #0f7a44;
+  --ok-bg: #e7f7ef;
+  --ok-bd: #b3e6cb;
+  --warn-bg: #fff8e6;
+  --warn-bd: #f5d061;
+  --warn-tx: #7a4902;
   --err-bg: #fdecec;
   --err-bd: #f5b7ba;
+  --info-bg: #edf5ff;
+  --info-bd: #bfd9ff;
+  --info-tx: #123b78;
   --r: 20px;
-  --shadow-sm: 0 6px 18px rgba(11, 15, 20, 0.06);
-  --shadow-md: 0 16px 38px rgba(11, 15, 20, 0.12);
-  --shadow-lg: 0 26px 68px rgba(11, 15, 20, 0.24);
+  --shadow-sm: 0 4px 16px rgba(11, 15, 20, 0.06);
+  --shadow-md: 0 14px 36px rgba(11, 15, 20, 0.11);
+  --shadow-lg: 0 24px 60px rgba(11, 15, 20, 0.22);
 }
 
 *, *::before, *::after {
@@ -46,22 +54,24 @@ html {
 }
 
 body {
-  font: 16px/1.55 "Archivo", "Cairo", system-ui, -apple-system, sans-serif;
+  font: 15.5px/1.6 "Cairo", "Archivo", system-ui, -apple-system, sans-serif;
   color: var(--ink);
-  background:
-    radial-gradient(circle at 90% 6%, rgba(211, 32, 42, 0.08), transparent 42%),
-    radial-gradient(circle at 10% 18%, rgba(255, 198, 41, 0.12), transparent 40%),
-    var(--cl);
-  min-height: 100dvh;
+  background: var(--cl);
   overflow-x: clip;
-  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+  padding-bottom: calc(40px + env(safe-area-inset-bottom));
 }
 
-[dir="rtl"] body,
-[dir="rtl"] button,
-[dir="rtl"] input,
-[dir="rtl"] select {
-  font-family: "Cairo", "Archivo", system-ui, sans-serif;
+[dir="ltr"] body,
+[dir="ltr"] button,
+[dir="ltr"] input,
+[dir="ltr"] select,
+[dir="ltr"] textarea {
+  font-family: "Archivo", "Cairo", system-ui, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
 img {
@@ -70,10 +80,8 @@ img {
   height: auto;
 }
 
-button, input, select, a {
+button, input, select, textarea {
   font: inherit;
-  color: inherit;
-  text-decoration: none;
 }
 
 [hidden] {
@@ -82,66 +90,15 @@ button, input, select, a {
 
 .wrap {
   width: 100%;
-  max-width: 1140px;
+  max-width: 1180px;
   margin: 0 auto;
   padding-inline: 18px;
 }
 
-/* Top Bar */
-.topbar {
-  background: var(--ink);
-  color: #ffffff;
-  border-bottom: 3px solid var(--red);
-  position: sticky;
-  top: 0;
-  z-index: 50;
-}
-
-.topbar-in {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 66px;
-  flex-wrap: wrap;
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
+h1, h2, h3, h4 {
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   font-weight: 900;
-  font-size: 19px;
-}
-
-.logo-box {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: var(--red);
-  display: grid;
-  place-items: center;
-}
-
-.top-controls {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.top-controls select {
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 9px;
-  padding: 6px 10px;
-  min-height: 38px;
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.top-controls option {
-  color: var(--ink);
 }
 
 /* Buttons */
@@ -152,14 +109,15 @@ button, input, select, a {
   gap: 8px;
   border: 0;
   border-radius: 13px;
-  padding: 13px 18px;
+  padding: 12px 18px;
   min-height: 46px;
   font-weight: 800;
   font-size: 14.5px;
+  line-height: 1.2;
   cursor: pointer;
-  background: var(--ink);
   color: #ffffff;
-  transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  background: var(--ink);
+  transition: transform 0.16s ease, background-color 0.2s ease, box-shadow 0.2s ease;
   touch-action: manipulation;
   white-space: nowrap;
 }
@@ -178,761 +136,834 @@ button, input, select, a {
 .b-red:hover:not(:disabled) { background: var(--red-d); }
 .b-amb { background: var(--amb); color: var(--ink); }
 .b-amb:hover:not(:disabled) { background: var(--amb-d); }
+.b-ok { background: var(--ok); }
 .b-ln { background: #ffffff; color: var(--ink); border: 1.5px solid var(--ln); }
 .b-ln:hover:not(:disabled) { background: var(--cl); }
-.b-sm { padding: 9px 14px; min-height: 40px; font-size: 13px; border-radius: 10px; }
+.b-sm { padding: 8px 14px; min-height: 38px; font-size: 13px; border-radius: 10px; }
 
-/* Gate / Login Card */
-.gate-wrap {
-  max-width: 560px;
-  margin: 34px auto 0;
-}
-
-.card {
-  background: #ffffff;
-  border: 1px solid var(--ln);
-  border-radius: var(--r);
-  padding: 24px;
+/* Header */
+header.top-hd {
+  background: linear-gradient(125deg, var(--ink) 0%, var(--ink2) 70%, #2a0d11 100%);
+  color: #ffffff;
+  border-bottom: 3px solid var(--red);
+  position: sticky;
+  top: 0;
+  z-index: 50;
   box-shadow: var(--shadow-md);
 }
 
-.gate-head {
+.hd-in {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-bottom: 18px;
-}
-
-.gate-icon {
-  width: 52px;
-  height: 52px;
-  border-radius: 15px;
-  background: linear-gradient(135deg, var(--ink), var(--ink2));
-  color: var(--amb);
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-
-.gate-head h1 {
-  font-size: clamp(21px, 3vw, 26px);
-  font-weight: 900;
-}
-
-.gate-pills {
-  display: flex;
-  gap: 8px;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 68px;
   flex-wrap: wrap;
-  margin-bottom: 18px;
 }
 
-.pill-tag {
+.brand {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: var(--cl);
-  border: 1px solid var(--ln);
-  font-size: 12.5px;
+  gap: 11px;
+  font-weight: 900;
+  font-size: 19px;
+}
+
+.logo-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--red);
+  border: 2px solid var(--amb);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 16px rgba(211, 32, 42, 0.3);
+}
+
+.hd-r {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hd-r select {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 10px;
+  padding: 6px 11px;
+  min-height: 40px;
   font-weight: 800;
+  cursor: pointer;
+}
+
+.hd-r option {
   color: var(--ink);
 }
 
+/* Auth Gate Card */
+.gate-wrap {
+  padding-block: 36px;
+}
+
+.gate-card {
+  max-width: 540px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1.5px solid var(--ln);
+  border-radius: 24px;
+  padding: 28px 24px;
+  box-shadow: var(--shadow-lg);
+}
+
+.gate-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--info-bg);
+  color: var(--info-tx);
+  border: 1px solid var(--info-bd);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 12.5px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.gate-card h1 {
+  font-size: clamp(23px, 3.6vw, 30px);
+  margin-bottom: 8px;
+}
+
+.gate-sub {
+  color: var(--mu);
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* Form Inputs */
 .fl {
-  margin-bottom: 14px;
+  margin-bottom: 15px;
 }
 
 .fl label {
   display: block;
-  font-size: 12.5px;
-  font-weight: 800;
-  color: var(--mu);
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--ink);
   margin-bottom: 6px;
 }
 
-.fl input {
+.fl input,
+.fl select,
+.fl textarea {
   width: 100%;
   padding: 12px 14px;
+  border: 1.5px solid #cfd6e0;
+  border-radius: 13px;
+  background: #fafbfd;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  min-height: 48px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.fl textarea {
+  min-height: 86px;
+  resize: vertical;
+}
+
+.fl input:focus,
+.fl select:focus,
+.fl textarea:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(211, 32, 42, 0.12);
+}
+
+/* Human Press-and-Hold Anti-Bot */
+.bot-box {
+  background: #fafbfd;
   border: 1.5px solid var(--ln);
+  border-radius: 15px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+
+.bot-hold-btn {
+  position: relative;
+  width: 100%;
+  min-height: 50px;
+  border: 1.5px solid var(--ink);
   border-radius: 12px;
   background: #ffffff;
   color: var(--ink);
-  font-size: 15.5px;
-  min-height: 46px;
-}
-
-.fl input:focus {
-  outline: none;
-  border-color: var(--ink);
-  box-shadow: 0 0 0 3px rgba(11, 15, 20, 0.08);
-}
-
-/* Hold-to-Verify Anti-Bot Control */
-.antibot-box {
-  margin: 16px 0 18px;
-  padding: 14px;
-  border-radius: 15px;
-  background: #fafbfd;
-  border: 1.5px solid var(--ln);
-}
-
-.hold-btn {
-  position: relative;
-  overflow: hidden;
-  width: 100%;
-  min-height: 52px;
-  border-radius: 13px;
-  border: 2px solid var(--ink);
-  background: #ffffff;
-  color: var(--ink);
   font-weight: 900;
-  font-size: 14.5px;
+  font-size: 14px;
+  overflow: hidden;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
   user-select: none;
   -webkit-user-select: none;
-  touch-action: none;
+  touch-action: manipulation;
 }
 
-.hold-fill {
+.bot-hold-fill {
   position: absolute;
   inset-block: 0;
   inset-inline-start: 0;
   width: 0%;
   background: var(--amb);
+  z-index: 1;
   transition: width 0.05s linear;
-  z-index: 0;
 }
 
-.hold-btn > span:not(.hold-fill) {
+.bot-hold-txt {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
 }
 
-.hold-btn.verified {
+.bot-hold-btn.verified {
   border-color: var(--ok);
   background: var(--ok-bg);
   color: var(--ok);
 }
 
-.hold-btn.verified .hold-fill {
+.bot-hold-btn.verified .bot-hold-fill {
   width: 100%;
-  background: rgba(18, 129, 74, 0.14);
+  background: var(--ok-bg);
 }
 
-.alert {
-  margin-top: 12px;
-  padding: 12px 14px;
-  border-radius: 12px;
+/* Banners */
+.banner {
+  padding: 12px 15px;
+  border-radius: 13px;
   font-size: 13.5px;
-  font-weight: 800;
+  font-weight: 700;
+  line-height: 1.5;
+  margin-top: 12px;
 }
 
-.alert.err {
+.banner.err {
   background: var(--err-bg);
   border: 1px solid var(--err-bd);
   color: var(--red-d);
 }
 
-.alert.ok {
+.banner.ok {
   background: var(--ok-bg);
   border: 1px solid var(--ok-bd);
   color: var(--ok);
 }
 
-/* Dashboard (Shown Only When Confirmed) */
-.dash-wrap {
-  margin-top: 26px;
+.banner.info {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-bd);
+  color: var(--warn-tx);
 }
 
-.vip-banner {
-  background: linear-gradient(125deg, var(--ink) 0%, #1b2533 65%, #371015 100%);
+.banner.tip {
+  background: var(--info-bg);
+  border: 1px solid var(--info-bd);
+  color: var(--info-tx);
+}
+
+/* Workspace Layout */
+.ws-wrap {
+  padding-block: 24px;
+}
+
+.ws-hero {
+  background: linear-gradient(130deg, var(--ink) 0%, var(--ink2) 68%, #290e12 100%);
   color: #ffffff;
-  border-radius: 24px;
-  padding: 24px;
+  border-radius: 22px;
+  padding: 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
-  box-shadow: var(--shadow-lg);
   margin-bottom: 20px;
+  box-shadow: var(--shadow-md);
 }
 
-.vip-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
+.ws-ref {
+  display: inline-block;
   background: var(--amb);
   color: var(--ink);
   font-weight: 900;
-  font-size: 12px;
-  padding: 5px 12px;
+  padding: 4px 12px;
   border-radius: 999px;
-  margin-bottom: 8px;
+  font-size: 13px;
+  margin-bottom: 6px;
 }
 
-.vip-title {
-  font-size: clamp(22px, 3.2vw, 32px);
-  font-weight: 900;
-  line-height: 1.15;
-}
-
-.vip-ref {
-  margin-top: 6px;
-  font-size: 14px;
-  color: #d6dde6;
-  font-weight: 800;
-}
-
-.main-grid {
+.ws-grid {
   display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
+  grid-template-columns: 1.15fr 0.85fr;
   gap: 20px;
   align-items: start;
 }
 
-.sec-stack {
-  display: grid;
-  gap: 20px;
+.card {
+  background: #ffffff;
+  border: 1.5px solid var(--ln);
+  border-radius: var(--r);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 20px;
 }
 
-/* Vehicle Visual Showcase */
-.car-hero-box {
-  border-radius: 18px;
-  overflow: hidden;
-  border: 1px solid var(--ln);
-  background: #f8f9fb;
-}
-
-.car-photo-wrap {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  background: #10161f;
-  overflow: hidden;
-}
-
-.car-photo-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.car-tag-top {
-  position: absolute;
-  top: 12px;
-  inset-inline-start: 12px;
-  background: rgba(255, 255, 255, 0.95);
-  color: var(--ink);
-  padding: 5px 11px;
-  border-radius: 9px;
-  font-size: 12px;
-  font-weight: 900;
-}
-
-.car-tag-ok {
-  position: absolute;
-  top: 12px;
-  inset-inline-end: 12px;
-  background: var(--ok);
-  color: #ffffff;
-  padding: 5px 11px;
-  border-radius: 9px;
-  font-size: 12px;
-  font-weight: 900;
-}
-
-.car-photo-bar {
-  padding: 16px 18px;
+.card-hd {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
-  background: #ffffff;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1.5px solid var(--cl);
 }
 
-.car-name-big {
-  font-size: 22px;
-  font-weight: 900;
+.card-hd h2 {
+  font-size: 19px;
 }
 
-.total-chip {
-  background: var(--ink);
-  color: var(--amb);
-  padding: 8px 14px;
-  border-radius: 12px;
-  font-weight: 900;
-  font-size: 17px;
-}
-
-/* Visual Trip Route */
-.route-card {
+/* Reservation Summary */
+.car-banner {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  gap: 12px;
+  grid-template-columns: 150px 1fr;
+  gap: 16px;
   align-items: center;
+  background: #fafbfd;
+  border: 1.5px solid var(--ln);
+  border-radius: 16px;
+  padding: 12px;
+  margin-bottom: 16px;
+}
+
+.car-banner img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 11px;
+}
+
+.trip-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.trip-box {
+  background: #fafbfd;
+  border: 1.5px solid var(--ln);
+  border-radius: 14px;
+  padding: 13px 14px;
+}
+
+.trip-lbl {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--mu);
+  margin-bottom: 4px;
+}
+
+.trip-val {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.trip-sub {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--red);
+  margin-top: 2px;
+}
+
+/* Detailed Invoice (Facture Détaillée) */
+.inv-box {
   background: #fafbfd;
   border: 1.5px solid var(--ln);
   border-radius: 16px;
   padding: 16px;
 }
 
-.route-node {
+.inv-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-block: 8px;
+  border-bottom: 1px dashed var(--ln);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.inv-row:last-child {
+  border-bottom: 0;
+}
+
+.inv-row.sub-tot {
+  font-weight: 900;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.inv-row.grand-tot {
+  background: var(--ink);
+  color: var(--amb);
+  padding: 12px 15px;
+  border-radius: 13px;
+  margin-top: 10px;
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.inv-eur {
+  text-align: end;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--mu);
+  margin-top: 6px;
+}
+
+/* Prepayment Incentive Card */
+.promo-prepay {
+  background: linear-gradient(135deg, #fff9e6 0%, #fff2cc 100%);
+  border: 2px solid var(--amb);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.promo-prepay h3 {
+  font-size: 16.5px;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.promo-perks {
+  list-style: none;
+  display: grid;
+  gap: 5px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #5c3a00;
+}
+
+.promo-perks li::before {
+  content: "★ ";
+  color: var(--red);
+}
+
+/* RIB & Payment Options */
+.rib-list {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.rib-item {
+  background: #fafbfd;
+  border: 1.5px solid var(--ln);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.rib-code {
+  font-family: "Archivo", monospace;
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--ink);
+  background: #ffffff;
+  border: 1px solid var(--ln);
+  padding: 4px 10px;
+  border-radius: 8px;
+  margin-top: 4px;
+  display: inline-block;
+  word-break: break-all;
+}
+
+.pay-choices {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.pay-opt {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-}
-
-.route-dot {
-  width: 36px;
-  height: 36px;
-  border-radius: 11px;
-  display: grid;
-  place-items: center;
-  font-weight: 900;
-  flex-shrink: 0;
-}
-
-.dot-start { background: var(--amb); color: var(--ink); }
-.dot-end { background: var(--red); color: #ffffff; }
-
-.route-lbl {
-  font-size: 11.5px;
-  font-weight: 800;
-  color: var(--mu);
-}
-
-.route-date {
-  font-size: 16px;
-  font-weight: 900;
-  color: var(--ink);
-}
-
-.route-loc {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--mu);
-}
-
-.route-mid {
-  text-align: center;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: var(--ink);
-  color: #ffffff;
-  font-size: 12.5px;
-  font-weight: 900;
-}
-
-/* Visual Info Tiles (No Long Sentences) */
-.info-tiles {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-
-.tile {
-  background: #fafbfd;
-  border: 1px solid var(--ln);
-  border-radius: 15px;
-  padding: 14px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.tile-ico {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: var(--cl);
-  border: 1px solid var(--ln);
-  display: grid;
-  place-items: center;
-  color: var(--red);
-  flex-shrink: 0;
-}
-
-.tile-k {
-  font-size: 11.5px;
-  font-weight: 800;
-  color: var(--mu);
-}
-
-.tile-v {
-  font-size: 14.5px;
-  font-weight: 900;
-  color: var(--ink);
-  word-break: break-word;
-}
-
-/* Perks / Scale Grid */
-.perks-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-
-.perk {
-  background: linear-gradient(180deg, #ffffff 0%, #f8f9fb 100%);
-  border: 1px solid var(--ln);
-  border-radius: 15px;
-  padding: 14px;
-  display: flex;
-  align-items: center;
-  gap: 11px;
-}
-
-.perk-badge {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  background: var(--ink);
-  color: var(--amb);
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-
-.perk-t {
-  font-size: 13.5px;
-  font-weight: 900;
-}
-
-.perk-s {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--mu);
-}
-
-/* QR Pass Box */
-.qr-pass {
-  text-align: center;
-  background: #fafbfd;
+  padding: 12px 14px;
   border: 1.5px solid var(--ln);
-  border-radius: 18px;
-  padding: 18px;
+  border-radius: 13px;
+  background: #ffffff;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.qr-box {
-  width: 214px;
-  height: 214px;
-  margin: 12px auto;
-  border-radius: 16px;
+.pay-opt.active {
+  border-color: var(--red);
+  background: #fff9f9;
+}
+
+.pay-opt input[type="radio"] {
+  margin-top: 4px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--red);
+}
+
+/* Documents Upload Cards (Optional / Non-Blocking) */
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.doc-slot {
+  background: #fafbfd;
+  border: 1.5px dashed #bcc6d4;
+  border-radius: 15px;
+  padding: 14px 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.doc-slot.uploaded {
+  border-style: solid;
+  border-color: var(--ok);
+  background: var(--ok-bg);
+}
+
+.doc-title {
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.doc-status {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--mu);
+}
+
+.doc-slot.uploaded .doc-status {
+  color: var(--ok);
+}
+
+.doc-btns {
+  display: grid;
+  gap: 6px;
+}
+
+.qr-mini-box {
   background: #ffffff;
   border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 8px;
+  width: 124px;
+  height: 124px;
   display: grid;
   place-items: center;
-  padding: 10px;
-  box-shadow: var(--shadow-sm);
 }
 
-.qr-box canvas {
-  width: 192px;
-  height: 192px;
-  display: block;
-}
-
-.code-pill {
-  display: inline-block;
-  background: var(--ink);
-  color: var(--amb);
-  padding: 6px 14px;
-  border-radius: 999px;
-  font-weight: 900;
-  font-size: 15px;
-  letter-spacing: 0.04em;
-}
-
-@media (max-width: 900px) {
-  .main-grid {
+@media (max-width: 940px) {
+  .ws-grid {
     grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 680px) {
   .wrap {
     padding-inline: 14px;
   }
-  .card, .vip-banner {
-    padding: 18px 16px;
-  }
-  .route-card {
-    grid-template-columns: 1fr;
-    text-align: start;
-  }
-  .route-mid {
-    justify-self: start;
-  }
-  .info-tiles, .perks-grid {
+  .car-banner, .trip-grid, .doc-grid {
     grid-template-columns: 1fr;
   }
   .btn {
     width: 100%;
   }
-  .top-controls .btn, .b-sm {
+  .hd-r .btn, .b-sm {
     width: auto;
-  }
-}
-
-@media print {
-  .topbar, .no-print {
-    display: none !important;
-  }
-  body {
-    background: #ffffff;
-  }
-  .card, .vip-banner {
-    box-shadow: none;
   }
 }
 </style>
 </head>
 <body>
 
-<header class="topbar">
-  <div class="wrap topbar-in">
+<header class="top-hd">
+  <div class="wrap hd-in">
     <a class="brand" href="index.html">
       <span class="logo-box" aria-hidden="true">
-        <svg width="19" height="19" viewBox="0 0 120 120" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round">
+        <svg width="20" height="20" viewBox="0 0 120 120" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round">
           <path d="M35 38v44M60 38v44M85 38v44M35 60h50" />
         </svg>
       </span>
-      <span>Amine · VIP</span>
+      <span data-i="brandTitle">Amine Rent A Car · فضاء الحريف</span>
     </a>
 
-    <div class="top-controls">
+    <div class="hd-r">
       <select id="langSel" aria-label="Language">
-        <option value="fr">FR</option>
         <option value="ar">العربية</option>
+        <option value="fr">FR</option>
         <option value="en">EN</option>
       </select>
-      <button type="button" class="btn b-ln b-sm no-print" id="btnResetSession" data-i="btnExit" hidden></button>
+      <a class="btn b-amb b-sm" href="regles-conditions.html" data-i="btnRules">القواعد والشروط</a>
+      <a class="btn b-ln b-sm" href="index.html" data-i="btnHome">الرئيسية</a>
     </div>
   </div>
 </header>
 
-<main class="wrap">
-  <!-- ACCESS GATE -->
-  <section class="gate-wrap" id="accessGate">
-    <div class="card">
-      <div class="gate-head">
-        <div class="gate-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="11" width="18" height="11" rx="2" />
-            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-          </svg>
-        </div>
-        <div>
-          <h1 data-i="gateTitle"></h1>
-          <div style="font-size:13px;font-weight:700;color:var(--mu)" data-i="gateSub"></div>
-        </div>
+<!-- 1. PROTECTED LOGIN GATE -->
+<main class="wrap gate-wrap" id="gateSection">
+  <div class="gate-card">
+    <div class="gate-badge" data-i="gateBadge">فضاء آمن ومخصص للحجوزات المؤكدة</div>
+    <h1 data-i="gateTitle">الدخول إلى ملف الحجز</h1>
+    <p class="gate-sub" data-i="gateSub">أدخل رمز الحجز ورقم الهاتف المسجّل في الطلب، ثم أكمل التحقق البشري لفتح ملفك.</p>
+
+    <form id="loginForm" novalidate>
+      <div class="fl">
+        <label for="inCode" data-i="lblCode">رمز الحجز (مثال: ARC-XXXX)</label>
+        <input type="text" id="inCode" dir="ltr" placeholder="ARC-XXXX" autocomplete="off" required />
       </div>
 
-      <div class="gate-pills">
-        <span class="pill-tag">✓ <span data-i="pillConfirmed"></span></span>
-        <span class="pill-tag">⚡ <span data-i="pillFast"></span></span>
+      <div class="fl">
+        <label for="inPhone" data-i="lblPhone">رقم الهاتف</label>
+        <input type="tel" id="inPhone" dir="ltr" inputmode="tel" placeholder="21289073" required />
       </div>
 
-      <form id="gateForm" novalidate>
-        <div class="fl">
-          <label for="inCode" data-i="lblCode"></label>
-          <input type="text" id="inCode" dir="ltr" placeholder="ARC-XXXX" autocomplete="off" required />
-        </div>
+      <div class="bot-box">
+        <div style="font-size:12.5px;font-weight:800;color:var(--mu);margin-bottom:8px" data-i="botLabel">التحقق البشري (حماية ضد الروبوتات)</div>
+        <button type="button" class="bot-hold-btn" id="botHoldBtn">
+          <span class="bot-hold-fill" id="botHoldFill"></span>
+          <span class="bot-hold-txt" id="botHoldTxt" data-i="botHoldPrompt">اضغط مطوّلاً لمدة ثانيتين للتأكيد أنك إنسان</span>
+        </button>
+      </div>
 
-        <div class="fl">
-          <label for="inPhone" data-i="lblPhone"></label>
-          <input type="tel" id="inPhone" dir="ltr" inputmode="tel" placeholder="21289073" autocomplete="tel" required />
-        </div>
+      <button type="submit" class="btn b-red" style="width:100%" id="btnOpenDossier" data-i="btnOpen">فتح ملف الحجز</button>
+      <div id="gateAlert" hidden></div>
+    </form>
+  </div>
+</main>
 
-        <!-- Anti-Bot Hold & Wait Button -->
-        <div class="antibot-box">
-          <div style="font-size:12px;font-weight:800;color:var(--mu);margin-bottom:8px" data-i="antiBotHint"></div>
-          <button type="button" class="hold-btn" id="holdVerifyBtn" aria-pressed="false">
-            <span class="hold-fill" id="holdFill"></span>
-            <span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              </svg>
-              <span id="holdBtnText" data-i="holdIdle"></span>
-            </span>
-          </button>
-        </div>
-
-        <button type="submit" class="btn b-red" style="width:100%" id="btnOpenAccount" data-i="btnOpen"></button>
-        <div id="gateAlert" role="alert" hidden></div>
-      </form>
+<!-- 2. CLIENT WORKSPACE (UNLOCKED WHEN CONFIRMED) -->
+<main class="wrap ws-wrap" id="wsSection" hidden>
+  <div class="ws-hero">
+    <div>
+      <div class="ws-ref" id="wsRefCode">ARC-XXXX</div>
+      <h1 id="wsClientName" style="font-size:clamp(22px,3.2vw,28px)">—</h1>
+      <p style="color:#cbd3de;font-size:13.5px;margin-top:4px" id="wsStatusLine">—</p>
     </div>
-  </section>
-
-  <!-- CONFIRMED CLIENT SPACE -->
-  <section class="dash-wrap" id="clientSpace" hidden>
-    <div class="vip-banner">
-      <div>
-        <div class="vip-badge">★ <span data-i="confirmedBadge"></span></div>
-        <div class="vip-title" id="vipClientName">—</div>
-        <div class="vip-ref"><span data-i="lblCode"></span> : <span id="vipRefCode">—</span></div>
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <div class="qr-mini-box">
+        <canvas id="wsQrCanvas" width="104" height="104"></canvas>
       </div>
+      <button type="button" class="btn b-ln b-sm" id="btnLogout" data-i="btnLogout">خروج</button>
+    </div>
+  </div>
 
-      <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn b-amb b-sm" id="btnCallAgency" href="tel:+21621289073">☎ <span data-i="btnCall"></span></a>
-        <a class="btn b-ln b-sm" id="btnWaAgency" href="https://wa.me/21621289073" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <button type="button" class="btn b-ln b-sm" id="btnPrintPass">🖨 <span data-i="btnPrint"></span></button>
-      </div>
+  <div class="ws-grid">
+    <!-- LEFT / MAIN COLUMN: RESERVATION SUMMARY + DETAILED INVOICE + NOTES -->
+    <div>
+      <!-- Reservation Summary -->
+      <section class="card">
+        <div class="card-hd">
+          <h2 data-i="secTrip">1. ملخص الحجز ومواعيد الاستلام والإرجاع</h2>
+          <a class="btn b-ln b-sm" href="regles-conditions.html" target="_blank" rel="noopener" data-i="linkRules">الاطلاع على قواعد المؤسسة</a>
+        </div>
+
+        <div class="car-banner">
+          <img id="wsCarImg" alt="" />
+          <div>
+            <div style="font-size:12px;font-weight:800;color:var(--red)" id="wsCarTier">—</div>
+            <h3 id="wsCarName" style="font-size:21px;margin-top:2px">—</h3>
+            <p style="font-size:13px;color:var(--mu);font-weight:700;margin-top:4px" id="wsDaysSummary">—</p>
+          </div>
+        </div>
+
+        <div class="trip-grid">
+          <div class="trip-box">
+            <div class="trip-lbl" data-i="lblPick">مكان وتاريخ أخذ السيارة (الاستلام)</div>
+            <div class="trip-val" id="wsPickLoc">—</div>
+            <div class="trip-sub" id="wsPickDate">—</div>
+          </div>
+          <div class="trip-box">
+            <div class="trip-lbl" data-i="lblDrop">مكان وتاريخ إرجاع السيارة</div>
+            <div class="trip-val" id="wsDropLoc">—</div>
+            <div class="trip-sub" id="wsDropDate">—</div>
+          </div>
+        </div>
+
+        <!-- Client Note / Question to Agency -->
+        <div class="fl" style="margin-bottom:10px">
+          <label for="clientNoteInput" data-i="lblNote">ملاحظة أو استفسار للوكالة (إذا كانت هناك نقطة غير واضحة)</label>
+          <textarea id="clientNoteInput" placeholder="اكتب ملاحظتك أو توقيت وصول رحلتك أو أي استفسار..."></textarea>
+        </div>
+        <button type="button" class="btn b-sm" id="btnSaveNote" data-i="btnSaveNote">إرسال الملاحظة للوكالة</button>
+        <div id="noteAlert" hidden></div>
+      </section>
+
+      <!-- Detailed Invoice (Facture Détaillée) -->
+      <section class="card">
+        <div class="card-hd">
+          <h2 data-i="secInvoice">2. الفاتورة المفصلة والرسوم</h2>
+          <span style="font-size:12.5px;font-weight:800;color:var(--mu)">TND / EUR</span>
+        </div>
+
+        <div class="inv-box">
+          <div class="inv-row"><span data-i="invRateHt">التعريفة اليومية (بدون أداء HTVA)</span><strong id="invUnitHt">0.000 DT</strong></div>
+          <div class="inv-row"><span data-i="invDays">عدد الأيام</span><strong id="invDaysCount">0</strong></div>
+          <div class="inv-row sub-tot"><span data-i="invTotHt">المجموع قبل الأداء (Total HTVA)</span><strong id="invTotalHt">0.000 DT</strong></div>
+          <div class="inv-row"><span id="invVatLabel">الأداء على القيمة المضافة (TVA 19%)</span><strong id="invTotalVat">0.000 DT</strong></div>
+          <div class="inv-row"><span data-i="invLevy">معلوم الكراء الإجمالي</span><strong id="invTotalLevy">0.000 DT</strong></div>
+          <div class="inv-row"><span data-i="invStamp">الطابع الجبائي (Timbre fiscal)</span><strong id="invStampVal">1.000 DT</strong></div>
+          <div class="inv-row grand-tot"><span data-i="invGrandTtc">المجموع النهائي شامل الأداء (TTC)</span><strong id="invGrandTtc">0.000 DT</strong></div>
+          <div class="inv-eur" id="invEurApprox">≈ 0 €</div>
+        </div>
+      </section>
     </div>
 
-    <div class="main-grid">
-      <div class="sec-stack">
-        <!-- Vehicle Card with Photo -->
-        <div class="card" style="padding:16px">
-          <div class="car-hero-box">
-            <div class="car-photo-wrap">
-              <img id="carPhoto" alt="" />
-              <span class="car-tag-top" id="carCategoryTag">—</span>
-              <span class="car-tag-ok" id="carStatusTag">—</span>
+    <!-- RIGHT COLUMN: DOCUMENTS (OPTIONAL) + PREPAYMENT & RIB -->
+    <div>
+      <!-- Documents Upload (Optional, Camera / Image / PDF) -->
+      <section class="card">
+        <div class="card-hd">
+          <h2 data-i="secDocs">3. الوثائق (صورة، كاميرا، أو PDF)</h2>
+          <span style="font-size:12px;font-weight:800;color:var(--ok)" data-i="docsOptBadge">مرن — حتى لو نقصت وثيقة</span>
+        </div>
+
+        <p style="font-size:13.5px;color:var(--mu);margin-bottom:14px" data-i="docsHelp">
+          يمكنك تصوير الوثيقة مباشرة أو رفع صورة أو ملف PDF. إذا نقصت إحدى الوثائق حالياً يمكنك المتابعة وتقديمها عند الاستلام.
+        </p>
+
+        <div class="doc-grid">
+          <div class="doc-slot" id="slot_permis">
+            <div>
+              <div class="doc-title" data-i="docPermis">رخصة القيادة</div>
+              <div class="doc-status" id="st_permis" data-i="docNotYet">غير مرفقة بعد</div>
             </div>
-            <div class="car-photo-bar">
-              <div>
-                <div style="font-size:11.5px;font-weight:800;color:var(--mu)" data-i="lblVehicle"></div>
-                <div class="car-name-big" id="carTitleText">—</div>
-              </div>
-              <div class="total-chip" id="totalAmountText">—</div>
+            <div class="doc-btns">
+              <label class="btn b-sm" style="cursor:pointer">
+                <span data-i="btnCam">تصوير</span>
+                <input type="file" accept="image/*" capture="environment" data-doc-type="permis" hidden />
+              </label>
+              <label class="btn b-ln b-sm" style="cursor:pointer">
+                <span data-i="btnFile">صورة / PDF</span>
+                <input type="file" accept="image/*,application/pdf" data-doc-type="permis" hidden />
+              </label>
+            </div>
+          </div>
+
+          <div class="doc-slot" id="slot_cin">
+            <div>
+              <div class="doc-title" data-i="docCin">بطاقة التعريف (ID)</div>
+              <div class="doc-status" id="st_cin" data-i="docNotYet">غير مرفقة بعد</div>
+            </div>
+            <div class="doc-btns">
+              <label class="btn b-sm" style="cursor:pointer">
+                <span data-i="btnCam">تصوير</span>
+                <input type="file" accept="image/*" capture="environment" data-doc-type="cin" hidden />
+              </label>
+              <label class="btn b-ln b-sm" style="cursor:pointer">
+                <span data-i="btnFile">صورة / PDF</span>
+                <input type="file" accept="image/*,application/pdf" data-doc-type="cin" hidden />
+              </label>
+            </div>
+          </div>
+
+          <div class="doc-slot" id="slot_passport">
+            <div>
+              <div class="doc-title" data-i="docPass">جواز السفر</div>
+              <div class="doc-status" id="st_passport" data-i="docNotYet">اختياري</div>
+            </div>
+            <div class="doc-btns">
+              <label class="btn b-sm" style="cursor:pointer">
+                <span data-i="btnCam">تصوير</span>
+                <input type="file" accept="image/*" capture="environment" data-doc-type="passport" hidden />
+              </label>
+              <label class="btn b-ln b-sm" style="cursor:pointer">
+                <span data-i="btnFile">صورة / PDF</span>
+                <input type="file" accept="image/*,application/pdf" data-doc-type="passport" hidden />
+              </label>
             </div>
           </div>
         </div>
 
-        <!-- Visual Route & Dates -->
-        <div class="card" style="padding:18px">
-          <div class="route-card">
-            <div class="route-node">
-              <div class="route-dot dot-start">▲</div>
-              <div>
-                <div class="route-lbl" data-i="lblStart"></div>
-                <div class="route-date" id="startDateText">—</div>
-                <div class="route-loc" id="pickupLocText">—</div>
-              </div>
-            </div>
+        <div id="docAlert" hidden></div>
+      </section>
 
-            <div class="route-mid" id="daysBadgeText">—</div>
-
-            <div class="route-node">
-              <div class="route-dot dot-end">▼</div>
-              <div>
-                <div class="route-lbl" data-i="lblEnd"></div>
-                <div class="route-date" id="endDateText">—</div>
-                <div class="route-loc" id="returnLocText">—</div>
-              </div>
-            </div>
-          </div>
+      <!-- Prepayment Incentive + RIB + Flexible Cash Option -->
+      <section class="card">
+        <div class="card-hd">
+          <h2 data-i="secPay">4. الدفع وبيانات الحساب (RIB)</h2>
         </div>
 
-        <!-- Client Visual Info Tiles -->
-        <div class="card" style="padding:18px">
-          <div class="info-tiles">
-            <div class="tile">
-              <div class="tile-ico" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-              </div>
-              <div>
-                <div class="tile-k" data-i="lblClient"></div>
-                <div class="tile-v" id="tileClient">—</div>
-              </div>
-            </div>
-
-            <div class="tile">
-              <div class="tile-ico" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72"/></svg>
-              </div>
-              <div>
-                <div class="tile-k" data-i="lblPhone"></div>
-                <div class="tile-v" dir="ltr" id="tilePhone">—</div>
-              </div>
-            </div>
-
-            <div class="tile">
-              <div class="tile-ico" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              </div>
-              <div>
-                <div class="tile-k" data-i="lblBranch"></div>
-                <div class="tile-v" id="tileBranch">—</div>
-              </div>
-            </div>
-
-            <div class="tile">
-              <div class="tile-ico" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-              </div>
-              <div>
-                <div class="tile-k" data-i="lblDossier"></div>
-                <div class="tile-v" id="tileDossier">—</div>
-              </div>
-            </div>
-          </div>
+        <div class="promo-prepay">
+          <h3 data-i="promoTitle">الدفع المسبق أونلاين أو بالتحويل البنكي هو الخيار الأفضل لك</h3>
+          <ul class="promo-perks">
+            <li data-i="perk1">تثبيت نهائي وفوري لحجزك وأولوية قصوى في تسليم السيارة</li>
+            <li data-i="perk2">استلام سريع في المطار أو الوكالة دون انتظار إجراءات الدفع</li>
+            <li data-i="perk3">ضمان السعر النهائي المعتمد في الفاتورة دون أي تغيير</li>
+          </ul>
         </div>
 
-        <!-- Big Agency / VIP Experience Grid -->
-        <div class="card" style="padding:18px">
-          <div class="perks-grid">
-            <div class="perk">
-              <div class="perk-badge">GPS</div>
-              <div>
-                <div class="perk-t" data-i="perk1t"></div>
-                <div class="perk-s" data-i="perk1s"></div>
-              </div>
+        <div style="font-size:13px;font-weight:900;margin-bottom:8px" data-i="ribTitle">بيانات الحساب البنكي (RIB) ووسائل الدفع المعتمدة:</div>
+        <div class="rib-list" id="ribList"></div>
+
+        <div class="pay-choices" id="payChoices">
+          <label class="pay-opt active">
+            <input type="radio" name="payMode" value="prepay_transfer" checked />
+            <div>
+              <strong data-i="optPrepay">الدفع المسبق (تحويل بنكي RIB / دفع إلكتروني) — موصى به</strong>
+              <div style="font-size:12.5px;color:var(--mu)" data-i="optPrepaySub">أرفق وصل التحويل أو أكد الدفع المسبق لتسريع التسليم.</div>
             </div>
-            <div class="perk">
-              <div class="perk-badge">24/7</div>
-              <div>
-                <div class="perk-t" data-i="perk2t"></div>
-                <div class="perk-s" data-i="perk2s"></div>
-              </div>
+          </label>
+
+          <label class="pay-opt">
+            <input type="radio" name="payMode" value="cash_pickup" />
+            <div>
+              <strong data-i="optCash">الدفع نقداً (Cash) عند استلام السيارة</strong>
+              <div style="font-size:12.5px;color:var(--mu)" data-i="optCashSub">تُدفع القيمة نقداً مباشرة عند استلام السيارة في الوكالة أو المطار.</div>
             </div>
-            <div class="perk">
-              <div class="perk-badge">★</div>
-              <div>
-                <div class="perk-t" data-i="perk3t"></div>
-                <div class="perk-s" data-i="perk3s"></div>
-              </div>
+          </label>
+
+          <label class="pay-opt">
+            <input type="radio" name="payMode" value="coords_only" />
+            <div>
+              <strong data-i="optLater">الاكتفاء بتسجيل معطياتي الآن والاتفاق مع الوكالة</strong>
+              <div style="font-size:12.5px;color:var(--mu)" data-i="optLaterSub">يمكنك تأكيد بياناتك دون إتمام الدفع حالياً.</div>
             </div>
-            <div class="perk">
-              <div class="perk-badge">TN</div>
-              <div>
-                <div class="perk-t" data-i="perk4t"></div>
-                <div class="perk-s" data-i="perk4s"></div>
-              </div>
-            </div>
-          </div>
+          </label>
         </div>
-      </div>
 
-      <!-- Right Column: Pass QR -->
-      <aside class="sec-stack">
-        <div class="card qr-pass">
-          <div style="font-size:12px;font-weight:800;color:var(--mu)" data-i="qrPassTitle"></div>
-          <div class="code-pill" id="passCodePill" style="margin-top:6px">—</div>
-
-          <div class="qr-box">
-            <canvas id="passQrCanvas" width="192" height="192"></canvas>
-          </div>
-
-          <div style="font-size:12.5px;font-weight:800;color:var(--ok)" data-i="qrPassNote"></div>
-
-          <button type="button" class="btn b-amb b-sm no-print" style="width:100%;margin-top:14px" id="btnSaveQr">
-            ⬇ <span data-i="btnSaveQr"></span>
-          </button>
+        <div id="proofUploadArea" class="fl">
+          <label for="payProofInput" data-i="lblPayProof">إرفاق وصل الدفع أو التحويل (اختياري — صورة أو PDF)</label>
+          <input type="file" id="payProofInput" accept="image/*,application/pdf" />
         </div>
-      </aside>
+
+        <button type="button" class="btn b-red" style="width:100%" id="btnConfirmClientStep" data-i="btnConfirmAll">تأكيد اختياراتي وحفظ الملف</button>
+        <div id="payAlert" hidden></div>
+      </section>
     </div>
-  </section>
+  </div>
 </main>
 
 <script>
@@ -948,69 +979,68 @@ button, input, select, a {
   const IMGB = SBU + "/storage/v1/object/public/vehicle-images/";
   const ph = (f) => IMGB + encodeURIComponent(String(f || "47672.png").replace(/^vehicle-images\//i, ""));
 
-  const MODEL_FILE_MAP = {
-    "dacia logan": "47672.png",
-    "suzuki swift": "image51.png",
-    "kia picanto": "kia-picanto-my25-gtl-AdventurousGreen.png",
-    "dacia stepway": "47670.png",
-    "renault clio 5": "images (1).jpeg",
-    "seat ibiza": "images (2).jpeg",
-    "kia stonic": "47738.jpg",
-    "mercedes c200": "mercedes-benz-c200-01.png",
-    "byd": "images (4).jpeg",
-    "kia sportage": "kia-sportage-hev-gtl-my26-1920x1080 (1).png",
-    "i20": "i20-exterior-right-front-three-quarter-13 (1).webp",
-    "hyundai i20": "i20-exterior-right-front-three-quarter-13 (1).webp",
-    "c3": "C3_Max_trim-card.png",
-    "citroen c3": "C3_Max_trim-card.png",
-    "volkswagen virtus": "46905.jpg",
-    "volkswagen vertus": "46905.jpg",
-    "golf 7": "images (5).jpeg",
-    "land rover defender": "images (3).jpeg"
-  };
-
   const T = {
-    gateTitle: ["Espace Client Confirmé", "فضاء الحريف المؤكد", "Confirmed Client Space"],
-    gateSub: ["Accès réservé aux demandes acceptées par l'agence.", "دخول مخصص للطلبات المقبولة من طرف الوكالة.", "Reserved for requests accepted by the agency."],
-    pillConfirmed: ["Demande acceptée", "طلب مقبول", "Accepted request"],
-    pillFast: ["Anti-robot actif", "حماية ذكية نشطة", "Anti-bot active"],
-    lblCode: ["Code de demande", "رمز الطلب", "Request code"],
-    lblPhone: ["Téléphone", "رقم الهاتف", "Phone"],
-    antiBotHint: ["Maintenez appuyé quelques instants pour vérifier :", "اضغط مطولاً لبضع لحظات للتحقق:", "Press and hold briefly to verify:"],
-    holdIdle: ["Maintenir pour vérifier", "اضغط مطولاً للتحقق", "Hold to verify"],
-    holdProgress: ["Vérification en cours...", "جاري التحقق...", "Verifying..."],
-    holdDone: ["Vérifié ✓", "تم التحقق ✓", "Verified ✓"],
-    btnOpen: ["Ouvrir mon dossier", "فتح ملفي", "Open my file"],
-    btnExit: ["Quitter", "خروج", "Exit"],
-    confirmedBadge: ["DOSSIER ACCEPTÉ", "ملف مقبول", "ACCEPTED FILE"],
-    lblVehicle: ["Véhicule", "السيارة", "Vehicle"],
-    lblStart: ["Départ", "الانطلاق", "Pick-up"],
-    lblEnd: ["Retour", "العودة", "Return"],
-    lblClient: ["Client", "الحريف", "Client"],
-    lblBranch: ["Agence", "الفرع", "Branch"],
-    lblDossier: ["Statut", "الحالة", "Status"],
-    statusConfirmed: ["Confirmée", "مؤكدة", "Confirmed"],
-    qrPassTitle: ["Pass QR Officiel", "بطاقة QR الرسمية", "Official QR Pass"],
-    qrPassNote: ["Présentez ce QR code à la prise du véhicule.", "قدّم رمز QR هذا عند استلام السيارة.", "Present this QR code at vehicle pick-up."],
-    btnSaveQr: ["Télécharger QR", "تحميل QR", "Save QR"],
-    btnCall: ["Appeler", "اتصال", "Call"],
-    btnPrint: ["Imprimer", "طباعة", "Print"],
-    perk1t: ["GPS & Suivi", "GPS وتتبع", "GPS & Tracking"],
-    perk1s: ["Sécurité routière", "أمان على الطريق", "Road security"],
-    perk2t: ["Assistance 24/7", "مساعدة 24/7", "24/7 Support"],
-    perk2s: ["Toute la Tunisie", "كامل تراب الجمهورية", "Across Tunisia"],
-    perk3t: ["Flotte Contrôlée", "أسطول مراقب", "Checked Fleet"],
-    perk3s: ["Entretien régulier", "صيانة دورية", "Regular care"],
-    perk4t: ["Réseau Agences", "شبكة فروع", "Branch Network"],
-    perk4s: ["Tunis & Aéroport", "تونس والمطار", "Tunis & Airport"],
-    errFill: ["Veuillez saisir le code et le téléphone.", "يرجى إدخال الرمز ورقم الهاتف.", "Please enter both code and phone."],
-    errAntiBot: ["Veuillez maintenir le bouton de vérification jusqu'à validation.", "يرجى الضغط مطولاً على زر التحقق حتى يكتمل.", "Please hold the verification button until complete."],
-    errNotFound: ["Aucune demande confirmée ne correspond à ces informations.", "لم يتم العثور على طلب مقبول بهذه المعطيات.", "No confirmed request matches these details."]
+    brandTitle: ["Amine Rent A Car · فضاء الحريف", "Amine Rent A Car · Espace Client", "Amine Rent A Car · Client Portal"],
+    btnRules: ["القواعد والشروط", "Règles & Conditions", "Rules & Conditions"],
+    btnHome: ["الرئيسية", "Accueil", "Home"],
+    gateBadge: ["فضاء آمن ومخصص للحجوزات المؤكدة", "Espace sécurisé pour réservations confirmées", "Secure space for confirmed bookings"],
+    gateTitle: ["الدخول إلى ملف الحجز", "Accéder à votre dossier", "Access your booking"],
+    gateSub: ["أدخل رمز الحجز ورقم الهاتف المسجّل في الطلب، ثم أكمل التحقق البشري لفتح ملفك.", "Saisissez votre code de réservation et votre téléphone, puis validez la vérification humaine.", "Enter your booking code and phone number, then complete human verification."],
+    lblCode: ["رمز الحجز (مثال: ARC-XXXX)", "Code de réservation (ex: ARC-XXXX)", "Booking code (e.g. ARC-XXXX)"],
+    lblPhone: ["رقم الهاتف", "Numéro de téléphone", "Phone number"],
+    botLabel: ["التحقق البشري (حماية ضد الروبوتات)", "Vérification humaine (anti-robot)", "Human verification (anti-bot)"],
+    botHoldPrompt: ["اضغط مطوّلاً لمدة ثانيتين للتأكيد أنك إنسان", "Maintenez appuyé 2 secondes pour confirmer", "Press and hold for 2 seconds to verify"],
+    botVerified: ["تم التحقق البشري بنجاح ✓", "Vérification humaine réussie ✓", "Human verified ✓"],
+    btnOpen: ["فتح ملف الحجز", "Ouvrir mon dossier", "Open booking"],
+    btnLogout: ["خروج", "Déconnexion", "Sign out"],
+    secTrip: ["1. ملخص الحجز ومواعيد الاستلام والإرجاع", "1. Résumé de la réservation", "1. Reservation summary"],
+    linkRules: ["الاطلاع على قواعد المؤسسة", "Règles de l'entreprise", "Company rules"],
+    lblPick: ["مكان وتاريخ أخذ السيارة (الاستلام)", "Lieu et date de prise en charge", "Pick-up location & date"],
+    lblDrop: ["مكان وتاريخ إرجاع السيارة", "Lieu et date de restitution", "Return location & date"],
+    lblNote: ["ملاحظة أو استفسار للوكالة (إذا كانت هناك نقطة غير واضحة)", "Note ou question pour l'agence", "Note or question for the agency"],
+    btnSaveNote: ["إرسال الملاحظة للوكالة", "Envoyer la note à l'agence", "Send note to agency"],
+    secInvoice: ["2. الفاتورة المفصلة والرسوم", "2. Facture détaillée & taxes", "2. Detailed invoice & taxes"],
+    invRateHt: ["التعريفة اليومية (بدون أداء HTVA)", "Tarif journalier (HTVA)", "Daily rate (HTVA)"],
+    invDays: ["عدد الأيام", "Nombre de jours", "Number of days"],
+    invTotHt: ["المجموع قبل الأداء (Total HTVA)", "Total HTVA", "Total HTVA"],
+    invLevy: ["معلوم الكراء الإجمالي", "Redevance totale", "Total rental levy"],
+    invStamp: ["الطابع الجبائي (Timbre fiscal)", "Timbre fiscal", "Stamp duty"],
+    invGrandTtc: ["المجموع النهائي شامل الأداء (TTC)", "Total TTC à payer", "Total TTC"],
+    secDocs: ["3. الوثائق (صورة، كاميرا، أو PDF)", "3. Documents (photo, caméra ou PDF)", "3. Documents (photo, camera, or PDF)"],
+    docsOptBadge: ["مرن — حتى لو نقصت وثيقة", "Souple — même si un document manque", "Flexible — even if a doc is missing"],
+    docsHelp: ["يمكنك تصوير الوثيقة مباشرة أو رفع صورة أو ملف PDF. إذا نقصت إحدى الوثائق حالياً يمكنك المتابعة وتقديمها عند الاستلام.", "Prenez une photo directe ou importez une image / PDF. Si un document manque, vous pouvez continuer.", "Take a direct photo or upload an image / PDF. If any document is missing, you can still proceed."],
+    docPermis: ["رخصة القيادة", "Permis de conduire", "Driver's license"],
+    docCin: ["بطاقة التعريف (ID)", "Carte d'identité (CIN)", "ID Card"],
+    docPass: ["جواز السفر", "Passeport", "Passport"],
+    docNotYet: ["غير مرفقة بعد", "Non joint", "Not uploaded"],
+    docUploaded: ["تم الإرفاق ✓", "Joint ✓", "Uploaded ✓"],
+    btnCam: ["تصوير", "Caméra", "Camera"],
+    btnFile: ["صورة / PDF", "Image / PDF", "Image / PDF"],
+    secPay: ["4. الدفع وبيانات الحساب (RIB)", "4. Paiement & coordonnées RIB", "4. Payment & RIB details"],
+    promoTitle: ["الدفع المسبق أونلاين أو بالتحويل البنكي هو الخيار الأفضل لك", "Le paiement anticipé en ligne ou par virement est le meilleur choix", "Prepaying online or by bank transfer is your best option"],
+    perk1: ["تثبيت نهائي وفوري لحجزك وأولوية قصوى في تسليم السيارة", "Confirmation immédiate et priorité maximale à la remise", "Immediate lock-in and top priority at vehicle handover"],
+    perk2: ["استلام سريع في المطار أو الوكالة دون انتظار إجراءات الدفع", "Prise en charge rapide à l'aéroport ou en agence sans attente", "Fast pickup at airport or branch without payment wait"],
+    perk3: ["ضمان السعر النهائي المعتمد في الفاتورة دون أي تغيير", "Garantie du tarif final indiqué sur la facture", "Guaranteed final invoice rate with zero surprises"],
+    ribTitle: ["بيانات الحساب البنكي (RIB) ووسائل الدفع المعتمدة:", "Coordonnées bancaires (RIB) et moyens actifs :", "Bank account (RIB) and active payment methods:"],
+    optPrepay: ["الدفع المسبق (تحويل بنكي RIB / دفع إلكتروني) — موصى به", "Paiement anticipé (Virement RIB / en ligne) — Recommandé", "Prepayment (RIB transfer / online) — Recommended"],
+    optPrepaySub: ["أرفق وصل التحويل أو أكد الدفع المسبق لتسريع التسليم.", "Joignez le reçu ou confirmez le paiement anticipé.", "Attach receipt or confirm prepayment for faster handover."],
+    optCash: ["الدفع نقداً (Cash) عند استلام السيارة", "Paiement en espèces (Cash) à la prise du véhicule", "Cash payment at vehicle pickup"],
+    optCashSub: ["تُدفع القيمة نقداً مباشرة عند استلام السيارة في الوكالة أو المطار.", "Règlement en espèces lors de la remise des clés.", "Paid in cash directly when picking up the vehicle."],
+    optLater: ["الاكتفاء بتسجيل معطياتي الآن والاتفاق مع الوكالة", "Enregistrer mes coordonnées uniquement", "Save my details only"],
+    optLaterSub: ["يمكنك تأكيد بياناتك دون إتمام الدفع حالياً.", "Vous pouvez valider vos informations sans payer maintenant.", "You can confirm your details without paying now."],
+    lblPayProof: ["إرفاق وصل الدفع أو التحويل (اختياري — صورة أو PDF)", "Reçu de paiement / virement (optionnel — image ou PDF)", "Payment / transfer receipt (optional — image or PDF)"],
+    btnConfirmAll: ["تأكيد اختياراتي وحفظ الملف", "Confirmer mes choix et enregistrer", "Confirm choices & save"],
+    errBot: ["يرجى إتمام التحقق البشري بالضغط المطوّل أولاً.", "Veuillez maintenir le bouton de vérification humaine.", "Please complete the human verification hold first."],
+    errCreds: ["يرجى إدخال رمز الحجز ورقم الهاتف الصحيح.", "Veuillez saisir un code et un téléphone valides.", "Please enter a valid booking code and phone."],
+    errNotFound: ["لم يتم العثور على حجز مطابق لهذه البيانات.", "Aucune réservation trouvée avec ces coordonnées.", "No matching booking found."],
+    errPending: ["طلبك لا يزال قيد المراجعة من طرف الوكالة. يُفتح هذا الفضاء فور قبول الطلب.", "Votre demande est encore en attente de validation. Cet espace s'ouvre dès acceptation.", "Your request is still pending agency review. This portal unlocks once confirmed."],
+    okNoteSaved: ["تم إرسال ملاحظتك بنجاح إلى إدارة الوكالة.", "Votre note a bien été transmise à l'agence.", "Your note has been sent to the agency."],
+    okChoicesSaved: ["تم حفظ اختيارات الدفع والملف بنجاح.", "Vos choix et votre dossier ont été enregistrés.", "Your choices and file have been saved."]
   };
 
-  let lang = localStorage.getItem("lang") || "fr";
-  if (!["fr", "ar", "en"].includes(lang)) lang = "fr";
-  const L = () => ["fr", "ar", "en"].indexOf(lang);
+  let lang = localStorage.getItem("lang") || "ar";
+  if (!["ar", "fr", "en"].includes(lang)) lang = "ar";
+  const L = () => ["ar", "fr", "en"].indexOf(lang);
   const tr = (k) => (T[k] || [])[L()] || k;
 
   const $ = (id) => document.getElementById(id);
@@ -1018,40 +1048,21 @@ button, input, select, a {
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   }[c]));
 
-  let isHumanVerified = false;
+  const S = { vat: 19, levy: 2, stamp: 1, eur: 3.4 };
+  let botVerified = false;
   let holdTimer = null;
-  let holdPct = 0;
-  let currentReservation = null;
+  let holdStart = 0;
+  let currentBooking = null;
   let currentVehicle = null;
+  let uploadedDocs = { permis: false, cin: false, passport: false };
 
-  function applyLang() {
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-    $("langSel").value = lang;
-    document.querySelectorAll("[data-i]").forEach((el) => {
-      el.textContent = tr(el.dataset.i);
-    });
-    if (!isHumanVerified) {
-      $("holdBtnText").textContent = tr("holdIdle");
-    }
-    if (currentReservation) {
-      renderReservation(currentReservation, currentVehicle);
-    }
+  function fmt3(n) {
+    return (Math.round(Number(n || 0) * 1000) / 1000).toLocaleString("fr-FR", {
+      minimumFractionDigits: 3, maximumFractionDigits: 3
+    }) + " DT";
   }
 
-  function resolveVehicleImg(row, name) {
-    const raw = String(row?.image_url || row?.image || "").trim();
-    if (/^https?:\/\//i.test(raw)) return raw;
-    if (raw) return ph(raw.replace(/^\/+/, "").replace(/^vehicle-images\//i, ""));
-    const key = String(name || "").trim().toLowerCase().replace(/\s+/g, " ");
-    if (MODEL_FILE_MAP[key]) return ph(MODEL_FILE_MAP[key]);
-    for (const k of Object.keys(MODEL_FILE_MAP)) {
-      if (key.includes(k)) return ph(MODEL_FILE_MAP[k]);
-    }
-    return ph("47672.png");
-  }
-
-  function calcDays(a, b) {
+  function diffDays(a, b) {
     const p1 = String(a || "").split("-").map(Number);
     const p2 = String(b || "").split("-").map(Number);
     if (p1.length !== 3 || p2.length !== 3) return 1;
@@ -1059,141 +1070,338 @@ button, input, select, a {
     return Math.max(1, d);
   }
 
-  function drawPassQr(res) {
-    const canvas = $("passQrCanvas");
-    if (!canvas || !res) return;
-    const payload = JSON.stringify({
-      ref: res.code,
-      agency: "Amine Rent A Car",
-      client: res.client_name,
-      vehicle: res.vehicle_name,
-      start: res.start_date,
-      end: res.end_date,
-      status: "confirmed"
-    });
-    if (window.QRCode && typeof window.QRCode.toCanvas === "function") {
-      try {
-        window.QRCode.toCanvas(canvas, payload, {
-          width: 192,
-          margin: 1,
-          errorCorrectionLevel: "H",
-          color: { dark: "#0b0f14", light: "#ffffff" }
-        }, () => {});
-      } catch (_) {}
-    }
-  }
-
-  function renderReservation(res, veh) {
-    currentReservation = res;
-    currentVehicle = veh;
-
-    $("accessGate").hidden = true;
-    $("clientSpace").hidden = false;
-    $("btnResetSession").hidden = false;
-
-    const days = calcDays(res.start_date, res.end_date);
-    const totalVal = Number(res.total_tnd || 0);
-    const catLabel = String(veh?.category || "").toLowerCase() === "vip" ? "VIP" : "Standard";
-
-    $("vipClientName").textContent = res.client_name || "—";
-    $("vipRefCode").textContent = res.code || "—";
-
-    $("carPhoto").src = resolveVehicleImg(veh, res.vehicle_name);
-    $("carPhoto").alt = res.vehicle_name || "";
-    $("carCategoryTag").textContent = catLabel;
-    $("carStatusTag").textContent = tr("statusConfirmed");
-    $("carTitleText").textContent = res.vehicle_name || "—";
-    $("totalAmountText").textContent = totalVal > 0 ? `${totalVal.toLocaleString("fr-FR")} DT` : "—";
-
-    $("startDateText").textContent = res.start_date || "—";
-    $("endDateText").textContent = res.end_date || "—";
-    $("pickupLocText").textContent = res.pickup_location || "—";
-    $("returnLocText").textContent = res.pickup_location || "—";
-    $("daysBadgeText").textContent = `${days} ${lang === "ar" ? "أيام" : lang === "en" ? "days" : "jours"}`;
-
-    $("tileClient").textContent = res.client_name || "—";
-    $("tilePhone").textContent = res.client_phone || "—";
-    $("tileBranch").textContent = res.pickup_location || "—";
-    $("tileDossier").textContent = tr("statusConfirmed");
-
-    $("passCodePill").textContent = res.code || "—";
-    drawPassQr(res);
-  }
-
-  function showGateAlert(msg) {
-    const el = $("gateAlert");
-    el.className = "alert err";
-    el.textContent = msg;
+  function showBox(el, type, text) {
+    el.className = `banner ${type}`;
+    el.textContent = text;
     el.hidden = false;
   }
 
-  function startHoldVerify() {
-    if (isHumanVerified) return;
-    if (holdTimer) clearInterval(holdTimer);
-    $("holdBtnText").textContent = tr("holdProgress");
-    holdTimer = setInterval(() => {
-      holdPct += 6;
-      if (holdPct > 100) holdPct = 100;
-      $("holdFill").style.width = `${holdPct}%`;
-      if (holdPct >= 100) {
-        clearInterval(holdTimer);
-        holdTimer = null;
-        isHumanVerified = true;
-        $("holdVerifyBtn").classList.add("verified");
-        $("holdVerifyBtn").setAttribute("aria-pressed", "true");
-        $("holdBtnText").textContent = tr("holdDone");
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    $("langSel").value = lang;
+    document.querySelectorAll("[data-i]").forEach((el) => {
+      if (el.id === "botHoldTxt" && botVerified) {
+        el.textContent = tr("botVerified");
+      } else {
+        el.textContent = tr(el.dataset.i);
       }
-    }, 55);
+    });
   }
 
-  function releaseHoldVerify() {
-    if (isHumanVerified) return;
+  // Human Press-and-Hold Verification
+  function startHold() {
+    if (botVerified) return;
+    holdStart = Date.now();
+    holdTimer = setInterval(() => {
+      const pct = Math.min(100, ((Date.now() - holdStart) / 1600) * 100);
+      $("botHoldFill").style.width = pct + "%";
+      if (pct >= 100) {
+        clearInterval(holdTimer);
+        holdTimer = null;
+        botVerified = true;
+        $("botHoldBtn").classList.add("verified");
+        $("botHoldTxt").textContent = tr("botVerified");
+      }
+    }, 30);
+  }
+
+  function cancelHold() {
+    if (botVerified) return;
     if (holdTimer) {
       clearInterval(holdTimer);
       holdTimer = null;
     }
-    holdPct = 0;
-    $("holdFill").style.width = "0%";
-    $("holdBtnText").textContent = tr("holdIdle");
+    $("botHoldFill").style.width = "0%";
   }
 
-  function isConfirmedStatus(stVal) {
-    const s = String(stVal || "").trim().toLowerCase();
-    return s === "confirmed" || s === "accepted" || s === "acceptée" || s === "active" || s.includes("confirm") || s.includes("accept");
-  }
+  const holdBtn = $("botHoldBtn");
+  holdBtn.addEventListener("pointerdown", startHold);
+  holdBtn.addEventListener("pointerup", cancelHold);
+  holdBtn.addEventListener("pointerleave", cancelHold);
+  holdBtn.addEventListener("pointercancel", cancelHold);
 
-  async function lookupConfirmedReservation(codeRaw, phoneRaw) {
-    if (!sb) return null;
-    const normCode = String(codeRaw || "").trim().toUpperCase();
-    const normPhone = String(phoneRaw || "").replace(/\s+/g, "").replace(/^\+?216/, "");
-
-    const { data, error } = await sb
-      .from("reservations")
-      .select("*")
-      .ilike("code", normCode)
-      .limit(10);
-
-    if (error || !Array.isArray(data) || !data.length) return null;
-
-    const match = data.find((r) => {
-      const rPhone = String(r.client_phone || "").replace(/\s+/g, "").replace(/^\+?216/, "");
-      return rPhone === normPhone && isConfirmedStatus(r.status);
-    });
-
-    if (!match) return null;
-
-    let vehRow = null;
+  async function loadSettingsAndRibs() {
+    if (!sb) return;
     try {
-      const { data: vData } = await sb
-        .from("vehicles")
-        .select("*")
-        .ilike("name", String(match.vehicle_name || "").trim())
-        .limit(1);
-      if (Array.isArray(vData) && vData[0]) vehRow = vData[0];
-    } catch (_) {}
+      const [sRes, logRes] = await Promise.all([
+        sb.from("settings").select("key,value"),
+        sb.from("reservation_logs").select("*").eq("action_type", "PAYMENT_METHOD_CFG").order("created_at", { ascending: false }).limit(100)
+      ]);
+      if (sRes.data) {
+        sRes.data.forEach((r) => {
+          const n = Number(r.value);
+          if (r.key === "vat_rate" && n >= 0) S.vat = n;
+          if (r.key === "rental_levy" && n >= 0) S.levy = n;
+          if (r.key === "stamp_fee" && n >= 0) S.stamp = n;
+          if (r.key === "eur_rate" && n > 0) S.eur = n;
+        });
+      }
 
-    return { res: match, veh: vehRow };
+      const ribs = [];
+      if (!logRes.error && Array.isArray(logRes.data)) {
+        logRes.data.forEach((x) => {
+          let d = {};
+          const m = String(x.notes || "").match(/\[PAY_META:([^\]]+)\]/);
+          if (m) {
+            try { d = JSON.parse(decodeURIComponent(m[1])); } catch (_) {}
+          }
+          const status = String(d.status || x.status || "active").toLowerCase();
+          if (status !== "active") return;
+          const title = String(d.title || x.vehicle_name || "").trim();
+          const account = String(d.account || x.booking_code || "").trim();
+          const badge = String(d.badge || x.client_name || "").trim();
+          if (title) ribs.push({ title, account, badge });
+        });
+      }
+
+      renderRibs(ribs);
+    } catch (_) {}
   }
+
+  function renderRibs(ribs) {
+    const list = ribs.length ? ribs : [
+      { title: "Virement Bancaire (RIB Agence)", account: "Contactez l'agence au +216 21 289 073 pour le RIB", badge: "Virement" }
+    ];
+    $("ribList").innerHTML = list.map((r) => `
+      <div class="rib-item">
+        <div>
+          <strong>${esc(r.title)}</strong>
+          ${r.badge ? `<span style="margin-inline-start:6px;font-size:11.5px;font-weight:800;color:var(--ok)">(${esc(r.badge)})</span>` : ""}
+          ${r.account ? `<div><span class="rib-code">${esc(r.account)}</span></div>` : ""}
+        </div>
+        ${r.account ? `<button type="button" class="btn b-ln b-sm" data-copy="${esc(r.account)}">نسخ</button>` : ""}
+      </div>
+    `).join("");
+  }
+
+  $("ribList").addEventListener("click", async (e) => {
+    const btn = e.target.closest("[data-copy]");
+    if (!btn) return;
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy);
+      const orig = btn.textContent;
+      btn.textContent = "✓";
+      setTimeout(() => { btn.textContent = orig; }, 1200);
+    } catch (_) {}
+  });
+
+  function renderWorkspace(booking, vehRow) {
+    currentBooking = booking;
+    currentVehicle = vehRow;
+
+    const days = diffDays(booking.start_date, booking.end_date);
+    $("wsRefCode").textContent = booking.code;
+    $("wsClientName").textContent = booking.client_name || "Client";
+    $("wsStatusLine").textContent = `${booking.vehicle_name} · ${days} ${lang === "ar" ? "أيام" : lang === "fr" ? "jours" : "days"}`;
+
+    $("wsCarName").textContent = booking.vehicle_name || "Véhicule";
+    $("wsCarTier").textContent = (vehRow && vehRow.category) ? String(vehRow.category).toUpperCase() : "AMINE FLEET";
+    $("wsDaysSummary").textContent = `${days} ${lang === "ar" ? "أيام كراء" : lang === "fr" ? "jours de location" : "rental days"}`;
+
+    const imgFile = (vehRow && (vehRow.image_url || vehRow.image)) ? (vehRow.image_url || vehRow.image) : "47672.png";
+    $("wsCarImg").src = /^https?:\/\//i.test(imgFile) ? imgFile : ph(imgFile);
+    $("wsCarImg").alt = booking.vehicle_name || "";
+
+    const loc = booking.pickup_location || "Tunis";
+    $("wsPickLoc").textContent = loc;
+    $("wsPickDate").textContent = booking.start_date || "—";
+    $("wsDropLoc").textContent = loc;
+    $("wsDropDate").textContent = booking.end_date || "—";
+
+    // Detailed Invoice Calculation
+    let unitHtva = 0;
+    if (vehRow && Number(vehRow.daily_price_htva) > 0) {
+      unitHtva = Number(vehRow.daily_price_htva);
+    } else if (vehRow && Number(vehRow.daily_price_ttc) > 0) {
+      unitHtva = Math.max(0, (Number(vehRow.daily_price_ttc) - S.levy) / (1 + S.vat / 100));
+    } else if (Number(booking.total_tnd) > 0) {
+      const estTtcDay = Math.max(0, (Number(booking.total_tnd) - S.stamp) / days);
+      unitHtva = Math.max(0, (estTtcDay - S.levy) / (1 + S.vat / 100));
+    }
+
+    const totalHtva = unitHtva * days;
+    const totalVat = totalHtva * (S.vat / 100);
+    const totalLevy = S.levy * days;
+    const stamp = S.stamp;
+    const grandTtc = totalHtva + totalVat + totalLevy + stamp;
+
+    $("invUnitHt").textContent = fmt3(unitHtva);
+    $("invDaysCount").textContent = String(days);
+    $("invTotalHt").textContent = fmt3(totalHtva);
+    $("invVatLabel").textContent = `TVA (${S.vat}%)`;
+    $("invTotalVat").textContent = fmt3(totalVat);
+    $("invTotalLevy").textContent = fmt3(totalLevy);
+    $("invStampVal").textContent = fmt3(stamp);
+    $("invGrandTtc").textContent = fmt3(grandTtc);
+    $("invEurApprox").textContent = `≈ ${Math.round(grandTtc / S.eur).toLocaleString("fr-FR")} €`;
+
+    if (window.QRCode && typeof window.QRCode.toCanvas === "function") {
+      window.QRCode.toCanvas($("wsQrCanvas"), booking.code, {
+        width: 104,
+        margin: 1,
+        color: { dark: "#0b0f14", light: "#ffffff" }
+      });
+    }
+
+    $("gateSection").hidden = true;
+    $("wsSection").hidden = false;
+  }
+
+  $("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    $("gateAlert").hidden = true;
+
+    if (!botVerified) {
+      showBox($("gateAlert"), "err", tr("errBot"));
+      return;
+    }
+
+    const code = $("inCode").value.trim().toUpperCase();
+    const phone = $("inPhone").value.replace(/\s+/g, "").replace(/^\+?216/, "");
+    if (!code || !/^[2459][0-9]{7}$/.test(phone)) {
+      showBox($("gateAlert"), "err", tr("errCreds"));
+      return;
+    }
+
+    if (!sb) return;
+    $("btnOpenDossier").disabled = true;
+
+    try {
+      const { data, error } = await sb
+        .from("reservations")
+        .select("*")
+        .ilike("code", code)
+        .limit(5);
+
+      if (error || !data || !data.length) {
+        showBox($("gateAlert"), "err", tr("errNotFound"));
+        return;
+      }
+
+      const match = data.find((r) => String(r.client_phone || "").replace(/\s+/g, "").replace(/^\+?216/, "") === phone);
+      if (!match) {
+        showBox($("gateAlert"), "err", tr("errNotFound"));
+        return;
+      }
+
+      const stNorm = String(match.status || "").toLowerCase();
+      if (!stNorm.includes("confirm") && !stNorm.includes("accept") && stNorm !== "active") {
+        showBox($("gateAlert"), "info", tr("errPending"));
+        return;
+      }
+
+      let vehRow = null;
+      if (match.vehicle_name) {
+        const vRes = await sb.from("vehicles").select("*").ilike("name", match.vehicle_name).limit(1);
+        if (!vRes.error && vRes.data && vRes.data.length) vehRow = vRes.data[0];
+      }
+
+      renderWorkspace(match, vehRow);
+    } finally {
+      $("btnOpenDossier").disabled = false;
+    }
+  });
+
+  // Document Upload (Optional, Image or PDF)
+  document.querySelectorAll("[data-doc-type]").forEach((inp) => {
+    inp.addEventListener("change", async (ev) => {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file || !currentBooking || !sb) return;
+      const docType = inp.dataset.docType;
+      const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
+      const path = `${currentBooking.code}/${docType}_${Date.now()}.${ext}`;
+
+      try {
+        const { error: upErr } = await sb.storage.from("client-documents").upload(path, file, { upsert: true });
+        if (!upErr) {
+          uploadedDocs[docType] = true;
+          $(`slot_${docType}`).classList.add("uploaded");
+          $(`st_${docType}`).textContent = tr("docUploaded");
+          await sb.from("reservation_logs").insert([{
+            booking_code: currentBooking.code,
+            client_name: currentBooking.client_name,
+            vehicle_name: currentBooking.vehicle_name,
+            action_type: "CLIENT_DOC_UPLOAD",
+            status: "uploaded",
+            notes: `Document ${docType}: ${path}`
+          }]);
+          showBox($("docAlert"), "ok", `${tr("docUploaded")} (${docType.toUpperCase()})`);
+        } else {
+          showBox($("docAlert"), "err", upErr.message);
+        }
+      } catch (err) {
+        showBox($("docAlert"), "err", String(err.message || err));
+      }
+    });
+  });
+
+  // Save Client Note
+  $("btnSaveNote").addEventListener("click", async () => {
+    if (!currentBooking || !sb) return;
+    const note = $("clientNoteInput").value.trim();
+    if (!note) return;
+    $("btnSaveNote").disabled = true;
+    try {
+      await sb.from("reservation_logs").insert([{
+        booking_code: currentBooking.code,
+        client_name: currentBooking.client_name,
+        vehicle_name: currentBooking.vehicle_name,
+        action_type: "CLIENT_NOTE",
+        status: "new",
+        notes: note
+      }]);
+      showBox($("noteAlert"), "ok", tr("okNoteSaved"));
+    } finally {
+      $("btnSaveNote").disabled = false;
+    }
+  });
+
+  // Payment Radio Styling
+  $("payChoices").addEventListener("change", (e) => {
+    const val = e.target.value;
+    document.querySelectorAll(".pay-opt").forEach((lbl) => {
+      lbl.classList.toggle("active", lbl.querySelector("input").value === val);
+    });
+    $("proofUploadArea").hidden = val !== "prepay_transfer";
+  });
+
+  // Confirm Client Choices (Payment Mode / Optional Proof / Save)
+  $("btnConfirmClientStep").addEventListener("click", async () => {
+    if (!currentBooking || !sb) return;
+    $("btnConfirmClientStep").disabled = true;
+    const mode = document.querySelector('input[name="payMode"]:checked')?.value || "prepay_transfer";
+    const proofFile = $("payProofInput").files && $("payProofInput").files[0];
+
+    try {
+      let proofNote = "";
+      if (proofFile && mode === "prepay_transfer") {
+        const ext = (proofFile.name.split(".").pop() || "jpg").toLowerCase();
+        const path = `${currentBooking.code}/payment_${Date.now()}.${ext}`;
+        const { error: upErr } = await sb.storage.from("client-documents").upload(path, proofFile, { upsert: true });
+        if (!upErr) proofNote = ` | Preuve: ${path}`;
+      }
+
+      await sb.from("reservation_logs").insert([{
+        booking_code: currentBooking.code,
+        client_name: currentBooking.client_name,
+        vehicle_name: currentBooking.vehicle_name,
+        action_type: "CLIENT_PAYMENT_PREF",
+        status: mode,
+        notes: `Mode choisi: ${mode}${proofNote}`
+      }]);
+
+      showBox($("payAlert"), "ok", tr("okChoicesSaved"));
+    } finally {
+      $("btnConfirmClientStep").disabled = false;
+    }
+  });
+
+  $("btnLogout").addEventListener("click", () => {
+    currentBooking = null;
+    $("wsSection").hidden = true;
+    $("gateSection").hidden = false;
+  });
 
   $("langSel").addEventListener("change", () => {
     lang = $("langSel").value;
@@ -1201,74 +1409,12 @@ button, input, select, a {
     applyLang();
   });
 
-  $("holdVerifyBtn").addEventListener("pointerdown", startHoldVerify);
-  $("holdVerifyBtn").addEventListener("pointerup", releaseHoldVerify);
-  $("holdVerifyBtn").addEventListener("pointerleave", releaseHoldVerify);
-  $("holdVerifyBtn").addEventListener("pointercancel", releaseHoldVerify);
-  $("holdVerifyBtn").addEventListener("keydown", (e) => {
-    if (e.key === " " || e.key === "Enter") {
-      e.preventDefault();
-      startHoldVerify();
-    }
-  });
-  $("holdVerifyBtn").addEventListener("keyup", (e) => {
-    if (e.key === " " || e.key === "Enter") releaseHoldVerify();
-  });
-
-  $("gateForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    $("gateAlert").hidden = true;
-
-    const code = $("inCode").value.trim();
-    const phone = $("inPhone").value.trim();
-    if (!code || !phone) {
-      showGateAlert(tr("errFill"));
-      return;
-    }
-    if (!isHumanVerified) {
-      showGateAlert(tr("errAntiBot"));
-      return;
-    }
-
-    $("btnOpenAccount").disabled = true;
-    try {
-      const found = await lookupConfirmedReservation(code, phone);
-      if (!found) {
-        showGateAlert(tr("errNotFound"));
-        return;
-      }
-      renderReservation(found.res, found.veh);
-    } finally {
-      $("btnOpenAccount").disabled = false;
-    }
-  });
-
-  $("btnSaveQr").addEventListener("click", () => {
-    const canvas = $("passQrCanvas");
-    if (!canvas || !currentReservation) return;
-    const link = document.createElement("a");
-    link.download = `${currentReservation.code || "pass"}-qr.png`;
-    link.href = canvas.toDataURL("image/png");
-    link.click();
-  });
-
-  $("btnPrintPass").addEventListener("click", () => window.print());
-
-  $("btnResetSession").addEventListener("click", () => {
-    currentReservation = null;
-    currentVehicle = null;
-    isHumanVerified = false;
-    holdPct = 0;
-    $("holdFill").style.width = "0%";
-    $("holdVerifyBtn").classList.remove("verified");
-    $("holdVerifyBtn").setAttribute("aria-pressed", "false");
-    $("holdBtnText").textContent = tr("holdIdle");
-    $("clientSpace").hidden = true;
-    $("btnResetSession").hidden = true;
-    $("accessGate").hidden = false;
-  });
-
   applyLang();
+  loadSettingsAndRibs();
+
+  // Pre-fill code if passed via URL (?code=ARC-XXXX)
+  const urlCode = new URLSearchParams(location.search).get("code");
+  if (urlCode) $("inCode").value = urlCode.trim().toUpperCase();
 })();
 </script>
 </body>
