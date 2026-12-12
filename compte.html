@@ -6,30 +6,32 @@
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta http-equiv="X-Content-Type-Options" content="nosniff" />
 <meta name="theme-color" content="#0b0f14" />
-<title>Suivi & Paiement | Amine Rent A Car</title>
+<title>Espace Client | Amine Rent A Car</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js" crossorigin="anonymous"></script>
 <style>
 :root {
   --ink: #0b0f14;
+  --ink2: #141c26;
   --red: #d3202a;
   --red-d: #a6161e;
   --amb: #ffc629;
   --amb-d: #e5ad12;
-  --bg: #f4f5f7;
-  --card: #ffffff;
+  --cl: #f4f5f7;
   --ln: #e2e6ec;
   --mu: #5c6675;
   --ok: #12814a;
-  --warn-bg: #fff8e6;
-  --warn-bd: #f5d061;
-  --warn-tx: #7c4a03;
+  --ok-bg: #e7f6ee;
+  --ok-bd: #b2e3c8;
   --err-bg: #fdecec;
   --err-bd: #f5b7ba;
-  --r: 18px;
-  --sh: 0 8px 24px rgba(11, 15, 20, 0.07);
+  --r: 20px;
+  --shadow-sm: 0 6px 18px rgba(11, 15, 20, 0.06);
+  --shadow-md: 0 16px 38px rgba(11, 15, 20, 0.12);
+  --shadow-lg: 0 26px 68px rgba(11, 15, 20, 0.24);
 }
 
 *, *::before, *::after {
@@ -38,12 +40,21 @@
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  font: 16px/1.6 "Archivo", "Cairo", system-ui, -apple-system, sans-serif;
+  font: 16px/1.55 "Archivo", "Cairo", system-ui, -apple-system, sans-serif;
   color: var(--ink);
-  background: var(--bg);
-  min-height: 100vh;
-  padding-bottom: env(safe-area-inset-bottom);
+  background:
+    radial-gradient(circle at 90% 6%, rgba(211, 32, 42, 0.08), transparent 42%),
+    radial-gradient(circle at 10% 18%, rgba(255, 198, 41, 0.12), transparent 40%),
+    var(--cl);
+  min-height: 100dvh;
+  overflow-x: clip;
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
 }
 
 [dir="rtl"] body,
@@ -53,13 +64,16 @@ body {
   font-family: "Cairo", "Archivo", system-ui, sans-serif;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
 
-button, input, select {
+button, input, select, a {
   font: inherit;
+  color: inherit;
+  text-decoration: none;
 }
 
 [hidden] {
@@ -68,18 +82,22 @@ button, input, select {
 
 .wrap {
   width: 100%;
-  max-width: 960px;
+  max-width: 1140px;
   margin: 0 auto;
   padding-inline: 18px;
 }
 
-header.top-hd {
+/* Top Bar */
+.topbar {
   background: var(--ink);
   color: #ffffff;
   border-bottom: 3px solid var(--red);
+  position: sticky;
+  top: 0;
+  z-index: 50;
 }
 
-.hd-row {
+.topbar-in {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -105,47 +123,50 @@ header.top-hd {
   place-items: center;
 }
 
-.hd-actions {
+.top-controls {
   display: flex;
   align-items: center;
   gap: 8px;
-  flex-wrap: wrap;
 }
 
-.hd-actions select {
+.top-controls select {
   background: rgba(255, 255, 255, 0.08);
   color: #ffffff;
-  border: 1px solid #3c4654;
-  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 9px;
   padding: 6px 10px;
-  min-height: 36px;
+  min-height: 38px;
   font-weight: 800;
   cursor: pointer;
 }
 
-.hd-actions option {
-  color: #0b0f14;
+.top-controls option {
+  color: var(--ink);
 }
 
+/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   border: 0;
-  border-radius: 11px;
-  padding: 11px 16px;
-  min-height: 42px;
+  border-radius: 13px;
+  padding: 13px 18px;
+  min-height: 46px;
   font-weight: 800;
-  font-size: 14px;
+  font-size: 14.5px;
   cursor: pointer;
   background: var(--ink);
   color: #ffffff;
-  transition: transform 0.15s ease, background-color 0.2s ease;
+  transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  touch-action: manipulation;
+  white-space: nowrap;
 }
 
 .btn:hover:not(:disabled) {
   transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
 }
 
 .btn:disabled {
@@ -153,70 +174,73 @@ header.top-hd {
   cursor: not-allowed;
 }
 
-.b-red {
-  background: var(--red);
-}
+.b-red { background: var(--red); }
+.b-red:hover:not(:disabled) { background: var(--red-d); }
+.b-amb { background: var(--amb); color: var(--ink); }
+.b-amb:hover:not(:disabled) { background: var(--amb-d); }
+.b-ln { background: #ffffff; color: var(--ink); border: 1.5px solid var(--ln); }
+.b-ln:hover:not(:disabled) { background: var(--cl); }
+.b-sm { padding: 9px 14px; min-height: 40px; font-size: 13px; border-radius: 10px; }
 
-.b-red:hover:not(:disabled) {
-  background: var(--red-d);
-}
-
-.b-amb {
-  background: var(--amb);
-  color: var(--ink);
-}
-
-.b-amb:hover:not(:disabled) {
-  background: var(--amb-d);
-}
-
-.b-ln {
-  background: #ffffff;
-  color: var(--ink);
-  border: 1.5px solid var(--ln);
-}
-
-.b-sm {
-  padding: 8px 13px;
-  min-height: 36px;
-  font-size: 13px;
-  border-radius: 9px;
-}
-
-main {
-  padding: 28px 0 48px;
-  display: grid;
-  gap: 20px;
+/* Gate / Login Card */
+.gate-wrap {
+  max-width: 560px;
+  margin: 34px auto 0;
 }
 
 .card {
-  background: var(--card);
+  background: #ffffff;
   border: 1px solid var(--ln);
   border-radius: var(--r);
-  padding: 22px;
-  box-shadow: var(--sh);
+  padding: 24px;
+  box-shadow: var(--shadow-md);
 }
 
-.card h1, .card h2 {
-  font-size: 21px;
-  font-weight: 900;
-  margin-bottom: 6px;
+.gate-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
 }
 
-.sub {
-  color: var(--mu);
-  font-size: 13.5px;
-  margin-bottom: 16px;
-}
-
-.f2 {
+.gate-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, var(--ink), var(--ink2));
+  color: var(--amb);
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.gate-head h1 {
+  font-size: clamp(21px, 3vw, 26px);
+  font-weight: 900;
+}
+
+.gate-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.pill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--cl);
+  border: 1px solid var(--ln);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink);
 }
 
 .fl {
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .fl label {
@@ -224,241 +248,690 @@ main {
   font-size: 12.5px;
   font-weight: 800;
   color: var(--mu);
-  margin-bottom: 5px;
+  margin-bottom: 6px;
 }
 
-.fl input, .fl select {
+.fl input {
   width: 100%;
-  padding: 11px 13px;
+  padding: 12px 14px;
   border: 1.5px solid var(--ln);
-  border-radius: 11px;
+  border-radius: 12px;
   background: #ffffff;
   color: var(--ink);
-  font-size: 15px;
-  min-height: 44px;
+  font-size: 15.5px;
+  min-height: 46px;
 }
 
-.fl input:focus, .fl select:focus {
+.fl input:focus {
   outline: none;
   border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(11, 15, 20, 0.08);
 }
 
-.banner {
+/* Hold-to-Verify Anti-Bot Control */
+.antibot-box {
+  margin: 16px 0 18px;
+  padding: 14px;
+  border-radius: 15px;
+  background: #fafbfd;
+  border: 1.5px solid var(--ln);
+}
+
+.hold-btn {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: 52px;
+  border-radius: 13px;
+  border: 2px solid var(--ink);
+  background: #ffffff;
+  color: var(--ink);
+  font-weight: 900;
+  font-size: 14.5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.hold-fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 0%;
+  background: var(--amb);
+  transition: width 0.05s linear;
+  z-index: 0;
+}
+
+.hold-btn > span:not(.hold-fill) {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hold-btn.verified {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.hold-btn.verified .hold-fill {
+  width: 100%;
+  background: rgba(18, 129, 74, 0.14);
+}
+
+.alert {
   margin-top: 12px;
   padding: 12px 14px;
   border-radius: 12px;
   font-size: 13.5px;
-  font-weight: 700;
+  font-weight: 800;
 }
 
-.banner.info {
-  background: var(--warn-bg);
-  border: 1px solid var(--warn-bd);
-  color: var(--warn-tx);
-}
-
-.banner.err {
+.alert.err {
   background: var(--err-bg);
   border: 1px solid var(--err-bd);
   color: var(--red-d);
 }
 
-.banner.ok {
-  background: #e8f7ef;
-  border: 1px solid #b5e6cb;
+.alert.ok {
+  background: var(--ok-bg);
+  border: 1px solid var(--ok-bd);
   color: var(--ok);
 }
 
-.req-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 14px;
+/* Dashboard (Shown Only When Confirmed) */
+.dash-wrap {
+  margin-top: 26px;
 }
 
-.badge {
+.vip-banner {
+  background: linear-gradient(125deg, var(--ink) 0%, #1b2533 65%, #371015 100%);
+  color: #ffffff;
+  border-radius: 24px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-lg);
+  margin-bottom: 20px;
+}
+
+.vip-badge {
   display: inline-flex;
   align-items: center;
+  gap: 7px;
+  background: var(--amb);
+  color: var(--ink);
+  font-weight: 900;
+  font-size: 12px;
   padding: 5px 12px;
   border-radius: 999px;
-  font-size: 12.5px;
+  margin-bottom: 8px;
+}
+
+.vip-title {
+  font-size: clamp(22px, 3.2vw, 32px);
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.vip-ref {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #d6dde6;
   font-weight: 800;
 }
 
-.badge.pending {
-  background: #fff4d1;
-  color: #8c6200;
-}
-
-.badge.accepted {
-  background: #e6f7ee;
-  color: #12814a;
-}
-
-.badge.cancelled {
-  background: #fdecec;
-  color: #a6161e;
-}
-
-.info-grid {
+.main-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.sec-stack {
+  display: grid;
+  gap: 20px;
+}
+
+/* Vehicle Visual Showcase */
+.car-hero-box {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--ln);
+  background: #f8f9fb;
+}
+
+.car-photo-wrap {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: #10161f;
+  overflow: hidden;
+}
+
+.car-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.car-tag-top {
+  position: absolute;
+  top: 12px;
+  inset-inline-start: 12px;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--ink);
+  padding: 5px 11px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.car-tag-ok {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 12px;
+  background: var(--ok);
+  color: #ffffff;
+  padding: 5px 11px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.car-photo-bar {
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: #ffffff;
+}
+
+.car-name-big {
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.total-chip {
+  background: var(--ink);
+  color: var(--amb);
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-weight: 900;
+  font-size: 17px;
+}
+
+/* Visual Trip Route */
+.route-card {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  align-items: center;
+  background: #fafbfd;
+  border: 1.5px solid var(--ln);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.route-node {
+  display: flex;
+  align-items: flex-start;
   gap: 10px;
 }
 
-.info-box {
-  background: var(--bg);
-  border: 1px solid var(--ln);
-  border-radius: 12px;
-  padding: 11px 13px;
+.route-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  flex-shrink: 0;
 }
 
-.info-box span {
-  display: block;
+.dot-start { background: var(--amb); color: var(--ink); }
+.dot-end { background: var(--red); color: #ffffff; }
+
+.route-lbl {
   font-size: 11.5px;
   font-weight: 800;
   color: var(--mu);
 }
 
-.info-box strong {
-  font-size: 15px;
+.route-date {
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.route-loc {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mu);
+}
+
+.route-mid {
+  text-align: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 12.5px;
   font-weight: 900;
 }
 
-.pay-methods-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 14px;
+/* Visual Info Tiles (No Long Sentences) */
+.info-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
 }
 
-.pm-pill {
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: var(--bg);
+.tile {
+  background: #fafbfd;
   border: 1px solid var(--ln);
-  font-size: 12.5px;
+  border-radius: 15px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tile-ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--cl);
+  border: 1px solid var(--ln);
+  display: grid;
+  place-items: center;
+  color: var(--red);
+  flex-shrink: 0;
+}
+
+.tile-k {
+  font-size: 11.5px;
   font-weight: 800;
+  color: var(--mu);
+}
+
+.tile-v {
+  font-size: 14.5px;
+  font-weight: 900;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+/* Perks / Scale Grid */
+.perks-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.perk {
+  background: linear-gradient(180deg, #ffffff 0%, #f8f9fb 100%);
+  border: 1px solid var(--ln);
+  border-radius: 15px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.perk-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--ink);
+  color: var(--amb);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.perk-t {
+  font-size: 13.5px;
+  font-weight: 900;
+}
+
+.perk-s {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mu);
+}
+
+/* QR Pass Box */
+.qr-pass {
+  text-align: center;
+  background: #fafbfd;
+  border: 1.5px solid var(--ln);
+  border-radius: 18px;
+  padding: 18px;
+}
+
+.qr-box {
+  width: 214px;
+  height: 214px;
+  margin: 12px auto;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 2px solid var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.qr-box canvas {
+  width: 192px;
+  height: 192px;
+  display: block;
+}
+
+.code-pill {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--amb);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 900px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 640px) {
-  .f2 {
+  .wrap {
+    padding-inline: 14px;
+  }
+  .card, .vip-banner {
+    padding: 18px 16px;
+  }
+  .route-card {
+    grid-template-columns: 1fr;
+    text-align: start;
+  }
+  .route-mid {
+    justify-self: start;
+  }
+  .info-tiles, .perks-grid {
     grid-template-columns: 1fr;
   }
   .btn {
     width: 100%;
   }
-  .hd-actions .btn, .b-sm {
+  .top-controls .btn, .b-sm {
     width: auto;
+  }
+}
+
+@media print {
+  .topbar, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+  }
+  .card, .vip-banner {
+    box-shadow: none;
   }
 }
 </style>
 </head>
 <body>
 
-<header class="top-hd">
-  <div class="wrap hd-row">
+<header class="topbar">
+  <div class="wrap topbar-in">
     <a class="brand" href="index.html">
       <span class="logo-box" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 120 120" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round">
+        <svg width="19" height="19" viewBox="0 0 120 120" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round">
           <path d="M35 38v44M60 38v44M85 38v44M35 60h50" />
         </svg>
       </span>
-      <span>Amine</span>
+      <span>Amine · VIP</span>
     </a>
 
-    <div class="hd-actions">
-      <a class="btn b-ln b-sm" href="index.html" data-i="backHome"></a>
+    <div class="top-controls">
       <select id="langSel" aria-label="Language">
         <option value="fr">FR</option>
         <option value="ar">العربية</option>
         <option value="en">EN</option>
       </select>
+      <button type="button" class="btn b-ln b-sm no-print" id="btnResetSession" data-i="btnExit" hidden></button>
     </div>
   </div>
 </header>
 
 <main class="wrap">
-  <!-- 1. SUIVI DE DEMANDE -->
-  <section class="card">
-    <h1 data-i="trackTitle"></h1>
-    <p class="sub" data-i="trackSub"></p>
+  <!-- ACCESS GATE -->
+  <section class="gate-wrap" id="accessGate">
+    <div class="card">
+      <div class="gate-head">
+        <div class="gate-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+        </div>
+        <div>
+          <h1 data-i="gateTitle"></h1>
+          <div style="font-size:13px;font-weight:700;color:var(--mu)" data-i="gateSub"></div>
+        </div>
+      </div>
 
-    <form id="trackForm" novalidate>
-      <div class="f2">
+      <div class="gate-pills">
+        <span class="pill-tag">✓ <span data-i="pillConfirmed"></span></span>
+        <span class="pill-tag">⚡ <span data-i="pillFast"></span></span>
+      </div>
+
+      <form id="gateForm" novalidate>
         <div class="fl">
           <label for="inCode" data-i="lblCode"></label>
-          <input type="text" id="inCode" dir="ltr" placeholder="ARC-..." required />
+          <input type="text" id="inCode" dir="ltr" placeholder="ARC-XXXX" autocomplete="off" required />
         </div>
+
         <div class="fl">
           <label for="inPhone" data-i="lblPhone"></label>
-          <input type="tel" id="inPhone" inputmode="tel" dir="ltr" placeholder="21289073" required />
+          <input type="tel" id="inPhone" dir="ltr" inputmode="tel" placeholder="21289073" autocomplete="tel" required />
         </div>
-      </div>
-      <button class="btn b-red" type="submit" id="btnTrack" data-i="btnTrack"></button>
-    </form>
 
-    <div id="trackAlert" role="alert" hidden></div>
+        <!-- Anti-Bot Hold & Wait Button -->
+        <div class="antibot-box">
+          <div style="font-size:12px;font-weight:800;color:var(--mu);margin-bottom:8px" data-i="antiBotHint"></div>
+          <button type="button" class="hold-btn" id="holdVerifyBtn" aria-pressed="false">
+            <span class="hold-fill" id="holdFill"></span>
+            <span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+              <span id="holdBtnText" data-i="holdIdle"></span>
+            </span>
+          </button>
+        </div>
 
-    <div id="requestDetails" style="margin-top:18px" hidden>
-      <div class="req-top">
-        <div>
-          <strong style="font-size:17px" id="detCode"></strong>
-          <span style="color:var(--mu);font-size:13.5px;margin-inline-start:8px" id="detClient"></span>
-        </div>
-        <span class="badge pending" id="detStatus"></span>
-      </div>
-
-      <div class="info-grid">
-        <div class="info-box">
-          <span data-i="lblCar"></span>
-          <strong id="detCar">—</strong>
-        </div>
-        <div class="info-box">
-          <span data-i="lblDates"></span>
-          <strong id="detDates">—</strong>
-        </div>
-        <div class="info-box">
-          <span data-i="lblLoc"></span>
-          <strong id="detLoc">—</strong>
-        </div>
-        <div class="info-box">
-          <span data-i="lblTotal"></span>
-          <strong id="detTotal">—</strong>
-        </div>
-        <div class="info-box">
-          <span data-i="lblProof"></span>
-          <strong id="detProof">—</strong>
-        </div>
-      </div>
+        <button type="submit" class="btn b-red" style="width:100%" id="btnOpenAccount" data-i="btnOpen"></button>
+        <div id="gateAlert" role="alert" hidden></div>
+      </form>
     </div>
   </section>
 
-  <!-- 2. PAIEMENT -->
-  <section class="card" id="paymentSection" hidden>
-    <h2 data-i="payTitle"></h2>
-    <p class="sub" data-i="paySub"></p>
+  <!-- CONFIRMED CLIENT SPACE -->
+  <section class="dash-wrap" id="clientSpace" hidden>
+    <div class="vip-banner">
+      <div>
+        <div class="vip-badge">★ <span data-i="confirmedBadge"></span></div>
+        <div class="vip-title" id="vipClientName">—</div>
+        <div class="vip-ref"><span data-i="lblCode"></span> : <span id="vipRefCode">—</span></div>
+      </div>
 
-    <div class="pay-methods-list" id="payMethodsBox"></div>
+      <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn b-amb b-sm" id="btnCallAgency" href="tel:+21621289073">☎ <span data-i="btnCall"></span></a>
+        <a class="btn b-ln b-sm" id="btnWaAgency" href="https://wa.me/21621289073" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <button type="button" class="btn b-ln b-sm" id="btnPrintPass">🖨 <span data-i="btnPrint"></span></button>
+      </div>
+    </div>
 
-    <form id="payForm" novalidate>
-      <div class="f2">
-        <div class="fl">
-          <label for="payMethodSel" data-i="lblPayMethod"></label>
-          <select id="payMethodSel"></select>
+    <div class="main-grid">
+      <div class="sec-stack">
+        <!-- Vehicle Card with Photo -->
+        <div class="card" style="padding:16px">
+          <div class="car-hero-box">
+            <div class="car-photo-wrap">
+              <img id="carPhoto" alt="" />
+              <span class="car-tag-top" id="carCategoryTag">—</span>
+              <span class="car-tag-ok" id="carStatusTag">—</span>
+            </div>
+            <div class="car-photo-bar">
+              <div>
+                <div style="font-size:11.5px;font-weight:800;color:var(--mu)" data-i="lblVehicle"></div>
+                <div class="car-name-big" id="carTitleText">—</div>
+              </div>
+              <div class="total-chip" id="totalAmountText">—</div>
+            </div>
+          </div>
         </div>
-        <div class="fl">
-          <label for="payRefInput" data-i="lblPayRef"></label>
-          <input type="text" id="payRefInput" dir="ltr" placeholder="Réf virement / reçu / TPE" required />
+
+        <!-- Visual Route & Dates -->
+        <div class="card" style="padding:18px">
+          <div class="route-card">
+            <div class="route-node">
+              <div class="route-dot dot-start">▲</div>
+              <div>
+                <div class="route-lbl" data-i="lblStart"></div>
+                <div class="route-date" id="startDateText">—</div>
+                <div class="route-loc" id="pickupLocText">—</div>
+              </div>
+            </div>
+
+            <div class="route-mid" id="daysBadgeText">—</div>
+
+            <div class="route-node">
+              <div class="route-dot dot-end">▼</div>
+              <div>
+                <div class="route-lbl" data-i="lblEnd"></div>
+                <div class="route-date" id="endDateText">—</div>
+                <div class="route-loc" id="returnLocText">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Client Visual Info Tiles -->
+        <div class="card" style="padding:18px">
+          <div class="info-tiles">
+            <div class="tile">
+              <div class="tile-ico" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <div>
+                <div class="tile-k" data-i="lblClient"></div>
+                <div class="tile-v" id="tileClient">—</div>
+              </div>
+            </div>
+
+            <div class="tile">
+              <div class="tile-ico" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72"/></svg>
+              </div>
+              <div>
+                <div class="tile-k" data-i="lblPhone"></div>
+                <div class="tile-v" dir="ltr" id="tilePhone">—</div>
+              </div>
+            </div>
+
+            <div class="tile">
+              <div class="tile-ico" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <div class="tile-k" data-i="lblBranch"></div>
+                <div class="tile-v" id="tileBranch">—</div>
+              </div>
+            </div>
+
+            <div class="tile">
+              <div class="tile-ico" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              </div>
+              <div>
+                <div class="tile-k" data-i="lblDossier"></div>
+                <div class="tile-v" id="tileDossier">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Big Agency / VIP Experience Grid -->
+        <div class="card" style="padding:18px">
+          <div class="perks-grid">
+            <div class="perk">
+              <div class="perk-badge">GPS</div>
+              <div>
+                <div class="perk-t" data-i="perk1t"></div>
+                <div class="perk-s" data-i="perk1s"></div>
+              </div>
+            </div>
+            <div class="perk">
+              <div class="perk-badge">24/7</div>
+              <div>
+                <div class="perk-t" data-i="perk2t"></div>
+                <div class="perk-s" data-i="perk2s"></div>
+              </div>
+            </div>
+            <div class="perk">
+              <div class="perk-badge">★</div>
+              <div>
+                <div class="perk-t" data-i="perk3t"></div>
+                <div class="perk-s" data-i="perk3s"></div>
+              </div>
+            </div>
+            <div class="perk">
+              <div class="perk-badge">TN</div>
+              <div>
+                <div class="perk-t" data-i="perk4t"></div>
+                <div class="perk-s" data-i="perk4s"></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <button class="btn b-amb" type="submit" id="btnSavePay" data-i="btnSavePay"></button>
-    </form>
+      <!-- Right Column: Pass QR -->
+      <aside class="sec-stack">
+        <div class="card qr-pass">
+          <div style="font-size:12px;font-weight:800;color:var(--mu)" data-i="qrPassTitle"></div>
+          <div class="code-pill" id="passCodePill" style="margin-top:6px">—</div>
 
-    <div id="payAlert" role="alert" hidden></div>
+          <div class="qr-box">
+            <canvas id="passQrCanvas" width="192" height="192"></canvas>
+          </div>
+
+          <div style="font-size:12.5px;font-weight:800;color:var(--ok)" data-i="qrPassNote"></div>
+
+          <button type="button" class="btn b-amb b-sm no-print" style="width:100%;margin-top:14px" id="btnSaveQr">
+            ⬇ <span data-i="btnSaveQr"></span>
+          </button>
+        </div>
+      </aside>
+    </div>
   </section>
 </main>
 
@@ -472,35 +945,67 @@ main {
     ? window.supabase.createClient(SBU, SBK, { auth: { persistSession: true, autoRefreshToken: true } })
     : null;
 
-  const FALLBACK_METHODS = ["TPE", "VISA", "Mastercard", "BIAT", "BTE", "ATB", "RIA", "Western Union", "D17", "STB"];
+  const IMGB = SBU + "/storage/v1/object/public/vehicle-images/";
+  const ph = (f) => IMGB + encodeURIComponent(String(f || "47672.png").replace(/^vehicle-images\//i, ""));
+
+  const MODEL_FILE_MAP = {
+    "dacia logan": "47672.png",
+    "suzuki swift": "image51.png",
+    "kia picanto": "kia-picanto-my25-gtl-AdventurousGreen.png",
+    "dacia stepway": "47670.png",
+    "renault clio 5": "images (1).jpeg",
+    "seat ibiza": "images (2).jpeg",
+    "kia stonic": "47738.jpg",
+    "mercedes c200": "mercedes-benz-c200-01.png",
+    "byd": "images (4).jpeg",
+    "kia sportage": "kia-sportage-hev-gtl-my26-1920x1080 (1).png",
+    "i20": "i20-exterior-right-front-three-quarter-13 (1).webp",
+    "hyundai i20": "i20-exterior-right-front-three-quarter-13 (1).webp",
+    "c3": "C3_Max_trim-card.png",
+    "citroen c3": "C3_Max_trim-card.png",
+    "volkswagen virtus": "46905.jpg",
+    "volkswagen vertus": "46905.jpg",
+    "golf 7": "images (5).jpeg",
+    "land rover defender": "images (3).jpeg"
+  };
 
   const T = {
-    backHome: ["Accueil", "الرئيسية", "Home"],
-    trackTitle: ["Suivi de demande", "متابعة الطلب", "Request tracking"],
-    trackSub: ["Saisissez votre référence et votre numéro de téléphone pour consulter l'état de votre demande.", "أدخل مرجع الطلب ورقم الهاتف للاطلاع على حالة طلبك.", "Enter your request reference and phone number to check your request status."],
-    lblCode: ["Référence de demande", "مرجع الطلب", "Request reference"],
-    lblPhone: ["Téléphone", "رقم الهاتف", "Phone number"],
-    btnTrack: ["Rechercher", "بحث", "Search"],
-    btnSearching: ["Recherche...", "جاري البحث...", "Searching..."],
-    lblCar: ["Véhicule", "السيارة", "Vehicle"],
-    lblDates: ["Période", "الفترة", "Dates"],
-    lblLoc: ["Lieu", "المكان", "Location"],
-    lblTotal: ["Montant", "المبلغ", "Amount"],
-    lblProof: ["Référence paiement", "مرجع الدفع", "Payment reference"],
-    payTitle: ["Paiement de la demande", "دفع الطلب", "Request payment"],
-    paySub: ["Enregistrez le moyen de paiement et la référence de transaction pour votre dossier.", "سجّل وسيلة الدفع ومرجع العملية لملف طلبك.", "Record your payment method and transaction reference for your request."],
-    lblPayMethod: ["Moyen de paiement", "وسيلة الدفع", "Payment method"],
-    lblPayRef: ["Référence / reçu de paiement", "مرجع / وصل الدفع", "Payment reference / receipt"],
-    btnSavePay: ["Valider le paiement", "تأكيد الدفع", "Save payment"],
-    btnSavingPay: ["Enregistrement...", "جاري التسجيل...", "Saving..."],
-    errNotFound: ["Aucune demande trouvée avec cette référence et ce téléphone.", "لم يتم العثور على أي طلب بهذا المرجع ورقم الهاتف.", "No request found for this reference and phone number."],
-    errFillSearch: ["Veuillez saisir la référence et un numéro de téléphone valide.", "يرجى إدخال مرجع الطلب ورقم هاتف صحيح.", "Please enter the reference and a valid phone number."],
-    errFillPay: ["Veuillez saisir une référence de paiement valide.", "يرجى إدخال مرجع دفع صحيح.", "Please enter a valid payment reference."],
-    okPaySaved: ["Paiement enregistré avec succès.", "تم تسجيل الدفع بنجاح.", "Payment recorded successfully."],
-    errPaySave: ["Erreur lors de l'enregistrement du paiement.", "حدث خطأ أثناء تسجيل الدفع.", "Error saving payment."],
-    stPending: ["En attente", "قيد الانتظار", "Pending"],
-    stAccepted: ["Acceptée", "مقبولة", "Accepted"],
-    stCancelled: ["Annulée", "ملغاة", "Cancelled"]
+    gateTitle: ["Espace Client Confirmé", "فضاء الحريف المؤكد", "Confirmed Client Space"],
+    gateSub: ["Accès réservé aux demandes acceptées par l'agence.", "دخول مخصص للطلبات المقبولة من طرف الوكالة.", "Reserved for requests accepted by the agency."],
+    pillConfirmed: ["Demande acceptée", "طلب مقبول", "Accepted request"],
+    pillFast: ["Anti-robot actif", "حماية ذكية نشطة", "Anti-bot active"],
+    lblCode: ["Code de demande", "رمز الطلب", "Request code"],
+    lblPhone: ["Téléphone", "رقم الهاتف", "Phone"],
+    antiBotHint: ["Maintenez appuyé quelques instants pour vérifier :", "اضغط مطولاً لبضع لحظات للتحقق:", "Press and hold briefly to verify:"],
+    holdIdle: ["Maintenir pour vérifier", "اضغط مطولاً للتحقق", "Hold to verify"],
+    holdProgress: ["Vérification en cours...", "جاري التحقق...", "Verifying..."],
+    holdDone: ["Vérifié ✓", "تم التحقق ✓", "Verified ✓"],
+    btnOpen: ["Ouvrir mon dossier", "فتح ملفي", "Open my file"],
+    btnExit: ["Quitter", "خروج", "Exit"],
+    confirmedBadge: ["DOSSIER ACCEPTÉ", "ملف مقبول", "ACCEPTED FILE"],
+    lblVehicle: ["Véhicule", "السيارة", "Vehicle"],
+    lblStart: ["Départ", "الانطلاق", "Pick-up"],
+    lblEnd: ["Retour", "العودة", "Return"],
+    lblClient: ["Client", "الحريف", "Client"],
+    lblBranch: ["Agence", "الفرع", "Branch"],
+    lblDossier: ["Statut", "الحالة", "Status"],
+    statusConfirmed: ["Confirmée", "مؤكدة", "Confirmed"],
+    qrPassTitle: ["Pass QR Officiel", "بطاقة QR الرسمية", "Official QR Pass"],
+    qrPassNote: ["Présentez ce QR code à la prise du véhicule.", "قدّم رمز QR هذا عند استلام السيارة.", "Present this QR code at vehicle pick-up."],
+    btnSaveQr: ["Télécharger QR", "تحميل QR", "Save QR"],
+    btnCall: ["Appeler", "اتصال", "Call"],
+    btnPrint: ["Imprimer", "طباعة", "Print"],
+    perk1t: ["GPS & Suivi", "GPS وتتبع", "GPS & Tracking"],
+    perk1s: ["Sécurité routière", "أمان على الطريق", "Road security"],
+    perk2t: ["Assistance 24/7", "مساعدة 24/7", "24/7 Support"],
+    perk2s: ["Toute la Tunisie", "كامل تراب الجمهورية", "Across Tunisia"],
+    perk3t: ["Flotte Contrôlée", "أسطول مراقب", "Checked Fleet"],
+    perk3s: ["Entretien régulier", "صيانة دورية", "Regular care"],
+    perk4t: ["Réseau Agences", "شبكة فروع", "Branch Network"],
+    perk4s: ["Tunis & Aéroport", "تونس والمطار", "Tunis & Airport"],
+    errFill: ["Veuillez saisir le code et le téléphone.", "يرجى إدخال الرمز ورقم الهاتف.", "Please enter both code and phone."],
+    errAntiBot: ["Veuillez maintenir le bouton de vérification jusqu'à validation.", "يرجى الضغط مطولاً على زر التحقق حتى يكتمل.", "Please hold the verification button until complete."],
+    errNotFound: ["Aucune demande confirmée ne correspond à ces informations.", "لم يتم العثور على طلب مقبول بهذه المعطيات.", "No confirmed request matches these details."]
   };
 
   let lang = localStorage.getItem("lang") || "fr";
@@ -513,8 +1018,11 @@ main {
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   }[c]));
 
-  let currentReq = null;
-  let payMethods = [...FALLBACK_METHODS];
+  let isHumanVerified = false;
+  let holdTimer = null;
+  let holdPct = 0;
+  let currentReservation = null;
+  let currentVehicle = null;
 
   function applyLang() {
     document.documentElement.lang = lang;
@@ -523,93 +1031,168 @@ main {
     document.querySelectorAll("[data-i]").forEach((el) => {
       el.textContent = tr(el.dataset.i);
     });
-    if (currentReq) renderRequest(currentReq);
-  }
-
-  function statusMeta(raw) {
-    const s = String(raw || "pending").toLowerCase();
-    if (s.includes("accept") || s.includes("confirm")) return { cls: "accepted", label: tr("stAccepted") };
-    if (s.includes("cancel") || s.includes("reject") || s.includes("refus")) return { cls: "cancelled", label: tr("stCancelled") };
-    return { cls: "pending", label: tr("stPending") };
-  }
-
-  function renderRequest(row) {
-    currentReq = row;
-    $("requestDetails").hidden = false;
-    $("paymentSection").hidden = false;
-
-    $("detCode").textContent = row.code || "";
-    $("detClient").textContent = row.client_name ? `· ${row.client_name}` : "";
-
-    const stInfo = statusMeta(row.status);
-    $("detStatus").className = `badge ${stInfo.cls}`;
-    $("detStatus").textContent = stInfo.label;
-
-    $("detCar").textContent = row.vehicle_name || "—";
-    $("detDates").textContent = `${row.start_date || "—"} → ${row.end_date || "—"}`;
-    $("detLoc").textContent = row.pickup_location || "—";
-    $("detTotal").textContent = row.total_tnd != null ? `${Number(row.total_tnd).toFixed(3)} DT` : "—";
-    $("detProof").textContent = row.payment_proof || "—";
-
-    if (row.payment_proof) {
-      $("payRefInput").value = row.payment_proof;
+    if (!isHumanVerified) {
+      $("holdBtnText").textContent = tr("holdIdle");
+    }
+    if (currentReservation) {
+      renderReservation(currentReservation, currentVehicle);
     }
   }
 
-  async function loadPaymentMethods() {
-    if (sb) {
+  function resolveVehicleImg(row, name) {
+    const raw = String(row?.image_url || row?.image || "").trim();
+    if (/^https?:\/\//i.test(raw)) return raw;
+    if (raw) return ph(raw.replace(/^\/+/, "").replace(/^vehicle-images\//i, ""));
+    const key = String(name || "").trim().toLowerCase().replace(/\s+/g, " ");
+    if (MODEL_FILE_MAP[key]) return ph(MODEL_FILE_MAP[key]);
+    for (const k of Object.keys(MODEL_FILE_MAP)) {
+      if (key.includes(k)) return ph(MODEL_FILE_MAP[k]);
+    }
+    return ph("47672.png");
+  }
+
+  function calcDays(a, b) {
+    const p1 = String(a || "").split("-").map(Number);
+    const p2 = String(b || "").split("-").map(Number);
+    if (p1.length !== 3 || p2.length !== 3) return 1;
+    const d = Math.round((Date.UTC(p2[0], p2[1] - 1, p2[2]) - Date.UTC(p1[0], p1[1] - 1, p1[2])) / 86400000);
+    return Math.max(1, d);
+  }
+
+  function drawPassQr(res) {
+    const canvas = $("passQrCanvas");
+    if (!canvas || !res) return;
+    const payload = JSON.stringify({
+      ref: res.code,
+      agency: "Amine Rent A Car",
+      client: res.client_name,
+      vehicle: res.vehicle_name,
+      start: res.start_date,
+      end: res.end_date,
+      status: "confirmed"
+    });
+    if (window.QRCode && typeof window.QRCode.toCanvas === "function") {
       try {
-        const { data, error } = await sb.from("payment_methods").select("name,active").order("sort", { ascending: true });
-        if (!error && Array.isArray(data) && data.length) {
-          const list = data.filter((r) => r.active !== false && r.name).map((r) => String(r.name).trim());
-          if (list.length) payMethods = list;
-        }
+        window.QRCode.toCanvas(canvas, payload, {
+          width: 192,
+          margin: 1,
+          errorCorrectionLevel: "H",
+          color: { dark: "#0b0f14", light: "#ffffff" }
+        }, () => {});
       } catch (_) {}
     }
-
-    $("payMethodsBox").innerHTML = payMethods.map((m) => `<span class="pm-pill">${esc(m)}</span>`).join("");
-    $("payMethodSel").innerHTML = payMethods.map((m) => `<option value="${esc(m)}">${esc(m)}</option>`).join("");
   }
 
-  async function searchRequest(codeVal, phoneVal) {
-    $("trackAlert").hidden = true;
-    const cleanCode = String(codeVal || "").trim().toUpperCase();
-    const cleanPhone = String(phoneVal || "").replace(/\s+/g, "").replace(/^\+?216/, "");
+  function renderReservation(res, veh) {
+    currentReservation = res;
+    currentVehicle = veh;
 
-    if (!cleanCode || !/^[2459][0-9]{7}$/.test(cleanPhone)) {
-      $("trackAlert").className = "banner err";
-      $("trackAlert").textContent = tr("errFillSearch");
-      $("trackAlert").hidden = false;
-      return;
-    }
+    $("accessGate").hidden = true;
+    $("clientSpace").hidden = false;
+    $("btnResetSession").hidden = false;
 
-    if (!sb) return;
-    $("btnTrack").disabled = true;
-    $("btnTrack").textContent = tr("btnSearching");
+    const days = calcDays(res.start_date, res.end_date);
+    const totalVal = Number(res.total_tnd || 0);
+    const catLabel = String(veh?.category || "").toLowerCase() === "vip" ? "VIP" : "Standard";
 
-    try {
-      const { data, error } = await sb
-        .from("reservations")
-        .select("*")
-        .eq("code", cleanCode)
-        .eq("client_phone", cleanPhone)
-        .limit(1);
+    $("vipClientName").textContent = res.client_name || "—";
+    $("vipRefCode").textContent = res.code || "—";
 
-      if (error || !Array.isArray(data) || !data.length) {
-        currentReq = null;
-        $("requestDetails").hidden = true;
-        $("paymentSection").hidden = true;
-        $("trackAlert").className = "banner err";
-        $("trackAlert").textContent = tr("errNotFound");
-        $("trackAlert").hidden = false;
-        return;
+    $("carPhoto").src = resolveVehicleImg(veh, res.vehicle_name);
+    $("carPhoto").alt = res.vehicle_name || "";
+    $("carCategoryTag").textContent = catLabel;
+    $("carStatusTag").textContent = tr("statusConfirmed");
+    $("carTitleText").textContent = res.vehicle_name || "—";
+    $("totalAmountText").textContent = totalVal > 0 ? `${totalVal.toLocaleString("fr-FR")} DT` : "—";
+
+    $("startDateText").textContent = res.start_date || "—";
+    $("endDateText").textContent = res.end_date || "—";
+    $("pickupLocText").textContent = res.pickup_location || "—";
+    $("returnLocText").textContent = res.pickup_location || "—";
+    $("daysBadgeText").textContent = `${days} ${lang === "ar" ? "أيام" : lang === "en" ? "days" : "jours"}`;
+
+    $("tileClient").textContent = res.client_name || "—";
+    $("tilePhone").textContent = res.client_phone || "—";
+    $("tileBranch").textContent = res.pickup_location || "—";
+    $("tileDossier").textContent = tr("statusConfirmed");
+
+    $("passCodePill").textContent = res.code || "—";
+    drawPassQr(res);
+  }
+
+  function showGateAlert(msg) {
+    const el = $("gateAlert");
+    el.className = "alert err";
+    el.textContent = msg;
+    el.hidden = false;
+  }
+
+  function startHoldVerify() {
+    if (isHumanVerified) return;
+    if (holdTimer) clearInterval(holdTimer);
+    $("holdBtnText").textContent = tr("holdProgress");
+    holdTimer = setInterval(() => {
+      holdPct += 6;
+      if (holdPct > 100) holdPct = 100;
+      $("holdFill").style.width = `${holdPct}%`;
+      if (holdPct >= 100) {
+        clearInterval(holdTimer);
+        holdTimer = null;
+        isHumanVerified = true;
+        $("holdVerifyBtn").classList.add("verified");
+        $("holdVerifyBtn").setAttribute("aria-pressed", "true");
+        $("holdBtnText").textContent = tr("holdDone");
       }
+    }, 55);
+  }
 
-      renderRequest(data[0]);
-    } finally {
-      $("btnTrack").disabled = false;
-      $("btnTrack").textContent = tr("btnTrack");
+  function releaseHoldVerify() {
+    if (isHumanVerified) return;
+    if (holdTimer) {
+      clearInterval(holdTimer);
+      holdTimer = null;
     }
+    holdPct = 0;
+    $("holdFill").style.width = "0%";
+    $("holdBtnText").textContent = tr("holdIdle");
+  }
+
+  function isConfirmedStatus(stVal) {
+    const s = String(stVal || "").trim().toLowerCase();
+    return s === "confirmed" || s === "accepted" || s === "acceptée" || s === "active" || s.includes("confirm") || s.includes("accept");
+  }
+
+  async function lookupConfirmedReservation(codeRaw, phoneRaw) {
+    if (!sb) return null;
+    const normCode = String(codeRaw || "").trim().toUpperCase();
+    const normPhone = String(phoneRaw || "").replace(/\s+/g, "").replace(/^\+?216/, "");
+
+    const { data, error } = await sb
+      .from("reservations")
+      .select("*")
+      .ilike("code", normCode)
+      .limit(10);
+
+    if (error || !Array.isArray(data) || !data.length) return null;
+
+    const match = data.find((r) => {
+      const rPhone = String(r.client_phone || "").replace(/\s+/g, "").replace(/^\+?216/, "");
+      return rPhone === normPhone && isConfirmedStatus(r.status);
+    });
+
+    if (!match) return null;
+
+    let vehRow = null;
+    try {
+      const { data: vData } = await sb
+        .from("vehicles")
+        .select("*")
+        .ilike("name", String(match.vehicle_name || "").trim())
+        .limit(1);
+      if (Array.isArray(vData) && vData[0]) vehRow = vData[0];
+    } catch (_) {}
+
+    return { res: match, veh: vehRow };
   }
 
   $("langSel").addEventListener("change", () => {
@@ -618,67 +1201,74 @@ main {
     applyLang();
   });
 
-  $("trackForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    await searchRequest($("inCode").value, $("inPhone").value);
+  $("holdVerifyBtn").addEventListener("pointerdown", startHoldVerify);
+  $("holdVerifyBtn").addEventListener("pointerup", releaseHoldVerify);
+  $("holdVerifyBtn").addEventListener("pointerleave", releaseHoldVerify);
+  $("holdVerifyBtn").addEventListener("pointercancel", releaseHoldVerify);
+  $("holdVerifyBtn").addEventListener("keydown", (e) => {
+    if (e.key === " " || e.key === "Enter") {
+      e.preventDefault();
+      startHoldVerify();
+    }
+  });
+  $("holdVerifyBtn").addEventListener("keyup", (e) => {
+    if (e.key === " " || e.key === "Enter") releaseHoldVerify();
   });
 
-  $("payForm").addEventListener("submit", async (e) => {
+  $("gateForm").addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (!currentReq || !sb) return;
+    $("gateAlert").hidden = true;
 
-    $("payAlert").hidden = true;
-    const method = $("payMethodSel").value;
-    const ref = $("payRefInput").value.trim();
-
-    if (!ref) {
-      $("payAlert").className = "banner err";
-      $("payAlert").textContent = tr("errFillPay");
-      $("payAlert").hidden = false;
+    const code = $("inCode").value.trim();
+    const phone = $("inPhone").value.trim();
+    if (!code || !phone) {
+      showGateAlert(tr("errFill"));
+      return;
+    }
+    if (!isHumanVerified) {
+      showGateAlert(tr("errAntiBot"));
       return;
     }
 
-    $("btnSavePay").disabled = true;
-    $("btnSavePay").textContent = tr("btnSavingPay");
-
+    $("btnOpenAccount").disabled = true;
     try {
-      const combinedProof = `${method}: ${ref}`;
-      const { error } = await sb
-        .from("reservations")
-        .update({ payment_proof: combinedProof })
-        .eq("id", currentReq.id);
-
-      if (error) {
-        $("payAlert").className = "banner err";
-        $("payAlert").textContent = `${tr("errPaySave")} (${error.message})`;
-        $("payAlert").hidden = false;
+      const found = await lookupConfirmedReservation(code, phone);
+      if (!found) {
+        showGateAlert(tr("errNotFound"));
         return;
       }
-
-      currentReq.payment_proof = combinedProof;
-      $("detProof").textContent = combinedProof;
-      $("payAlert").className = "banner ok";
-      $("payAlert").textContent = tr("okPaySaved");
-      $("payAlert").hidden = false;
+      renderReservation(found.res, found.veh);
     } finally {
-      $("btnSavePay").disabled = false;
-      $("btnSavePay").textContent = tr("btnSavePay");
+      $("btnOpenAccount").disabled = false;
     }
   });
 
-  (async () => {
-    await loadPaymentMethods();
-    applyLang();
+  $("btnSaveQr").addEventListener("click", () => {
+    const canvas = $("passQrCanvas");
+    if (!canvas || !currentReservation) return;
+    const link = document.createElement("a");
+    link.download = `${currentReservation.code || "pass"}-qr.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  });
 
-    const params = new URLSearchParams(location.search);
-    const qCode = params.get("code");
-    const qPhone = params.get("phone");
-    if (qCode) $("inCode").value = qCode;
-    if (qPhone) $("inPhone").value = qPhone;
-    if (qCode && qPhone) {
-      await searchRequest(qCode, qPhone);
-    }
-  })();
+  $("btnPrintPass").addEventListener("click", () => window.print());
+
+  $("btnResetSession").addEventListener("click", () => {
+    currentReservation = null;
+    currentVehicle = null;
+    isHumanVerified = false;
+    holdPct = 0;
+    $("holdFill").style.width = "0%";
+    $("holdVerifyBtn").classList.remove("verified");
+    $("holdVerifyBtn").setAttribute("aria-pressed", "false");
+    $("holdBtnText").textContent = tr("holdIdle");
+    $("clientSpace").hidden = true;
+    $("btnResetSession").hidden = true;
+    $("accessGate").hidden = false;
+  });
+
+  applyLang();
 })();
 </script>
 </body>
