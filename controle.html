@@ -733,13 +733,20 @@ function rCompte(){
           :`<img src="${esc(u)}" alt="${lbl}" data-zoom="${esc(u)}" data-title="${lbl} — ${esc(b._name)}">`}
       </div>`;
     };
-    const lastChat=chats.length?chats[chats.length-1]:null;
+    const recentChats=chats.slice(-4);
+    const chatHtml=recentChats.length
+      ? `<div style="background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;gap:5px;max-height:135px;overflow-y:auto">`
+          + recentChats.map(m=>`<div style="font-size:12px"><b>${esc(m.from)} :</b> ${esc(m.text)}</div>`).join("")
+        + `</div>`
+      : `<div class="mu">Aucun message échangé.</div>`;
+
     return `<div class="c-card">
       <div class="c-head">
         <div>
           <span class="pill p-blue">${esc(b._code)}</span>
           <b style="display:block;font-size:15px;margin-top:4px">${esc(b._name)}</b>
           <div class="mu">${esc(b._car)} · ${esc(fmtFr(b._start))} → ${esc(fmtFr(b._end))}</div>
+          <div class="mu">Total : <b>${Number(b._total||0).toFixed(3)} DT</b></div>
         </div>
         <a class="btn ghost sm" href="compte.html?code=${encodeURIComponent(b._code)}" target="_blank" rel="noopener">Voir Compte →</a>
       </div>
@@ -756,10 +763,11 @@ function rCompte(){
       </div>
 
       ${notes.length?`<div class="c-note"><b>Note client :</b> ${esc(notes[0].text)}</div>`:""}
-      ${lastChat?`<div class="c-note" style="background:var(--soft);border-color:var(--line-2);color:var(--ink)"><b>${esc(lastChat.from)} (${chats.length} msg) :</b> ${esc(lastChat.text)}</div>`:""}
+
+      ${chatHtml}
 
       <div class="acts" style="margin-top:2px">
-        <input class="in rep-msg" style="flex:1;min-width:160px" placeholder="Répondre au client dans Espace Compte…">
+        <input class="in rep-msg" style="flex:1;min-width:160px" placeholder="Écrire une réponse au client…">
         <button type="button" class="btn blue sm" data-send-chat="${esc(b._code)}" data-cname="${esc(b._name)}" data-vname="${esc(b._car)}">Envoyer</button>
       </div>
     </div>`;
