@@ -550,7 +550,7 @@ async function loadAll(){
     sb.from("vehicles").select("*").order("sort",{ascending:true}),
     sb.from("reservations").select("*").order("created_at",{ascending:false}).limit(400),
     sb.from("bookings").select("*").order("created_at",{ascending:false}).limit(400),
-    sb.from("reservation_logs").select("*").in("action_type",["CLIENT_DOC_UPLOAD","CLIENT_NOTE","CLIENT_PAYMENT_PREF","PAYMENT_METHOD_CFG"]).order("created_at",{ascending:false}).limit(1500)
+    sb.from("reservation_logs").select("*").in("action_type",["CLIENT_DOC_UPLOAD","CLIENT_NOTE","CLIENT_CHAT","ADMIN_CHAT","CLIENT_PAYMENT_PREF","PAYMENT_METHOD_CFG"]).order("created_at",{ascending:false}).limit(1500)
   ]);
   V=vRes.data||[];
   const map=new Map();
@@ -675,7 +675,7 @@ function rCompte(){
   const grouped=new Map();
 
   confirmed.forEach(b=>{
-    grouped.set(b._code,{booking:b,docs:{},notes:[],payMode:"",payProof:""});
+    grouped.set(b._code,{booking:b,docs:{},notes:[],chats:[],payMode:"",payProof:""});
   });
 
   COMPTE_LOGS.forEach(l=>{
@@ -683,7 +683,7 @@ function rCompte(){
     if(!code)return;
     if(!grouped.has(code)){
       const found=B.find(x=>x._code===code)||{_code:code,_name:l.client_name||"Client",_phone:"",_car:l.vehicle_name||"—",_start:"",_end:"",_total:0};
-      grouped.set(code,{booking:found,docs:{},notes:[],payMode:"",payProof:""});
+      grouped.set(code,{booking:found,docs:{},notes:[],chats:[],payMode:"",payProof:""});
     }
     const entry=grouped.get(code);
     const n=String(l.notes||"");
@@ -692,6 +692,8 @@ function rCompte(){
       if(m&&!entry.docs[m[1].toLowerCase()])entry.docs[m[1].toLowerCase()]=resolveStorageUrl(m[2]);
     }else if(l.action_type==="CLIENT_NOTE"){
       entry.notes.push({text:n,at:l.created_at});
+    }else if(l.action_type==="CLIENT_CHAT"||l.action_type==="ADMIN_CHAT"){
+      entry.chats.push({from:(l.action_type==="ADMIN_CHAT"||l.status==="admin")?"Agence":"Client",text:n,at:l.created_at});
     }else if(l.action_type==="CLIENT_PAYMENT_PREF"){
       if(!entry.payMode)entry.payMode=l.status||"";
       const pm=n.match(/Preuve:\s*(.+)$/i);
@@ -704,7 +706,7 @@ function rCompte(){
     <div class="kpi blue"><span>Comptes Actifs</span><b>${all.length}</b></div>
     <div class="kpi ok"><span>Avec Documents</span><b>${all.filter(x=>Object.keys(x.docs).length>0).length}</b></div>
     <div class="kpi warn"><span>Choix RIB / Prepay</span><b>${all.filter(x=>x.payMode==="prepay_transfer").length}</b></div>
-    <div class="kpi"><span>Notes Clients</span><b>${all.filter(x=>x.notes.length>0).length}</b></div>
+    <div class="kpi"><span>Messages / Notes</span><b>${all.filter(x=>x.notes.length>0||x.chats.length>0).length}</b></div>
   `;
 
   const q=($("cq").value||"").toLowerCase().trim();
@@ -712,12 +714,12 @@ function rCompte(){
     if(compteFilter==="DOCS"&&Object.keys(x.docs).length===0)return false;
     if(compteFilter==="PREPAY"&&x.payMode!=="prepay_transfer")return false;
     if(compteFilter==="CASH"&&x.payMode!=="cash_pickup")return false;
-    if(compteFilter==="NOTES"&&x.notes.length===0)return false;
+    if(compteFilter==="NOTES"&&(x.notes.length===0&&x.chats.length===0))return false;
     if(!q)return true;
     return [x.booking._code,x.booking._name,x.booking._phone,x.booking._car].some(v=>String(v||"").toLowerCase().includes(q));
   });
 
-  $("compteGrid").innerHTML=filtered.map(({booking:b,docs,notes,payMode,payProof})=>{
+  $("compteGrid").innerHTML=filtered.map(({booking:b,docs,notes,chats,payMode,payProof})=>{
     const payLabel=payMode==="prepay_transfer"?"Virement RIB / Prepay (Recommandé)"
       :payMode==="cash_pickup"?"Cash à la prise du véhicule"
       :payMode==="coords_only"?"Coordonnées enregistrées uniquement":"En attente choix client";
@@ -731,6 +733,7 @@ function rCompte(){
           :`<img src="${esc(u)}" alt="${lbl}" data-zoom="${esc(u)}" data-title="${lbl} — ${esc(b._name)}">`}
       </div>`;
     };
+    const lastChat=chats.length?chats[chats.length-1]:null;
     return `<div class="c-card">
       <div class="c-head">
         <div>
@@ -753,6 +756,12 @@ function rCompte(){
       </div>
 
       ${notes.length?`<div class="c-note"><b>Note client :</b> ${esc(notes[0].text)}</div>`:""}
+      ${lastChat?`<div class="c-note" style="background:var(--soft);border-color:var(--line-2);color:var(--ink)"><b>${esc(lastChat.from)} (${chats.length} msg) :</b> ${esc(lastChat.text)}</div>`:""}
+
+      <div class="acts" style="margin-top:2px">
+        <input class="in rep-msg" style="flex:1;min-width:160px" placeholder="Répondre au client dans Espace Compte…">
+        <button type="button" class="btn blue sm" data-send-chat="${esc(b._code)}" data-cname="${esc(b._name)}" data-vname="${esc(b._car)}">Envoyer</button>
+      </div>
     </div>`;
   }).join("")||`<p class="mu">Aucun dossier dans cette catégorie.</p>`;
 }
@@ -766,6 +775,28 @@ $("compteChips").onclick=e=>{
 };
 $("cq").oninput=rCompte;
 $("refreshCompteBtn").onclick=async()=>{await loadAll();rCompte();toast("Espace Compte actualisé.");};
+$("compteGrid").addEventListener("click",async e=>{
+  const btn=e.target.closest("[data-send-chat]");
+  if(!btn)return;
+  const inp=btn.closest(".acts").querySelector(".rep-msg");
+  const txt=(inp&&inp.value||"").trim();
+  if(!txt)return;
+  btn.disabled=true;
+  try{
+    const{error}=await sb.from("reservation_logs").insert([{
+      booking_code:btn.dataset.sendChat,
+      client_name:btn.dataset.cname,
+      vehicle_name:btn.dataset.vname,
+      action_type:"ADMIN_CHAT",
+      status:"admin",
+      notes:txt
+    }]);
+    if(error)throw error;
+    inp.value="";
+    toast("Réponse envoyée vers Espace Compte.");
+    await loadAll();rCompte();
+  }catch(err){toast(err.message,true);}finally{btn.disabled=false;}
+});
 $("compteGrid").onclick=e=>{
   const img=e.target.closest("[data-zoom]");
   if(img)openLb(img.dataset.zoom,img.dataset.title);
