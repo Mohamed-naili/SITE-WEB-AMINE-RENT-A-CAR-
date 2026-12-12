@@ -163,6 +163,26 @@ tr:last-child td{border:0}
   .nav-lbl{display:none}
   main{padding:15px}
 }
+
+.page-pills{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.page-pill{
+  border:1px solid var(--line-2);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:5px 11px;font:700 11.5px "Plus Jakarta Sans",sans-serif;cursor:pointer;transition:.14s;
+}
+.page-pill:hover{border-color:var(--accent);color:var(--accent)}
+.page-pill.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+.cal-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:13px;background:#fff}
+.cal-tbl{width:100%;border-collapse:collapse;font-size:11.5px}
+.cal-tbl th,.cal-tbl td{border:1px solid var(--line);padding:6px 5px;text-align:center;min-width:34px}
+.cal-tbl th.veh-col,.cal-tbl td.veh-col{text-align:left;min-width:170px;position:sticky;left:0;background:#fff;z-index:2;font-weight:700}
+.cal-tbl th.veh-col{background:var(--soft);z-index:3}
+.cal-tbl th.m-hdr{background:var(--brand);color:#fff;font-size:11px;padding:7px 8px}
+.day-out{background:#fee2e2!important;color:#991b1b;font-weight:800}
+.day-in{background:#dcfce7!important;color:#166534;font-weight:700}
+.veh-summary-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:16px}
+.veh-sum-card{border:1px solid var(--line);border-radius:13px;padding:12px 14px;background:var(--soft)}
+
 </style>
 </head>
 <body>
@@ -202,6 +222,7 @@ tr:last-child td{border:0}
       <button type="button" class="on" data-t="overview">Tableau &amp; Résultat Net</button>
       <button type="button" data-t="diagnostic">Diagnostic &amp; Alertes</button>
       <button type="button" data-t="future">Futur 7 Véhicules (30/90j)</button>
+      <button type="button" data-t="calendar">Calendrier 06/2026 → Présent</button>
 
       <div class="nav-lbl">Exploitation</div>
       <button type="button" data-t="contracts">Contrats (187+ &amp; Clôture)</button>
@@ -309,6 +330,37 @@ tr:last-child td{border:0}
       </div>
     </section>
 
+    <!-- 3B. CALENDRIER 06/2026 -> PRÉSENT -->
+    <section id="t-calendar" hidden>
+      <div class="topbar">
+        <div>
+          <h1>Calendrier Contrats par Jour (06/2026 → Aujourd'hui)</h1>
+          <div class="mu">Vue jour par jour depuis le mois 06/2026 : jours sortis en location (rouge) vs jours restés (vert), et total par voiture</div>
+        </div>
+        <div class="acts">
+          <button type="button" class="btn ghost sm" onclick="window.print()">Imprimer Calendrier</button>
+        </div>
+      </div>
+
+      <div id="calKpis" class="kpis"></div>
+
+      <div class="card">
+        <h2>Filtrer par Mois (06/2026 → Mois Actuel)</h2>
+        <div class="bar">
+          <select class="in" id="calMonthSel"></select>
+          <select class="in" id="calVehSel"><option value="">Toutes les voitures</option></select>
+        </div>
+        <div class="cal-wrap">
+          <table class="cal-tbl" id="calMatrixTable"></table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Bilan Par Voiture : Jours Sortis vs Jours Restés (06/2026 → Aujourd'hui)</h2>
+        <div class="veh-summary-grid" id="calVehSummary"></div>
+      </div>
+    </section>
+
     <!-- 4. CONTRATS (187+ & CLÔTURE) -->
     <section id="t-contracts" hidden>
       <div class="topbar">
@@ -323,6 +375,15 @@ tr:last-child td{border:0}
         <input type="hidden" id="cid">
         <div class="grid">
           <div class="fl"><label for="cnum">N° Contrat *</label><input id="cnum" required placeholder="Ex: CTR-188"></div>
+          <div class="fl">
+            <label for="ctype">Type / Affectation Contrat</label>
+            <select id="ctype">
+              <option value="normal">Contrat Location Standard</option>
+              <option value="annuel">Contrat Annuel (Vide / Réservé)</option>
+              <option value="perso">Contrat Perso (Vide / Réservé)</option>
+              <option value="x1">Utilisé dans X1</option>
+            </select>
+          </div>
           <div class="fl"><label for="cveh">Véhicule *</label><select id="cveh" required></select></div>
           <div class="fl"><label for="ccli">Nom &amp; Prénom Client *</label><input id="ccli" required placeholder="Nom du client"></div>
           <div class="fl"><label for="cpho">Téléphone</label><input id="cpho" type="tel" placeholder="21289073"></div>
@@ -347,7 +408,23 @@ tr:last-child td{border:0}
       </form>
 
       <div class="card">
-        <h2>Liste Complète des Contrats</h2>
+        <h2>Diagnostic des Contrats Manquants (Séquence &amp; Type)</h2>
+        <div id="missingContractsBox" class="mu">Chargement de l'analyse des contrats…</div>
+      </div>
+
+      <div class="card">
+        <h2>Liste Complète des Contrats (Pages de 10 Contrats)</h2>
+        <div class="bar">
+          <input class="in" id="cq" type="search" placeholder="Rechercher n°, client, véhicule, type…">
+          <select class="in" id="ctypeFilter">
+            <option value="">Tous types</option>
+            <option value="normal">Location Standard</option>
+            <option value="annuel">Annuel (Vide)</option>
+            <option value="perso">Perso (Vide)</option>
+            <option value="x1">Utilisé dans X1</option>
+          </select>
+        </div>
+        <div class="page-pills" id="contractPagePills"></div>
         <div class="tw">
           <table>
             <thead><tr><th>Contrat</th><th>Véhicule</th><th>Client</th><th>Période</th><th>Total TTC</th><th>Payé</th><th>Reste</th><th>Statut</th><th></th></tr></thead>
@@ -618,7 +695,101 @@ $("lf").onsubmit=async e=>{
   const{error}=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});
   $("lbtn").disabled=false;
   if(error){$("lerr").textContent=error.message;return;}
-  boot();
+  
+function buildMonthsFromJune2026(){
+  const now=new Date();
+  const endY=now.getFullYear();
+  const endM=now.getMonth()+1;
+  const months=[];
+  let y=2026,m=6;
+  while(y<endY || (y===endY && m<=endM)){
+    const ym=`${y}-${String(m).padStart(2,"0")}`;
+    const dim=new Date(y,m,0).getDate();
+    const maxDay=(y===endY && m===endM)?now.getDate():dim;
+    months.push({ym,label:`${String(m).padStart(2,"0")}/${y}`,maxDay});
+    m++;
+    if(m>12){m=1;y++;}
+  }
+  return months;
+}
+
+function isContractCoveringDay(c,vehName,isoDate){
+  if(!c.start||!c.end)return false;
+  if(vehName && String(c.vehicle||"").toLowerCase()!==String(vehName).toLowerCase())return false;
+  return isoDate>=String(c.start).slice(0,10) && isoDate<=String(c.end).slice(0,10);
+}
+
+function rCalendar(){
+  const months=buildMonthsFromJune2026();
+  const mSel=$("calMonthSel");
+  const vSel=$("calVehSel");
+  if(!mSel.options.length){
+    mSel.innerHTML=`<option value="ALL">Tous les mois (06/2026 → Aujourd'hui)</option>`+
+      months.map(x=>`<option value="${x.ym}">${x.label}</option>`).join("");
+  }
+  const curVeh=vSel.value;
+  vSel.innerHTML=`<option value="">Toutes les voitures (${X2_VEHICLES.length})</option>`+
+    X2_VEHICLES.map(v=>`<option value="${esc(v.name)}">${esc(v.name)}</option>`).join("");
+  if(curVeh)vSel.value=curVeh;
+
+  const chosenYm=mSel.value||"ALL";
+  const activeMonths=chosenYm==="ALL"?months:months.filter(x=>x.ym===chosenYm);
+  const vehList=vSel.value?X2_VEHICLES.filter(v=>v.name===vSel.value):X2_VEHICLES;
+
+  let headHtml=`<tr><th class="veh-col">Voiture</th>`;
+  activeMonths.forEach(m=>{
+    headHtml+=`<th colspan="${m.maxDay}" class="m-hdr">${m.label}</th>`;
+  });
+  headHtml+=`<th>Jours Sortis</th><th>Jours Restés</th></tr><tr><th class="veh-col">Modèle</th>`;
+  activeMonths.forEach(m=>{
+    for(let d=1;d<=m.maxDay;d++)headHtml+=`<th>${d}</th>`;
+  });
+  headHtml+=`<th>Sortie</th><th>Présent</th></tr>`;
+
+  let grandOut=0, grandIn=0;
+  const summaryCards=[];
+
+  const bodyHtml=vehList.map(v=>{
+    let vOut=0, vIn=0;
+    let row=`<tr><td class="veh-col">${esc(v.name)}</td>`;
+    activeMonths.forEach(m=>{
+      for(let d=1;d<=m.maxDay;d++){
+        const iso=`${m.ym}-${String(d).padStart(2,"0")}`;
+        const out=X2_CONTRACTS.some(c=>isContractCoveringDay(c,v.name,iso));
+        if(out){vOut++;row+=`<td class="day-out" title="${iso} : En location">X</td>`;}
+        else{vIn++;row+=`<td class="day-in" title="${iso} : Disponible">·</td>`;}
+      }
+    });
+    grandOut+=vOut;grandIn+=vIn;
+    row+=`<td><span class="pill p-bad">${vOut} j</span></td><td><span class="pill p-ok">${vIn} j</span></td></tr>`;
+
+    summaryCards.push(`
+      <div class="veh-sum-card">
+        <b>${esc(v.name)}</b>
+        <div class="mu">${esc(v.plate||"")}</div>
+        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+          <span class="pill p-bad">Sortie : ${vOut} jours</span>
+          <span class="pill p-ok">Restée : ${vIn} jours</span>
+        </div>
+      </div>
+    `);
+    return row;
+  }).join("");
+
+  $("calMatrixTable").innerHTML=`<thead>${headHtml}</thead><tbody>${bodyHtml||`<tr><td class="mu">Aucun véhicule.</td></tr>`}</tbody>`;
+  $("calVehSummary").innerHTML=summaryCards.join("")||`<p class="mu">Ajoutez vos véhicules pour voir le détail par voiture.</p>`;
+  $("calKpis").innerHTML=`
+    <div class="kpi blue"><span>Mois Couverts</span><b>${months.length} mois</b></div>
+    <div class="kpi bad"><span>Total Jours Sortis</span><b>${grandOut} j</b></div>
+    <div class="kpi ok"><span>Total Jours Restés</span><b>${grandIn} j</b></div>
+    <div class="kpi warn"><span>Véhicules Analysés</span><b>${vehList.length}</b></div>
+  `;
+}
+
+if($("calMonthSel"))$("calMonthSel").onchange=rCalendar;
+if($("calVehSel"))$("calVehSel").onchange=rCalendar;
+
+boot();
 };
 
 async function boot(){
@@ -642,7 +813,7 @@ document.querySelectorAll("#nav button[data-t]").forEach(b=>b.onclick=()=>go(b.d
 function go(t){
   document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!=="t-"+t);
   document.querySelectorAll("#nav button[data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
-  ({overview:rOverview,diagnostic:rDiagnostic,future:rFuture,contracts:rContracts,fleet:rFleet,leasing:rLeasing,expenses:rExpenses,archive:rArchive,export:()=>{}})[t]();
+  ({overview:rOverview,diagnostic:rDiagnostic,future:rFuture,calendar:rCalendar,contracts:rContracts,fleet:rFleet,leasing:rLeasing,expenses:rExpenses,archive:rArchive,export:()=>{}})[t]();
 }
 
 async function loadAll(){
@@ -665,13 +836,13 @@ async function loadAll(){
     };
   });
 
-  // Inclut X2_CONTRACT_CFG ainsi que tout autre enregistrement de contrat si présent
+  // Chargement depuis Supabase uniquement (aucune donnée enregistrée dans le code)
   X2_CONTRACTS=RAW_LOGS.filter(x=>x.action_type==="X2_CONTRACT_CFG" || x.action_type==="CONTRACT_CFG").map(x=>{
     let d={};
     const m=String(x.notes||"").match(/\[X2_CTR:([^\]]+)\]/);
     if(m){try{d=JSON.parse(decodeURIComponent(m[1]))}catch(_){}}
     return{
-      id:x.id,num:d.num||x.booking_code||"",vehicle:d.vehicle||x.vehicle_name||"",client:d.client||x.client_name||"",
+      id:x.id,num:d.num||x.booking_code||"",ctype:d.ctype||"normal",vehicle:d.vehicle||x.vehicle_name||"",client:d.client||x.client_name||"",
       phone:d.phone||"",start:d.start||"",end:d.end||"",days:Number(d.days||1),rate:Number(d.rate||0),
       vat:Number(d.vat||19),levy:Number(d.levy||2),stamp:Number(d.stamp||1),total:Number(d.total||0),
       paid:Number(d.paid||0),status:d.status||x.status||"active",notes:d.notes||""
@@ -883,13 +1054,89 @@ async function closeContractById(id){
 }
 $("ob").onclick=e=>{const b=e.target.closest("[data-close-id]");if(b)closeContractById(b.dataset.closeId);};
 
+let CTR_PAGE=1;
+const CTR_PER_PAGE=10;
+
+function analyzeMissingContracts(list){
+  const nums=list.map(c=>{
+    const m=String(c.num||"").match(/(\d+)/g);
+    return m?Number(m[m.length-1]):null;
+  }).filter(n=>n!==null&&!Number.isNaN(n));
+
+  const missing=[];
+  if(nums.length>=2){
+    const minN=Math.min(...nums);
+    const maxN=Math.max(...nums);
+    const setN=new Set(nums);
+    for(let i=minN;i<=maxN;i++){
+      if(!setN.has(i))missing.push(i);
+    }
+  }
+
+  const annuelCount=list.filter(c=>c.ctype==="annuel").length;
+  const persoCount=list.filter(c=>c.ctype==="perso").length;
+  const x1Count=list.filter(c=>c.ctype==="x1").length;
+  const emptyCount=list.filter(c=>!String(c.client||"").trim()||c.ctype==="annuel"||c.ctype==="perso").length;
+
+  return {totalLoaded:list.length,missing,annuelCount,persoCount,x1Count,emptyCount};
+}
+
 function rContracts(){
   $("cveh").innerHTML=`<option value="">— Choisir véhicule —</option>`+X2_VEHICLES.map(v=>`<option value="${esc(v.name)}" data-rate="${v.rate}">${esc(v.name)} (${fmt3(v.rate)}/j)</option>`).join("");
   computeTotal();
-  $("cb").innerHTML=X2_CONTRACTS.map(c=>{
+
+  const diag=analyzeMissingContracts(X2_CONTRACTS);
+  const missText=diag.missing.length
+    ?`<span class="pill p-bad">Numéros manquants dans la série : ${diag.missing.slice(0,40).join(", ")}${diag.missing.length>40?"…":""}</span>`
+    :`<span class="pill p-ok">Aucun trou détecté dans la numérotation séquentielle</span>`;
+
+  $("missingContractsBox").innerHTML=`
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <span class="pill p-blue">Total Contrats : ${diag.totalLoaded}</span>
+      <span class="pill p-warn">Annuel (Vide) : ${diag.annuelCount}</span>
+      <span class="pill p-warn">Perso (Vide) : ${diag.persoCount}</span>
+      <span class="pill p-blue">Utilisés dans X1 : ${diag.x1Count}</span>
+      <span class="pill">Vides / Réservés : ${diag.emptyCount}</span>
+      ${missText}
+    </div>
+  `;
+
+  const q=($("cq")?.value||"").toLowerCase().trim();
+  const tf=$("ctypeFilter")?.value||"";
+  const filtered=X2_CONTRACTS.filter(c=>{
+    if(tf&&c.ctype!==tf)return false;
+    if(!q)return true;
+    return [c.num,c.vehicle,c.client,c.ctype,c.notes].some(v=>String(v||"").toLowerCase().includes(q));
+  });
+
+  const totalPages=Math.max(1,Math.ceil(filtered.length/CTR_PER_PAGE));
+  if(CTR_PAGE>totalPages)CTR_PAGE=totalPages;
+  const startIdx=(CTR_PAGE-1)*CTR_PER_PAGE;
+  const pageSlice=filtered.slice(startIdx,startIdx+CTR_PER_PAGE);
+
+  let pillsHtml="";
+  for(let p=1;p<=totalPages;p++){
+    const from=p*CTR_PER_PAGE-9;
+    const to=Math.min(filtered.length,p*CTR_PER_PAGE);
+    const firstItem=filtered[(p-1)*CTR_PER_PAGE]?.num||"";
+    const lastItem=filtered[Math.min(filtered.length-1,p*CTR_PER_PAGE-1)]?.num||"";
+    const lbl=firstItem&&lastItem?`Page ${p} (${firstItem} → ${lastItem})`:`Page ${p} (${from}-${to})`;
+    pillsHtml+=`<button type="button" class="page-pill ${p===CTR_PAGE?"on":""}" data-cpage="${p}">${esc(lbl)}</button>`;
+  }
+  $("contractPagePills").innerHTML=pillsHtml;
+
+  const typeBadge=t=>{
+    if(t==="annuel")return `<span class="pill p-warn">Annuel (Vide)</span>`;
+    if(t==="perso")return `<span class="pill p-warn">Perso (Vide)</span>`;
+    if(t==="x1")return `<span class="pill p-blue">X1</span>`;
+    return `<span class="pill">Standard</span>`;
+  };
+
+  $("cb").innerHTML=pageSlice.map(c=>{
     const rem=Math.max(0,Number(c.total||0)-Number(c.paid||0));
     return `<tr>
-      <td><b>${esc(c.num)}</b></td><td>${esc(c.vehicle)}</td><td>${esc(c.client)}</td>
+      <td><b>${esc(c.num)}</b><div style="margin-top:3px">${typeBadge(c.ctype)}</div></td>
+      <td>${esc(c.vehicle)}</td><td>${esc(c.client||"—")}</td>
       <td>${esc(c.start)} → ${esc(c.end)} (${c.days}j)</td><td><b>${fmt3(c.total)}</b></td>
       <td>${fmt3(c.paid)}</td><td><b>${fmt3(rem)}</b></td>
       <td><span class="pill ${c.status==="active"?"p-warn":"p-ok"}">${c.status==="active"?"Actif":"Clôturé"}</span></td>
@@ -898,8 +1145,15 @@ function rContracts(){
         ${c.status==="active"?`<button type="button" class="btn ok sm" data-close-id="${esc(c.id)}">Clôturer</button>`:""}
       </td>
     </tr>`;
-  }).join("")||`<tr><td colspan="9" class="mu">Aucun contrat.</td></tr>`;
+  }).join("")||`<tr><td colspan="9" class="mu">Aucun contrat sur cette page.</td></tr>`;
 }
+
+document.addEventListener("click",e=>{
+  const pb=e.target.closest("[data-cpage]");
+  if(pb){CTR_PAGE=Number(pb.dataset.cpage||1);rContracts();}
+});
+if($("cq"))$("cq").oninput=()=>{CTR_PAGE=1;rContracts();};
+if($("ctypeFilter"))$("ctypeFilter").onchange=()=>{CTR_PAGE=1;rContracts();};
 
 $("cveh").onchange=()=>{const opt=$("cveh").selectedOptions[0];if(opt&&opt.dataset.rate!==undefined){$("crate").value=opt.dataset.rate;computeTotal();}};
 
@@ -912,7 +1166,7 @@ $("cf").onsubmit=async e=>{
 
   const calc=computeTotal();
   const meta={
-    num,vehicle:$("cveh").value,client:$("ccli").value.trim(),phone:$("cpho").value.trim(),
+    num,ctype:$("ctype")?$("ctype").value:"normal",vehicle:$("cveh").value,client:$("ccli").value.trim(),phone:$("cpho").value.trim(),
     start:$("cstart").value.trim(),end:$("cend").value.trim(),days:calc.days,
     rate:Number($("crate").value||0),vat:Number($("cvat").value||0),levy:Number($("clevy").value||0),
     stamp:Number($("cstamp").value||0),total:calc.ttc,paid:Number($("cpaid").value||0),
@@ -928,7 +1182,30 @@ $("cf").onsubmit=async e=>{
     };
     const r=editId?await sb.from("reservation_logs").update(payload).eq("id",editId):await sb.from("reservation_logs").insert([payload]);
     if(r.error)throw r.error;
-    toast("Contrat enregistré.");
+
+    // Écriture compatible avec l'ancien schéma Supabase (table cargo_contracts)
+    const [vModel,vPlate]=String(meta.vehicle||"").includes("—")
+      ? String(meta.vehicle).split("—").map(s=>s.trim())
+      : [String(meta.vehicle||"").trim(),""];
+    const legacyCtrPayload={
+      contract_no:meta.num,
+      start_date:meta.start||null,
+      end_date:meta.end||null,
+      vehicle_model:vModel||null,
+      matricule:vPlate||null,
+      client_name:meta.client||"—",
+      vehicle_name:meta.vehicle||null,
+      total_amount:meta.total,
+      advance_amount:meta.paid,
+      remaining_amount:Math.max(0,Number(meta.total||0)-Number(meta.paid||0)),
+      notes:`${meta.notes||""} [TAX_META:days=${meta.days};rate=${meta.rate};ht=${Number((meta.rate*meta.days).toFixed(3))};tax=${Number((meta.total-(meta.rate*meta.days)).toFixed(3))}]`.trim(),
+      sort_order:Number((String(meta.num).match(/(\d+)/g)||["0"]).pop())||0
+    };
+    if(!editId){
+      await sb.from("cargo_contracts").insert([legacyCtrPayload]);
+    }
+
+    toast("Contrat enregistré (schéma compatible Supabase).");
     $("cf").reset();$("cid").value="";
     await loadAll();rContracts();
   }catch(err){toast(err.message,true);}finally{$("csave").disabled=false;}
@@ -942,7 +1219,7 @@ $("cb").onclick=e=>{
   if(!editBtn)return;
   const c=X2_CONTRACTS.find(x=>String(x.id)===String(editBtn.dataset.cedit));
   if(!c)return;
-  $("cid").value=c.id;$("cnum").value=c.num;$("cveh").value=c.vehicle;$("ccli").value=c.client;
+  $("cid").value=c.id;$("cnum").value=c.num;if($("ctype"))$("ctype").value=c.ctype||"normal";$("cveh").value=c.vehicle;$("ccli").value=c.client;
   $("cpho").value=c.phone;$("cstart").value=c.start;$("cend").value=c.end;$("crate").value=c.rate;
   $("cvat").value=c.vat;$("clevy").value=c.levy;$("cstamp").value=c.stamp;$("cpaid").value=c.paid;$("cnotes").value=c.notes;
   computeTotal();scrollTo({top:0,behavior:"smooth"});
@@ -1095,7 +1372,37 @@ $("ef").onsubmit=async e=>{
     };
     const r=editId?await sb.from("reservation_logs").update(payload).eq("id",editId):await sb.from("reservation_logs").insert([payload]);
     if(r.error)throw r.error;
-    toast("Dépense enregistrée.");
+
+    // Écriture compatible avec l'ancien schéma Supabase (MAINTENANCE_LOG dans reservation_logs)
+    const isAvoir=meta.category==="Facture Avoir"||Number(meta.amount)<0;
+    const maintMeta={
+      date:meta.date||"",
+      kind:meta.category||"Maintenance",
+      isAvoir,
+      factureNo:"",
+      chequeNo:"",
+      cost:Number(meta.amount||0),
+      carPhoto:"",
+      docPhoto:"",
+      notes:meta.desc||""
+    };
+    const legacyMaintPayload={
+      booking_code:(isAvoir?"AVOIR-":"MAINT-")+(meta.date||Date.now()),
+      action_type:"MAINTENANCE_LOG",
+      client_name:meta.category||"Maintenance",
+      vehicle_name:meta.vehicle||"Société",
+      deposit_pct:0,
+      total_tnd:Number(meta.amount||0),
+      deposit_tnd:Number(meta.amount||0),
+      remaining_tnd:0,
+      status:isAvoir?"avoir":"maintenance",
+      notes:`[MAINT_META:${encodeURIComponent(JSON.stringify(maintMeta))}] ${meta.desc||""}`.trim()
+    };
+    if(!editId){
+      await sb.from("reservation_logs").insert([legacyMaintPayload]);
+    }
+
+    toast("Dépense enregistrée (schéma compatible Supabase).");
     $("ef").reset();$("eid").value="";
     await loadAll();rExpenses();
   }catch(err){toast(err.message,true);}finally{$("esave").disabled=false;}
