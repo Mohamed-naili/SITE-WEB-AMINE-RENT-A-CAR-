@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Amine Rent A Car — Contrôle Admin (Index &amp; Espace Compte)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" crossorigin="anonymous"></script>
+<style>
+:root{
+  --bg:#f1f5f9;
+  --surface:#ffffff;
+  --soft:#f8fafc;
+  --soft-2:#eef2f6;
+  --ink:#0f172a;
+  --ink-2:#334155;
+  --muted:#64748b;
+  --line:#e2e8f0;
+  --line-2:#cbd5e1;
+  --brand:#0f172a;
+  --accent:#d3202a;
+  --accent-h:#b11922;
+  --accent-soft:#fef2f2;
+  --blue:#2563eb;
+  --blue-soft:#eff6ff;
+  --ok:#059669;
+  --ok-soft:#ecfdf5;
+  --warn:#d97706;
+  --warn-soft:#fffbeb;
+  --r:16px;
+  --r-sm:11px;
+  --sh:0 4px 20px -4px rgba(15,23,42,.06),0 1px 3px rgba(15,23,42,.04);
+  --sh-lg:0 24px 50px -12px rgba(15,23,42,.22);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.55 "Inter",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1{font:800 21px/1.2 "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em}
+h2{font:700 15px/1.3 "Plus Jakarta Sans",sans-serif;margin-bottom:12px}
+.mu{color:var(--muted);font-size:12.5px}
+
+/* Layout */
+.app{display:grid;grid-template-columns:256px minmax(0,1fr);min-height:100vh}
+aside{
+  background:var(--brand);color:#e2e8f0;padding:18px 14px;
+  position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:12px;overflow-y:auto;
+}
+.brand{
+  display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:14px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+}
+.brand-badge{
+  width:38px;height:38px;border-radius:11px;background:var(--accent);color:#fff;
+  font:800 14px "Plus Jakarta Sans",sans-serif;display:grid;place-items:center;flex-shrink:0;
+}
+.brand b{color:#fff;font:800 14px "Plus Jakarta Sans",sans-serif;display:block}
+.brand small{color:#94a3b8;font-size:11px}
+
+.switch-x2{
+  display:flex;align-items:center;justify-content:space-between;padding:10px 13px;border-radius:12px;
+  background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);color:#fff;text-decoration:none;
+  font:700 12.5px "Plus Jakarta Sans",sans-serif;box-shadow:0 6px 16px rgba(37,99,235,.32);transition:.15s;
+}
+.switch-x2:hover{transform:translateY(-1px);filter:brightness(1.06)}
+
+.srv-pill{
+  padding:7px 11px;border-radius:10px;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);font-size:12px;display:flex;align-items:center;justify-content:space-between;
+}
+.dot{width:8px;height:8px;border-radius:999px;background:#10b981;display:inline-block;margin-right:6px}
+.dot.bad{background:#f43f5e}
+
+nav{display:flex;flex-direction:column;gap:4px;flex:1}
+.nav-lbl{font:800 10px "Plus Jakarta Sans",sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#64748b;padding:8px 10px 2px}
+nav button{
+  background:transparent;border:0;color:#cbd5e1;text-align:left;padding:10px 12px;border-radius:11px;
+  font:600 13px "Inter",sans-serif;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:.14s;
+}
+nav button:hover{background:rgba(255,255,255,.08);color:#fff}
+nav button.on{background:var(--accent);color:#fff;font-weight:700;box-shadow:0 6px 16px rgba(211,32,42,.35)}
+nav i{font-style:normal;background:#fff;color:var(--accent);border-radius:999px;padding:1px 7px;font-size:10.5px;font-weight:800}
+nav i:empty{display:none}
+
+.me-box{border-top:1px solid rgba(255,255,255,.1);padding-top:10px;font-size:12px;display:grid;gap:6px}
+
+main{padding:22px 26px;max-width:1460px;width:100%}
+.topbar{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:16px 20px;margin-bottom:18px;box-shadow:var(--sh);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--sh)}
+.kpi span{display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase}
+.kpi b{font:800 22px "Plus Jakarta Sans",sans-serif;display:block;margin-top:3px}
+.kpi.ok b{color:var(--ok)}.kpi.warn b{color:var(--warn)}.kpi.bad b{color:var(--accent)}.kpi.blue b{color:var(--blue)}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-bottom:18px;box-shadow:var(--sh)}
+
+.btn{
+  border:1px solid transparent;border-radius:var(--r-sm);padding:8px 14px;font:600 13px "Inter",sans-serif;
+  background:var(--brand);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  text-decoration:none;transition:.14s;
+}
+.btn:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.red{background:var(--accent)}
+.btn.ok{background:var(--ok)}
+.btn.blue{background:var(--blue)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line-2)}
+.btn.ghost:hover:not(:disabled){background:var(--soft)}
+.btn.sm{padding:6px 10px;font-size:12px;border-radius:8px}
+
+.in,.fl input,.fl select,.fl textarea{
+  width:100%;padding:9px 12px;border:1px solid var(--line-2);border-radius:var(--r-sm);font:inherit;background:#fff;color:var(--ink);
+}
+.in:focus,.fl input:focus,.fl select:focus,.fl textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.fl label{display:block;font-size:11.5px;font-weight:700;color:var(--ink-2);margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:12px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.bar .in{width:auto;min-width:190px}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.chip{
+  border:1px solid var(--line-2);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:5px 13px;font-size:12px;font-weight:700;cursor:pointer;
+}
+.chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:13px;background:#fff}
+table{width:100%;border-collapse:collapse}
+th,td{padding:11px 13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:10.5px;font-weight:800;color:var(--muted);background:var(--soft);text-transform:uppercase;letter-spacing:.05em}
+tr:last-child td{border:0}
+.th{width:76px;height:50px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:var(--soft-2)}
+
+.pill{display:inline-block;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;background:var(--soft-2);color:var(--ink-2)}
+.p-pending{background:var(--warn-soft);color:var(--warn);border:1px solid #fde68a}
+.p-confirmed,.p-active{background:var(--ok-soft);color:var(--ok);border:1px solid #a7f3d0}
+.p-cancelled,.p-disabled{background:var(--accent-soft);color:var(--accent);border:1px solid #fecdd3}
+.p-hidden,.p-archived{background:#1e293b;color:#f8fafc}
+.p-blue{background:var(--blue-soft);color:var(--blue);border:1px solid #bfdbfe}
+
+/* Espace Compte Cards */
+.compte-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:15px}
+.c-card{
+  background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--sh);
+  display:grid;gap:11px;
+}
+.c-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;border-bottom:1px solid var(--line);padding-bottom:9px}
+.c-docs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.c-doc-box{
+  background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:7px;text-align:center;
+  display:grid;gap:5px;font-size:11px;
+}
+.c-doc-box img{width:100%;height:78px;object-fit:cover;border-radius:7px;cursor:pointer;border:1px solid var(--line)}
+.c-note{background:var(--warn-soft);border:1px solid #fde68a;border-radius:10px;padding:8px 11px;font-size:12px;color:#78350f}
+.c-pay{background:var(--blue-soft);border:1px solid #bfdbfe;border-radius:10px;padding:8px 11px;font-size:12px;color:#1e3a8a}
+
+/* Pay methods grid */
+.pay-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:14px}
+.pay-card{background:#fff;border:1.5px solid var(--line);border-radius:15px;padding:15px;display:grid;gap:9px;box-shadow:var(--sh)}
+.pay-card img{width:100%;height:125px;object-fit:contain;background:var(--soft);border-radius:10px;padding:6px;border:1px solid var(--line)}
+
+/* Lightbox & Login */
+#login,#lightbox{position:fixed;inset:0;background:rgba(15,23,42,.82);display:grid;place-items:center;padding:20px;z-index:200}
+#login form{background:#fff;border-radius:18px;padding:28px;width:100%;max-width:390px;display:grid;gap:13px;box-shadow:var(--sh-lg)}
+.lb-card{background:#fff;border-radius:16px;padding:16px;max-width:900px;width:100%;display:grid;gap:10px}
+.lb-card img{max-height:74vh;width:100%;object-fit:contain;border-radius:10px;background:#0f172a}
+
+#toast{
+  position:fixed;right:18px;bottom:18px;max-width:380px;padding:12px 16px;border-radius:11px;
+  font-weight:700;font-size:12.5px;color:#fff;background:var(--ok);
+  transform:translateY(140%);transition:transform .22s ease;z-index:250;box-shadow:var(--sh-lg);
+}
+#toast.show{transform:none}
+#toast.err{background:var(--accent)}
+
+@media(max-width:860px){
+  .app{display:block}
+  aside{position:static;height:auto;padding:12px}
+  nav{flex-direction:row;overflow-x:auto;padding-bottom:4px}
+  nav button{white-space:nowrap}
+  .nav-lbl{display:none}
+  main{padding:15px}
+}
+</style>
+</head>
+<body>
+
+<div id="login" hidden>
+  <form id="lf">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="brand-badge">AR</div>
+      <div><b>Amine Rent A Car</b><div class="mu">Contrôle Admin — Site &amp; Espace Compte</div></div>
+    </div>
+    <div class="fl"><label for="em">Email</label><input id="em" type="email" autocomplete="username" required></div>
+    <div class="fl"><label for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="current-password" required></div>
+    <div id="lerr" style="color:var(--accent);font-size:12px;font-weight:700"></div>
+    <button class="btn red" id="lbtn" type="submit">Se connecter</button>
+  </form>
+</div>
+
+<div id="lightbox" hidden>
+  <div class="lb-card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <b id="lbTitle">Document Client</b>
+      <div class="acts">
+        <a id="lbLink" href="#" target="_blank" rel="noopener noreferrer" class="btn ghost sm">Ouvrir original</a>
+        <button type="button" class="btn red sm" id="lbClose">Fermer ✕</button>
+      </div>
+    </div>
+    <img id="lbImg" alt="Aperçu">
+  </div>
+</div>
+
+<div class="app" id="app" hidden>
+  <aside>
+    <div class="brand">
+      <div class="brand-badge">AR</div>
+      <div><b>Contrôle Admin</b><small>Index &amp; Espace Compte</small></div>
+    </div>
+
+    <a class="switch-x2" href="admin.html">
+      <span>Ouvrir Admin Parc X2</span>
+      <span>→</span>
+    </a>
+
+    <div class="srv-pill">
+      <span><i class="dot" id="srvDot"></i><b id="srvTxt">Serveur OK</b></span>
+      <span id="srvMs" style="font-size:11px;color:#94a3b8">—</span>
+    </div>
+
+    <nav id="nav">
+      <div class="nav-lbl">Clients &amp; Compte</div>
+      <button type="button" class="on" data-t="book">Réservations Index <i id="c-book"></i></button>
+      <button type="button" data-t="compte">Contrôle Espace Compte <i id="c-compte"></i></button>
+      <button type="button" data-t="scan">Scanner QR</button>
+      <div class="nav-lbl">Configuration Site</div>
+      <button type="button" data-t="fleet">Catalogue Index</button>
+      <button type="button" data-t="pay">Paiements &amp; RIB</button>
+      <button type="button" data-t="arch">Archives</button>
+    </nav>
+
+    <div class="acts">
+      <button type="button" class="btn ghost sm" style="flex:1" id="refBtn">Actualiser</button>
+      <button type="button" class="btn red sm" id="outBtn">Quitter</button>
+    </div>
+    <div class="me-box" id="meBox"></div>
+  </aside>
+
+  <main>
+    <!-- 1. RÉSERVATIONS INDEX -->
+    <section id="t-book">
+      <div class="topbar">
+        <div>
+          <h1>Réservations Clients (Site Index)</h1>
+          <div class="mu">Validation des demandes — débloque automatiquement l'Espace Compte dès confirmation</div>
+        </div>
+      </div>
+
+      <div id="bookKpis" class="kpis"></div>
+
+      <div class="chips" id="bookChips">
+        <button type="button" class="chip on" data-st="">Toutes</button>
+        <button type="button" class="chip" data-st="pending">En attente</button>
+        <button type="button" class="chip" data-st="confirmed">Confirmées (Compte ouvert)</button>
+        <button type="button" class="chip" data-st="cancelled">Annulées</button>
+      </div>
+
+      <div class="bar">
+        <input class="in" id="bq" type="search" placeholder="Nom, téléphone, code ARC-XXXX…">
+      </div>
+
+      <div class="tw">
+        <table>
+          <thead><tr><th>Code</th><th>Client &amp; WhatsApp</th><th>Véhicule &amp; Dates</th><th>Statut &amp; Acompte</th><th>Réponse Agence</th><th></th></tr></thead>
+          <tbody id="bb"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. CONTRÔLE ESPACE COMPTE -->
+    <section id="t-compte" hidden>
+      <div class="topbar">
+        <div>
+          <h1>Contrôle Espace Compte (`compte.html`)</h1>
+          <div class="mu">Documents déposés (Permis, CIN, Passeport), choix de paiement (RIB / Cash) et notes des clients</div>
+        </div>
+        <button type="button" class="btn ok" id="refreshCompteBtn">Actualiser Espace Compte</button>
+      </div>
+
+      <div id="compteKpis" class="kpis"></div>
+
+      <div class="chips" id="compteChips">
+        <button type="button" class="chip on" data-cf="ALL">Tous les dossiers</button>
+        <button type="button" class="chip" data-cf="DOCS">Avec Documents</button>
+        <button type="button" class="chip" data-cf="PREPAY">Paiement RIB / Preuve</button>
+        <button type="button" class="chip" data-cf="CASH">Paiement Cash</button>
+        <button type="button" class="chip" data-cf="NOTES">Avec Notes Client</button>
+      </div>
+
+      <div class="bar">
+        <input class="in" id="cq" type="search" placeholder="Rechercher code ARC, client, téléphone…">
+      </div>
+
+      <div class="compte-grid" id="compteGrid"></div>
+    </section>
+
+    <!-- 3. CATALOGUE INDEX -->
+    <section id="t-fleet" hidden>
+      <div class="topbar">
+        <div>
+          <h1>Catalogue Public (`index.html`)</h1>
+          <div class="mu">Véhicules, tarifs HTVA et photos affichés sur le site</div>
+        </div>
+      </div>
+
+      <form class="card" id="ff">
+        <h2 id="ft">Ajouter / Modifier un véhicule</h2>
+        <input type="hidden" id="fid">
+        <div class="grid">
+          <div class="fl"><label for="fn">Modèle *</label><input id="fn" required placeholder="Ex: Hyundai i20"></div>
+          <div class="fl"><label for="fc">Catégorie</label><select id="fc"><option value="normal">normal</option><option value="vip">vip</option></select></div>
+          <div class="fl"><label for="fp">Prix / jour HTVA (DT) *</label><input id="fp" type="number" step="0.001" min="0.001" required></div>
+          <div class="fl"><label for="fst">Statut</label><select id="fst"><option value="active">active</option><option value="hidden">hidden</option><option value="archived">archived</option></select></div>
+          <div class="fl"><label for="fso">Ordre</label><input id="fso" type="number" placeholder="1"></div>
+          <div class="fl"><label for="ftr">Boîte</label><select id="ftr"><option value="Manuelle">Manuelle</option><option value="Automatique">Automatique</option></select></div>
+          <div class="fl"><label for="ffu">Énergie</label><select id="ffu"><option value="Essence">Essence</option><option value="Diesel">Diesel</option><option value="Hybride">Hybride</option></select></div>
+          <div class="fl"><label for="fim">Photo extérieure (URL ou nom)</label><input id="fim"></div>
+          <div class="fl"><label for="ffile">Uploader photo (compressée auto)</label><input id="ffile" type="file" accept="image/*"></div>
+        </div>
+        <div class="acts" style="margin-top:12px">
+          <button class="btn red" id="fsv" type="submit">Enregistrer</button>
+          <button class="btn ghost" id="frs" type="button">Annuler</button>
+        </div>
+      </form>
+
+      <div class="tw">
+        <table>
+          <thead><tr><th>Photo</th><th>Modèle</th><th>Prix HTVA</th><th>Statut</th><th></th></tr></thead>
+          <tbody id="fb"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. PAIEMENTS & RIB -->
+    <section id="t-pay" hidden>
+      <div class="topbar">
+        <div>
+          <h1>Méthodes de Paiement &amp; RIB</h1>
+          <div class="mu">Synchronisé automatiquement avec `index.html` et l'Espace Compte (`compte.html`)</div>
+        </div>
+      </div>
+
+      <form class="card" id="payForm">
+        <h2 id="payFormTitle">Ajouter un RIB / Mode de paiement</h2>
+        <input type="hidden" id="editPayId">
+        <input type="hidden" id="payExistingImg">
+        <div class="grid">
+          <div class="fl"><label for="payTitle">Titre (Ex: Virement Bancaire RIB, D17) *</label><input id="payTitle" required></div>
+          <div class="fl"><label for="payAccount">RIB / Numéro de compte *</label><input id="payAccount" placeholder="TN59 0000 ..."></div>
+          <div class="fl"><label for="payBadge">Badge (Ex: Recommandé, Instantané)</label><input id="payBadge" placeholder="Recommandé"></div>
+          <div class="fl"><label for="payStatus">Visibilité</label><select id="payStatus"><option value="active">Actif (Index + Compte)</option><option value="hidden">Masqué</option></select></div>
+          <div class="fl"><label for="payPhotoFile">Logo / QR Code (optionnel)</label><input id="payPhotoFile" type="file" accept="image/*"></div>
+          <div class="fl"><label for="payDesc">Consigne client</label><input id="payDesc" placeholder="Indiquez votre code ARC-XXXX en motif"></div>
+        </div>
+        <div class="acts" style="margin-top:12px">
+          <button type="submit" class="btn red" id="savePayBtn">Enregistrer</button>
+          <button type="button" class="btn ghost" id="resetPayBtn">Annuler</button>
+        </div>
+      </form>
+
+      <div class="pay-grid" id="payGrid"></div>
+    </section>
+
+    <!-- 5. SCANNER QR -->
+    <section id="t-scan" hidden>
+      <div class="topbar">
+        <div>
+          <h1>Scanner QR Réservation</h1>
+          <div class="mu">Scannez le QR code du client pour ouvrir son dossier</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="acts" style="margin-bottom:10px">
+          <button type="button" class="btn ok" id="scanStartBtn">Caméra</button>
+          <button type="button" class="btn ghost" id="scanStopBtn" hidden>Arrêter</button>
+          <input id="scanManual" class="in" style="max-width:240px" placeholder="Code ARC-XXXX">
+          <button type="button" class="btn" id="scanManualBtn">Chercher</button>
+        </div>
+        <video id="scanVideo" playsinline muted hidden style="width:100%;max-width:380px;border-radius:12px;background:#000"></video>
+        <canvas id="scanCanvas" hidden></canvas>
+        <div id="scanMsg" class="mu" style="margin-top:8px"></div>
+        <div id="scanRes" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <!-- 6. ARCHIVES -->
+    <section id="t-arch" hidden>
+      <div class="topbar"><div><h1>Archives Réservations</h1></div></div>
+      <div class="bar"><input class="in" id="aq" type="search" placeholder="Rechercher…"></div>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Code</th><th>Client</th><th>Véhicule &amp; Dates</th><th>Statut</th><th></th></tr></thead>
+          <tbody id="ab"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="toast"></div>
+
+<script>
+(()=>{"use strict";
+const SBU="https://tadaqaqvtjcnanspcboj.supabase.co";
+const SBK="sb_publishable_fA2Est6rYrP6Sx1xfyhdOA_IA5TQ6MO";
+const BK="vehicle-images";
+const DOC_BK="client-documents";
+const IMG=SBU+"/storage/v1/object/public/"+BK+"/";
+const FB_IMG=IMG+"47672.png";
+const sb=window.supabase?window.supabase.createClient(SBU,SBK):null;
+
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>{
+  const s=String(u||"").trim();
+  if(!s)return FB_IMG;
+  if(/^(https?:\/\/|data:image\/)/i.test(s))return s;
+  return IMG+encodeURIComponent(s.replace(/^\/+/,"").replace(/^vehicle-images\//,""));
+};
+const fmtFr=d=>{
+  const m=String(d||"").slice(0,10).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return m?`${m[3]}/${m[2]}/${m[1]}`:(d||"—");
+};
+
+let me=null,V=[],B=[],COMPTE_LOGS=[],PAY_METHODS=[];
+let bookStatusFilter="",compteFilter="ALL";
+let scanStream=null,scanRaf=0;
+
+function toast(m,err=false){
+  const t=$("toast");
+  t.textContent=m;
+  t.className="show"+(err?" err":"");
+  clearTimeout(t._t);
+  t._t=setTimeout(()=>t.className="",3800);
+}
+
+function openLb(url,title){
+  $("lbTitle").textContent=title||"Aperçu";
+  $("lbImg").src=url;
+  $("lbLink").href=url;
+  $("lightbox").hidden=false;
+}
+$("lbClose").onclick=()=>{$("lightbox").hidden=true;$("lbImg").src="";};
+$("lightbox").onclick=e=>{if(e.target===$("lightbox"))$("lbClose").click();};
+
+// Compression image avant upload (gain vitesse & stockage)
+async function compressImageFile(file,maxW=1400,quality=0.78){
+  if(!file||!file.type.startsWith("image/"))return file;
+  return new Promise(resolve=>{
+    const img=new Image();
+    const url=URL.createObjectURL(file);
+    img.onload=()=>{
+      URL.revokeObjectURL(url);
+      let w=img.width,h=img.height;
+      if(w>maxW){h=Math.round(h*(maxW/w));w=maxW;}
+      const cv=document.createElement("canvas");
+      cv.width=w;cv.height=h;
+      cv.getContext("2d").drawImage(img,0,0,w,h);
+      cv.toBlob(blob=>{
+        if(!blob)return resolve(file);
+        resolve(new File([blob],file.name.replace(/\.\w+$/,".jpg"),{type:"image/jpeg"}));
+      },"image/jpeg",quality);
+    };
+    img.onerror=()=>{URL.revokeObjectURL(url);resolve(file);};
+    img.src=url;
+  });
+}
+
+async function uploadPublic(file){
+  const opt=await compressImageFile(file);
+  const name=Date.now()+"-"+opt.name.replace(/[^\w.-]/g,"_");
+  const{error}=await sb.storage.from(BK).upload(name,opt,{cacheControl:"3600"});
+  if(error)throw error;
+  return name;
+}
+
+function waLink(phone,text){
+  const clean=String(phone||"").replace(/\D/g,"").replace(/^216/,"");
+  if(!clean)return "";
+  return `https://wa.me/216${clean}?text=${encodeURIComponent(text)}`;
+}
+
+async function ping(){
+  if(!sb)return;
+  const t0=performance.now();
+  const r=await sb.from("vehicles").select("id",{head:true,count:"exact"});
+  const ms=Math.round(performance.now()-t0);
+  $("srvDot").className="dot"+(r.error?" bad":"");
+  $("srvTxt").textContent=r.error?"Erreur":"Serveur OK";
+  $("srvMs").textContent=ms+" ms";
+}
+
+$("lf").onsubmit=async e=>{
+  e.preventDefault();
+  $("lbtn").disabled=true;
+  const{error}=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});
+  $("lbtn").disabled=false;
+  if(error){$("lerr").textContent=error.message;return;}
+  boot();
+};
+
+async function boot(){
+  if(!sb)return;
+  const{data:{session}}=await sb.auth.getSession();
+  if(!session){$("login").hidden=false;$("app").hidden=true;return;}
+  me=session.user;
+  $("login").hidden=true;$("app").hidden=false;
+  $("meBox").innerHTML=`<b>${esc(me.email)}</b><span class="mu">Contrôle Admin Actif</span>`;
+  await ping();
+  await loadAll();
+  go("book");
+}
+
+$("outBtn").onclick=async()=>{await sb.auth.signOut();location.reload();};
+$("refBtn").onclick=async()=>{await ping();await loadAll();toast("Données actualisées.");};
+
+document.querySelectorAll("#nav button[data-t]").forEach(btn=>{
+  btn.onclick=()=>go(btn.dataset.t);
+});
+
+function go(tab){
+  if(tab!=="scan")stopScan();
+  document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!=="t-"+tab);
+  document.querySelectorAll("#nav button[data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
+  ({book:rBook,compte:rCompte,fleet:rFleet,pay:rPay,scan:()=>{},arch:rArch})[tab]();
+}
+
+async function loadAll(){
+  const[vRes,rRes,bRes,lRes]=await Promise.all([
+    sb.from("vehicles").select("*").order("sort",{ascending:true}),
+    sb.from("reservations").select("*").order("created_at",{ascending:false}).limit(400),
+    sb.from("bookings").select("*").order("created_at",{ascending:false}).limit(400),
+    sb.from("reservation_logs").select("*").in("action_type",["CLIENT_DOC_UPLOAD","CLIENT_NOTE","CLIENT_PAYMENT_PREF","PAYMENT_METHOD_CFG"]).order("created_at",{ascending:false}).limit(1500)
+  ]);
+  V=vRes.data||[];
+  const map=new Map();
+  [...(rRes.data||[]),...(bRes.data||[])].forEach(x=>{
+    const code=x.code||x.booking_code||String(x.id);
+    const tbl=x.code!==undefined?"reservations":"bookings";
+    if(!map.has(code))map.set(code,{
+      ...x,_tbl:tbl,_code:code,
+      _name:x.client_name||x.guest_name||"Client",
+      _phone:x.client_phone||x.guest_phone||"",
+      _car:x.vehicle_name||x.pickup_text||"—",
+      _loc:x.pickup_location||x.pickup_text||"Tunis",
+      _start:x.start_date||x.start_at||"",
+      _end:x.end_date||x.end_at||"",
+      _total:Number(x.total_tnd??x.total_amount??0),
+      _pct:Number(x.deposit_pct??x.advance_pct??0),
+      _reply:x.notes||x.admin_reply||""
+    });
+  });
+  B=[...map.values()];
+
+  const logs=lRes.data||[];
+  COMPTE_LOGS=logs.filter(x=>x.action_type!=="PAYMENT_METHOD_CFG");
+  PAY_METHODS=logs.filter(x=>x.action_type==="PAYMENT_METHOD_CFG").map(x=>{
+    let d={};
+    const m=String(x.notes||"").match(/\[PAY_META:([^\]]+)\]/);
+    if(m){try{d=JSON.parse(decodeURIComponent(m[1]))}catch(_){}}
+    return{
+      id:x.id,
+      title:d.title||x.vehicle_name||"Paiement",
+      account:d.account||x.booking_code||"",
+      badge:d.badge||x.client_name||"",
+      status:d.status||x.status||"active",
+      image:d.image||"",
+      desc:d.desc||""
+    };
+  });
+
+  const pend=B.filter(x=>!x.archived&&x.status==="pending").length;
+  $("c-book").textContent=pend||"";
+  const cCodes=new Set(COMPTE_LOGS.map(x=>x.booking_code).filter(Boolean));
+  $("c-compte").textContent=cCodes.size||"";
+}
+
+/* ---------- 1. RÉSERVATIONS INDEX ---------- */
+function rBook(){
+  const active=B.filter(x=>!x.archived&&!x.archived_at);
+  $("bookKpis").innerHTML=`
+    <div class="kpi blue"><span>Total Demandes</span><b>${active.length}</b></div>
+    <div class="kpi warn"><span>En attente</span><b>${active.filter(x=>x.status==="pending").length}</b></div>
+    <div class="kpi ok"><span>Confirmées (Compte Actif)</span><b>${active.filter(x=>x.status==="confirmed").length}</b></div>
+    <div class="kpi bad"><span>Annulées</span><b>${active.filter(x=>x.status==="cancelled").length}</b></div>
+  `;
+  const q=($("bq").value||"").toLowerCase().trim();
+  const list=active.filter(b=>{
+    if(bookStatusFilter&&b.status!==bookStatusFilter)return false;
+    if(!q)return true;
+    return [b._code,b._name,b._phone,b._car].some(v=>String(v||"").toLowerCase().includes(q));
+  });
+
+  $("bb").innerHTML=list.map(b=>{
+    const wa=waLink(b._phone,`Bonjour ${b._name}, votre réservation ${b._code} (${b._car}) chez Amine Rent A Car est confirmée. Accédez à votre espace client : ${location.origin}/compte.html?code=${encodeURIComponent(b._code)}`);
+    return `<tr data-id="${esc(b.id)}" data-tbl="${esc(b._tbl)}">
+      <td><b>${esc(b._code)}</b></td>
+      <td>
+        <b>${esc(b._name)}</b><div class="mu" dir="ltr">${esc(b._phone)}</div>
+        ${wa?`<a class="btn ok sm" style="margin-top:4px" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>`:""}
+      </td>
+      <td><b>${esc(b._car)}</b><div class="mu">${esc(b._loc)} · ${esc(fmtFr(b._start))} → ${esc(fmtFr(b._end))}</div><div class="mu">Total : <b>${b._total.toFixed(3)} DT</b></div></td>
+      <td>
+        <select class="in st-sel" style="min-width:125px">
+          ${["pending","confirmed","cancelled"].map(s=>`<option value="${s}"${b.status===s?" selected":""}>${s}</option>`).join("")}
+        </select>
+      </td>
+      <td><input class="in rep-in" value="${esc(b._reply)}" placeholder="Note au client"></td>
+      <td class="acts">
+        <button type="button" class="btn ok sm" data-act="save">Enregistrer</button>
+        <button type="button" class="btn ghost sm" data-act="arch">Archiver</button>
+      </td>
+    </tr>`;
+  }).join("")||`<tr><td colspan="6" class="mu">Aucune réservation.</td></tr>`;
+}
+
+$("bookChips").onclick=e=>{
+  const c=e.target.closest("[data-st]");
+  if(!c)return;
+  bookStatusFilter=c.dataset.st;
+  document.querySelectorAll("#bookChips .chip").forEach(x=>x.classList.toggle("on",x===c));
+  rBook();
+};
+$("bq").oninput=rBook;
+
+$("bb").onclick=async e=>{
+  const btn=e.target.closest("[data-act]");
+  if(!btn)return;
+  const tr=btn.closest("tr"),id=tr.dataset.id,tbl=tr.dataset.tbl,act=btn.dataset.act;
+  if(act==="save"){
+    const st=tr.querySelector(".st-sel").value;
+    const rep=tr.querySelector(".rep-in").value.trim();
+    const upd=tbl==="reservations"?{status:st,notes:rep}:{status:st,admin_reply:rep};
+    const{error}=await sb.from(tbl).update(upd).eq("id",id);
+    if(error)return toast(error.message,true);
+    toast(st==="confirmed"?"Confirmée — Espace Compte débloqué !":"Mise à jour enregistrée.");
+    await loadAll();rBook();
+  }else if(act==="arch"){
+    const upd=tbl==="reservations"?{status:"archived"}:{archived:true,archived_at:new Date().toISOString()};
+    await sb.from(tbl).update(upd).eq("id",id);
+    toast("Archivée.");await loadAll();rBook();
+  }
+};
+
+/* ---------- 2. CONTRÔLE ESPACE COMPTE ---------- */
+function resolveStorageUrl(path){
+  const clean=String(path||"").trim();
+  if(!clean)return "";
+  if(/^https?:\/\//i.test(clean))return clean;
+  return `${SBU}/storage/v1/object/public/${DOC_BK}/${clean}`;
+}
+
+function rCompte(){
+  const confirmed=B.filter(x=>x.status==="confirmed");
+  const grouped=new Map();
+
+  confirmed.forEach(b=>{
+    grouped.set(b._code,{booking:b,docs:{},notes:[],payMode:"",payProof:""});
+  });
+
+  COMPTE_LOGS.forEach(l=>{
+    const code=l.booking_code;
+    if(!code)return;
+    if(!grouped.has(code)){
+      const found=B.find(x=>x._code===code)||{_code:code,_name:l.client_name||"Client",_phone:"",_car:l.vehicle_name||"—",_start:"",_end:"",_total:0};
+      grouped.set(code,{booking:found,docs:{},notes:[],payMode:"",payProof:""});
+    }
+    const entry=grouped.get(code);
+    const n=String(l.notes||"");
+    if(l.action_type==="CLIENT_DOC_UPLOAD"){
+      const m=n.match(/Document\s+(permis|cin|passport):\s*(.+)$/i);
+      if(m&&!entry.docs[m[1].toLowerCase()])entry.docs[m[1].toLowerCase()]=resolveStorageUrl(m[2]);
+    }else if(l.action_type==="CLIENT_NOTE"){
+      entry.notes.push({text:n,at:l.created_at});
+    }else if(l.action_type==="CLIENT_PAYMENT_PREF"){
+      if(!entry.payMode)entry.payMode=l.status||"";
+      const pm=n.match(/Preuve:\s*(.+)$/i);
+      if(pm&&!entry.payProof)entry.payProof=resolveStorageUrl(pm[1]);
+    }
+  });
+
+  const all=[...grouped.values()];
+  $("compteKpis").innerHTML=`
+    <div class="kpi blue"><span>Comptes Actifs</span><b>${all.length}</b></div>
+    <div class="kpi ok"><span>Avec Documents</span><b>${all.filter(x=>Object.keys(x.docs).length>0).length}</b></div>
+    <div class="kpi warn"><span>Choix RIB / Prepay</span><b>${all.filter(x=>x.payMode==="prepay_transfer").length}</b></div>
+    <div class="kpi"><span>Notes Clients</span><b>${all.filter(x=>x.notes.length>0).length}</b></div>
+  `;
+
+  const q=($("cq").value||"").toLowerCase().trim();
+  const filtered=all.filter(x=>{
+    if(compteFilter==="DOCS"&&Object.keys(x.docs).length===0)return false;
+    if(compteFilter==="PREPAY"&&x.payMode!=="prepay_transfer")return false;
+    if(compteFilter==="CASH"&&x.payMode!=="cash_pickup")return false;
+    if(compteFilter==="NOTES"&&x.notes.length===0)return false;
+    if(!q)return true;
+    return [x.booking._code,x.booking._name,x.booking._phone,x.booking._car].some(v=>String(v||"").toLowerCase().includes(q));
+  });
+
+  $("compteGrid").innerHTML=filtered.map(({booking:b,docs,notes,payMode,payProof})=>{
+    const payLabel=payMode==="prepay_transfer"?"Virement RIB / Prepay (Recommandé)"
+      :payMode==="cash_pickup"?"Cash à la prise du véhicule"
+      :payMode==="coords_only"?"Coordonnées enregistrées uniquement":"En attente choix client";
+    const docSlot=(key,lbl)=>{
+      const u=docs[key];
+      if(!u)return `<div class="c-doc-box"><b>${lbl}</b><span class="mu">Non joint</span></div>`;
+      const isPdf=/\.pdf(\?|$)/i.test(u);
+      return `<div class="c-doc-box">
+        <b>${lbl}</b>
+        ${isPdf?`<a class="btn blue sm" href="${esc(u)}" target="_blank" rel="noopener">Voir PDF</a>`
+          :`<img src="${esc(u)}" alt="${lbl}" data-zoom="${esc(u)}" data-title="${lbl} — ${esc(b._name)}">`}
+      </div>`;
+    };
+    return `<div class="c-card">
+      <div class="c-head">
+        <div>
+          <span class="pill p-blue">${esc(b._code)}</span>
+          <b style="display:block;font-size:15px;margin-top:4px">${esc(b._name)}</b>
+          <div class="mu">${esc(b._car)} · ${esc(fmtFr(b._start))} → ${esc(fmtFr(b._end))}</div>
+        </div>
+        <a class="btn ghost sm" href="compte.html?code=${encodeURIComponent(b._code)}" target="_blank" rel="noopener">Voir Compte →</a>
+      </div>
+
+      <div class="c-docs">
+        ${docSlot("permis","Permis")}
+        ${docSlot("cin","CIN / ID")}
+        ${docSlot("passport","Passeport")}
+      </div>
+
+      <div class="c-pay">
+        <b>Mode Paiement :</b> ${esc(payLabel)}
+        ${payProof?` · <a href="${esc(payProof)}" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:800">Voir reçu paiement</a>`:""}
+      </div>
+
+      ${notes.length?`<div class="c-note"><b>Note client :</b> ${esc(notes[0].text)}</div>`:""}
+    </div>`;
+  }).join("")||`<p class="mu">Aucun dossier dans cette catégorie.</p>`;
+}
+
+$("compteChips").onclick=e=>{
+  const c=e.target.closest("[data-cf]");
+  if(!c)return;
+  compteFilter=c.dataset.cf;
+  document.querySelectorAll("#compteChips .chip").forEach(x=>x.classList.toggle("on",x===c));
+  rCompte();
+};
+$("cq").oninput=rCompte;
+$("refreshCompteBtn").onclick=async()=>{await loadAll();rCompte();toast("Espace Compte actualisé.");};
+$("compteGrid").onclick=e=>{
+  const img=e.target.closest("[data-zoom]");
+  if(img)openLb(img.dataset.zoom,img.dataset.title);
+};
+
+/* ---------- 3. CATALOGUE INDEX ---------- */
+function rFleet(){
+  $("fb").innerHTML=V.map(v=>`<tr data-id="${esc(v.id)}">
+    <td><img class="th" src="${esc(safeUrl(v.image_url))}" alt=""></td>
+    <td><b>${esc(v.name)}</b> <span class="pill">${esc(v.category||"normal")}</span><div class="mu">${esc(v.transmission||"")} · ${esc(v.fuel||"")}</div></td>
+    <td><b>${Number(v.daily_price_htva||0).toFixed(3)}</b> DT</td>
+    <td><span class="pill p-${esc(v.status)}">${esc(v.status)}</span></td>
+    <td class="acts">
+      <button type="button" class="btn ghost sm" data-fa="edit">Modifier</button>
+      <button type="button" class="btn ghost sm" data-fa="tog">${v.status==="active"?"Masquer":"Activer"}</button>
+      <button type="button" class="btn red sm" data-fa="del">Supprimer</button>
+    </td>
+  </tr>`).join("");
+}
+
+$("ff").onsubmit=async e=>{
+  e.preventDefault();
+  $("fsv").disabled=true;
+  try{
+    let im=$("fim").value.trim();
+    const f=$("ffile").files[0];
+    if(f)im=await uploadPublic(f);
+    const id=$("fid").value;
+    const payload={
+      name:$("fn").value.trim(),
+      category:$("fc").value,
+      daily_price_htva:Number($("fp").value),
+      status:$("fst").value,
+      sort:Number($("fso").value||99),
+      transmission:$("ftr").value,
+      fuel:$("ffu").value,
+      image_url:im||null
+    };
+    const r=id?await sb.from("vehicles").update(payload).eq("id",id):await sb.from("vehicles").insert([payload]);
+    if(r.error)throw r.error;
+    toast("Véhicule enregistré.");
+    $("ff").reset();$("fid").value="";
+    await loadAll();rFleet();
+  }catch(err){toast(err.message,true);}finally{$("fsv").disabled=false;}
+};
+$("frs").onclick=()=>{$("ff").reset();$("fid").value="";};
+
+$("fb").onclick=async e=>{
+  const btn=e.target.closest("[data-fa]");
+  if(!btn)return;
+  const id=btn.closest("tr").dataset.id,v=V.find(x=>String(x.id)===String(id)),act=btn.dataset.fa;
+  if(act==="edit"){
+    $("fid").value=v.id;$("fn").value=v.name;$("fc").value=v.category||"normal";
+    $("fp").value=v.daily_price_htva;$("fst").value=v.status;$("fso").value=v.sort||"";
+    $("ftr").value=v.transmission||"Manuelle";$("ffu").value=v.fuel||"Essence";$("fim").value=v.image_url||"";
+    scrollTo({top:0,behavior:"smooth"});
+  }else if(act==="tog"){
+    await sb.from("vehicles").update({status:v.status==="active"?"hidden":"active"}).eq("id",id);
+    await loadAll();rFleet();
+  }else if(act==="del"&&confirm("Supprimer ce véhicule ?")){
+    await sb.from("vehicles").delete().eq("id",id);
+    await loadAll();rFleet();
+  }
+};
+
+/* ---------- 4. PAIEMENTS & RIB ---------- */
+function rPay(){
+  $("payGrid").innerHTML=PAY_METHODS.map(pm=>`<div class="pay-card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <b>${esc(pm.title)}</b>
+      <span class="pill ${pm.status==="active"?"p-confirmed":"p-hidden"}">${esc(pm.status)}</span>
+    </div>
+    ${pm.image?`<img src="${esc(safeUrl(pm.image))}" alt="">`:""}
+    <div style="font-size:13px"><b>RIB / Compte :</b> ${esc(pm.account||"—")}</div>
+    <div class="mu">${esc(pm.desc||"")}</div>
+    <div class="acts">
+      <button type="button" class="btn ghost sm" data-pa="edit" data-pid="${esc(pm.id)}">Modifier</button>
+      <button type="button" class="btn red sm" data-pa="del" data-pid="${esc(pm.id)}">Supprimer</button>
+    </div>
+  </div>`).join("")||`<p class="mu">Aucun RIB configuré.</p>`;
+}
+
+$("payForm").onsubmit=async e=>{
+  e.preventDefault();
+  $("savePayBtn").disabled=true;
+  try{
+    let img=$("payExistingImg").value;
+    const f=$("payPhotoFile").files[0];
+    if(f)img=await uploadPublic(f);
+    const meta={
+      title:$("payTitle").value.trim(),
+      account:$("payAccount").value.trim(),
+      badge:$("payBadge").value.trim(),
+      status:$("payStatus").value,
+      image:img,
+      desc:$("payDesc").value.trim()
+    };
+    const payload={
+      booking_code:meta.account||"RIB",
+      action_type:"PAYMENT_METHOD_CFG",
+      client_name:meta.badge||"RIB",
+      vehicle_name:meta.title,
+      status:meta.status,
+      notes:`[PAY_META:${encodeURIComponent(JSON.stringify(meta))}] ${meta.desc}`
+    };
+    const id=$("editPayId").value;
+    const r=id?await sb.from("reservation_logs").update(payload).eq("id",id):await sb.from("reservation_logs").insert([payload]);
+    if(r.error)throw r.error;
+    toast("Mode de paiement / RIB enregistré.");
+    $("payForm").reset();$("editPayId").value="";$("payExistingImg").value="";
+    await loadAll();rPay();
+  }catch(err){toast(err.message,true);}finally{$("savePayBtn").disabled=false;}
+};
+$("resetPayBtn").onclick=()=>{$("payForm").reset();$("editPayId").value="";$("payExistingImg").value="";};
+$("payGrid").onclick=async e=>{
+  const btn=e.target.closest("[data-pa]");
+  if(!btn)return;
+  const pm=PAY_METHODS.find(x=>String(x.id)===String(btn.dataset.pid));
+  if(!pm)return;
+  if(btn.dataset.pa==="edit"){
+    $("editPayId").value=pm.id;$("payTitle").value=pm.title;$("payAccount").value=pm.account;
+    $("payBadge").value=pm.badge;$("payStatus").value=pm.status;$("payExistingImg").value=pm.image;$("payDesc").value=pm.desc;
+  }else if(confirm("Supprimer ce RIB ?")){
+    await sb.from("reservation_logs").delete().eq("id",pm.id);
+    await loadAll();rPay();
+  }
+};
+
+/* ---------- 5. SCANNER QR ---------- */
+function stopScan(){
+  if(scanRaf)cancelAnimationFrame(scanRaf);
+  if(scanStream)scanStream.getTracks().forEach(t=>t.stop());
+  scanStream=null;$("scanVideo").hidden=true;$("scanStartBtn").hidden=false;$("scanStopBtn").hidden=true;
+}
+$("scanStartBtn").onclick=async()=>{
+  try{
+    scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
+    const v=$("scanVideo");v.srcObject=scanStream;v.hidden=false;await v.play();
+    $("scanStartBtn").hidden=true;$("scanStopBtn").hidden=false;
+    const tick=()=>{
+      if(!scanStream)return;
+      if(v.readyState>=2&&window.jsQR){
+        const cv=$("scanCanvas"),ctx=cv.getContext("2d");
+        cv.width=v.videoWidth;cv.height=v.videoHeight;ctx.drawImage(v,0,0);
+        const res=window.jsQR(ctx.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height);
+        if(res&&res.data){stopScan();findQr(res.data);return;}
+      }
+      scanRaf=requestAnimationFrame(tick);
+    };
+    scanRaf=requestAnimationFrame(tick);
+  }catch(_){$("scanMsg").textContent="Caméra non disponible.";}
+};
+$("scanStopBtn").onclick=stopScan;
+$("scanManualBtn").onclick=()=>findQr($("scanManual").value.trim());
+
+function findQr(raw){
+  const code=String(raw||"").trim().toUpperCase();
+  const b=B.find(x=>String(x._code||"").toUpperCase()===code);
+  $("scanRes").innerHTML=b
+    ?`<div class="card"><b>${esc(b._name)}</b> · ${esc(b._code)}<div class="mu">${esc(b._car)} (${esc(b.status)})</div><button class="btn blue sm" style="margin-top:8px" onclick="document.querySelector('[data-t=compte]').click()">Ouvrir dans Espace Compte</button></div>`
+    :`<div class="mu">Aucun dossier trouvé pour : ${esc(code)}</div>`;
+}
+
+/* ---------- 6. ARCHIVES ---------- */
+function rArch(){
+  const q=($("aq").value||"").toLowerCase();
+  const list=B.filter(x=>(x.archived||x.archived_at||x.status==="archived")&&(!q||[x._code,x._name,x._car].some(v=>String(v||"").toLowerCase().includes(q))));
+  $("ab").innerHTML=list.map(b=>`<tr><td><b>${esc(b._code)}</b></td><td>${esc(b._name)}</td><td>${esc(b._car)}</td><td><span class="pill p-archived">Archivé</span></td><td></td></tr>`).join("")||`<tr><td colspan="5" class="mu">Aucune archive.</td></tr>`;
+}
+$("aq").oninput=rArch;
+
+boot();
+})();
+</script>
+</body>
+</html>
