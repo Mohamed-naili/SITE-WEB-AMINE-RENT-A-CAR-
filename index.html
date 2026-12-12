@@ -30,6 +30,9 @@
   --warn-tx: #7c4a03;
   --err-bg: #fdecec;
   --err-bd: #f5b7ba;
+  --info-bg: #eef5ff;
+  --info-bd: #c4dcff;
+  --info-tx: #143d7a;
   --r: 18px;
   --shadow-sm: 0 4px 16px rgba(11, 15, 20, 0.06);
   --shadow-md: 0 14px 36px rgba(11, 15, 20, 0.12);
@@ -103,7 +106,7 @@ h1, h2, h3, h4 {
   border: 0;
   border-radius: 12px;
   padding: 12px 18px;
-  min-height: 44px;
+  min-height: 46px;
   font-weight: 800;
   font-size: 14.5px;
   line-height: 1.2;
@@ -125,39 +128,13 @@ h1, h2, h3, h4 {
   cursor: not-allowed;
 }
 
-.b-amb {
-  background: var(--amb);
-  color: var(--ink);
-}
-
-.b-amb:hover:not(:disabled) {
-  background: var(--amb-d);
-}
-
-.b-red {
-  background: var(--red);
-}
-
-.b-red:hover:not(:disabled) {
-  background: var(--red-d);
-}
-
-.b-ln {
-  background: #ffffff;
-  color: var(--ink);
-  border: 1.5px solid var(--ln);
-}
-
-.b-ln:hover:not(:disabled) {
-  background: var(--cl);
-}
-
-.b-sm {
-  padding: 9px 14px;
-  min-height: 40px;
-  font-size: 13.5px;
-  border-radius: 10px;
-}
+.b-amb { background: var(--amb); color: var(--ink); }
+.b-amb:hover:not(:disabled) { background: var(--amb-d); }
+.b-red { background: var(--red); }
+.b-red:hover:not(:disabled) { background: var(--red-d); }
+.b-ln { background: #ffffff; color: var(--ink); border: 1.5px solid var(--ln); }
+.b-ln:hover:not(:disabled) { background: var(--cl); }
+.b-sm { padding: 9px 14px; min-height: 40px; font-size: 13.5px; border-radius: 10px; }
 
 /* Top Utility Bar */
 .util {
@@ -485,7 +462,7 @@ header.site-hd {
 
 /* Sections */
 section.page-sec {
-  padding: 46px 0;
+  padding: 44px 0;
 }
 
 section.alt {
@@ -494,7 +471,7 @@ section.alt {
 }
 
 .sh {
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 
 .sh h2 {
@@ -675,28 +652,28 @@ section.alt {
 /* Request Space + QR + Reader */
 .req-layout {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 20px;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 22px;
   align-items: start;
 }
 
 .panel {
   background: #ffffff;
-  border: 1px solid var(--ln);
+  border: 1.5px solid var(--ln);
   border-radius: var(--r);
-  padding: 22px;
+  padding: 24px;
   box-shadow: var(--shadow-sm);
 }
 
 .panel h2 {
-  font-size: 21px;
+  font-size: 22px;
   margin-bottom: 6px;
 }
 
 .panel-sub {
   color: var(--mu);
   font-size: 13.5px;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .f2 {
@@ -706,14 +683,14 @@ section.alt {
 }
 
 .fl {
-  margin-bottom: 14px;
+  margin-bottom: 15px;
 }
 
 .fl label {
   display: block;
   font-size: 13px;
-  font-weight: 800;
-  color: var(--mu);
+  font-weight: 900;
+  color: var(--ink);
   margin-bottom: 6px;
 }
 
@@ -721,19 +698,21 @@ section.alt {
 .fl select {
   width: 100%;
   padding: 12px 14px;
-  border: 1.5px solid var(--ln);
+  border: 1.5px solid #cfd6e0;
   border-radius: 12px;
-  background: #ffffff;
+  background: #fafbfd;
   color: var(--ink);
   font-size: 15.5px;
-  min-height: 46px;
+  font-weight: 700;
+  min-height: 48px;
 }
 
 .fl input:focus,
 .fl select:focus {
   outline: none;
-  border-color: var(--ink);
-  box-shadow: 0 0 0 3px rgba(11, 15, 20, 0.08);
+  background: #ffffff;
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(211, 32, 42, 0.12);
 }
 
 .banner {
@@ -749,6 +728,12 @@ section.alt {
   background: var(--warn-bg);
   border: 1px solid var(--warn-bd);
   color: var(--warn-tx);
+}
+
+.banner.tip {
+  background: var(--info-bg);
+  border: 1px solid var(--info-bd);
+  color: var(--info-tx);
 }
 
 .banner.err {
@@ -770,11 +755,12 @@ section.alt {
   margin-top: 8px;
 }
 
+/* QR Code Box */
 .qr-card-strong {
   background: #fafbfd;
   border: 1.5px solid var(--ln);
   border-radius: 16px;
-  padding: 16px;
+  padding: 18px 16px;
   text-align: center;
 }
 
@@ -791,9 +777,9 @@ section.alt {
 }
 
 .qr-frame {
-  margin: 12px auto;
-  width: 212px;
-  height: 212px;
+  margin: 14px auto;
+  width: 204px;
+  height: 204px;
   border-radius: 16px;
   background: #ffffff;
   border: 2px solid var(--ink);
@@ -803,9 +789,11 @@ section.alt {
   box-shadow: var(--shadow-sm);
 }
 
-.qr-frame canvas {
-  width: 192px;
-  height: 192px;
+.qr-frame canvas,
+.qr-frame img {
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
   display: block;
 }
 
@@ -822,7 +810,7 @@ section.alt {
 }
 
 .reader-box {
-  margin-top: 16px;
+  margin-top: 18px;
   padding-top: 16px;
   border-top: 1.5px dashed var(--ln);
 }
@@ -841,59 +829,61 @@ section.alt {
 
 .qr-video {
   width: 100%;
-  max-height: 230px;
+  max-height: 220px;
   border-radius: 12px;
   background: var(--ink);
   object-fit: cover;
   margin-top: 10px;
 }
 
-/* Admin-Synced Payment Methods */
+/* Compact Payment Methods Grid (Small on Mobile, Never Tall) */
 .pay {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 10px;
 }
 
 .pt {
   background: #ffffff;
   border: 1px solid var(--ln);
-  border-radius: 15px;
-  padding: 14px 16px;
+  border-radius: 12px;
+  padding: 9px 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 104px;
+  gap: 5px;
+  min-height: 64px;
   text-align: center;
   box-shadow: var(--shadow-sm);
 }
 
 .pt img {
-  max-height: 44px;
-  max-width: 130px;
+  max-height: 24px;
+  max-width: 78px;
   object-fit: contain;
 }
 
 .pt-title {
-  font-size: 13.5px;
+  font-size: 11px;
   font-weight: 800;
   color: var(--ink);
+  line-height: 1.2;
 }
 
 .pt-sub {
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 700;
   color: var(--mu);
+  line-height: 1.2;
   word-break: break-word;
 }
 
 .pay-chip {
-  font-size: 12px;
+  font-size: 10.5px;
   font-weight: 900;
-  padding: 4px 10px;
-  border-radius: 8px;
+  padding: 2px 7px;
+  border-radius: 6px;
   background: var(--cl);
   color: var(--ink);
   border: 1px solid var(--ln);
@@ -1060,7 +1050,19 @@ footer a:hover {
     grid-template-columns: 1fr;
   }
   .panel {
-    padding: 18px 16px;
+    padding: 18px 15px;
+  }
+  .pay {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .pt {
+    padding: 8px 6px;
+    min-height: 58px;
+  }
+  .pt img {
+    max-height: 20px;
+    max-width: 64px;
   }
   .btn {
     width: 100%;
@@ -1224,10 +1226,11 @@ footer a:hover {
             <input type="email" id="reqEmail" autocomplete="email" dir="ltr" />
           </div>
 
+          <div class="banner tip" data-i="afterAcceptInfo"></div>
           <div id="holidayBanner" class="banner info" hidden></div>
           <div id="formAlert" role="alert" hidden></div>
 
-          <div style="margin-top:14px">
+          <div style="margin-top:16px">
             <button class="btn b-red" style="width:100%" type="submit" id="btnSubmit" data-i="btnSubmit"></button>
           </div>
         </form>
@@ -1239,11 +1242,13 @@ footer a:hover {
           <div class="qr-ref-pill" id="qrRefBadge">ARC-REQUEST</div>
           <div><span class="status-chip" id="qrStatusChip" data-i="stPending"></span></div>
 
-          <div class="qr-frame">
-            <canvas id="mainQrCanvas" width="192" height="192"></canvas>
+          <div class="qr-frame" id="qrFrame">
+            <canvas id="mainQrCanvas" width="180" height="180"></canvas>
+            <img id="mainQrImg" alt="QR Code" hidden />
           </div>
 
           <p style="font-size:13px;font-weight:700;color:var(--mu)" data-i="qrNote"></p>
+          <p style="font-size:12px;font-weight:800;color:var(--ink);margin-top:6px" data-i="afterAcceptShort"></p>
 
           <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px">
             <button class="btn b-ln b-sm" type="button" id="btnDownloadQr" data-i="btnDownloadQr"></button>
@@ -1270,7 +1275,7 @@ footer a:hover {
     </div>
   </section>
 
-  <!-- 3. ADMIN-CONTROLLED PAYMENT METHODS -->
+  <!-- 3. ADMIN-CONTROLLED PAYMENT METHODS (COMPACT ON MOBILE) -->
   <section class="page-sec" id="paiements">
     <div class="wrap">
       <div class="sh">
@@ -1458,7 +1463,7 @@ footer a:hover {
     selectedBtn: ["Sélectionné ✓", "تم الاختيار ✓", "Selected ✓"],
     details: ["Détails", "التفاصيل", "Details"],
     reqTitle: ["2. Demande de location", "2. طلب الكراء", "2. Rental request"],
-    reqSub: ["Remplissez vos informations simplement. Votre demande est transmise à l'agence pour validation.", "أدخل معطياتك بكل بساطة. يُرسل طلبك إلى الوكالة للمراجعة والموافقة.", "Enter your details simply. Your request is sent to the agency for review."],
+    reqSub: ["Envoyez votre demande. Après acceptation par l'agence, vous recevrez le lien de votre espace pour déposer vos documents et procéder au paiement.", "أرسل طلبك. بعد قبول الطلب من طرف الوكالة، يصلك رابط فضائك الخاص لإيداع معطياتك وإتمام الدفع.", "Submit your request. Once accepted by the agency, you will receive your space link to submit your details and payment."],
     lblVehicle: ["Véhicule souhaité", "السيارة المطلوبة", "Desired vehicle"],
     lblPickupDate: ["Date de départ", "تاريخ الانطلاق", "Pick-up date"],
     lblReturnDate: ["Date de retour", "تاريخ العودة", "Return date"],
@@ -1466,6 +1471,8 @@ footer a:hover {
     lblFullName: ["Nom complet", "الاسم الكامل", "Full name"],
     lblPhone: ["Téléphone", "رقم الهاتف", "Phone number"],
     lblEmailOpt: ["E-mail (optionnel)", "البريد الإلكتروني (اختياري)", "Email (optional)"],
+    afterAcceptInfo: ["Important : une fois votre demande acceptée par l'agence, vous recevrez un message contenant le lien vers votre espace où vous pourrez verser vos données et régler le paiement.", "ملاحظة مهمة: بمجرد قبول طلبك من طرف الوكالة، ستصلك رسالة تحتوي على رابط فضائك الخاص لتسجيل معطياتك وإجراء الدفع.", "Important: once your request is accepted by the agency, you will receive a message with your space link to submit your details and complete payment."],
+    afterAcceptShort: ["Après acceptation : lien d'espace pour données & paiement.", "بعد القبول: رابط الفضاء للمعطيات والدفع.", "After acceptance: space link for details & payment."],
     btnSubmit: ["Envoyer la demande", "إرسال الطلب", "Submit request"],
     btnSubmitting: ["Envoi en cours...", "جاري الإرسال...", "Submitting..."],
     qrLabel: ["Code QR de la demande", "رمز QR للطلب", "Request QR Code"],
@@ -1487,10 +1494,11 @@ footer a:hover {
     errUnavailable: ["Ce véhicule est déjà réservé sur ces dates.", "هذه السيارة محجوزة بالفعل خلال هذه التواريخ.", "This vehicle is already reserved for these dates."],
     altLabel: ["Autres véhicules disponibles sur ces dates :", "سيارات أخرى متاحة خلال هذه التواريخ:", "Other available vehicles for these dates:"],
     errSave: ["Erreur lors de l'enregistrement de la demande. Veuillez réessayer.", "حدث خطأ أثناء تسجيل الطلب. يرجى المحاولة مرة أخرى.", "Error saving request. Please try again."],
-    okSaved: ["Demande envoyée (en attente de validation). Référence :", "تم إرسال الطلب (في انتظار الموافقة). المرجع:"],
+    okSaved: ["Demande envoyée. Référence :", "تم إرسال الطلب. المرجع:", "Request sent. Reference:"],
+    okSavedNext: ["Dès acceptation par l'agence, vous recevrez le lien de votre espace pour vos données et le paiement.", "بعد القبول من الوكالة، يصلك رابط الفضاء الخاص بك للمعطيات والدفع.", "Once accepted by the agency, you will receive your space link for your details and payment."],
     payT: ["Moyens de paiement", "وسائل الدفع المعتمدة", "Payment methods"],
-    payD: ["Moyens de paiement configurés et synchronisés depuis l'administration.", "وسائل الدفع المضبوطة والمتزامنة من لوحة الإدارة.", "Payment methods configured and synced from administration."],
-    payEmpty: ["Les moyens de paiement s'affichent automatiquement dès qu'ils sont configurés dans l'administration.", "تظهر وسائل الدفع تلقائياً بمجرد ضبطها في لوحة الإدارة.", "Payment methods appear automatically once configured in administration."],
+    payD: ["Synchronisés depuis l'administration.", "متزامنة من لوحة الإدارة.", "Synced from administration."],
+    payEmpty: ["Aucun moyen de paiement actif.", "لا توجد وسائل دفع نشطة.", "No active payment methods."],
     lT: ["Nos agences", "فروعنا", "Our branches"],
     loc0d: ["Cité Ezzouhour 4, Tunis.", "الزهور 4، تونس.", "Cité Ezzouhour 4, Tunis."],
     loc1d: ["Le Bardo, Tunis.", "باردو، تونس.", "Le Bardo, Tunis."],
@@ -1783,7 +1791,6 @@ footer a:hover {
         <div class="pt-title">${esc(p.title)}</div>
         ${p.badge ? `<span class="pay-chip">${esc(p.badge)}</span>` : ""}
         ${p.account ? `<div class="pt-sub">${esc(p.account)}</div>` : ""}
-        ${p.desc ? `<div class="pt-sub">${esc(p.desc)}</div>` : ""}
       </div>
     `).join("");
   }
@@ -1847,11 +1854,9 @@ footer a:hover {
     if (show) $("holidayBanner").textContent = tr("holidayMsg");
   }
 
-  function drawStrongQr(codeStr) {
-    const canvas = $("mainQrCanvas");
-    if (!canvas) return;
+  function buildQrPayload(codeStr) {
     const car = CARS[st.selectedIdx] || { name: "Vehicle" };
-    const payload = JSON.stringify({
+    return JSON.stringify({
       ref: codeStr,
       agency: "Amine Rent A Car",
       vehicle: car.name,
@@ -1860,18 +1865,41 @@ footer a:hover {
       pickup: $("reqLoc").value || "",
       status: "pending"
     });
+  }
 
-    if (window.QRCode && typeof window.QRCode.toCanvas === "function") {
+  function drawStrongQr(codeStr) {
+    const canvas = $("mainQrCanvas");
+    const img = $("mainQrImg");
+    $("qrRefBadge").textContent = codeStr;
+    const payload = buildQrPayload(codeStr);
+
+    let drewCanvas = false;
+    if (canvas && window.QRCode && typeof window.QRCode.toCanvas === "function") {
       try {
         window.QRCode.toCanvas(canvas, payload, {
-          width: 192,
+          width: 180,
           margin: 1,
-          errorCorrectionLevel: "H",
+          errorCorrectionLevel: "M",
           color: { dark: "#0b0f14", light: "#ffffff" }
-        }, () => {});
+        }, (err) => {
+          if (!err && canvas.width > 0) {
+            canvas.hidden = false;
+            if (img) img.hidden = true;
+          } else if (img) {
+            canvas.hidden = true;
+            img.hidden = false;
+            img.src = "https://quickchart.io/qr?size=180&text=" + encodeURIComponent(payload);
+          }
+        });
+        drewCanvas = true;
       } catch (_) {}
     }
-    $("qrRefBadge").textContent = codeStr;
+
+    if (!drewCanvas && img) {
+      if (canvas) canvas.hidden = true;
+      img.hidden = false;
+      img.src = "https://quickchart.io/qr?size=180&text=" + encodeURIComponent(payload);
+    }
   }
 
   function applyLang() {
@@ -2155,11 +2183,16 @@ footer a:hover {
 
   $("btnDownloadQr").addEventListener("click", () => {
     const canvas = $("mainQrCanvas");
-    if (!canvas) return;
+    const img = $("mainQrImg");
     const link = document.createElement("a");
     link.download = `${st.lastCode || "request"}.png`;
-    link.href = canvas.toDataURL("image/png");
-    link.click();
+    if (canvas && !canvas.hidden && canvas.width > 0) {
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    } else if (img && !img.hidden && img.src) {
+      link.href = img.src;
+      link.click();
+    }
   });
 
   $("btnStartCam").addEventListener("click", startCamera);
@@ -2281,7 +2314,7 @@ footer a:hover {
 
       st.lastCode = code;
       drawStrongQr(code);
-      showAlert("ok", `${esc(tr("okSaved"))} <strong>${esc(code)}</strong>`);
+      showAlert("ok", `<div>${esc(tr("okSaved"))} <strong>${esc(code)}</strong></div><div style="margin-top:4px;font-weight:700">${esc(tr("okSavedNext"))}</div>`);
     } finally {
       st.submitting = false;
       $("btnSubmit").disabled = false;
