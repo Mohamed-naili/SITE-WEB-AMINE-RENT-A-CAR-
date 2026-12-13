@@ -5,324 +5,337 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Parc X2 — Calcul, Contrats, Fiscalité &amp; Leasing · Amine Rent A Car</title>
+<title>Parc X2 — Atelier Fiscal, Leasing &amp; Contrats · Amine Rent A Car</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
 :root{
-  --bg:#eef2f6;
-  --surface:#ffffff;
-  --surface-2:#f8fafc;
-  --surface-3:#e2e8f0;
-  --ink:#0f172a;
-  --ink-2:#334155;
-  --muted:#64748b;
-  --line:#dbe2ea;
-  --line-2:#cbd5e1;
+  --bg:#f4f1ea;
+  --paper:#fffdf9;
+  --paper-2:#f9f6f0;
+  --paper-3:#ede7dc;
+  --ink:#18181b;
+  --ink-2:#3f3f46;
+  --muted:#71717a;
+  --line:#e4dfd5;
+  --line-2:#cfc8b8;
 
-  --navy:#0b1324;
-  --navy-2:#172554;
-  --blue:#1d4ed8;
-  --blue-h:#1e40af;
-  --blue-soft:#eff6ff;
+  --forest:#133b2e;
+  --forest-2:#1d5240;
+  --amber:#b45309;
+  --amber-soft:#fef3c7;
+  --amber-bd:#fcd34d;
 
-  --ok:#059669;
-  --ok-bg:#ecfdf5;
-  --ok-bd:#a7f3d0;
+  --ok:#0f766e;
+  --ok-bg:#f0fdfa;
+  --ok-bd:#99f6e4;
 
-  --bad:#dc2626;
-  --bad-bg:#fef2f2;
-  --bad-bd:#fecaca;
+  --bad:#be123c;
+  --bad-bg:#fff1f2;
+  --bad-bd:#fecdd3;
 
-  --warn:#d97706;
-  --warn-bg:#fffbeb;
-  --warn-bd:#fde68a;
+  --info:#1d4ed8;
+  --info-bg:#eff6ff;
+  --info-bd:#bfdbfe;
 
-  --r:16px;
-  --r-sm:10px;
-  --sh-sm:0 4px 14px -4px rgba(15,23,42,.06),0 1px 3px rgba(15,23,42,.04);
-  --sh-lg:0 20px 46px -14px rgba(15,23,42,.24);
+  --r:18px;
+  --r-sm:11px;
+  --sh:0 10px 28px -12px rgba(24,24,27,.10),0 2px 6px rgba(24,24,27,.04);
+  --sh-lg:0 24px 54px -16px rgba(19,59,46,.28);
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{
-  font:13.5px/1.5 "Inter",system-ui,-apple-system,sans-serif;
-  background:var(--bg);
+  font:13.5px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+  background:radial-gradient(circle at top right,#ebe4d5 0%,var(--bg) 52%);
   color:var(--ink);
   -webkit-font-smoothing:antialiased;
 }
 [hidden]{display:none!important}
 
-h1{font:800 20px/1.2 "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;color:var(--ink)}
-h2{font:700 15px/1.3 "Plus Jakarta Sans",sans-serif;letter-spacing:-.01em;color:var(--ink);margin-bottom:10px}
+h1{font:800 22px/1.18 "Fraunces",Georgia,serif;letter-spacing:-.02em;color:var(--ink)}
+h2{font:700 15.5px/1.3 "Fraunces",Georgia,serif;letter-spacing:-.01em;color:var(--ink);margin-bottom:10px}
 .mu{color:var(--muted);font-size:12px}
+.mono{font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
 
-.app{display:grid;grid-template-columns:252px minmax(0,1fr);min-height:100vh}
+/* Nouveau layout éditorial : header supérieur + barre d'onglets horizontale */
+.shell{min-height:100vh;display:flex;flex-direction:column}
 
-aside{
-  background:linear-gradient(180deg,var(--navy) 0%,#060a14 100%);
-  color:#e2e8f0;
-  padding:16px 12px;
-  position:sticky;top:0;height:100vh;
-  display:flex;flex-direction:column;gap:10px;
-  overflow-y:auto;
+header.masthead{
+  position:sticky;top:0;z-index:40;
+  background:linear-gradient(135deg,var(--forest) 0%,#0d281f 100%);
+  color:#f8fafc;
+  border-bottom:1px solid rgba(255,255,255,.12);
+  box-shadow:var(--sh-lg);
 }
-
-.brand{
-  display:flex;align-items:center;gap:10px;
-  padding:10px 11px;border-radius:13px;
-  background:rgba(255,255,255,.05);
-  border:1px solid rgba(255,255,255,.09);
+.mast-top{
+  max-width:1580px;margin:0 auto;padding:12px 24px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
 }
-.brand-mark{
-  width:40px;height:40px;border-radius:11px;
-  background:linear-gradient(135deg,#2563eb 0%,#059669 100%);
-  color:#fff;font:800 14px "Plus Jakarta Sans",sans-serif;
+.brand-box{display:flex;align-items:center;gap:12px}
+.sigil{
+  width:42px;height:42px;border-radius:12px;
+  background:linear-gradient(135deg,#f59e0b 0%,#10b981 100%);
+  color:#091712;font:800 15px "Fraunces",serif;
   display:grid;place-items:center;flex-shrink:0;
 }
-.brand b{color:#fff;font:800 13.5px "Plus Jakarta Sans",sans-serif;display:block}
-.brand small{color:#94a3b8;font-size:10.5px;font-weight:600;display:block}
+.brand-box b{display:block;font:800 14.5px "Fraunces",serif;color:#fff}
+.brand-box small{display:block;font-size:11px;color:#a7f3d0;font-weight:600}
 
-.srv-pill{
-  padding:7px 10px;border-radius:10px;
-  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
-  font-size:11.5px;display:flex;align-items:center;justify-content:space-between;gap:6px;
+.mast-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.srv-chip{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:6px 11px;border-radius:999px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+  font-size:11.5px;color:#ecfdf5;
 }
-.dot{width:8px;height:8px;border-radius:999px;background:#10b981;display:inline-block}
-.dot.warn{background:#f59e0b}.dot.bad{background:#ef4444}
+.dot{width:8px;height:8px;border-radius:999px;background:#34d399;display:inline-block}
+.dot.warn{background:#fbbf24}.dot.bad{background:#fb7185}
 
-.err-banner{
-  padding:9px 10px;border-radius:10px;
-  background:rgba(220,38,38,.18);border:1px solid rgba(248,113,113,.38);
-  color:#fecaca;font-size:11px;line-height:1.35;
+.user-chip{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:5px 10px 5px 12px;border-radius:999px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+  font-size:11.5px;
 }
-.err-banner b{display:block;color:#fff;margin-bottom:2px}
+.role-tag{
+  padding:2px 7px;border-radius:999px;font-size:10px;font-weight:800;
+  text-transform:uppercase;background:#fef3c7;color:#92400e;
+}
 
-nav{display:flex;flex-direction:column;gap:3px;flex:1}
-.nav-lbl{
-  font:800 9.5px "Plus Jakarta Sans",sans-serif;
-  text-transform:uppercase;letter-spacing:.08em;
-  color:#64748b;padding:9px 9px 3px;
+.tab-strip-wrap{
+  background:rgba(9,24,18,.45);
+  border-top:1px solid rgba(255,255,255,.08);
 }
-nav button.nb,nav a.nl{
-  background:transparent;border:0;color:#cbd5e1;text-align:left;
-  padding:8px 10px;border-radius:9px;
-  font:600 12.5px "Inter",sans-serif;
-  cursor:pointer;display:flex;justify-content:space-between;align-items:center;
-  transition:.13s ease;text-decoration:none;width:100%;
+nav.tab-strip{
+  max-width:1580px;margin:0 auto;padding:6px 24px;
+  display:flex;align-items:center;gap:6px;overflow-x:auto;
 }
-nav button.nb:hover,nav a.nl:hover{background:rgba(255,255,255,.07);color:#fff}
-nav button.nb.on{background:#2563eb;color:#fff;font-weight:700}
-nav i{
+nav.tab-strip button.tb,nav.tab-strip a.tl{
+  border:0;background:transparent;color:#d1fae5;
+  padding:8px 13px;border-radius:10px;
+  font:600 12.5px "Plus Jakarta Sans",sans-serif;
+  cursor:pointer;white-space:nowrap;text-decoration:none;
+  display:inline-flex;align-items:center;gap:6px;transition:.14s ease;
+}
+nav.tab-strip button.tb:hover,nav.tab-strip a.tl:hover{background:rgba(255,255,255,.09);color:#fff}
+nav.tab-strip button.tb.on{background:#fffdf9;color:var(--forest);font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+nav.tab-strip i{
   font-style:normal;background:#e11d48;color:#fff;
-  border-radius:999px;padding:1px 6px;font-size:10px;font-weight:700;
+  border-radius:999px;padding:1px 6px;font-size:10px;font-weight:800;
 }
-nav i:empty{display:none}
+nav.tab-strip i:empty{display:none}
+.nav-sep{width:1px;height:18px;background:rgba(255,255,255,.16);margin:0 4px;flex-shrink:0}
 
-.me{
-  border-top:1px solid rgba(255,255,255,.09);
-  padding-top:10px;font-size:11.5px;display:grid;gap:5px;word-break:break-word;
-}
-.role{
-  justify-self:start;padding:2px 8px;border-radius:999px;
-  font-size:10px;font-weight:800;letter-spacing:.05em;
-  background:rgba(59,130,246,.22);color:#93c5fd;text-transform:uppercase;
+.alert-ribbon{
+  max-width:1580px;margin:14px auto 0;padding:10px 16px;
+  border-radius:12px;background:#fff1f2;border:1px solid #fecdd3;
+  color:#881337;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;
 }
 
-main{padding:20px 26px;max-width:1540px;width:100%}
+main{max-width:1580px;width:100%;margin:0 auto;padding:20px 24px 36px;flex:1}
 
-.top-bar{
-  display:flex;justify-content:space-between;align-items:center;
-  flex-wrap:wrap;gap:12px;margin-bottom:16px;
-  background:var(--surface);border:1px solid var(--line);
-  padding:14px 18px;border-radius:var(--r);box-shadow:var(--sh-sm);
+.page-head{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+  margin-bottom:16px;padding:16px 20px;border-radius:var(--r);
+  background:var(--paper);border:1px solid var(--line);box-shadow:var(--sh);
 }
 
 .card{
-  background:var(--surface);border:1px solid var(--line);
-  border-radius:var(--r);padding:18px 20px;margin-bottom:16px;
-  box-shadow:var(--sh-sm);
+  background:var(--paper);border:1px solid var(--line);
+  border-radius:var(--r);padding:18px 20px;margin-bottom:16px;box-shadow:var(--sh);
 }
+.card.accent-forest{border-top:4px solid var(--forest)}
+.card.accent-amber{border-top:4px solid var(--amber)}
+.card.accent-teal{border-top:4px solid var(--ok)}
 
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:11px;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px}
 .kpi{
-  background:var(--surface);border:1px solid var(--line);
-  border-radius:13px;padding:14px 16px;box-shadow:var(--sh-sm);
-  border-left:4px solid var(--line-2);
+  background:var(--paper);border:1px solid var(--line);border-radius:15px;
+  padding:15px 17px;box-shadow:var(--sh);position:relative;overflow:hidden;
 }
-.kpi.ok{border-left-color:var(--ok)}.kpi.bad{border-left-color:var(--bad)}
-.kpi.warn{border-left-color:var(--warn)}.kpi.info{border-left-color:var(--blue)}
-.kpi span{display:block;font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
-.kpi b{font:800 18.5px "Plus Jakarta Sans",sans-serif;color:var(--ink);display:block}
-.kpi small{display:block;margin-top:3px;font-size:11px;color:var(--muted)}
-.kpi.ok b{color:var(--ok)}.kpi.bad b{color:var(--bad)}.kpi.warn b{color:var(--warn)}.kpi.info b{color:var(--blue)}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--line-2)}
+.kpi.ok::before{background:var(--ok)}.kpi.bad::before{background:var(--bad)}
+.kpi.warn::before{background:var(--amber)}.kpi.info::before{background:var(--info)}
+.kpi span{display:block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:4px}
+.kpi b{display:block;font:800 19px "Fraunces",serif;color:var(--ink)}
+.kpi small{display:block;margin-top:3px;font-size:11px;color:var(--ink-2)}
+.kpi.ok b{color:var(--ok)}.kpi.bad b{color:var(--bad)}.kpi.warn b{color:var(--amber)}.kpi.info b{color:var(--info)}
 
-.car-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px}
+.car-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
 .car-btn{
-  background:var(--surface-2);border:1.5px solid var(--line);
-  border-radius:13px;padding:12px 14px;cursor:pointer;text-align:left;
-  transition:.14s ease;display:grid;gap:3px;
+  background:var(--paper-2);border:1.5px solid var(--line);border-radius:14px;
+  padding:12px 14px;cursor:pointer;text-align:left;transition:.14s ease;display:grid;gap:3px;
 }
-.car-btn:hover{border-color:var(--blue);background:#fff;transform:translateY(-1px)}
-.car-btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.car-btn:hover{border-color:var(--forest-2);background:#fff;transform:translateY(-1px)}
+.car-btn.on{background:var(--forest);color:#fff;border-color:var(--forest)}
 .car-btn .t{font:800 13px "Plus Jakarta Sans",sans-serif}
-.car-btn .r{font:800 13.5px "Plus Jakarta Sans",sans-serif;color:var(--ok)}
+.car-btn .r{font:700 12.5px "JetBrains Mono",monospace;color:var(--ok)}
 .car-btn.on .r{color:#6ee7b7}
-.car-btn .c{font-size:11.5px;font-weight:700;color:var(--bad)}
-.car-btn.on .c{color:#fca5a5}
+.car-btn .c{font:700 11.5px "JetBrains Mono",monospace;color:var(--bad)}
+.car-btn.on .c{color:#fda4af}
 .car-btn .m{font-size:11px;color:var(--muted)}
-.car-btn.on .m{color:#cbd5e1}
+.car-btn.on .m{color:#d1fae5}
 
 .btn{
-  border:1px solid transparent;border-radius:var(--r-sm);
-  padding:8px 14px;font:600 12.5px "Inter",sans-serif;
-  background:var(--blue);color:#fff;cursor:pointer;
-  transition:.13s ease;text-decoration:none;
+  border:1px solid transparent;border-radius:var(--r-sm);padding:8px 14px;
+  font:700 12.5px "Plus Jakarta Sans",sans-serif;background:var(--forest);color:#fff;
+  cursor:pointer;transition:.14s ease;text-decoration:none;
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
 }
-.btn:hover:not(:disabled){background:var(--blue-h)}
+.btn:hover:not(:disabled){background:var(--forest-2)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
-.btn.dark{background:var(--navy);color:#fff}.btn.dark:hover:not(:disabled){background:#000}
-.btn.ok{background:var(--ok)}.btn.ok:hover:not(:disabled){background:#047857}
-.btn.danger{background:var(--bad)}.btn.danger:hover:not(:disabled){background:#b91c1c}
-.btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
-.btn.ghost:hover:not(:disabled){background:var(--surface-2)}
-aside .btn.ghost{background:rgba(255,255,255,.06);color:#f1f5f9;border-color:rgba(255,255,255,.14)}
+.btn.amber{background:var(--amber);color:#fff}.btn.amber:hover:not(:disabled){background:#92400e}
+.btn.ok{background:var(--ok);color:#fff}.btn.ok:hover:not(:disabled){background:#115e59}
+.btn.danger{background:var(--bad);color:#fff}.btn.danger:hover:not(:disabled){background:#9f1239}
+.btn.ghost{background:var(--paper);color:var(--ink);border-color:var(--line-2)}
+.btn.ghost:hover:not(:disabled){background:var(--paper-2)}
+header .btn.ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.2)}
+header .btn.ghost:hover:not(:disabled){background:rgba(255,255,255,.18)}
 .btn.sm{padding:5px 10px;font-size:11.5px;border-radius:8px}
 
 .in,.fl input,.fl select,.fl textarea{
-  width:100%;padding:8px 11px;border:1px solid var(--line-2);
-  border-radius:var(--r-sm);font:inherit;background:#fff;color:var(--ink);
+  width:100%;padding:8px 11px;border:1px solid var(--line-2);border-radius:var(--r-sm);
+  font:500 13px "Plus Jakarta Sans",sans-serif;background:#fff;color:var(--ink);
 }
 .in:focus,.fl input:focus,.fl select:focus,.fl textarea:focus{
-  outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(29,78,216,.12);
+  outline:none;border-color:var(--forest);box-shadow:0 0 0 3px rgba(19,59,46,.12);
 }
 .fl label{display:block;font-size:11px;font-weight:700;color:var(--ink-2);margin-bottom:4px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:11px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:12px}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:11px;align-items:center}
 .bar .in{width:auto;min-width:165px}
-.acts{display:flex;gap:6px;flex-wrap:wrap}
+.acts{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
 
 .tick-row{
   display:flex;gap:14px;align-items:center;flex-wrap:wrap;
-  padding:8px 11px;border:1px solid var(--line-2);
-  border-radius:var(--r-sm);background:var(--surface-2);min-height:38px;
+  padding:8px 11px;border:1px solid var(--line-2);border-radius:var(--r-sm);
+  background:var(--paper-2);min-height:38px;
 }
 .tick-opt{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:12.5px;cursor:pointer}
-.tick-opt input[type="checkbox"]{width:16px;height:16px;accent-color:var(--blue);cursor:pointer}
+.tick-opt input[type="checkbox"]{width:16px;height:16px;accent-color:var(--forest);cursor:pointer}
 
 .calc-strip{
-  margin-top:12px;padding:13px 16px;border-radius:12px;
-  background:linear-gradient(135deg,#f8fafc 0%,#eff6ff 100%);
-  border:1.5px solid #bfdbfe;
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;
+  margin-top:14px;padding:14px 16px;border-radius:14px;
+  background:linear-gradient(135deg,var(--paper-2) 0%,#eef7f3 100%);
+  border:1.5px solid #b7dfd1;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;
 }
-.calc-item span{display:block;font-size:10px;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
-.calc-item b{font:800 17px "Plus Jakarta Sans",sans-serif;color:var(--ink)}
-.calc-item.tax b{color:var(--warn)}
-.calc-item.ttc b{color:var(--ok);font-size:19px}
-.calc-item small{display:block;font-size:10.5px;color:var(--ink-2);margin-top:1px}
+.calc-item span{display:block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:2px}
+.calc-item b{font:700 17px "JetBrains Mono",monospace;color:var(--ink)}
+.calc-item.tax b{color:var(--amber)}
+.calc-item.ttc b{color:var(--ok);font-size:18.5px}
+.calc-item small{display:block;font-size:10.5px;color:var(--ink-2);margin-top:2px}
 
-.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.milestone-banner{
+  margin-top:14px;padding:14px 16px;border-radius:14px;
+  border:1.5px solid var(--line-2);background:var(--paper-2);
+}
+.milestone-banner.reached{
+  background:linear-gradient(135deg,#ecfdf5 0%,#f0fdfa 100%);
+  border-color:var(--ok-bd);
+}
+.milestone-banner.pending{
+  background:linear-gradient(135deg,#fffbeb 0%,#fef3c7 100%);
+  border-color:var(--amber-bd);
+}
+.prog-track{
+  width:100%;height:10px;border-radius:999px;background:rgba(24,24,27,.1);
+  overflow:hidden;margin:8px 0 6px;
+}
+.prog-fill{height:100%;border-radius:999px;background:var(--amber);transition:width .25s ease}
+.prog-fill.ok{background:var(--ok)}
+
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:13px;background:#fff}
 table{width:100%;border-collapse:collapse}
 th,td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
 th{
-  font-size:10px;font-weight:800;color:var(--muted);
-  background:var(--surface-2);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;
+  font-size:10px;font-weight:800;color:var(--muted);background:var(--paper-2);
+  text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;
 }
-tbody tr:hover td{background:#f8fafc}
+tbody tr:hover td{background:#faf8f4}
 tr:last-child td{border:0}
-.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num{text-align:right;font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
 
 .pill{
   display:inline-block;border-radius:999px;padding:2px 8px;
-  font-size:10.5px;font-weight:700;background:var(--surface-3);color:var(--ink-2);
+  font-size:10.5px;font-weight:700;background:var(--paper-3);color:var(--ink-2);
 }
 .p-ok{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-bd)}
 .p-bad{background:var(--bad-bg);color:var(--bad);border:1px solid var(--bad-bd)}
-.p-warn{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn-bd)}
-.p-info{background:var(--blue-soft);color:var(--blue);border:1px solid #bfdbfe}
-.p-x1{background:#f1f5f9;color:#0f172a;border:1px solid #94a3b8}
+.p-warn{background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-bd)}
+.p-info{background:var(--info-bg);color:var(--info);border:1px solid var(--info-bd)}
+.p-x1{background:#f4f4f5;color:#27272a;border:1px solid #d4d4d8}
 
-/* Calendrier 14j : Vert = A travaillé / Rouge = N'a pas travaillé */
 .cal-wrap{overflow-x:auto}
 .cal-grid{
-  display:grid;
-  grid-template-columns:240px repeat(14,minmax(64px,1fr));
+  display:grid;grid-template-columns:240px repeat(14,minmax(64px,1fr));
   gap:5px;min-width:1120px;
 }
 .cal-head{
-  font-size:11px;font-weight:800;background:var(--surface-3);
-  border:1px solid var(--line);padding:8px 4px;border-radius:8px;text-align:center;
+  font-size:11px;font-weight:800;background:var(--paper-3);border:1px solid var(--line);
+  padding:8px 4px;border-radius:8px;text-align:center;
 }
 .cal-car{
-  font-size:12px;font-weight:800;padding:8px 10px;
-  background:var(--surface-2);border:1px solid var(--line-2);
-  border-radius:8px;display:flex;flex-direction:column;justify-content:center;
+  font-size:12px;font-weight:800;padding:8px 10px;background:var(--paper-2);
+  border:1px solid var(--line-2);border-radius:8px;display:flex;flex-direction:column;justify-content:center;
 }
 .cal-cell{
-  min-height:50px;border-radius:8px;padding:4px 3px;
-  font-size:10px;font-weight:800;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;text-align:center;line-height:1.15;
+  min-height:50px;border-radius:8px;padding:4px 3px;font-size:10px;font-weight:800;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.15;
 }
 .cal-work{background:var(--ok-bg);color:#065f46;border:1.5px solid var(--ok-bd)}
 .cal-idle{background:var(--bad-bg);color:#991b1b;border:1.5px solid var(--bad-bd)}
 .cal-sub{font-size:9px;font-weight:700;margin-top:2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 .batch-btn{text-align:left;cursor:pointer;transition:.14s;border:1.5px solid var(--line)}
-.batch-btn:hover{border-color:var(--blue)}
-.batch-btn.on{border-color:var(--navy);box-shadow:0 0 0 3px rgba(15,23,42,.15)}
-.batch-box{margin-top:10px;padding:14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line-2)}
+.batch-btn:hover{border-color:var(--forest-2)}
+.batch-btn.on{border-color:var(--forest);box-shadow:0 0 0 3px rgba(19,59,46,.16)}
+.batch-box{margin-top:10px;padding:14px;border-radius:12px;background:var(--paper-2);border:1px solid var(--line-2)}
 .miss-box{padding:9px 12px;border-radius:9px;margin-bottom:9px;background:var(--bad-bg);border:1px solid var(--bad-bd);color:#991b1b;font-weight:700;font-size:11.5px}
 .miss-ok{padding:9px 12px;border-radius:9px;margin-bottom:9px;background:var(--ok-bg);border:1px solid var(--ok-bd);color:#065f46;font-weight:700;font-size:11.5px}
-.x1-box{padding:8px 12px;border-radius:9px;margin-bottom:9px;background:#f1f5f9;border:1px solid #cbd5e1;color:#1e293b;font-size:11.5px}
+.x1-box{padding:8px 12px;border-radius:9px;margin-bottom:9px;background:#f4f4f5;border:1px solid #d4d4d8;color:#27272a;font-size:11.5px}
 
 .msg-row{
   display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
-  padding:11px 14px;border-radius:11px;border:1px solid var(--line);background:var(--surface-2);margin-bottom:8px;
+  padding:11px 14px;border-radius:11px;border:1px solid var(--line);background:var(--paper-2);margin-bottom:8px;
 }
-.msg-row.today{border-left:4px solid var(--blue);background:var(--blue-soft)}
-.msg-row.tomorrow{border-left:4px solid var(--warn);background:var(--warn-bg)}
+.msg-row.today{border-left:4px solid var(--info);background:var(--info-bg)}
+.msg-row.tomorrow{border-left:4px solid var(--amber);background:var(--amber-soft)}
 .msg-row.past{border-left:4px solid var(--ok);background:var(--ok-bg)}
 .msg-row.depart{border-left:4px solid var(--bad);background:var(--bad-bg)}
 
 .dg{border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;padding:10px 13px;margin-bottom:7px;background:#fff}
-.dg.warn{border-left-color:var(--warn);background:var(--warn-bg)}
+.dg.warn{border-left-color:var(--amber);background:var(--amber-soft)}
 .dg.fail{border-left-color:var(--bad);background:var(--bad-bg)}
 
 #login,#lockScreen{
   position:fixed;inset:0;display:grid;place-items:center;
-  background:linear-gradient(135deg,#0b1324 0%,#1e293b 55%,#064e3b 100%);
+  background:radial-gradient(circle at top left,#1d5240 0%,#0b1d17 65%);
   padding:18px;z-index:100;
 }
 #login form,#lockScreen .lock-card{
-  background:#fff;border-radius:16px;padding:26px;width:100%;max-width:390px;
+  background:#fffdf9;border-radius:18px;padding:26px;width:100%;max-width:400px;
   border:1px solid var(--line);display:grid;gap:12px;box-shadow:var(--sh-lg);
 }
 #lerr,#lockErr{color:var(--bad);font-weight:700;font-size:11.5px;min-height:15px}
 
 #toast{
-  position:fixed;right:16px;bottom:16px;max-width:380px;
-  padding:11px 15px;border-radius:10px;font-weight:700;font-size:12px;
+  position:fixed;right:16px;bottom:16px;max-width:390px;
+  padding:11px 15px;border-radius:11px;font-weight:700;font-size:12px;
   color:#fff;background:var(--ok);white-space:pre-line;
   transform:translateY(140%);transition:.2s ease;z-index:120;box-shadow:var(--sh-lg);
 }
 #toast.show{transform:none}
 #toast.err{background:var(--bad)}
 
-@media(max-width:860px){
-  .app{display:block}
-  aside{position:static;height:auto;padding:12px}
-  main{padding:14px}
-}
 @media print{
-  aside,#toast,#login,#lockScreen,.acts,.bar,.car-grid{display:none!important}
-  .app{display:block}
+  header.masthead,#toast,#login,#lockScreen,.acts,.bar,.car-grid{display:none!important}
   main{padding:0}
-  .card{box-shadow:none;border:1px solid #cbd5e1}
+  .card{box-shadow:none;border:1px solid #d4d4d8}
 }
 </style>
 </head>
@@ -330,11 +343,11 @@ tr:last-child td{border:0}
 
 <div id="login" hidden>
   <form id="lf">
-    <div style="display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0">
-      <div class="brand-mark">X2</div>
+    <div style="display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:12px;background:#f9f6f0;border:1px solid #e4dfd5">
+      <div class="sigil">X2</div>
       <div>
-        <b style="font:800 14px 'Plus Jakarta Sans',sans-serif;color:#0f172a;display:block">Amine Rent A Car — Parc X2</b>
-        <small style="color:#64748b;font-size:11px;font-weight:600">Calcul, Contrats, Fiscalité &amp; Leasing</small>
+        <b style="font:800 14.5px 'Fraunces',serif;color:#18181b;display:block">Amine Rent A Car — Parc X2</b>
+        <small style="color:#71717a;font-size:11px;font-weight:600">Atelier Fiscal, Leasing &amp; Contrats</small>
       </div>
     </div>
     <div class="fl"><label for="em">E-mail</label><input id="em" type="email" autocomplete="username" required></div>
@@ -356,32 +369,343 @@ tr:last-child td{border:0}
   </div>
 </div>
 
-<div class="app" id="app" hidden>
-  <aside>
-    <div class="brand">
-      <div class="brand-mark">X2</div>
-      <div>
-        <b>AMINE RENT A CAR</b>
-        <small>Parc X2 · 7 Véhicules</small>
+<div class="shell" id="app" hidden>
+  <header class="masthead">
+    <div class="mast-top">
+      <div class="brand-box">
+        <div class="sigil">X2</div>
+        <div>
+          <b>AMINE RENT A CAR · PARC X2</b>
+          <small>Calculateur TVA Véhicule / Location · Leasing · Contrats</small>
+        </div>
+      </div>
+      <div class="mast-right">
+        <div class="srv-chip">
+          <i class="dot" id="srvDot"></i>
+          <b id="srvLabel">Serveur actif</b>
+          <span id="srvMs" class="mono" style="opacity:.8">—</span>
+        </div>
+        <div class="user-chip" id="me"></div>
       </div>
     </div>
-    <div class="srv-pill">
-      <span style="display:flex;align-items:center;gap:7px"><i class="dot" id="srvDot"></i> <b id="srvLabel">Serveur actif</b></span>
-      <span id="srvMs" class="mu">—</span>
+    <div class="tab-strip-wrap">
+      <nav class="tab-strip" id="nav" aria-label="Navigation principale"></nav>
     </div>
-    <div class="err-banner" id="liveErrBox" hidden>
-      <b>Alerte détectée</b>
-      <div id="liveErrText"></div>
-      <button type="button" class="btn ghost sm" id="openDiagFromBannerBtn" style="margin-top:5px;padding:2px 8px;font-size:10.5px">Diagnostic</button>
-    </div>
-    <nav id="nav" aria-label="Navigation"></nav>
-    <div class="me" id="me"></div>
-  </aside>
+  </header>
+
+  <div class="alert-ribbon" id="liveErrBox" hidden>
+    <div><b>Alerte détectée :</b> <span id="liveErrText"></span></div>
+    <button type="button" class="btn ghost sm" id="openDiagFromBannerBtn">Diagnostic</button>
+  </div>
 
   <main>
-    <!-- 1. CONTRATS & BÉNÉFICE MENSUEL PARC X2 -->
-    <section id="t-cargo">
-      <div class="top-bar">
+    <!-- 1. FISCALITÉ : TVA ACHAT VÉHICULE VS TVA LOCATION & SEUIL DE RÉCUPÉRATION -->
+    <section id="t-fiscal" hidden>
+      <div class="page-head">
+        <div>
+          <h1>Fiscalité — TVA Achat Véhicule, Location &amp; Seuil</h1>
+          <div class="mu">Déduction de la TVA d'achat de la voiture sur la TVA collectée en location · Calcul du seuil et gain net après récupération</div>
+        </div>
+        <div class="acts">
+          <button type="button" class="btn ok sm" id="applyTaxSimToStateBtn">Appliquer au bilan TVA</button>
+          <button type="button" class="btn ghost sm" id="refreshFiscalBtn">Actualiser</button>
+        </div>
+      </div>
+
+      <div id="fiscalKpis" class="kpis"></div>
+
+      <div class="card accent-forest">
+        <h2>Simulateur TVA : Achat Véhicule vs Location (Seuil &amp; Gain Après Seuil)</h2>
+        <div class="grid">
+          <div class="fl">
+            <label for="simCar">Véhicule Parc X2</label>
+            <select id="simCar"></select>
+          </div>
+          <div class="fl">
+            <label for="simCarHt">Prix d'achat voiture HT (DT)</label>
+            <input id="simCarHt" type="number" step="0.001" min="0" value="55000">
+          </div>
+          <div class="fl">
+            <label for="simCarTvaRate">Taux TVA achat voiture (%)</label>
+            <input id="simCarTvaRate" type="number" step="0.01" min="0" value="19">
+          </div>
+          <div class="fl">
+            <label for="simRentalTvaRate">Taux TVA location facturée (%)</label>
+            <input id="simRentalTvaRate" type="number" step="0.01" min="0" value="19">
+          </div>
+          <div class="fl">
+            <label for="simAvgDailyHt">Tarif location moyen / jour HT (DT)</label>
+            <input id="simAvgDailyHt" type="number" step="0.001" min="0" value="95">
+          </div>
+          <div class="fl">
+            <label for="simDaysPerMonth">Jours loués / mois</label>
+            <input id="simDaysPerMonth" type="number" step="0.5" min="0.5" value="22">
+          </div>
+          <div class="fl">
+            <label for="simActualRentalHt">OU Recettes location HT réelles / mois (DT)</label>
+            <input id="simActualRentalHt" type="number" step="0.001" min="0" placeholder="Auto si vide">
+          </div>
+          <div class="fl">
+            <label for="simHorizonMonths">Horizon d'analyse (mois)</label>
+            <input id="simHorizonMonths" type="number" step="1" min="1" value="36">
+          </div>
+        </div>
+
+        <div class="calc-strip" aria-live="polite">
+          <div class="calc-item tax">
+            <span>TVA Achat Véhicule (Crédit État)</span>
+            <b id="simPurchaseTvaOut">0.000 DT</b>
+            <small id="simPurchaseTtcOut">TTC achat : 0.000 DT</small>
+          </div>
+          <div class="calc-item">
+            <span>TVA Location / Mois</span>
+            <b id="simMonthlyRentalTvaOut">0.000 DT/m</b>
+            <small id="simMonthlyRentalHtOut">HT location : 0.000 DT/m</small>
+          </div>
+          <div class="calc-item tax">
+            <span>Seuil Atteint À</span>
+            <b id="simBreakevenMonthsOut">— mois</b>
+            <small id="simBreakevenDateOut">Date estimée : —</small>
+          </div>
+          <div class="calc-item ttc">
+            <span>TVA Nette À Payer / Gain Après Seuil</span>
+            <b id="simNetTvaAfterHorizonOut">0.000 DT</b>
+            <small id="simPostBreakevenGainOut">Gain TVA après seuil : 0.000 DT</small>
+          </div>
+        </div>
+
+        <div class="milestone-banner pending" id="simMilestoneBanner">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <b id="simMilestoneTitle">Progression vers le seuil de récupération de la TVA voiture</b>
+            <span class="pill p-warn mono" id="simMilestonePct">0.0%</span>
+          </div>
+          <div class="prog-track"><div class="prog-fill" id="simMilestoneBar" style="width:0%"></div></div>
+          <div class="mu" id="simMilestoneDetail">—</div>
+        </div>
+
+        <div class="tw" style="margin-top:14px">
+          <table>
+            <thead>
+              <tr>
+                <th>Mois</th>
+                <th>Date estimée</th>
+                <th class="num">Recettes HT</th>
+                <th class="num">TVA location</th>
+                <th class="num">TVA voiture restante</th>
+                <th class="num">TVA due à l'État</th>
+                <th class="num">Gain net TVA (vs achat)</th>
+                <th>Statut seuil</th>
+              </tr>
+            </thead>
+            <tbody id="taxScheduleTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card accent-amber">
+        <h2>Saisie TVA / Taxes Véhicules (Séparée de la TVA Contrats)</h2>
+        <form id="vehicleTaxForm">
+          <div class="grid">
+            <div class="fl">
+              <label for="vtCar">Véhicule Parc X2 *</label>
+              <select id="vtCar" required></select>
+            </div>
+            <div class="fl">
+              <label for="vtDate">Date *</label>
+              <input id="vtDate" type="date" required>
+            </div>
+            <div class="fl">
+              <label for="vtKind">Type *</label>
+              <select id="vtKind">
+                <option value="TVA Véhicule">TVA Véhicule</option>
+                <option value="Taxe circulation / Vignette">Taxe circulation / Vignette</option>
+                <option value="Taxe spéciale">Taxe spéciale</option>
+              </select>
+            </div>
+            <div class="fl">
+              <label for="vtAmount">Montant (DT) *</label>
+              <input id="vtAmount" type="number" step="0.001" min="0" required>
+            </div>
+            <div class="fl">
+              <label for="vtNotes">Réf / Note</label>
+              <input id="vtNotes" placeholder="Optionnel">
+            </div>
+          </div>
+          <div class="acts" style="margin-top:11px">
+            <button type="submit" class="btn">Enregistrer</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Historique TVA &amp; Taxes Véhicules</h2>
+        <div class="tw">
+          <table>
+            <thead>
+              <tr><th>Date</th><th>Véhicule</th><th>Type</th><th class="num">Montant</th><th>Note</th><th></th></tr>
+            </thead>
+            <tbody id="vehicleTaxTbody"><tr><td colspan="6" class="mu">Aucune écriture.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DÉPENSES & CALCULATEUR LEASING MENSUEL PAR VÉHICULE -->
+    <section id="t-maint" hidden>
+      <div class="page-head">
+        <div>
+          <h1>Dépenses, Calcul Leasing &amp; Charges — Parc X2</h1>
+          <div class="mu">Calculateur leasing (date début + taux annuel + intérêts + ajout mensuel auto) · Autofinancement · GPS · Vidange · Tapissier</div>
+        </div>
+        <button type="button" class="btn ok" id="refreshMaintBtn">Actualiser</button>
+      </div>
+
+      <div class="card accent-forest">
+        <h2>Calculateur Leasing Mensuel par Véhicule (Ajout Auto Chaque Mois)</h2>
+        <div class="grid">
+          <div class="fl">
+            <label for="lsCar">Véhicule Parc X2</label>
+            <select id="lsCar"></select>
+          </div>
+          <div class="fl">
+            <label for="lsPrincipal">Montant financé / Prix véhicule (DT)</label>
+            <input id="lsPrincipal" type="number" step="0.001" min="0" placeholder="Ex: 55000">
+          </div>
+          <div class="fl">
+            <label for="lsRate">Taux annuel (%)</label>
+            <input id="lsRate" type="number" step="0.01" min="0" placeholder="Ex: 12.5">
+          </div>
+          <div class="fl">
+            <label for="lsMonths">Durée (mois)</label>
+            <input id="lsMonths" type="number" min="1" step="1" value="36">
+          </div>
+          <div class="fl">
+            <label for="lsStartMonth">Mois de début (AAAA-MM)</label>
+            <input id="lsStartMonth" type="month">
+          </div>
+          <div class="fl">
+            <label for="lsManualMonthly">Ou mensualité directe (DT / mois)</label>
+            <input id="lsManualMonthly" type="number" step="0.001" min="0" placeholder="Optionnel">
+          </div>
+        </div>
+
+        <div class="calc-strip" aria-live="polite">
+          <div class="calc-item"><span>Mensualité calculée</span><b id="lsMonthlyOut">0.000 DT</b><small id="lsFormulaOut">Taux annuel &amp; durée</small></div>
+          <div class="calc-item tax"><span>Mois échus (ajout auto)</span><b id="lsElapsedMonthsOut">0 mois</b><small id="lsPeriodOut">—</small></div>
+          <div class="calc-item"><span>Intérêts dus / cumulés</span><b id="lsInterestDueOut">0.000 DT</b><small id="lsInterestTotalOut">Total intérêts : 0.000 DT</small></div>
+          <div class="calc-item ttc"><span>Cumul leasing dû</span><b id="lsCumulOut">0.000 DT</b><small>Ajouté chaque mois</small></div>
+        </div>
+
+        <div class="acts" style="margin-top:11px">
+          <button type="button" class="btn" id="saveLeasingPlanBtn">Enregistrer &amp; Appliquer Leasing Auto</button>
+          <button type="button" class="btn ok" id="syncDueLeasingNowBtn">Ajouter Mensualités Échues</button>
+        </div>
+
+        <div class="tw" style="margin-top:12px">
+          <table>
+            <thead>
+              <tr>
+                <th>Véhicule X2</th>
+                <th class="num">Montant</th>
+                <th class="num">Taux annuel</th>
+                <th class="num">Durée</th>
+                <th>Début</th>
+                <th class="num">Mensualité</th>
+                <th class="num">Mois dus</th>
+                <th class="num">Intérêts dus</th>
+                <th class="num">Cumul</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="leasingPlansTbody"><tr><td colspan="10" class="mu">Aucun plan leasing enregistré.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <form class="card accent-amber" id="maintForm">
+        <h2 id="maintFormTitle">Ajouter une Dépense / Charge</h2>
+        <input type="hidden" id="editMaintId">
+        <div class="grid">
+          <div class="fl">
+            <label for="mtVehicle">Véhicule Parc X2 *</label>
+            <select id="mtVehicle" required></select>
+          </div>
+          <div class="fl">
+            <label for="mtKind">Poste *</label>
+            <select id="mtKind">
+              <option value="Leasing (Charge mensuelle)">Leasing (Charge mensuelle)</option>
+              <option value="Autofinancement">Autofinancement</option>
+              <option value="GPS">GPS</option>
+              <option value="Vidange">Vidange</option>
+              <option value="Tapissier">Tapissier</option>
+              <option value="Pneus &amp; Freins">Pneus &amp; Freins</option>
+              <option value="Assurance / Visite">Assurance / Visite</option>
+              <option value="Facture Avoir">Facture Avoir</option>
+            </select>
+          </div>
+          <div class="fl">
+            <label for="mtDate">Date *</label>
+            <input id="mtDate" type="date" required>
+          </div>
+          <div class="fl">
+            <label for="mtRef">N° Facture / Avoir / Chèque</label>
+            <input id="mtRef" placeholder="Ex: FAC-120">
+          </div>
+          <div class="fl">
+            <label for="mtCost">Montant (DT) *</label>
+            <input id="mtCost" type="number" step="0.001" required>
+          </div>
+          <div class="fl">
+            <label for="mtNotes">Note</label>
+            <input id="mtNotes" placeholder="Optionnel">
+          </div>
+        </div>
+        <div class="acts" style="margin-top:11px">
+          <label class="tick-opt"><input type="checkbox" id="mtIsAvoir"> Avoir (déduction)</label>
+          <button type="submit" class="btn ok" id="saveMaintBtn">Enregistrer</button>
+          <button type="button" class="btn ghost" id="resetMaintBtn">Réinitialiser</button>
+        </div>
+      </form>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+          <h2 style="margin:0">Dépenses &amp; Charges Parc X2</h2>
+          <select class="in" id="maintKindFilter" style="width:auto;min-width:190px">
+            <option value="ALL">Tous les postes</option>
+            <option value="Leasing (Charge mensuelle)">Leasing</option>
+            <option value="Autofinancement">Autofinancement</option>
+            <option value="GPS">GPS</option>
+            <option value="Vidange">Vidange</option>
+            <option value="Tapissier">Tapissier</option>
+            <option value="Pneus &amp; Freins">Pneus &amp; Freins</option>
+            <option value="Assurance / Visite">Assurance / Visite</option>
+            <option value="Facture Avoir">Facture Avoir</option>
+          </select>
+        </div>
+        <div class="tw">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th><th>Véhicule</th><th>Poste</th><th>Réf</th><th class="num">Montant</th><th>Note</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="maintTbody"><tr><td colspan="7" class="mu">Aucune dépense.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+          <h2 style="margin:0">Total Dépenses par Véhicule (Parc X2)</h2>
+          <span class="pill p-bad mono" id="maintGrandTotalBadge">Total : 0.000 DT</span>
+        </div>
+        <div class="car-grid" id="maintPerCarSummary"></div>
+      </div>
+    </section>
+
+    <!-- 3. CONTRATS & BÉNÉFICE MENSUEL PARC X2 -->
+    <section id="t-cargo" hidden>
+      <div class="page-head">
         <div>
           <h1>Contrats &amp; Recettes Mensuelles — Parc X2</h1>
           <div class="mu">Option X1 sur numéros manquants · Perso hors total · Calcul du gain par mois selon date contrat</div>
@@ -404,7 +728,7 @@ tr:last-child td{border:0}
         <div class="car-grid" id="carTabsBar"></div>
       </div>
 
-      <div class="card">
+      <div class="card accent-forest">
         <h2>Saisie / Modification Contrat</h2>
         <form id="contractForm">
           <input type="hidden" id="editContractId">
@@ -527,9 +851,9 @@ tr:last-child td{border:0}
       </div>
     </section>
 
-    <!-- 2. CALENDRIER 14 JOURS : VERT = A TRAVAILLÉ / ROUGE = N'A PAS TRAVAILLÉ -->
+    <!-- 4. CALENDRIER 14 JOURS : VERT = A TRAVAILLÉ / ROUGE = N'A PAS TRAVAILLÉ -->
     <section id="t-cal" hidden>
-      <div class="top-bar">
+      <div class="page-head">
         <div>
           <h1>Calendrier 14 Jours — Parc X2</h1>
           <div class="mu">Vert : a travaillé · Rouge : n'a pas travaillé</div>
@@ -547,227 +871,15 @@ tr:last-child td{border:0}
             <span class="pill p-ok">Vert : A travaillé</span>
             <span class="pill p-bad">Rouge : N'a pas travaillé</span>
           </div>
-          <span class="mu" id="calRangeLabel"></span>
+          <span class="mu mono" id="calRangeLabel"></span>
         </div>
         <div class="cal-wrap"><div id="fleetCalendarGrid"></div></div>
       </div>
     </section>
 
-    <!-- 3. DÉPENSES & CALCULATEUR LEASING MENSUEL PAR VÉHICULE -->
-    <section id="t-maint" hidden>
-      <div class="top-bar">
-        <div>
-          <h1>Dépenses, Calcul Leasing &amp; Charges — Parc X2</h1>
-          <div class="mu">Calculateur leasing (taux + montant par véhicule + ajout automatique mensuel) · Autofinancement · GPS · Vidange · Tapissier</div>
-        </div>
-        <button type="button" class="btn ok" id="refreshMaintBtn">Actualiser</button>
-      </div>
-
-      <div class="card">
-        <h2>Calculateur Leasing Mensuel par Véhicule (Ajout Auto Chaque Mois)</h2>
-        <div class="grid">
-          <div class="fl">
-            <label for="lsCar">Véhicule Parc X2</label>
-            <select id="lsCar"></select>
-          </div>
-          <div class="fl">
-            <label for="lsPrincipal">Montant financé / Prix véhicule (DT)</label>
-            <input id="lsPrincipal" type="number" step="0.001" min="0" placeholder="Ex: 55000">
-          </div>
-          <div class="fl">
-            <label for="lsRate">Taux annuel (%)</label>
-            <input id="lsRate" type="number" step="0.01" min="0" placeholder="Ex: 12.5">
-          </div>
-          <div class="fl">
-            <label for="lsMonths">Durée (mois)</label>
-            <input id="lsMonths" type="number" min="1" step="1" value="36">
-          </div>
-          <div class="fl">
-            <label for="lsStartMonth">Mois de début (AAAA-MM)</label>
-            <input id="lsStartMonth" type="month">
-          </div>
-          <div class="fl">
-            <label for="lsManualMonthly">Ou mensualité directe (DT / mois)</label>
-            <input id="lsManualMonthly" type="number" step="0.001" min="0" placeholder="Optionnel">
-          </div>
-        </div>
-
-        <div class="calc-strip" aria-live="polite">
-          <div class="calc-item"><span>Mensualité calculée</span><b id="lsMonthlyOut">0.000 DT</b><small id="lsFormulaOut">Taux &amp; durée</small></div>
-          <div class="calc-item tax"><span>Mois échus (ajout auto)</span><b id="lsElapsedMonthsOut">0 mois</b><small id="lsPeriodOut">—</small></div>
-          <div class="calc-item"><span>Intérêts dus / cumulés</span><b id="lsInterestDueOut">0.000 DT</b><small id="lsInterestTotalOut">Total intérêts : 0.000 DT</small></div>
-          <div class="calc-item ttc"><span>Cumul leasing dû</span><b id="lsCumulOut">0.000 DT</b><small>Ajouté chaque mois</small></div>
-        </div>
-
-        <div class="acts" style="margin-top:11px">
-          <button type="button" class="btn" id="saveLeasingPlanBtn">Enregistrer &amp; Appliquer Leasing Auto</button>
-          <button type="button" class="btn ok" id="syncDueLeasingNowBtn">Ajouter Mensualités Échues</button>
-        </div>
-
-        <div class="tw" style="margin-top:12px">
-          <table>
-            <thead>
-              <tr>
-                <th>Véhicule X2</th>
-                <th class="num">Montant</th>
-                <th class="num">Taux annuel</th>
-                <th class="num">Durée</th>
-                <th>Début</th>
-                <th class="num">Mensualité</th>
-                <th class="num">Mois dus</th>
-                <th class="num">Intérêts dus</th>
-                <th class="num">Cumul</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody id="leasingPlansTbody"><tr><td colspan="9" class="mu">Aucun plan leasing enregistré.</td></tr></tbody>
-          </table>
-        </div>
-      </div>
-
-      <form class="card" id="maintForm">
-        <h2 id="maintFormTitle">Ajouter une Dépense / Charge</h2>
-        <input type="hidden" id="editMaintId">
-        <div class="grid">
-          <div class="fl">
-            <label for="mtVehicle">Véhicule Parc X2 *</label>
-            <select id="mtVehicle" required></select>
-          </div>
-          <div class="fl">
-            <label for="mtKind">Poste *</label>
-            <select id="mtKind">
-              <option value="Leasing (Charge mensuelle)">Leasing (Charge mensuelle)</option>
-              <option value="Autofinancement">Autofinancement</option>
-              <option value="GPS">GPS</option>
-              <option value="Vidange">Vidange</option>
-              <option value="Tapissier">Tapissier</option>
-              <option value="Pneus &amp; Freins">Pneus &amp; Freins</option>
-              <option value="Assurance / Visite">Assurance / Visite</option>
-              <option value="Facture Avoir">Facture Avoir</option>
-            </select>
-          </div>
-          <div class="fl">
-            <label for="mtDate">Date *</label>
-            <input id="mtDate" type="date" required>
-          </div>
-          <div class="fl">
-            <label for="mtRef">N° Facture / Avoir / Chèque</label>
-            <input id="mtRef" placeholder="Ex: FAC-120">
-          </div>
-          <div class="fl">
-            <label for="mtCost">Montant (DT) *</label>
-            <input id="mtCost" type="number" step="0.001" required>
-          </div>
-          <div class="fl">
-            <label for="mtNotes">Note</label>
-            <input id="mtNotes" placeholder="Optionnel">
-          </div>
-        </div>
-        <div class="acts" style="margin-top:11px">
-          <label class="tick-opt"><input type="checkbox" id="mtIsAvoir"> Avoir (déduction)</label>
-          <button type="submit" class="btn ok" id="saveMaintBtn">Enregistrer</button>
-          <button type="button" class="btn ghost" id="resetMaintBtn">Réinitialiser</button>
-        </div>
-      </form>
-
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
-          <h2 style="margin:0">Dépenses &amp; Charges Parc X2</h2>
-          <select class="in" id="maintKindFilter" style="width:auto;min-width:190px">
-            <option value="ALL">Tous les postes</option>
-            <option value="Leasing (Charge mensuelle)">Leasing</option>
-            <option value="Autofinancement">Autofinancement</option>
-            <option value="GPS">GPS</option>
-            <option value="Vidange">Vidange</option>
-            <option value="Tapissier">Tapissier</option>
-            <option value="Pneus &amp; Freins">Pneus &amp; Freins</option>
-            <option value="Assurance / Visite">Assurance / Visite</option>
-            <option value="Facture Avoir">Facture Avoir</option>
-          </select>
-        </div>
-        <div class="tw">
-          <table>
-            <thead>
-              <tr>
-                <th>Date</th><th>Véhicule</th><th>Poste</th><th>Réf</th><th class="num">Montant</th><th>Note</th><th></th>
-              </tr>
-            </thead>
-            <tbody id="maintTbody"><tr><td colspan="7" class="mu">Aucune dépense.</td></tr></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
-          <h2 style="margin:0">Total Dépenses par Véhicule (Parc X2)</h2>
-          <span class="pill p-bad" id="maintGrandTotalBadge">Total : 0.000 DT</span>
-        </div>
-        <div class="car-grid" id="maintPerCarSummary"></div>
-      </div>
-    </section>
-
-    <!-- 4. FISCALITÉ : TVA CONTRATS VS TVA VÉHICULES (ÉTAT VS NOUS) -->
-    <section id="t-fiscal" hidden>
-      <div class="top-bar">
-        <div>
-          <h1>Fiscalité — TVA &amp; Taxes Parc X2</h1>
-          <div class="mu">TVA contrats vs TVA véhicules séparée · Solde État vs nous</div>
-        </div>
-      </div>
-
-      <div id="fiscalKpis" class="kpis"></div>
-
-      <div class="card">
-        <h2>Saisie TVA / Taxes Véhicules (Séparée de la TVA Contrats)</h2>
-        <form id="vehicleTaxForm">
-          <div class="grid">
-            <div class="fl">
-              <label for="vtCar">Véhicule Parc X2 *</label>
-              <select id="vtCar" required></select>
-            </div>
-            <div class="fl">
-              <label for="vtDate">Date *</label>
-              <input id="vtDate" type="date" required>
-            </div>
-            <div class="fl">
-              <label for="vtKind">Type *</label>
-              <select id="vtKind">
-                <option value="TVA Véhicule">TVA Véhicule</option>
-                <option value="Taxe circulation / Vignette">Taxe circulation / Vignette</option>
-                <option value="Taxe spéciale">Taxe spéciale</option>
-              </select>
-            </div>
-            <div class="fl">
-              <label for="vtAmount">Montant (DT) *</label>
-              <input id="vtAmount" type="number" step="0.001" min="0" required>
-            </div>
-            <div class="fl">
-              <label for="vtNotes">Réf / Note</label>
-              <input id="vtNotes" placeholder="Optionnel">
-            </div>
-          </div>
-          <div class="acts" style="margin-top:11px">
-            <button type="submit" class="btn">Enregistrer</button>
-          </div>
-        </form>
-      </div>
-
-      <div class="card">
-        <h2>Historique TVA &amp; Taxes Véhicules</h2>
-        <div class="tw">
-          <table>
-            <thead>
-              <tr><th>Date</th><th>Véhicule</th><th>Type</th><th class="num">Montant</th><th>Note</th><th></th></tr>
-            </thead>
-            <tbody id="vehicleTaxTbody"><tr><td colspan="6" class="mu">Aucune écriture.</td></tr></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
     <!-- 5. RETOURS & DÉPARTS -->
     <section id="t-alerts" hidden>
-      <div class="top-bar">
+      <div class="page-head">
         <div>
           <h1>Retours &amp; Départs — Parc X2</h1>
           <div class="mu" id="alertsTodaySub"></div>
@@ -783,7 +895,7 @@ tr:last-child td{border:0}
 
     <!-- 6. DIAGNOSTIC & 3 FICHIERS -->
     <section id="t-diag" hidden>
-      <div class="top-bar">
+      <div class="page-head">
         <div>
           <h1>Diagnostic &amp; 3 Fichiers</h1>
           <div class="mu">admin.html (Parc X2) · controle.html · compta.html</div>
@@ -796,7 +908,7 @@ tr:last-child td{border:0}
       <div class="card">
         <h2>3 Fichiers Uniquement</h2>
         <div class="grid">
-          <div class="kpi info"><span>Fichier 1</span><b>admin.html</b><small>Calcul, contrats, leasing, fiscalité X2</small></div>
+          <div class="kpi info"><span>Fichier 1</span><b>admin.html</b><small>Fiscalité TVA/seuil, leasing, contrats X2</small></div>
           <div class="kpi"><span>Fichier 2</span><b>controle.html</b><small>Contrôle terrain &amp; suivi</small></div>
           <div class="kpi ok"><span>Fichier 3</span><b>compta.html</b><small>Comptabilité générale &amp; bilans</small></div>
         </div>
@@ -822,18 +934,18 @@ const normRole=r=>String(r||"").trim().toLowerCase();
 const LV={viewer:1,partner:2,agent:2,staff:2,manager:3,admin:4,owner:5};
 const VALID_ROLES=new Set(Object.keys(LV));
 const ROLE_NAV={
-  owner:["cargo","cal","maint","fiscal","alerts","diag"],
-  admin:["cargo","cal","maint","fiscal","alerts","diag"],
-  manager:["cargo","cal","maint","fiscal","alerts","diag"],
+  owner:["fiscal","maint","cargo","cal","alerts","diag"],
+  admin:["fiscal","maint","cargo","cal","alerts","diag"],
+  manager:["fiscal","maint","cargo","cal","alerts","diag"],
   agent:["cargo","cal","alerts"],
-  partner:["cargo","cal","maint","fiscal","alerts"],
-  viewer:["cargo","cal","maint","fiscal","alerts"]
+  partner:["fiscal","maint","cargo","cal","alerts"],
+  viewer:["fiscal","maint","cargo","cal","alerts"]
 };
 const NAV_ITEMS=[
+  ["fiscal","Fiscalité & Seuil TVA"],
+  ["maint","Dépenses & Leasing"],
   ["cargo","Contrats & Mois"],
   ["cal","Calendrier 14j"],
-  ["maint","Dépenses & Leasing"],
-  ["fiscal","Fiscalité & TVA"],
   ["alerts","Retours & Départs"],
   ["diag","Diagnostic (3 Fichiers)"]
 ];
@@ -850,11 +962,12 @@ const FLEET_7=[
 
 const X1_KEY="amine_rac_x2_x1_v2";
 const LEASING_KEY="amine_rac_x2_leasing_plans_v1";
+const TAX_SIM_KEY="amine_rac_x2_tax_sim_v1";
 const IDLE_MS=15*60*1000;
 
 let me=null,CONTRACTS=[],MAINT_RECS=[],VEH_TAX_RECS=[],LEASING_PLANS=[];
 let x1Set=new Set();
-let errs=[],cur="cargo",idleTimer=null;
+let errs=[],cur="fiscal",idleTimer=null;
 let selectedCarTab="ALL",selectedTypeFilter="ALL",selectedMaintKind="ALL",selectedBatchNum=null;
 let srvState={ok:true,ms:0,err:""};
 
@@ -899,6 +1012,14 @@ function addDaysIso(baseIso,d){
   const p=String(baseIso||getTodayIso()).split("-").map(Number);
   const dt=new Date(Date.UTC(p[0],(p[1]||1)-1,(p[2]||1)+d));
   return dt.toISOString().slice(0,10);
+}
+function addMonthsYm(baseYm, offsetMonths){
+  const m=String(baseYm||getTodayIso().slice(0,7)).match(/^(\d{4})-(\d{2})$/);
+  if(!m)return baseYm;
+  const idx=Number(m[1])*12+(Number(m[2])-1)+offsetMonths;
+  const y=Math.floor(idx/12);
+  const mo=(idx%12)+1;
+  return `${y}-${String(mo).padStart(2,"0")}`;
 }
 function parseNum(raw,allowZero=false){
   if(raw===""||raw===null||raw===undefined)return null;
@@ -1010,11 +1131,10 @@ function buildNav(){
   const allowed=new Set(ROLE_NAV[me.role]||[]);
   const items=NAV_ITEMS.filter(x=>allowed.has(x[0]));
   $("nav").innerHTML=
-    `<div class="nav-lbl">Parc X2</div>`+
-    items.map(n=>`<button type="button" class="nb" data-t="${esc(n[0])}">${esc(n[1])}<i id="c-${esc(n[0])}"></i></button>`).join("")+
-    `<div class="nav-lbl">Autres Fichiers</div>`+
-    `<a class="nl" href="controle.html">controle.html →</a>`+
-    `<a class="nl" href="compta.html">compta.html →</a>`;
+    items.map(n=>`<button type="button" class="tb" data-t="${esc(n[0])}">${esc(n[1])}<i id="c-${esc(n[0])}"></i></button>`).join("")+
+    `<span class="nav-sep"></span>`+
+    `<a class="tl" href="controle.html">controle.html →</a>`+
+    `<a class="tl" href="compta.html">compta.html →</a>`;
   $("nav").onclick=e=>{const b=e.target.closest("button[data-t]");if(b)go(b.dataset.t);};
 }
 
@@ -1107,30 +1227,6 @@ function calcMonthlyLeasing(principal, annualRatePct, months, manualMonthly){
   return Math.round((P*(r*factor)/(factor-1))*1000)/1000;
 }
 
-function getLeasingPlanBreakdown(plan, uptoYm=getTodayIso().slice(0,7)){
-  const monthly=Number(plan.monthly)||0;
-  const principal=Number(plan.principal)||0;
-  const months=Math.max(1,parseInt(plan.months,10)||1);
-  const rateAnnual=Number(plan.rate)||0;
-  const dueMonths=getDueMonthsList(plan,uptoYm);
-  const elapsed=dueMonths.length;
-  const cumulDue=Math.round(monthly*elapsed*1000)/1000;
-  const totalContract=Math.round(monthly*months*1000)/1000;
-  const totalInterest=Math.max(0,Math.round((totalContract-principal)*1000)/1000);
-  const earnedInterestDue=Math.round((totalInterest*(elapsed/months))*1000)/1000;
-  return {monthly,principal,months,rateAnnual,dueMonths,elapsed,cumulDue,totalContract,totalInterest,earnedInterestDue};
-}
-
-function monthsElapsedBetween(startYm, endYm){
-  const a=String(startYm||"").match(/^(\d{4})-(\d{2})$/);
-  const b=String(endYm||"").match(/^(\d{4})-(\d{2})$/);
-  if(!a||!b)return 0;
-  const startIdx=Number(a[1])*12+(Number(a[2])-1);
-  const curIdx=Number(b[1])*12+(Number(b[2])-1);
-  if(curIdx<startIdx)return 0;
-  return curIdx-startIdx+1;
-}
-
 function getDueMonthsList(plan, uptoYm=getTodayIso().slice(0,7)){
   const a=String(plan.startMonth||"").match(/^(\d{4})-(\d{2})$/);
   const b=String(uptoYm||"").match(/^(\d{4})-(\d{2})$/);
@@ -1147,6 +1243,20 @@ function getDueMonthsList(plan, uptoYm=getTodayIso().slice(0,7)){
     out.push(`${y}-${String(m).padStart(2,"0")}`);
   }
   return out;
+}
+
+function getLeasingPlanBreakdown(plan, uptoYm=getTodayIso().slice(0,7)){
+  const monthly=Number(plan.monthly)||0;
+  const principal=Number(plan.principal)||0;
+  const months=Math.max(1,parseInt(plan.months,10)||1);
+  const rateAnnual=Number(plan.rate)||0;
+  const dueMonths=getDueMonthsList(plan,uptoYm);
+  const elapsed=dueMonths.length;
+  const cumulDue=Math.round(monthly*elapsed*1000)/1000;
+  const totalContract=Math.round(monthly*months*1000)/1000;
+  const totalInterest=Math.max(0,Math.round((totalContract-principal)*1000)/1000);
+  const earnedInterestDue=Math.round((totalInterest*(elapsed/months))*1000)/1000;
+  return {monthly,principal,months,rateAnnual,dueMonths,elapsed,cumulDue,totalContract,totalInterest,earnedInterestDue};
 }
 
 function refreshLeasingPreview(){
@@ -1654,7 +1764,7 @@ function renderContractsTable(){
     const m=unpackContract(r);
     const ok=isCounted(r,m);
     return `<tr>
-      <td><b style="color:var(--blue)">${esc(r.contract_no||"—")}</b></td>
+      <td><b style="color:var(--forest)">${esc(r.contract_no||"—")}</b></td>
       <td>${m.contractType?`<span class="pill ${m.contractType==="AN"?"p-info":"p-warn"}">${esc(m.contractType)}</span>`:`<span class="mu">—</span>`}</td>
       <td><b>${esc(r.client_name||"—")}</b></td>
       <td><b>${esc(findX2(getContractCar(r))||getContractCar(r))}</b></td>
@@ -1663,7 +1773,7 @@ function renderContractsTable(){
       <td class="num"><b>${m.days} j</b></td>
       <td class="num">${m.rate.toFixed(3)}</td>
       <td class="num">${ok?m.ht.toFixed(3):"0.000"}</td>
-      <td class="num" style="color:var(--warn);font-weight:700">${ok?m.tax.toFixed(3):"0.000"}</td>
+      <td class="num" style="color:var(--amber);font-weight:700">${ok?m.tax.toFixed(3):"0.000"}</td>
       <td class="num" style="font-weight:800;color:${ok?"var(--ok)":"var(--muted)"}">${ok?m.ttc.toFixed(3)+" DT":`0.000 DT <span class="pill p-x1">${m.contractType==="Perso"?"Perso":"X1"}</span>`}</td>
       <td class="acts">${canManage()?`<button type="button" class="btn ghost sm" data-id="${esc(r.id)}" data-cact="edit">Modifier</button><button type="button" class="btn danger sm" data-id="${esc(r.id)}" data-cact="del">Supprimer</button>`:""}</td>
     </tr>`;
@@ -1734,7 +1844,7 @@ function rCargo(){
   renderContractsTable();
 }
 
-/* ---------- Calendrier 14j : Vert = A travaillé / Rouge = N'a pas travaillé ---------- */
+/* ---------- Calendrier 14j ---------- */
 function rCal(){
   if(!$("calStartDate").value)$("calStartDate").value=getTodayIso();
   const base=$("calStartDate").value||getTodayIso();
@@ -1778,10 +1888,11 @@ $("refreshCalBtn").onclick=async()=>{await loadAll();rCal();};
 /* ---------- Dépenses & Leasing ---------- */
 function fillCarSelects(){
   const opts=`<option value="">— Choisir —</option>`+FLEET_7.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
-  for(const id of ["lsCar","mtVehicle","vtCar"]){
+  for(const id of ["simCar","lsCar","mtVehicle","vtCar"]){
     const el=$(id);
     if(el){const prev=el.value;el.innerHTML=opts;if(FLEET_7.includes(prev))el.value=prev;}
   }
+  if($("simCar") && !$("simCar").value)$("simCar").value=FLEET_7[0];
 }
 
 function renderLeasingPlansTable(){
@@ -1796,7 +1907,7 @@ function renderLeasingPlansTable(){
       <td><b>${esc(p.startMonth)}</b></td>
       <td class="num"><b>${b.monthly.toFixed(3)} DT</b></td>
       <td class="num">${b.elapsed}</td>
-      <td class="num" style="color:var(--warn);font-weight:700">${b.earnedInterestDue.toFixed(3)} DT</td>
+      <td class="num" style="color:var(--amber);font-weight:700">${b.earnedInterestDue.toFixed(3)} DT</td>
       <td class="num" style="color:var(--bad);font-weight:800">${b.cumulDue.toFixed(3)} DT</td>
       <td><button type="button" class="btn danger sm" data-ldel="${esc(p.vehicle)}">Retirer</button></td>
     </tr>`;
@@ -1903,10 +2014,149 @@ $("maintTbody").onclick=async e=>{
 };
 $("refreshMaintBtn").onclick=async()=>{await loadAll();rMaint();};
 
-/* ---------- Fiscalité : TVA Contrats vs TVA Véhicules (État vs Nous) ---------- */
+/* ---------- Fiscalité : Simulateur Seuil TVA Achat Voiture vs TVA Location ---------- */
+function getTaxSimInputs(){
+  const carHt=parseNum($("simCarHt").value,true)??0;
+  const carTvaRate=(parseNum($("simCarTvaRate").value,true)??0)/100;
+  const rentalTvaRate=(parseNum($("simRentalTvaRate").value,true)??0)/100;
+  const dailyHt=parseNum($("simAvgDailyHt").value,true)??0;
+  const daysPerMonth=parseNum($("simDaysPerMonth").value,true)??0;
+  const manualMonthlyHt=parseNum($("simActualRentalHt").value,true);
+  const monthlyRentalHt=manualMonthlyHt!==null
+    ? manualMonthlyHt
+    : Math.round((dailyHt*daysPerMonth)*1000)/1000;
+  const horizon=Math.max(1,Math.min(120,parseInt($("simHorizonMonths").value,10)||36));
+  const purchaseTva=Math.round((carHt*carTvaRate)*1000)/1000;
+  const purchaseTtc=Math.round((carHt+purchaseTva)*1000)/1000;
+  const monthlyRentalTva=Math.round((monthlyRentalHt*rentalTvaRate)*1000)/1000;
+  return {carHt,carTvaRate,rentalTvaRate,dailyHt,daysPerMonth,monthlyRentalHt,horizon,purchaseTva,purchaseTtc,monthlyRentalTva};
+}
+
+function refreshTaxPurchaseVsRentalSim(){
+  const s=getTaxSimInputs();
+  const startYm=getTodayIso().slice(0,7);
+
+  $("simPurchaseTvaOut").textContent=s.purchaseTva.toFixed(3)+" DT";
+  $("simPurchaseTtcOut").textContent=`TTC achat : ${s.purchaseTtc.toFixed(3)} DT`;
+  $("simMonthlyRentalTvaOut").textContent=s.monthlyRentalTva.toFixed(3)+" DT/m";
+  $("simMonthlyRentalHtOut").textContent=`HT location : ${s.monthlyRentalHt.toFixed(3)} DT/m`;
+
+  const exactMonths=s.monthlyRentalTva>0 ? (s.purchaseTva/s.monthlyRentalTva) : Infinity;
+  const breakevenMonthInt=Number.isFinite(exactMonths)?Math.ceil(exactMonths):null;
+
+  if(s.purchaseTva<=0){
+    $("simBreakevenMonthsOut").textContent="0 mois";
+    $("simBreakevenDateOut").textContent="Aucune TVA achat à récupérer";
+  }else if(breakevenMonthInt!==null){
+    $("simBreakevenMonthsOut").textContent=`${breakevenMonthInt} mois (${exactMonths.toFixed(1)})`;
+    $("simBreakevenDateOut").textContent=`Seuil atteint en ${addMonthsYm(startYm,breakevenMonthInt-1)}`;
+  }else{
+    $("simBreakevenMonthsOut").textContent="Jamais (TVA = 0)";
+    $("simBreakevenDateOut").textContent="Augmentez tarif/jours ou taux TVA";
+  }
+
+  let remainingCredit=s.purchaseTva;
+  let cumulRentalTva=0;
+  let cumulDueToState=0;
+  let postThresholdRentalTva=0;
+  const scheduleRows=[];
+
+  for(let m=1;m<=s.horizon;m++){
+    const ym=addMonthsYm(startYm,m-1);
+    cumulRentalTva=Math.round((cumulRentalTva+s.monthlyRentalTva)*1000)/1000;
+    const absorbed=Math.min(remainingCredit,s.monthlyRentalTva);
+    remainingCredit=Math.round((remainingCredit-absorbed)*1000)/1000;
+    const dueNow=Math.round((s.monthlyRentalTva-absorbed)*1000)/1000;
+    cumulDueToState=Math.round((cumulDueToState+dueNow)*1000)/1000;
+    const netTvaBenefit=Math.round((cumulRentalTva-s.purchaseTva)*1000)/1000;
+
+    if(remainingCredit<=0 && s.purchaseTva>0){
+      postThresholdRentalTva=Math.round((postThresholdRentalTva+s.monthlyRentalTva)*1000)/1000;
+    }
+
+    const isReached=s.purchaseTva<=0 || remainingCredit<=0;
+    scheduleRows.push({
+      m,ym,
+      ht:s.monthlyRentalHt,
+      rentalTva:s.monthlyRentalTva,
+      remainingCredit,
+      dueNow,
+      netTvaBenefit,
+      isReached
+    });
+  }
+
+  $("simNetTvaAfterHorizonOut").textContent=`${cumulDueToState.toFixed(3)} DT`;
+  $("simPostBreakevenGainOut").textContent=postThresholdRentalTva>0
+    ? `TVA collectée après seuil : +${postThresholdRentalTva.toFixed(3)} DT`
+    : `Solde TVA voiture restant : ${remainingCredit.toFixed(3)} DT`;
+
+  const pct=s.purchaseTva>0
+    ? Math.min(100,Math.max(0,((s.purchaseTva-remainingCredit)/s.purchaseTva)*100))
+    : 100;
+  const reachedNow=pct>=100;
+  const banner=$("simMilestoneBanner");
+  banner.className="milestone-banner "+(reachedNow?"reached":"pending");
+  $("simMilestoneTitle").textContent=reachedNow
+    ? `Seuil atteint à l'horizon ${s.horizon} mois : TVA achat voiture entièrement récupérée`
+    : `En cours de récupération sur ${s.horizon} mois : reste ${remainingCredit.toFixed(3)} DT de TVA voiture`;
+  $("simMilestonePct").className="pill mono "+(reachedNow?"p-ok":"p-warn");
+  $("simMilestonePct").textContent=pct.toFixed(1)+"%";
+  $("simMilestoneBar").className="prog-fill "+(reachedNow?"ok":"");
+  $("simMilestoneBar").style.width=pct.toFixed(1)+"%";
+  $("simMilestoneDetail").textContent=breakevenMonthInt!==null
+    ? `Avec ${s.monthlyRentalHt.toFixed(3)} DT HT/mois (TVA ${s.monthlyRentalTva.toFixed(3)} DT/mois), le seuil (${s.purchaseTva.toFixed(3)} DT) est atteint au mois ${breakevenMonthInt} (${addMonthsYm(startYm,breakevenMonthInt-1)}). Après ce mois, chaque mois génère ${s.monthlyRentalTva.toFixed(3)} DT de TVA location après couverture de l'achat.`
+    : "Saisissez un tarif journalier HT et un nombre de jours/mois (ou une recette HT mensuelle) pour calculer le seuil.";
+
+  $("taxScheduleTbody").innerHTML=scheduleRows.map(r=>`
+    <tr>
+      <td class="mono"><b>M${r.m}</b></td>
+      <td class="mono">${esc(r.ym)}</td>
+      <td class="num">${r.ht.toFixed(3)} DT</td>
+      <td class="num" style="color:var(--info);font-weight:700">${r.rentalTva.toFixed(3)} DT</td>
+      <td class="num" style="color:var(--amber);font-weight:700">${r.remainingCredit.toFixed(3)} DT</td>
+      <td class="num" style="color:var(--bad);font-weight:800">${r.dueNow.toFixed(3)} DT</td>
+      <td class="num" style="color:${r.netTvaBenefit>=0?"var(--ok)":"var(--ink-2)"};font-weight:700">${r.netTvaBenefit>=0?"+":""}${r.netTvaBenefit.toFixed(3)} DT</td>
+      <td>${r.isReached?`<span class="pill p-ok">Seuil atteint</span>`:`<span class="pill p-warn">Récupération</span>`}</td>
+    </tr>
+  `).join("");
+}
+
+["simCar","simCarHt","simCarTvaRate","simRentalTvaRate","simAvgDailyHt","simDaysPerMonth","simActualRentalHt","simHorizonMonths"].forEach(id=>{
+  $(id).addEventListener("input",refreshTaxPurchaseVsRentalSim);
+  $(id).addEventListener("change",refreshTaxPurchaseVsRentalSim);
+});
+
+$("applyTaxSimToStateBtn").onclick=async()=>{
+  if(!canManage())return toast("Accès refusé.","err");
+  const s=getTaxSimInputs();
+  const car=findX2($("simCar").value)||FLEET_7[0];
+  if(s.purchaseTva<=0)return toast("TVA achat voiture égale à 0.","err");
+  const date=getTodayIso();
+  const noteText=`TVA achat voiture (${s.carHt.toFixed(3)} HT @ ${(s.carTvaRate*100).toFixed(2)}%) · Seuil loc TVA ${s.monthlyRentalTva.toFixed(3)}/m`;
+  const meta=`[VTAX_META:${encodeURIComponent(JSON.stringify({date,kind:"TVA Véhicule",amount:s.purchaseTva,notes:noteText}))}] ${noteText}`.trim();
+  const {error}=await sb.from("reservation_logs").insert([{
+    booking_code:"VTAX-SIM-"+date,
+    action_type:"VEHICLE_TAX_LOG",
+    client_name:"TVA Véhicule",
+    vehicle_name:car,
+    deposit_pct:0,
+    total_tnd:s.purchaseTva,
+    deposit_tnd:s.purchaseTva,
+    remaining_tnd:0,
+    status:"tax",
+    notes:meta
+  }]);
+  if(error)return fail(error,"Bilan TVA");
+  toast("TVA achat voiture ajoutée au bilan TVA.");
+  await loadAll();
+  rFiscal();
+};
+
 function rFiscal(){
   fillCarSelects();
   if(!$("vtDate").value)$("vtDate").value=getTodayIso();
+  refreshTaxPurchaseVsRentalSim();
 
   let tvaContrats=0,taxesContrats=0;
   for(const r of CONTRACTS){
@@ -1919,9 +2169,9 @@ function rFiscal(){
   const dueToState=Math.round((tvaContrats+taxesContrats-vehTaxes)*1000)/1000;
 
   $("fiscalKpis").innerHTML=`
-    <div class="kpi info"><span>TVA Contrats (19% HT)</span><b>${tvaContrats.toFixed(3)} DT</b><small>Calculée sur HT contrats</small></div>
+    <div class="kpi info"><span>TVA Contrats (19% HT)</span><b>${tvaContrats.toFixed(3)} DT</b><small>Collectée sur location HT</small></div>
     <div class="kpi warn"><span>Taxes Contrats</span><b>${taxesContrats.toFixed(3)} DT</b><small>(Jours × 2) + 1 DT</small></div>
-    <div class="kpi ok"><span>TVA / Taxes Véhicules</span><b>${vehTaxes.toFixed(3)} DT</b><small>Séparée des contrats</small></div>
+    <div class="kpi ok"><span>TVA / Taxes Véhicules</span><b>${vehTaxes.toFixed(3)} DT</b><small>Crédit TVA achat véhicule</small></div>
     <div class="kpi ${dueToState>=0?"bad":"ok"}"><span>${dueToState>=0?"État à payer":"Nous à récupérer"}</span><b>${Math.abs(dueToState).toFixed(3)} DT</b><small>${dueToState>=0?"Dû à l'État":"Crédit en notre faveur"}</small></div>
   `;
 
@@ -1936,6 +2186,8 @@ function rFiscal(){
     </tr>
   `).join(""):`<tr><td colspan="6" class="mu">Aucune écriture TVA/taxe véhicule.</td></tr>`;
 }
+
+$("refreshFiscalBtn").onclick=async()=>{await loadAll();rFiscal();};
 
 $("vehicleTaxForm").onsubmit=async e=>{
   e.preventDefault();
@@ -2065,8 +2317,8 @@ async function loadAll(){
 function go(t){
   cur=t;
   document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!=="t-"+t);
-  document.querySelectorAll("#nav button.nb").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
-  ({cargo:rCargo,cal:rCal,maint:rMaint,fiscal:rFiscal,alerts:rAlerts,diag})[t]();
+  document.querySelectorAll("#nav button.tb").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  ({fiscal:rFiscal,maint:rMaint,cargo:rCargo,cal:rCal,alerts:rAlerts,diag})[t]();
 }
 
 async function boot(){
@@ -2077,7 +2329,7 @@ async function boot(){
   if(rr.blocked){await sb.auth.signOut();$("login").hidden=false;$("app").hidden=true;return ($("lerr").textContent="Accès refusé.");}
   me={id:session.user.id,email:session.user.email,role:rr.role};
   $("login").hidden=true;$("app").hidden=false;
-  $("me").innerHTML=`<b>${esc(me.email)}</b><span class="role">${esc(me.role)}</span><button class="btn ghost sm" id="out">Déconnexion</button>`;
+  $("me").innerHTML=`<b>${esc(me.email)}</b><span class="role-tag">${esc(me.role)}</span><button class="btn ghost sm" id="out">Déconnexion</button>`;
   $("out").onclick=async()=>{await sb.auth.signOut();location.reload();};
   buildNav();
   recalcContract();
@@ -2085,7 +2337,7 @@ async function boot(){
   await pingSrv();
   await loadAll();
   const allowed=new Set(ROLE_NAV[me.role]||[]);
-  go(allowed.has("cargo")?"cargo":"alerts");
+  go(allowed.has("fiscal")?"fiscal":(allowed.has("cargo")?"cargo":"alerts"));
 }
 
 if(sb){sb.auth.onAuthStateChange(ev=>{if(ev==="SIGNED_OUT"&&me){me=null;location.reload();}});}
