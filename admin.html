@@ -3,29 +3,48 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Amine Rent A Car — Parc X2 (7 Véhicules)</title>
+<title>Amine Rent A Car & Cargo — Parc X2 (7 Véhicules)</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
   :root {
-    --bg: #f1f5f9;
-    --card: #ffffff;
-    --soft: #f8fafc;
+    --bg: #eef2f6;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
     --ink: #0f172a;
-    --muted: #475569;
+    --ink-2: #334155;
+    --muted: #64748b;
     --line: #cbd5e1;
-    --blue: #1e40af;
-    --blue-bg: #eff6ff;
-    --green: #15803d;
-    --green-bg: #f0fdf4;
-    --red: #b91c1c;
-    --red-bg: #fef2f2;
-    --amber: #b45309;
-    --amber-bg: #fffbeb;
+    --line-soft: #e2e8f0;
+
+    --navy: #0f294a;
+    --navy-2: #1e3a5f;
+    --navy-soft: #eff6ff;
+
+    --cargo: #b45309;
+    --cargo-soft: #fffbeb;
+
+    --ok: #15803d;
+    --ok-bg: #f0fdf4;
+    --ok-line: #86efac;
+
+    --bad: #b91c1c;
+    --bad-bg: #fef2f2;
+    --bad-line: #fca5a5;
+
+    --warn: #b45309;
+    --warn-bg: #fffbeb;
+    --warn-line: #fcd34d;
+
+    --info: #1d4ed8;
+    --info-bg: #eff6ff;
+    --info-line: #93c5fd;
   }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
+
   body {
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 15px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 14.5px;
     line-height: 1.5;
     color: var(--ink);
     background: var(--bg);
@@ -33,23 +52,66 @@
   }
   [hidden] { display: none !important; }
 
-  .wrap { max-width: 1360px; margin: 0 auto; }
+  .wrap { max-width: 1380px; margin: 0 auto; }
 
+  /* Brand Header */
   .topbar {
-    background: var(--card);
-    border: 2px solid var(--line);
-    border-radius: 10px;
-    padding: 14px 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--navy);
+    border-radius: 12px;
+    padding: 14px 20px;
     margin-bottom: 14px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 14px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
   }
-  .topbar h1 { font-size: 21px; font-weight: bold; }
-  .topbar small { display: block; color: var(--muted); font-size: 13px; }
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .brand-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 12px;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    border: 1px solid var(--line);
+  }
+  .brand-badge.amine {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #ffffff;
+  }
+  .brand-badge.cargo {
+    background: var(--cargo-soft);
+    border-color: #f59e0b;
+    color: #78350f;
+  }
+  .brand-badge svg { width: 20px; height: 20px; flex-shrink: 0; }
 
+  .brand-title-group h1 {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .brand-title-group small {
+    display: block;
+    font-size: 12.5px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  /* Navigation Tabs */
   .tabs {
     display: flex;
     flex-wrap: wrap;
@@ -57,34 +119,41 @@
     margin-bottom: 14px;
   }
   .tab-btn {
-    font-size: 14px;
-    font-weight: bold;
-    padding: 9px 15px;
-    border-radius: 8px;
-    border: 2px solid var(--line);
-    background: var(--card);
-    color: var(--ink);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 9px 16px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-2);
     cursor: pointer;
+    transition: all 0.15s ease;
   }
+  .tab-btn:hover { border-color: var(--navy-2); color: var(--navy); }
   .tab-btn.active {
-    background: var(--blue);
-    border-color: var(--blue);
+    background: var(--navy);
+    border-color: var(--navy);
     color: #ffffff;
+    box-shadow: 0 2px 6px rgba(15, 41, 74, 0.22);
   }
 
+  /* Panels */
   .box {
-    background: var(--card);
-    border: 2px solid var(--line);
-    border-radius: 10px;
-    padding: 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 20px;
     margin-bottom: 16px;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
   }
   .box h2 {
-    font-size: 18px;
-    font-weight: bold;
-    margin-bottom: 12px;
-    padding-bottom: 8px;
-    border-bottom: 2px solid var(--bg);
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 14px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--line-soft);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -92,56 +161,92 @@
     gap: 8px;
   }
 
+  /* KPI Cards */
   .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
     gap: 12px;
     margin-bottom: 16px;
   }
   .stat {
-    background: var(--card);
-    border: 2px solid var(--line);
+    background: var(--surface-alt);
+    border: 1px solid var(--line);
     border-radius: 10px;
-    padding: 14px 16px;
+    padding: 13px 16px;
     text-align: left;
     cursor: pointer;
+    font-family: inherit;
   }
   .stat.no-click { cursor: default; }
-  .stat.selected { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(30,64,175,.15); }
-  .stat .lbl { font-size: 12px; font-weight: bold; color: var(--muted); text-transform: uppercase; }
-  .stat .val { font-size: 21px; font-weight: bold; margin: 4px 0; font-family: "Courier New", monospace; }
+  .stat.selected {
+    background: var(--navy-soft);
+    border-color: var(--navy);
+    box-shadow: 0 0 0 2px rgba(15, 41, 74, 0.15);
+  }
+  .stat .lbl {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .stat .val {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 4px 0;
+    font-variant-numeric: tabular-nums;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
   .stat .sub { font-size: 12px; color: var(--muted); }
-  .stat.good .val { color: var(--green); }
-  .stat.bad .val { color: var(--red); }
-  .stat.info .val { color: var(--blue); }
-  .stat.warn .val { color: var(--amber); }
+  .stat.good .val { color: var(--ok); }
+  .stat.bad .val { color: var(--bad); }
+  .stat.info .val { color: var(--navy); }
+  .stat.warn .val { color: var(--warn); }
 
+  /* 7 Fleet Cards */
   .fleet-7-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
     gap: 10px;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
   .car-card {
-    background: var(--soft);
-    border: 2px solid var(--line);
-    border-radius: 9px;
+    background: var(--surface-alt);
+    border: 1px solid var(--line);
+    border-radius: 10px;
     padding: 12px 14px;
     text-align: left;
     cursor: pointer;
+    font-family: inherit;
     display: grid;
     gap: 3px;
+    transition: border-color 0.15s ease, background 0.15s ease;
   }
-  .car-card:hover { border-color: var(--blue); background: #fff; }
-  .car-card.active { background: var(--blue); border-color: var(--blue); color: #fff; }
-  .car-card .c-name { font-size: 14px; font-weight: bold; }
-  .car-card .c-rec { font-size: 14px; font-weight: bold; font-family: "Courier New", monospace; color: var(--green); }
-  .car-card.active .c-rec { color: #bbf7d0; }
-  .car-card .c-exp { font-size: 12px; font-weight: bold; font-family: "Courier New", monospace; color: var(--red); }
-  .car-card.active .c-exp { color: #fecdd3; }
+  .car-card:hover { border-color: var(--navy-2); background: #ffffff; }
+  .car-card.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #ffffff;
+  }
+  .car-card .c-name { font-size: 13.5px; font-weight: 700; }
+  .car-card .c-rec {
+    font-size: 13.5px;
+    font-weight: 700;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: var(--ok);
+  }
+  .car-card.active .c-rec { color: #86efac; }
+  .car-card .c-exp {
+    font-size: 12px;
+    font-weight: 700;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: var(--bad);
+  }
+  .car-card.active .c-exp { color: #fca5a5; }
   .car-card .c-meta { font-size: 12px; color: var(--muted); }
-  .car-card.active .c-meta { color: #dbeafe; }
+  .car-card.active .c-meta { color: #cbd5e1; }
 
+  /* Forms */
   .grid-form {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
@@ -150,140 +255,185 @@
   .field { margin-bottom: 10px; }
   .field label {
     display: block;
-    font-size: 13px;
-    font-weight: bold;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-2);
     margin-bottom: 4px;
   }
   .field input, .field select {
     width: 100%;
+    font-family: inherit;
     font-size: 14px;
     padding: 8px 10px;
-    border: 2px solid var(--line);
-    border-radius: 7px;
-    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
     color: var(--ink);
   }
-  .field input:focus, .field select:focus { outline: none; border-color: var(--blue); }
+  .field input:focus, .field select:focus {
+    outline: none;
+    border-color: var(--navy);
+    box-shadow: 0 0 0 2px rgba(15, 41, 74, 0.12);
+  }
 
   .tick-row {
     display: flex;
     gap: 14px;
     align-items: center;
     padding: 7px 10px;
-    border: 2px solid var(--line);
-    border-radius: 7px;
-    background: var(--soft);
-    min-height: 38px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface-alt);
+    min-height: 37px;
   }
   .tick-opt {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     font-size: 13px;
-    font-weight: bold;
+    font-weight: 700;
     cursor: pointer;
   }
-  .tick-opt input[type="checkbox"] { width: 16px; height: 16px; cursor: pointer; }
+  .tick-opt input[type="checkbox"] { width: 15px; height: 15px; cursor: pointer; }
 
   .calc-bar {
-    margin-top: 10px;
-    padding: 12px 14px;
-    border-radius: 8px;
-    background: var(--blue-bg);
-    border: 2px solid #93c5fd;
+    margin-top: 8px;
+    padding: 12px 16px;
+    border-radius: 9px;
+    background: var(--navy-soft);
+    border: 1px solid var(--info-line);
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
     gap: 10px;
   }
-  .calc-item .lbl { font-size: 12px; font-weight: bold; color: var(--muted); }
-  .calc-item .val { font-size: 18px; font-weight: bold; font-family: "Courier New", monospace; }
-  .calc-item.tax .val { color: var(--amber); }
-  .calc-item.ttc .val { color: var(--green); }
+  .calc-item .lbl { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+  .calc-item .val {
+    font-size: 17px;
+    font-weight: 700;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: var(--navy);
+  }
+  .calc-item.tax .val { color: var(--warn); }
+  .calc-item.ttc .val { color: var(--ok); }
 
+  /* Buttons */
   .btn {
+    font-family: inherit;
     font-size: 13px;
-    font-weight: bold;
-    padding: 8px 13px;
-    border-radius: 7px;
-    border: 2px solid var(--blue);
-    background: var(--blue);
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--navy);
+    background: var(--navy);
     color: #ffffff;
     cursor: pointer;
     display: inline-block;
+    transition: opacity 0.15s ease;
   }
-  .btn:hover { opacity: 0.92; }
-  .btn.green { background: var(--green); border-color: var(--green); }
-  .btn.red { background: var(--red); border-color: var(--red); }
-  .btn.light { background: #ffffff; color: var(--ink); border-color: var(--line); }
-  .btn.sm { padding: 5px 9px; font-size: 12px; }
-
+  .btn:hover { opacity: 0.9; }
+  .btn.green { background: var(--ok); border-color: var(--ok); }
+  .btn.red { background: var(--bad); border-color: var(--bad); }
+  .btn.light { background: var(--surface); color: var(--ink-2); border-color: var(--line); }
+  .btn.sm { padding: 5px 10px; font-size: 12px; }
   .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
+  /* Compact Single-Contract Latest Card */
+  .latest-contract-card {
+    background: var(--surface-alt);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--navy);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .latest-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .latest-cell .k { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+  .latest-cell .v { font-size: 14px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+  .latest-cell .v.mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: var(--ok);
+  }
+
+  /* Tables */
   .table-wrap {
     overflow-x: auto;
-    border: 2px solid var(--line);
-    border-radius: 8px;
-    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface);
   }
   table { width: 100%; border-collapse: collapse; }
   th, td {
     padding: 9px 11px;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--line-soft);
     text-align: left;
-    font-size: 13.5px;
+    font-size: 13px;
   }
   th {
-    background: var(--soft);
-    font-weight: bold;
+    background: var(--surface-alt);
+    font-weight: 700;
     color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
     white-space: nowrap;
   }
   tr:last-child td { border-bottom: none; }
-  .num { text-align: right; font-family: "Courier New", monospace; font-weight: bold; white-space: nowrap; }
+  .num {
+    text-align: right;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-weight: 700;
+    white-space: nowrap;
+  }
 
   .tag {
     display: inline-block;
     padding: 2px 8px;
-    border-radius: 5px;
+    border-radius: 6px;
     font-size: 11.5px;
-    font-weight: bold;
+    font-weight: 700;
   }
-  .tag.ok { background: var(--green-bg); color: var(--green); border: 1px solid #86efac; }
-  .tag.bad { background: var(--red-bg); color: var(--red); border: 1px solid #fca5a5; }
-  .tag.warn { background: var(--amber-bg); color: var(--amber); border: 1px solid #fcd34d; }
-  .tag.info { background: var(--blue-bg); color: var(--blue); border: 1px solid #93c5fd; }
+  .tag.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-line); }
+  .tag.bad { background: var(--bad-bg); color: var(--bad); border: 1px solid var(--bad-line); }
+  .tag.warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-line); }
+  .tag.info { background: var(--info-bg); color: var(--info); border: 1px solid var(--info-line); }
 
+  /* 14-Day Calendar */
   .cal-grid {
     display: grid;
-    grid-template-columns: 230px repeat(14, minmax(66px, 1fr));
+    grid-template-columns: 235px repeat(14, minmax(68px, 1fr));
     gap: 5px;
-    min-width: 1120px;
+    min-width: 1140px;
   }
   .cal-head {
     font-size: 11.5px;
-    font-weight: bold;
+    font-weight: 700;
     text-align: center;
     padding: 7px 4px;
-    background: var(--soft);
+    background: var(--surface-alt);
     border: 1px solid var(--line);
-    border-radius: 6px;
+    border-radius: 7px;
   }
   .cal-car {
     font-size: 12.5px;
-    font-weight: bold;
+    font-weight: 700;
     padding: 8px 10px;
-    background: var(--soft);
+    background: var(--surface-alt);
     border: 1px solid var(--line);
-    border-radius: 6px;
+    border-radius: 7px;
     display: flex;
     align-items: center;
   }
   .cal-cell {
     min-height: 46px;
-    border-radius: 6px;
+    border-radius: 7px;
     padding: 4px;
     font-size: 10.5px;
-    font-weight: bold;
+    font-weight: 700;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -291,16 +441,25 @@
     text-align: center;
     border: 1px solid transparent;
   }
-  .cal-free { background: var(--green-bg); color: var(--green); border-color: #86efac; }
-  .cal-rent { background: var(--red-bg); color: var(--red); border-color: #fca5a5; }
-  .cal-maint { background: var(--amber-bg); color: var(--amber); border-color: #fcd34d; }
-  .cal-sub { font-size: 9.5px; font-weight: normal; margin-top: 2px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cal-free { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-line); }
+  .cal-rent { background: var(--bad-bg); color: var(--bad); border-color: var(--bad-line); }
+  .cal-maint { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-line); }
+  .cal-sub {
+    font-size: 9.5px;
+    font-weight: 600;
+    margin-top: 2px;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 
+  /* Returns Zone (French only) */
   .alert-item {
     padding: 10px 14px;
     border-radius: 8px;
-    border: 1.5px solid var(--line);
-    background: var(--soft);
+    border: 1px solid var(--line);
+    background: var(--surface);
     margin-bottom: 8px;
     display: flex;
     justify-content: space-between;
@@ -309,21 +468,23 @@
     flex-wrap: wrap;
   }
   .alert-item:last-child { margin-bottom: 0; }
-  .alert-item.today { border-left: 5px solid var(--blue); background: var(--blue-bg); }
-  .alert-item.tomorrow { border-left: 5px solid var(--amber); background: var(--amber-bg); }
-  .alert-item.past { border-left: 5px solid var(--green); background: var(--green-bg); }
-  .alert-item.depart { border-left: 5px solid var(--red); background: var(--red-bg); }
+  .alert-item.today { border-left: 4px solid var(--navy); background: var(--navy-soft); }
+  .alert-item.tomorrow { border-left: 4px solid var(--warn); background: var(--warn-bg); }
+  .alert-item.past { border-left: 4px solid var(--ok); background: var(--ok-bg); }
 
+  /* Login & Toast */
   .login-box {
-    max-width: 400px;
-    margin: 70px auto;
-    background: var(--card);
-    border: 2px solid var(--line);
-    border-radius: 10px;
+    max-width: 410px;
+    margin: 64px auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--navy);
+    border-radius: 12px;
     padding: 24px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
   }
-  .login-box h2 { font-size: 20px; margin-bottom: 14px; }
-  .err-msg { color: var(--red); font-weight: bold; font-size: 13px; margin-bottom: 10px; min-height: 18px; }
+  .login-box h2 { font-size: 19px; margin-bottom: 14px; }
+  .err-msg { color: var(--bad); font-weight: 700; font-size: 13px; margin-bottom: 10px; min-height: 18px; }
 
   .toast {
     position: fixed;
@@ -331,19 +492,39 @@
     bottom: 16px;
     background: var(--ink);
     color: #ffffff;
-    padding: 11px 15px;
-    border-radius: 8px;
-    font-weight: bold;
-    font-size: 13.5px;
+    padding: 11px 16px;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 13px;
     z-index: 200;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
   }
-  .toast.err { background: var(--red); }
-  .toast.ok { background: var(--green); }
+  .toast.err { background: var(--bad); }
+  .toast.ok { background: var(--ok); }
 </style>
 </head>
 <body>
 
 <div id="loginScreen" class="login-box" hidden>
+  <div class="brand-lockup" style="margin-bottom:14px">
+    <span class="brand-badge amine">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 13l2-5h14l2 5v5h-2v-2H5v2H3v-5z"/>
+        <circle cx="7.5" cy="14" r="1.5"/>
+        <circle cx="16.5" cy="14" r="1.5"/>
+      </svg>
+      AMINE RENT A CAR
+    </span>
+    <span class="brand-badge cargo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="2" y="7" width="14" height="9" rx="1"/>
+        <path d="M16 10h4l2 3v3h-6v-6z"/>
+        <circle cx="6.5" cy="17" r="1.5"/>
+        <circle cx="18.5" cy="17" r="1.5"/>
+      </svg>
+      CARGO
+    </span>
+  </div>
   <h2>Connexion — Parc X2</h2>
   <form id="loginForm">
     <div class="field">
@@ -361,12 +542,31 @@
 
 <div id="mainApp" class="wrap" hidden>
   <div class="topbar">
-    <div>
-      <h1>Parc X2 — 7 Véhicules</h1>
-      <small id="dbStatus">Connexion Supabase...</small>
+    <div class="brand-lockup">
+      <span class="brand-badge amine">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 13l2-5h14l2 5v5h-2v-2H5v2H3v-5z"/>
+          <circle cx="7.5" cy="14" r="1.5"/>
+          <circle cx="16.5" cy="14" r="1.5"/>
+        </svg>
+        AMINE RENT A CAR
+      </span>
+      <span class="brand-badge cargo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="7" width="14" height="9" rx="1"/>
+          <path d="M16 10h4l2 3v3h-6v-6z"/>
+          <circle cx="6.5" cy="17" r="1.5"/>
+          <circle cx="18.5" cy="17" r="1.5"/>
+        </svg>
+        CARGO
+      </span>
+      <div class="brand-title-group">
+        <h1>Parc X2 — 7 Véhicules</h1>
+        <small id="dbStatus">Connexion Supabase...</small>
+      </div>
     </div>
     <div class="actions">
-      <span id="userLabel" style="font-size:13px;font-weight:bold"></span>
+      <span id="userLabel" style="font-size:12.5px;font-weight:700;color:var(--ink-2)"></span>
       <button type="button" class="btn light sm" id="refreshBtn">Actualiser</button>
       <button type="button" class="btn red sm" id="logoutBtn">Déconnexion</button>
     </div>
@@ -374,9 +574,9 @@
 
   <div class="tabs">
     <button type="button" class="tab-btn active" data-tab="contracts">1. Contrats Parc X2</button>
-    <button type="button" class="tab-btn" data-tab="calendar">2. Calendrier 14 Jours</button>
+    <button type="button" class="tab-btn" data-tab="calendar">2. Calendrier</button>
     <button type="button" class="tab-btn" data-tab="maintenance">3. Maintenance &amp; Dépenses</button>
-    <button type="button" class="tab-btn" data-tab="alerts">4. Retours &amp; Départs</button>
+    <button type="button" class="tab-btn" data-tab="returns">4. Retours</button>
   </div>
 
   <!-- 1. CONTRATS PARC X2 -->
@@ -460,47 +660,55 @@
     </form>
 
     <h2>
-      <span id="contractsTitle">Contrats Parc X2</span>
+      <span>Dernier Contrat Enregistré</span>
       <div class="actions">
-        <input id="filterNo" type="search" placeholder="N° contrat..." style="font-size:13px;padding:6px 10px;border:2px solid var(--line);border-radius:7px;width:150px">
-        <input id="filterDate" type="search" placeholder="Date..." style="font-size:13px;padding:6px 10px;border:2px solid var(--line);border-radius:7px;width:150px">
+        <input id="filterNo" type="search" placeholder="Rechercher N° contrat..." style="font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;width:170px">
+        <input id="filterDate" type="search" placeholder="Date (JJ/MM/AAAA)..." style="font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;width:165px">
         <button type="button" class="btn light sm" id="clearFilterBtn">Effacer filtre</button>
       </div>
     </h2>
-    <div class="table-wrap" style="margin-bottom:18px">
-      <table>
-        <thead>
-          <tr>
-            <th>N°</th>
-            <th>Type</th>
-            <th>Véhicule (7)</th>
-            <th>Client</th>
-            <th>Départ</th>
-            <th>Retour</th>
-            <th class="num">Jours</th>
-            <th class="num">HT</th>
-            <th class="num">Taxe</th>
-            <th class="num">Total</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody id="contractsTbody">
-          <tr><td colspan="11">Chargement...</td></tr>
-        </tbody>
-      </table>
+
+    <div id="latestContractPanel" class="latest-contract-card">
+      <div style="color:var(--muted);font-size:13px">Chargement du dernier contrat...</div>
+    </div>
+
+    <div style="margin-bottom:18px">
+      <button type="button" class="btn light sm" id="toggleAllContractsBtn">Afficher l'historique complet des contrats (0)</button>
+      <div id="allContractsWrap" class="table-wrap" style="margin-top:10px" hidden>
+        <table>
+          <thead>
+            <tr>
+              <th>N°</th>
+              <th>Type</th>
+              <th>Véhicule (7)</th>
+              <th>Client</th>
+              <th>Départ</th>
+              <th>Retour</th>
+              <th class="num">Jours</th>
+              <th class="num">HT</th>
+              <th class="num">Taxe</th>
+              <th class="num">Total</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="contractsTbody">
+            <tr><td colspan="11">Chargement...</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
     <h2>Tranches de 10 Contrats (1, 2, 3...)</h2>
     <div id="batchCards" class="cards"></div>
-    <div id="batchDetailBox" class="box" style="background:var(--soft)" hidden></div>
+    <div id="batchDetailBox" class="box" style="background:var(--surface-alt)" hidden></div>
   </section>
 
-  <!-- 2. CALENDRIER 14 JOURS -->
+  <!-- 2. CALENDRIER -->
   <section id="tab-calendar" class="box" hidden>
     <h2>
       <span>Calendrier Parc X2 (14 Jours)</span>
       <div class="actions">
-        <input id="calStart" type="date" style="font-size:13px;padding:6px 10px;border:2px solid var(--line);border-radius:7px">
+        <input id="calStart" type="date" style="font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:8px">
         <button type="button" class="btn light sm" id="calTodayBtn">Aujourd'hui</button>
       </div>
     </h2>
@@ -557,10 +765,6 @@
             <label class="tick-opt"><input type="checkbox" id="mIsAvoir"> Déduire (Avoir)</label>
           </div>
         </div>
-        <div class="field">
-          <label for="mNotes">Note</label>
-          <input id="mNotes" type="text">
-        </div>
       </div>
       <div class="actions" style="margin-top:10px">
         <button type="submit" class="btn green" id="saveMaintBtn">Enregistrer</button>
@@ -581,40 +785,34 @@
             <th>Type</th>
             <th>Facture / Chèque</th>
             <th class="num">Montant (DT)</th>
-            <th>Note</th>
             <th>Action</th>
           </tr>
         </thead>
         <tbody id="maintTbody">
-          <tr><td colspan="7">Chargement...</td></tr>
+          <tr><td colspan="6">Chargement...</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
-  <!-- 4. RETOURS & DÉPARTS -->
-  <section id="tab-alerts" class="box" hidden>
-    <h2>Retours &amp; Départs (Parc X2)</h2>
-    <div id="alertsKpis" class="cards"></div>
+  <!-- 4. RETOURS -->
+  <section id="tab-returns" class="box" hidden>
+    <h2>Zone Retours — Véhicules Rentré(e)s &amp; Échéances (Parc X2)</h2>
+    <div id="returnsKpis" class="cards"></div>
 
-    <div class="box" style="background:var(--soft)">
-      <h2>Tarja3 Lyoum (Retours Aujourd'hui)</h2>
+    <div class="box" style="background:var(--surface-alt)">
+      <h2>Véhicules Rentré(e)s — Date de Retour Passée</h2>
+      <div id="listReturnedCars"></div>
+    </div>
+
+    <div class="box" style="background:var(--surface-alt)">
+      <h2>Retours Prévus Aujourd'hui</h2>
       <div id="listDueToday"></div>
     </div>
 
-    <div class="box" style="background:var(--soft)">
-      <h2>Tarja3 Ghodwa (Retours Demain)</h2>
+    <div class="box" style="background:var(--surface-alt)">
+      <h2>Retours Prévus Demain</h2>
       <div id="listDueTomorrow"></div>
-    </div>
-
-    <div class="box" style="background:var(--soft)">
-      <h2>Date Retour Fatet (Ray Raja3at)</h2>
-      <div id="listReturnedPast"></div>
-    </div>
-
-    <div class="box" style="background:var(--soft)">
-      <h2>Départs Aujourd'hui</h2>
-      <div id="listDepartToday"></div>
     </div>
   </section>
 </div>
@@ -719,17 +917,18 @@
   let maintList = [];
   let selectedCar = "ALL";
   let selectedBatch = null;
+  let showAllContracts = false;
 
   document.querySelectorAll(".tab-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       const t = btn.dataset.tab;
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
-      ["contracts", "calendar", "maintenance", "alerts"].forEach(sec => {
+      ["contracts", "calendar", "maintenance", "returns"].forEach(sec => {
         $("tab-" + sec).hidden = (sec !== t);
       });
       if (t === "calendar") renderCalendar();
       if (t === "maintenance") renderMaintenance();
-      if (t === "alerts") renderAlerts();
+      if (t === "returns") renderReturns();
     });
   });
 
@@ -895,6 +1094,34 @@
     renderContracts();
   });
 
+  function beginEditContract(id) {
+    const r = contracts.find(x => String(x.id) === String(id));
+    if (!r) return;
+    const u = unpackContract(r);
+    $("editContractId").value = r.id;
+    $("saveContractBtn").textContent = "Mettre à jour";
+    $("cNo").value = r.contract_no || "";
+    $("tickPerso").checked = u.type === "Perso";
+    $("tickAn").checked = u.type === "AN";
+    $("cCar").value = find7(contractCarName(r)) || "";
+    $("cClient").value = (r.client_name && r.client_name !== "—") ? r.client_name : "";
+    $("cStart").value = isoToFrDate(r.start_date);
+    $("cEnd").value = isoToFrDate(r.end_date);
+    $("cDays").value = u.days || "";
+    $("cPrice").value = u.price || "";
+    $("cNotes").value = u.notes || "";
+    syncContractCalc();
+    $("contractForm").scrollIntoView({ behavior: "smooth" });
+  }
+
+  async function deleteContractById(id) {
+    if (!confirm("Supprimer ce contrat ?")) return;
+    const { error } = await sb.from("cargo_contracts").delete().eq("id", id);
+    if (error) return showToast("Erreur : " + error.message, "err");
+    showToast("Contrat supprimé.");
+    await loadData();
+  }
+
   function renderContracts() {
     const sorted = [...contracts].sort((a, b) => {
       const na = contractOrderNum(a.contract_no);
@@ -930,29 +1157,60 @@
       <div class="stat ${net >= 0 ? "good" : "bad"} no-click"><div class="lbl">Solde Net</div><div class="val">${net.toFixed(3)} DT</div><div class="sub">Recettes − Masrouf</div></div>
     `;
 
-    $("contractsTitle").textContent = selectedCar !== "ALL"
-      ? `Contrats — ${selectedCar} (${list.length})`
-      : `Contrats Parc X2 (${list.length})`;
+    // Afficher uniquement le dernier contrat pour garder la page compacte
+    const latest = list[0] || null;
+    if (latest) {
+      const u = unpackContract(latest);
+      $("latestContractPanel").innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <div>
+            <b>Contrat N° ${esc(latest.contract_no || "—")}</b>
+            ${u.type ? `<span class="tag info" style="margin-left:6px">${esc(u.type)}</span>` : ""}
+            <span style="margin-left:8px;color:var(--muted);font-size:12.5px">${esc(contractCarName(latest) || "—")}</span>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn light sm" data-cedit="${esc(latest.id)}">Modifier</button>
+            <button type="button" class="btn red sm" data-cdel="${esc(latest.id)}">Supprimer</button>
+          </div>
+        </div>
+        <div class="latest-grid">
+          <div class="latest-cell"><div class="k">Client</div><div class="v">${esc(latest.client_name || "—")}</div></div>
+          <div class="latest-cell"><div class="k">Départ → Retour</div><div class="v">${esc(fmtFr(latest.start_date))} → ${esc(fmtFr(latest.end_date))}</div></div>
+          <div class="latest-cell"><div class="k">Durée</div><div class="v">${u.days} j</div></div>
+          <div class="latest-cell"><div class="k">HT / Taxe</div><div class="v">${u.ht.toFixed(3)} / ${u.tax.toFixed(3)} DT</div></div>
+          <div class="latest-cell"><div class="k">Total Contrat</div><div class="v mono">${u.total.toFixed(3)} DT</div></div>
+        </div>
+      `;
+    } else {
+      $("latestContractPanel").innerHTML = `<div style="color:var(--muted);font-size:13px">Aucun contrat correspondant.</div>`;
+    }
 
-    $("contractsTbody").innerHTML = list.length ? list.map(r => {
-      const u = unpackContract(r);
-      return `<tr>
-        <td><b>${esc(r.contract_no || "—")}</b></td>
-        <td>${u.type ? `<span class="tag info">${esc(u.type)}</span>` : "—"}</td>
-        <td><b>${esc(contractCarName(r) || "—")}</b></td>
-        <td>${esc(r.client_name || "—")}</td>
-        <td>${esc(fmtFr(r.start_date))}</td>
-        <td><b>${esc(fmtFr(r.end_date))}</b></td>
-        <td class="num">${u.days} j</td>
-        <td class="num">${u.ht.toFixed(3)}</td>
-        <td class="num">${u.tax.toFixed(3)}</td>
-        <td class="num">${u.total.toFixed(3)} DT</td>
-        <td class="actions">
-          <button type="button" class="btn light sm" data-cedit="${esc(r.id)}">Modifier</button>
-          <button type="button" class="btn red sm" data-cdel="${esc(r.id)}">Supprimer</button>
-        </td>
-      </tr>`;
-    }).join("") : `<tr><td colspan="11">Aucun contrat.</td></tr>`;
+    $("toggleAllContractsBtn").textContent = showAllContracts
+      ? `Masquer l'historique complet (${list.length})`
+      : `Afficher l'historique complet des contrats (${list.length})`;
+    $("allContractsWrap").hidden = !showAllContracts;
+
+    if (showAllContracts) {
+      $("contractsTbody").innerHTML = list.length ? list.map(r => {
+        const u = unpackContract(r);
+        return `<tr>
+          <td><b>${esc(r.contract_no || "—")}</b></td>
+          <td>${u.type ? `<span class="tag info">${esc(u.type)}</span>` : "—"}</td>
+          <td><b>${esc(contractCarName(r) || "—")}</b></td>
+          <td>${esc(r.client_name || "—")}</td>
+          <td>${esc(fmtFr(r.start_date))}</td>
+          <td><b>${esc(fmtFr(r.end_date))}</b></td>
+          <td class="num">${u.days} j</td>
+          <td class="num">${u.ht.toFixed(3)}</td>
+          <td class="num">${u.tax.toFixed(3)}</td>
+          <td class="num">${u.total.toFixed(3)} DT</td>
+          <td class="actions">
+            <button type="button" class="btn light sm" data-cedit="${esc(r.id)}">Modifier</button>
+            <button type="button" class="btn red sm" data-cdel="${esc(r.id)}">Supprimer</button>
+          </td>
+        </tr>`;
+      }).join("") : `<tr><td colspan="11">Aucun contrat.</td></tr>`;
+    }
 
     // Tranches de 10 contrats
     const batches = new Map();
@@ -991,6 +1249,25 @@
       detailBox.hidden = true;
     }
   }
+
+  $("toggleAllContractsBtn").addEventListener("click", () => {
+    showAllContracts = !showAllContracts;
+    renderContracts();
+  });
+
+  $("latestContractPanel").addEventListener("click", e => {
+    const editBtn = e.target.closest("[data-cedit]");
+    if (editBtn) return beginEditContract(editBtn.dataset.cedit);
+    const delBtn = e.target.closest("[data-cdel]");
+    if (delBtn) return deleteContractById(delBtn.dataset.cdel);
+  });
+
+  $("contractsTbody").addEventListener("click", e => {
+    const editBtn = e.target.closest("[data-cedit]");
+    if (editBtn) return beginEditContract(editBtn.dataset.cedit);
+    const delBtn = e.target.closest("[data-cdel]");
+    if (delBtn) return deleteContractById(delBtn.dataset.cdel);
+  });
 
   $("batchCards").addEventListener("click", e => {
     const card = e.target.closest("[data-batch]");
@@ -1067,39 +1344,7 @@
     await loadData();
   });
 
-  $("contractsTbody").addEventListener("click", async e => {
-    const editBtn = e.target.closest("[data-cedit]");
-    if (editBtn) {
-      const r = contracts.find(x => String(x.id) === String(editBtn.dataset.cedit));
-      if (!r) return;
-      const u = unpackContract(r);
-      $("editContractId").value = r.id;
-      $("saveContractBtn").textContent = "Mettre à jour";
-      $("cNo").value = r.contract_no || "";
-      $("tickPerso").checked = u.type === "Perso";
-      $("tickAn").checked = u.type === "AN";
-      $("cCar").value = find7(contractCarName(r)) || "";
-      $("cClient").value = (r.client_name && r.client_name !== "—") ? r.client_name : "";
-      $("cStart").value = isoToFrDate(r.start_date);
-      $("cEnd").value = isoToFrDate(r.end_date);
-      $("cDays").value = u.days || "";
-      $("cPrice").value = u.price || "";
-      $("cNotes").value = u.notes || "";
-      syncContractCalc();
-      $("contractForm").scrollIntoView({ behavior: "smooth" });
-      return;
-    }
-
-    const delBtn = e.target.closest("[data-cdel]");
-    if (!delBtn) return;
-    if (!confirm("Supprimer ce contrat ?")) return;
-    const { error } = await sb.from("cargo_contracts").delete().eq("id", delBtn.dataset.cdel);
-    if (error) return showToast("Erreur : " + error.message, "err");
-    showToast("Contrat supprimé.");
-    await loadData();
-  });
-
-  // 2. CALENDRIER 14 JOURS
+  // 2. CALENDRIER
   function renderCalendar() {
     if (!$("calStart").value) $("calStart").value = todayIso();
     const base = $("calStart").value || todayIso();
@@ -1134,7 +1379,7 @@
   $("calStart").addEventListener("change", renderCalendar);
   $("calTodayBtn").addEventListener("click", () => { $("calStart").value = todayIso(); renderCalendar(); });
 
-  // 3. MAINTENANCE & DÉPENSES
+  // 3. MAINTENANCE & DÉPENSES (sans colonne Note)
   function hydrateMaint(rows) {
     const out = [];
     for (const r of (rows || [])) {
@@ -1145,7 +1390,6 @@
       if (m) {
         try { d = JSON.parse(decodeURIComponent(m[1])); } catch (_) {}
       }
-      const cleanNote = d.notes !== undefined ? d.notes : raw.replace(/\s*\[M7_META:[^\]]+\]/g, "").trim();
       const rawAmt = num(d.amount ?? r.total_tnd);
       const isAvoir = Boolean(d.isAvoir || d.kind === "Facture Avoir" || rawAmt < 0);
       const amt = isAvoir ? -Math.abs(rawAmt) : Math.abs(rawAmt);
@@ -1158,7 +1402,6 @@
         cheque: d.cheque || "",
         isAvoir,
         amount: amt,
-        notes: cleanNote,
         created_at: r.created_at || ""
       });
     }
@@ -1200,14 +1443,13 @@
         <td><b>${esc(m.car)}</b></td>
         <td><span class="tag ${m.amount < 0 ? "ok" : "warn"}">${esc(m.kind)}</span></td>
         <td>${esc(refs)}</td>
-        <td class="num" style="color:${m.amount < 0 ? "var(--green)" : "var(--red)"}">${m.amount > 0 ? "+" : ""}${m.amount.toFixed(3)} DT</td>
-        <td>${esc(m.notes || "—")}</td>
+        <td class="num" style="color:${m.amount < 0 ? "var(--ok)" : "var(--bad)"}">${m.amount > 0 ? "+" : ""}${m.amount.toFixed(3)} DT</td>
         <td class="actions">
           <button type="button" class="btn light sm" data-medit="${esc(m.id)}">Modifier</button>
           <button type="button" class="btn red sm" data-mdel="${esc(m.id)}">Supprimer</button>
         </td>
       </tr>`;
-    }).join("") : `<tr><td colspan="7">Aucune opération.</td></tr>`;
+    }).join("") : `<tr><td colspan="6">Aucune opération.</td></tr>`;
   }
 
   $("maintForm").addEventListener("submit", async e => {
@@ -1223,9 +1465,8 @@
     const kind = $("mKind").value;
     const facture = $("mFacture").value.trim();
     const cheque = $("mCheque").value.trim();
-    const notes = $("mNotes").value.trim();
 
-    const meta = encodeURIComponent(JSON.stringify({ car, kind, date, facture, cheque, isAvoir, amount, notes }));
+    const meta = encodeURIComponent(JSON.stringify({ car, kind, date, facture, cheque, isAvoir, amount }));
     const payload = {
       booking_code: facture || cheque || "M7-" + date,
       action_type: "MAINTENANCE_LOG",
@@ -1236,7 +1477,7 @@
       deposit_tnd: amount,
       remaining_tnd: 0,
       status: isAvoir ? "avoir" : "maintenance",
-      notes: `[M7_META:${meta}] ${notes}`.trim()
+      notes: `[M7_META:${meta}]`
     };
 
     const res = id
@@ -1262,7 +1503,6 @@
       $("mCheque").value = m.cheque || "";
       $("mAmount").value = m.amount;
       $("mIsAvoir").checked = Boolean(m.isAvoir || m.amount < 0);
-      $("mNotes").value = m.notes || "";
       $("maintForm").scrollIntoView({ behavior: "smooth" });
       return;
     }
@@ -1276,45 +1516,60 @@
     await loadData();
   });
 
-  // 4. RETOURS & DÉPARTS
-  function renderAlerts() {
+  // 4. ZONE RETOURS (Français uniquement + Véhicules rentré(e)s mis en avant)
+  function renderReturns() {
     const today = todayIso();
     const tomorrow = offsetIso(today, 1);
-    const dueToday = [], dueTomorrow = [], returnedPast = [], departToday = [];
+    const returnedCars = [], dueToday = [], dueTomorrow = [];
 
     for (const r of contracts) {
-      const s = fmtIso(r.start_date), e = fmtIso(r.end_date);
-      if (s === today) departToday.push(r);
-      if (e) {
-        if (e === today) dueToday.push(r);
-        else if (e === tomorrow) dueTomorrow.push(r);
-        else if (e < today) returnedPast.push(r);
-      }
+      const e = fmtIso(r.end_date);
+      if (!e) continue;
+      if (e < today) returnedCars.push(r);
+      else if (e === today) dueToday.push(r);
+      else if (e === tomorrow) dueTomorrow.push(r);
     }
 
-    $("alertsKpis").innerHTML = `
-      <div class="stat info no-click"><div class="lbl">Tarja3 Lyoum</div><div class="val">${dueToday.length}</div><div class="sub">${esc(fmtFr(today))}</div></div>
-      <div class="stat warn no-click"><div class="lbl">Tarja3 Ghodwa</div><div class="val">${dueTomorrow.length}</div><div class="sub">${esc(fmtFr(tomorrow))}</div></div>
-      <div class="stat good no-click"><div class="lbl">Ray Raja3at</div><div class="val">${returnedPast.length}</div><div class="sub">Retour passé</div></div>
-      <div class="stat bad no-click"><div class="lbl">Départs Lyoum</div><div class="val">${departToday.length}</div><div class="sub">${esc(fmtFr(today))}</div></div>
+    $("returnsKpis").innerHTML = `
+      <div class="stat good no-click"><div class="lbl">Véhicules Rentré(e)s</div><div class="val">${returnedCars.length}</div><div class="sub">Date de retour passée</div></div>
+      <div class="stat info no-click"><div class="lbl">Retours Aujourd'hui</div><div class="val">${dueToday.length}</div><div class="sub">${esc(fmtFr(today))}</div></div>
+      <div class="stat warn no-click"><div class="lbl">Retours Demain</div><div class="val">${dueTomorrow.length}</div><div class="sub">${esc(fmtFr(tomorrow))}</div></div>
     `;
 
-    const drawList = (arr, cls, emptyMsg, makeText) => {
+    const drawList = (arr, cls, emptyMsg, badgeText, makeSub) => {
       if (!arr.length) return `<div class="sub">${esc(emptyMsg)}</div>`;
       return arr.map(r => `<div class="alert-item ${cls}">
-        <div><b>${esc(makeText(r))}</b><div class="sub">Contrat N° ${esc(r.contract_no || "—")} · ${esc(r.client_name || "—")}</div></div>
-        <span class="tag info">${esc(fmtFr(r.end_date || r.start_date))}</span>
+        <div>
+          <b>${esc(contractCarName(r) || "Véhicule")}</b> — Contrat N° ${esc(r.contract_no || "—")}
+          <div class="sub">${esc(makeSub(r))}</div>
+        </div>
+        <span class="tag ok">${esc(badgeText(r))}</span>
       </div>`).join("");
     };
 
-    $("listDueToday").innerHTML = drawList(dueToday, "today", "Aucune voiture ne rentre aujourd'hui.",
-      r => `${contractCarName(r) || "Véhicule"} tarja3 lyoum (Contrat N° ${r.contract_no || "—"})`);
-    $("listDueTomorrow").innerHTML = drawList(dueTomorrow, "tomorrow", "Aucune voiture ne rentre demain.",
-      r => `${contractCarName(r) || "Véhicule"} tarja3 ghodwa (Contrat N° ${r.contract_no || "—"})`);
-    $("listReturnedPast").innerHTML = drawList(returnedPast, "past", "Aucune voiture avec date retour passée.",
-      r => `${contractCarName(r) || "Véhicule"} fatet date retour mte3ha (${fmtFr(r.end_date)}) — ray raja3at`);
-    $("listDepartToday").innerHTML = drawList(departToday, "depart", "Aucun départ aujourd'hui.",
-      r => `${contractCarName(r) || "Véhicule"} tekhroj lyoum (Contrat N° ${r.contract_no || "—"})`);
+    $("listReturnedCars").innerHTML = drawList(
+      returnedCars,
+      "past",
+      "Aucun véhicule rentré avec date de retour passée.",
+      r => `Rentré(e) · Retour ${fmtFr(r.end_date)}`,
+      r => `Client : ${r.client_name || "—"} · Date de retour dépassée (${fmtFr(r.end_date)})`
+    );
+
+    $("listDueToday").innerHTML = drawList(
+      dueToday,
+      "today",
+      "Aucun retour prévu aujourd'hui.",
+      r => `Aujourd'hui (${fmtFr(r.end_date)})`,
+      r => `Client : ${r.client_name || "—"}`
+    );
+
+    $("listDueTomorrow").innerHTML = drawList(
+      dueTomorrow,
+      "tomorrow",
+      "Aucun retour prévu demain.",
+      r => `Demain (${fmtFr(r.end_date)})`,
+      r => `Client : ${r.client_name || "—"}`
+    );
   }
 
   async function loadData() {
@@ -1333,7 +1588,7 @@
     renderContracts();
     renderCalendar();
     renderMaintenance();
-    renderAlerts();
+    renderReturns();
     $("dbStatus").textContent = "Connecté à Supabase · " + new Date().toLocaleTimeString("fr-FR");
   }
 
