@@ -122,7 +122,7 @@
     font-family: inherit;
     font-size: 13.5px;
     font-weight: 700;
-    padding: 9px 16px;
+    padding: 9px 15px;
     border-radius: 9px;
     border: 1px solid var(--line);
     background: var(--surface);
@@ -160,11 +160,17 @@
     flex-wrap: wrap;
     gap: 8px;
   }
+  .box h3 {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 14px 0 10px;
+  }
 
   /* KPI Cards */
   .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
     gap: 12px;
     margin-bottom: 16px;
   }
@@ -191,7 +197,7 @@
     letter-spacing: 0.04em;
   }
   .stat .val {
-    font-size: 20px;
+    font-size: 19.5px;
     font-weight: 700;
     margin: 4px 0;
     font-variant-numeric: tabular-nums;
@@ -454,23 +460,30 @@
     white-space: nowrap;
   }
 
-  /* Returns Zone (French only) */
-  .alert-item {
-    padding: 10px 14px;
-    border-radius: 8px;
+  /* Sub-panels inside blocks */
+  .sub-panel {
+    background: var(--surface-alt);
     border: 1px solid var(--line);
-    background: var(--surface);
-    margin-bottom: 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
+    border-radius: 10px;
+    padding: 15px 17px;
+    margin-bottom: 14px;
   }
-  .alert-item:last-child { margin-bottom: 0; }
-  .alert-item.today { border-left: 4px solid var(--navy); background: var(--navy-soft); }
-  .alert-item.tomorrow { border-left: 4px solid var(--warn); background: var(--warn-bg); }
-  .alert-item.past { border-left: 4px solid var(--ok); background: var(--ok-bg); }
+  .sub-panel:last-child { margin-bottom: 0; }
+
+  .progress-track {
+    width: 100%;
+    height: 12px;
+    background: var(--line-soft);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 8px 0 4px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--navy);
+    transition: width 0.25s ease;
+  }
+  .progress-fill.done { background: var(--ok); }
 
   /* Login & Toast */
   .login-box {
@@ -576,7 +589,8 @@
     <button type="button" class="tab-btn active" data-tab="contracts">1. Contrats Parc X2</button>
     <button type="button" class="tab-btn" data-tab="calendar">2. Calendrier</button>
     <button type="button" class="tab-btn" data-tab="maintenance">3. Maintenance &amp; Dépenses</button>
-    <button type="button" class="tab-btn" data-tab="returns">4. Retours</button>
+    <button type="button" class="tab-btn" data-tab="tva">4. TVA &amp; Fiscalité</button>
+    <button type="button" class="tab-btn" data-tab="leasing">5. Leasing &amp; Simulateur</button>
   </div>
 
   <!-- 1. CONTRATS PARC X2 -->
@@ -795,24 +809,217 @@
     </div>
   </section>
 
-  <!-- 4. RETOURS -->
-  <section id="tab-returns" class="box" hidden>
-    <h2>Zone Retours — Véhicules Rentré(e)s &amp; Échéances (Parc X2)</h2>
-    <div id="returnsKpis" class="cards"></div>
+  <!-- 4. TVA & FISCALITÉ -->
+  <section id="tab-tva" class="box" hidden>
+    <h2>
+      <span>TVA &amp; Fiscalité — Parc X2</span>
+      <div class="actions">
+        <label style="font-size:12.5px;font-weight:700;color:var(--ink-2)">Taux TVA (%) :</label>
+        <input id="tvaRateInput" type="number" step="0.1" min="0" value="19" style="width:82px;font-size:13px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;font-weight:700">
+        <label style="font-size:12.5px;font-weight:700;color:var(--ink-2)">Mois :</label>
+        <input id="tvaMonthFilter" type="month" style="font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:8px">
+        <button type="button" class="btn light sm" id="tvaAllMonthsBtn">Tous les mois</button>
+      </div>
+    </h2>
 
-    <div class="box" style="background:var(--surface-alt)">
-      <h2>Véhicules Rentré(e)s — Date de Retour Passée</h2>
-      <div id="listReturnedCars"></div>
+    <div id="tvaKpis" class="cards"></div>
+
+    <div class="sub-panel">
+      <h3>Détail Fiscal par Contrat (HT, TVA Collectée, Taxe N×2+1, Total)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>N°</th>
+              <th>Véhicule</th>
+              <th>Départ</th>
+              <th class="num">Jours</th>
+              <th class="num">Base HT</th>
+              <th class="num">TVA Collectée</th>
+              <th class="num">Taxe (N×2+1)</th>
+              <th class="num">Total Contrat</th>
+            </tr>
+          </thead>
+          <tbody id="tvaContractsTbody">
+            <tr><td colspan="8">Chargement...</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
-    <div class="box" style="background:var(--surface-alt)">
-      <h2>Retours Prévus Aujourd'hui</h2>
-      <div id="listDueToday"></div>
+    <div class="sub-panel">
+      <h3>TVA Déductible sur Dépenses &amp; Avoirs (7 Véhicules)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Véhicule</th>
+              <th>Type</th>
+              <th>Facture / Chèque</th>
+              <th class="num">Dépense TTC</th>
+              <th class="num">Base HT</th>
+              <th class="num">TVA Déductible</th>
+            </tr>
+          </thead>
+          <tbody id="tvaMaintTbody">
+            <tr><td colspan="7">Chargement...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. LEASING & SIMULATEUR -->
+  <section id="tab-leasing" class="box" hidden>
+    <h2>Leasing &amp; Simulateur (Charge, Reste à Payer, Autofinancement)</h2>
+
+    <div id="leasingKpis" class="cards"></div>
+
+    <!-- Suivi Réel d'un Dossier Leasing / Autofinancement -->
+    <div class="sub-panel">
+      <h3>Enregistrer / Mettre à Jour un Dossier Leasing ou Autofinancement</h3>
+      <form id="leasingForm">
+        <input type="hidden" id="editLeaseId">
+        <div class="grid-form">
+          <div class="field">
+            <label for="lMode">Mode Financement *</label>
+            <select id="lMode">
+              <option value="Leasing">Leasing</option>
+              <option value="Autofinancement">Autofinancement</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="lCar">Véhicule (7 voitures) *</label>
+            <select id="lCar" required></select>
+          </div>
+          <div class="field">
+            <label for="lOrg">Organisme / Source</label>
+            <input id="lOrg" type="text" placeholder="Ex: Tunisie Leasing, Amen Lease, Fonds propres">
+          </div>
+          <div class="field">
+            <label for="lTotalCost">Coût Total Véhicule (DT) *</label>
+            <input id="lTotalCost" type="number" step="0.001" min="0" required>
+          </div>
+          <div class="field">
+            <label for="lDeposit">Apport / Avance Initiale (DT)</label>
+            <input id="lDeposit" type="number" step="0.001" min="0">
+          </div>
+          <div class="field">
+            <label for="lMonthly">Échéance / Charge Mensuelle (DT) *</label>
+            <input id="lMonthly" type="number" step="0.001" min="0" required>
+          </div>
+          <div class="field">
+            <label for="lMonthsTotal">Durée Totale (Mois) *</label>
+            <input id="lMonthsTotal" type="number" min="1" step="1" value="36" required>
+          </div>
+          <div class="field">
+            <label for="lMonthsPaid">Échéances Déjà Payées (Mois)</label>
+            <input id="lMonthsPaid" type="number" min="0" step="1" value="0">
+          </div>
+          <div class="field">
+            <label for="lStartDate">Date Début</label>
+            <input id="lStartDate" type="date">
+          </div>
+        </div>
+
+        <div class="calc-bar">
+          <div class="calc-item">
+            <div class="lbl">Charge Mensuelle</div>
+            <div class="val" id="lLiveMonthly">0.000 DT/mois</div>
+          </div>
+          <div class="calc-item tax">
+            <div class="lbl">Déjà Payé (Apport + Éch.)</div>
+            <div class="val" id="lLivePaid">0.000 DT</div>
+          </div>
+          <div class="calc-item">
+            <div class="lbl">Reste à Payer</div>
+            <div class="val" id="lLiveRemaining">0.000 DT</div>
+          </div>
+          <div class="calc-item ttc">
+            <div class="lbl">Mois Restants &amp; Fin</div>
+            <div class="val" id="lLiveMonthsLeft">0 mois</div>
+          </div>
+        </div>
+
+        <div class="actions" style="margin-top:12px">
+          <button type="submit" class="btn" id="saveLeaseBtn">Enregistrer Dossier</button>
+          <button type="button" class="btn light" id="clearLeaseBtn">Réinitialiser</button>
+        </div>
+      </form>
     </div>
 
-    <div class="box" style="background:var(--surface-alt)">
-      <h2>Retours Prévus Demain</h2>
-      <div id="listDueTomorrow"></div>
+    <div class="sub-panel">
+      <h3>Dossiers Leasing &amp; Autofinancement Enregistrés</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mode</th>
+              <th>Véhicule</th>
+              <th>Organisme</th>
+              <th class="num">Charge / Mois</th>
+              <th class="num">Déjà Payé</th>
+              <th class="num">Reste à Payer</th>
+              <th>Mois Restants</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="leasesTbody">
+            <tr><td colspan="8">Aucun dossier enregistré.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Simulateur Leasing vs Autofinancement -->
+    <div class="sub-panel">
+      <h3>Simulateur Leasing vs Autofinancement</h3>
+      <div class="grid-form">
+        <div class="field">
+          <label for="simPrice">Prix Véhicule TTC (DT)</label>
+          <input id="simPrice" type="number" step="100" value="60000">
+        </div>
+        <div class="field">
+          <label for="simDeposit">Apport / Autofinancement Initial (DT)</label>
+          <input id="simDeposit" type="number" step="100" value="15000">
+        </div>
+        <div class="field">
+          <label for="simMonths">Durée Leasing (Mois)</label>
+          <input id="simMonths" type="number" min="1" max="120" value="36">
+        </div>
+        <div class="field">
+          <label for="simPaidMonths">Mois Déjà Payés (Simulation)</label>
+          <input id="simPaidMonths" type="number" min="0" max="120" value="12">
+        </div>
+        <div class="field">
+          <label for="simMarginPct">Marge / Frais Leasing (%)</label>
+          <input id="simMarginPct" type="number" step="0.1" min="0" value="12">
+        </div>
+        <div class="field">
+          <label for="simAutoMonthly">Épargne / Charge Autofinancement / Mois (DT)</label>
+          <input id="simAutoMonthly" type="number" step="10" value="1500">
+        </div>
+      </div>
+
+      <div id="simResultsCards" class="cards" style="margin-top:8px"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Option de Financement</th>
+              <th class="num">Apport Initial</th>
+              <th class="num">Charge Mensuelle</th>
+              <th class="num">Coût Total</th>
+              <th class="num">Déjà Payé</th>
+              <th class="num">Reste à Payer</th>
+              <th>Temps Restant</th>
+            </tr>
+          </thead>
+          <tbody id="simCompareTbody"></tbody>
+        </table>
+      </div>
     </div>
   </section>
 </div>
@@ -862,6 +1069,12 @@
   function offsetIso(base, days) {
     const p = String(base || todayIso()).split("-").map(Number);
     const d = new Date(Date.UTC(p[0], (p[1] || 1) - 1, (p[2] || 1) + days));
+    return d.toISOString().slice(0, 10);
+  }
+  function addMonthsIso(iso, months) {
+    if (!iso) return "";
+    const p = String(iso).slice(0, 10).split("-").map(Number);
+    const d = new Date(Date.UTC(p[0], (p[1] || 1) - 1 + Math.round(months), p[2] || 1));
     return d.toISOString().slice(0, 10);
   }
   function parseFrDateToIso(raw) {
@@ -915,6 +1128,7 @@
 
   let contracts = [];
   let maintList = [];
+  let leasesList = [];
   let selectedCar = "ALL";
   let selectedBatch = null;
   let showAllContracts = false;
@@ -923,12 +1137,17 @@
     btn.addEventListener("click", () => {
       const t = btn.dataset.tab;
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
-      ["contracts", "calendar", "maintenance", "returns"].forEach(sec => {
+      ["contracts", "calendar", "maintenance", "tva", "leasing"].forEach(sec => {
         $("tab-" + sec).hidden = (sec !== t);
       });
       if (t === "calendar") renderCalendar();
       if (t === "maintenance") renderMaintenance();
-      if (t === "returns") renderReturns();
+      if (t === "tva") renderTvaFiscalite();
+      if (t === "leasing") {
+        syncLeasingLiveCalc();
+        renderLeases();
+        renderSimulator();
+      }
     });
   });
 
@@ -957,6 +1176,7 @@
     const opts = FLEET_7.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
     $("cCar").innerHTML = `<option value="">— Choisir une voiture (7) —</option>` + opts;
     $("mCar").innerHTML = `<option value="">— Choisir une voiture (7) —</option>` + opts;
+    $("lCar").innerHTML = `<option value="">— Choisir une voiture (7) —</option>` + opts;
   }
 
   function calcContract(days, price) {
@@ -1157,7 +1377,6 @@
       <div class="stat ${net >= 0 ? "good" : "bad"} no-click"><div class="lbl">Solde Net</div><div class="val">${net.toFixed(3)} DT</div><div class="sub">Recettes − Masrouf</div></div>
     `;
 
-    // Afficher uniquement le dernier contrat pour garder la page compacte
     const latest = list[0] || null;
     if (latest) {
       const u = unpackContract(latest);
@@ -1212,7 +1431,6 @@
       }).join("") : `<tr><td colspan="11">Aucun contrat.</td></tr>`;
     }
 
-    // Tranches de 10 contrats
     const batches = new Map();
     sorted.forEach((r, idx) => {
       const n = contractOrderNum(r.contract_no);
@@ -1379,7 +1597,7 @@
   $("calStart").addEventListener("change", renderCalendar);
   $("calTodayBtn").addEventListener("click", () => { $("calStart").value = todayIso(); renderCalendar(); });
 
-  // 3. MAINTENANCE & DÉPENSES (sans colonne Note)
+  // 3. MAINTENANCE & DÉPENSES
   function hydrateMaint(rows) {
     const out = [];
     for (const r of (rows || [])) {
@@ -1516,79 +1734,336 @@
     await loadData();
   });
 
-  // 4. ZONE RETOURS (Français uniquement + Véhicules rentré(e)s mis en avant)
-  function renderReturns() {
-    const today = todayIso();
-    const tomorrow = offsetIso(today, 1);
-    const returnedCars = [], dueToday = [], dueTomorrow = [];
+  // 4. TVA & FISCALITÉ
+  function renderTvaFiscalite() {
+    const rate = Math.max(0, num($("tvaRateInput").value || 19));
+    const factor = 1 + (rate / 100);
+    const monthFilter = ($("tvaMonthFilter").value || "").trim();
 
-    for (const r of contracts) {
-      const e = fmtIso(r.end_date);
-      if (!e) continue;
-      if (e < today) returnedCars.push(r);
-      else if (e === today) dueToday.push(r);
-      else if (e === tomorrow) dueTomorrow.push(r);
-    }
+    const fContracts = contracts.filter(r => {
+      if (!monthFilter) return true;
+      const d = fmtIso(r.start_date) || fmtIso(r.end_date);
+      return d.startsWith(monthFilter);
+    });
 
-    $("returnsKpis").innerHTML = `
-      <div class="stat good no-click"><div class="lbl">Véhicules Rentré(e)s</div><div class="val">${returnedCars.length}</div><div class="sub">Date de retour passée</div></div>
-      <div class="stat info no-click"><div class="lbl">Retours Aujourd'hui</div><div class="val">${dueToday.length}</div><div class="sub">${esc(fmtFr(today))}</div></div>
-      <div class="stat warn no-click"><div class="lbl">Retours Demain</div><div class="val">${dueTomorrow.length}</div><div class="sub">${esc(fmtFr(tomorrow))}</div></div>
+    const fMaint = maintList.filter(m => {
+      if (!is7(m.car)) return false;
+      if (!monthFilter) return true;
+      return String(m.date || "").startsWith(monthFilter);
+    });
+
+    let sumBaseHt = 0, sumTvaColl = 0, sumTaxLoc = 0, sumTotalLoc = 0;
+    const cRows = fContracts.map(r => {
+      const u = unpackContract(r);
+      const baseHt = u.ht > 0 ? u.ht : Math.max(0, u.total - u.tax);
+      const tvaColl = Math.round(baseHt * (rate / 100) * 1000) / 1000;
+      sumBaseHt += baseHt;
+      sumTvaColl += tvaColl;
+      sumTaxLoc += u.tax;
+      sumTotalLoc += u.total;
+      return `<tr>
+        <td><b>${esc(r.contract_no || "—")}</b></td>
+        <td>${esc(contractCarName(r) || "—")}</td>
+        <td>${esc(fmtFr(r.start_date))}</td>
+        <td class="num">${u.days} j</td>
+        <td class="num">${baseHt.toFixed(3)} DT</td>
+        <td class="num">${tvaColl.toFixed(3)} DT</td>
+        <td class="num">${u.tax.toFixed(3)} DT</td>
+        <td class="num">${u.total.toFixed(3)} DT</td>
+      </tr>`;
+    });
+
+    let sumExpTtc = 0, sumExpHt = 0, sumTvaDed = 0;
+    const mRows = fMaint.map(m => {
+      const ttc = num(m.amount);
+      const ht = factor > 0 ? Math.round((ttc / factor) * 1000) / 1000 : ttc;
+      const tvaDed = Math.round((ttc - ht) * 1000) / 1000;
+      sumExpTtc += ttc;
+      sumExpHt += ht;
+      sumTvaDed += tvaDed;
+      const refs = [m.facture ? `Fact/Av: ${m.facture}` : "", m.cheque ? `Chq: ${m.cheque}` : ""].filter(Boolean).join(" · ") || "—";
+      return `<tr>
+        <td><b>${esc(fmtFr(m.date))}</b></td>
+        <td><b>${esc(m.car)}</b></td>
+        <td><span class="tag ${ttc < 0 ? "ok" : "warn"}">${esc(m.kind)}</span></td>
+        <td>${esc(refs)}</td>
+        <td class="num">${ttc.toFixed(3)} DT</td>
+        <td class="num">${ht.toFixed(3)} DT</td>
+        <td class="num">${tvaDed.toFixed(3)} DT</td>
+      </tr>`;
+    });
+
+    const tvaNet = Math.round((sumTvaColl - sumTvaDed) * 1000) / 1000;
+
+    $("tvaKpis").innerHTML = `
+      <div class="stat info no-click"><div class="lbl">TVA Collectée (${rate}%)</div><div class="val">${sumTvaColl.toFixed(3)} DT</div><div class="sub">Base HT : ${sumBaseHt.toFixed(3)} DT</div></div>
+      <div class="stat warn no-click"><div class="lbl">TVA Déductible</div><div class="val">${sumTvaDed.toFixed(3)} DT</div><div class="sub">Dépenses HT : ${sumExpHt.toFixed(3)} DT</div></div>
+      <div class="stat ${tvaNet >= 0 ? "bad" : "good"} no-click"><div class="lbl">TVA Nette à Payer</div><div class="val">${tvaNet.toFixed(3)} DT</div><div class="sub">Collectée − Déductible</div></div>
+      <div class="stat info no-click"><div class="lbl">Taxes Contrats (N×2+1)</div><div class="val">${sumTaxLoc.toFixed(3)} DT</div><div class="sub">Total TTC : ${sumTotalLoc.toFixed(3)} DT</div></div>
     `;
 
-    const drawList = (arr, cls, emptyMsg, badgeText, makeSub) => {
-      if (!arr.length) return `<div class="sub">${esc(emptyMsg)}</div>`;
-      return arr.map(r => `<div class="alert-item ${cls}">
-        <div>
-          <b>${esc(contractCarName(r) || "Véhicule")}</b> — Contrat N° ${esc(r.contract_no || "—")}
-          <div class="sub">${esc(makeSub(r))}</div>
-        </div>
-        <span class="tag ok">${esc(badgeText(r))}</span>
-      </div>`).join("");
+    $("tvaContractsTbody").innerHTML = cRows.length ? cRows.join("") : `<tr><td colspan="8">Aucun contrat sur cette période.</td></tr>`;
+    $("tvaMaintTbody").innerHTML = mRows.length ? mRows.join("") : `<tr><td colspan="7">Aucune dépense sur cette période.</td></tr>`;
+  }
+
+  $("tvaRateInput").addEventListener("input", renderTvaFiscalite);
+  $("tvaMonthFilter").addEventListener("change", renderTvaFiscalite);
+  $("tvaAllMonthsBtn").addEventListener("click", () => {
+    $("tvaMonthFilter").value = "";
+    renderTvaFiscalite();
+  });
+
+  // 5. LEASING & SIMULATEUR (Charge mensuelle, Reste à payer, Autofinancement)
+  function hydrateLeases(rows) {
+    const out = [];
+    for (const r of (rows || [])) {
+      if (r.action_type !== "LEASING_PLAN") continue;
+      const raw = String(r.notes || "");
+      const m = raw.match(/\[L7_META:([^\]]+)\]/);
+      let d = {};
+      if (m) {
+        try { d = JSON.parse(decodeURIComponent(m[1])); } catch (_) {}
+      }
+      const mode = d.mode || "Leasing";
+      const car = find7(d.car || r.vehicle_name) || r.vehicle_name || "—";
+      const org = d.org || r.client_name || "—";
+      const totalCost = Math.max(0, num(d.totalCost ?? r.total_tnd));
+      const deposit = Math.max(0, num(d.deposit));
+      const monthly = Math.max(0, num(d.monthly));
+      const monthsTotal = Math.max(1, Math.floor(num(d.monthsTotal || 36)));
+      const monthsPaid = Math.max(0, Math.min(monthsTotal, Math.floor(num(d.monthsPaid || 0))));
+      const startDate = d.startDate || "";
+      const paidAmount = Math.min(totalCost, Math.round((deposit + (monthly * monthsPaid)) * 1000) / 1000);
+      const remainingAmount = Math.max(0, Math.round((totalCost - paidAmount) * 1000) / 1000);
+      const monthsLeft = Math.max(0, monthsTotal - monthsPaid);
+
+      out.push({
+        id: r.id, mode, car, org, totalCost, deposit, monthly,
+        monthsTotal, monthsPaid, startDate, paidAmount, remainingAmount, monthsLeft
+      });
+    }
+    leasesList = out;
+  }
+
+  function syncLeasingLiveCalc() {
+    const totalCost = Math.max(0, num($("lTotalCost").value));
+    const deposit = Math.max(0, num($("lDeposit").value));
+    const monthly = Math.max(0, num($("lMonthly").value));
+    const monthsTotal = Math.max(1, Math.floor(num($("lMonthsTotal").value || 36)));
+    const monthsPaid = Math.max(0, Math.min(monthsTotal, Math.floor(num($("lMonthsPaid").value || 0))));
+    const startDate = $("lStartDate").value;
+
+    const paid = Math.min(totalCost, Math.round((deposit + (monthly * monthsPaid)) * 1000) / 1000);
+    const rem = Math.max(0, Math.round((totalCost - paid) * 1000) / 1000);
+    const left = Math.max(0, monthsTotal - monthsPaid);
+    const endIso = startDate ? addMonthsIso(startDate, monthsTotal) : "";
+
+    $("lLiveMonthly").textContent = monthly.toFixed(3) + " DT/mois";
+    $("lLivePaid").textContent = paid.toFixed(3) + " DT";
+    $("lLiveRemaining").textContent = rem.toFixed(3) + " DT";
+    $("lLiveMonthsLeft").textContent = left + " mois" + (endIso ? ` · Fin ${fmtFr(endIso)}` : "");
+  }
+
+  ["lTotalCost", "lDeposit", "lMonthly", "lMonthsTotal", "lMonthsPaid", "lStartDate"].forEach(id => {
+    $(id).addEventListener("input", syncLeasingLiveCalc);
+    $(id).addEventListener("change", syncLeasingLiveCalc);
+  });
+
+  function clearLeaseForm() {
+    $("leasingForm").reset();
+    $("editLeaseId").value = "";
+    $("saveLeaseBtn").textContent = "Enregistrer Dossier";
+    $("lMonthsTotal").value = "36";
+    $("lMonthsPaid").value = "0";
+    if (selectedCar !== "ALL") $("lCar").value = selectedCar;
+    syncLeasingLiveCalc();
+  }
+  $("clearLeaseBtn").addEventListener("click", clearLeaseForm);
+
+  function renderLeases() {
+    const sumCharge = leasesList.reduce((s, x) => s + x.monthly, 0);
+    const sumPaid = leasesList.reduce((s, x) => s + x.paidAmount, 0);
+    const sumRem = leasesList.reduce((s, x) => s + x.remainingAmount, 0);
+
+    $("leasingKpis").innerHTML = `
+      <div class="stat info no-click"><div class="lbl">Dossiers Financement</div><div class="val">${leasesList.length}</div><div class="sub">Leasing &amp; Autofinancement</div></div>
+      <div class="stat warn no-click"><div class="lbl">Charge Mensuelle Totale</div><div class="val">${sumCharge.toFixed(3)} DT</div><div class="sub">Par mois</div></div>
+      <div class="stat good no-click"><div class="lbl">Total Déjà Payé</div><div class="val">${sumPaid.toFixed(3)} DT</div><div class="sub">Apports + Échéances</div></div>
+      <div class="stat bad no-click"><div class="lbl">Reste à Payer Total</div><div class="val">${sumRem.toFixed(3)} DT</div><div class="sub">Pour solder les véhicules</div></div>
+    `;
+
+    $("leasesTbody").innerHTML = leasesList.length ? leasesList.map(item => {
+      const pct = item.totalCost > 0 ? Math.min(100, Math.round((item.paidAmount / item.totalCost) * 100)) : 0;
+      const done = item.remainingAmount <= 0;
+      return `<tr>
+        <td><span class="tag ${item.mode === "Autofinancement" ? "ok" : "info"}">${esc(item.mode)}</span></td>
+        <td><b>${esc(item.car)}</b></td>
+        <td>${esc(item.org)}</td>
+        <td class="num">${item.monthly.toFixed(3)} DT</td>
+        <td class="num">${item.paidAmount.toFixed(3)} DT</td>
+        <td class="num" style="color:${done ? "var(--ok)" : "var(--bad)"}">${item.remainingAmount.toFixed(3)} DT</td>
+        <td>
+          <div><b>${item.monthsLeft} mois</b> restants (${item.monthsPaid}/${item.monthsTotal})</div>
+          <div class="progress-track"><div class="progress-fill${done ? " done" : ""}" style="width:${pct}%"></div></div>
+        </td>
+        <td class="actions">
+          <button type="button" class="btn light sm" data-ledit="${esc(item.id)}">Modifier</button>
+          <button type="button" class="btn red sm" data-ldel="${esc(item.id)}">Supprimer</button>
+        </td>
+      </tr>`;
+    }).join("") : `<tr><td colspan="8">Aucun dossier enregistré. Utilisez le formulaire ci-dessus ou le simulateur ci-dessous.</td></tr>`;
+  }
+
+  $("leasingForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const id = $("editLeaseId").value.trim();
+    const mode = $("lMode").value;
+    const car = $("lCar").value.trim();
+    const org = $("lOrg").value.trim() || (mode === "Autofinancement" ? "Fonds propres" : "Leasing");
+    const totalCost = Math.max(0, num($("lTotalCost").value));
+    const deposit = Math.max(0, num($("lDeposit").value));
+    const monthly = Math.max(0, num($("lMonthly").value));
+    const monthsTotal = Math.max(1, Math.floor(num($("lMonthsTotal").value || 36)));
+    const monthsPaid = Math.max(0, Math.min(monthsTotal, Math.floor(num($("lMonthsPaid").value || 0))));
+    const startDate = $("lStartDate").value || "";
+
+    if (!car || totalCost <= 0) return showToast("Véhicule et coût total obligatoires.", "err");
+
+    const paidAmount = Math.min(totalCost, Math.round((deposit + (monthly * monthsPaid)) * 1000) / 1000);
+    const remainingAmount = Math.max(0, Math.round((totalCost - paidAmount) * 1000) / 1000);
+
+    const meta = encodeURIComponent(JSON.stringify({
+      mode, car, org, totalCost, deposit, monthly, monthsTotal, monthsPaid, startDate
+    }));
+    const payload = {
+      booking_code: "FIN-" + (car.split("—")[1] || "X2").trim(),
+      action_type: "LEASING_PLAN",
+      client_name: org,
+      vehicle_name: car,
+      deposit_pct: 0,
+      total_tnd: totalCost,
+      deposit_tnd: paidAmount,
+      remaining_tnd: remainingAmount,
+      status: remainingAmount <= 0 ? "solde" : "en_cours",
+      notes: `[L7_META:${meta}]`
     };
 
-    $("listReturnedCars").innerHTML = drawList(
-      returnedCars,
-      "past",
-      "Aucun véhicule rentré avec date de retour passée.",
-      r => `Rentré(e) · Retour ${fmtFr(r.end_date)}`,
-      r => `Client : ${r.client_name || "—"} · Date de retour dépassée (${fmtFr(r.end_date)})`
-    );
+    const res = id
+      ? await sb.from("reservation_logs").update(payload).eq("id", id).select()
+      : await sb.from("reservation_logs").insert([payload]).select();
+    if (res.error) return showToast("Erreur : " + res.error.message, "err");
+    showToast(id ? "Dossier mis à jour." : "Dossier enregistré.");
+    clearLeaseForm();
+    await loadData();
+  });
 
-    $("listDueToday").innerHTML = drawList(
-      dueToday,
-      "today",
-      "Aucun retour prévu aujourd'hui.",
-      r => `Aujourd'hui (${fmtFr(r.end_date)})`,
-      r => `Client : ${r.client_name || "—"}`
-    );
+  $("leasesTbody").addEventListener("click", async e => {
+    const editBtn = e.target.closest("[data-ledit]");
+    if (editBtn) {
+      const item = leasesList.find(x => String(x.id) === String(editBtn.dataset.ledit));
+      if (!item) return;
+      $("editLeaseId").value = item.id;
+      $("saveLeaseBtn").textContent = "Mettre à jour";
+      $("lMode").value = item.mode;
+      $("lCar").value = find7(item.car) || "";
+      $("lOrg").value = item.org === "—" ? "" : item.org;
+      $("lTotalCost").value = item.totalCost;
+      $("lDeposit").value = item.deposit;
+      $("lMonthly").value = item.monthly;
+      $("lMonthsTotal").value = item.monthsTotal;
+      $("lMonthsPaid").value = item.monthsPaid;
+      $("lStartDate").value = item.startDate;
+      syncLeasingLiveCalc();
+      $("leasingForm").scrollIntoView({ behavior: "smooth" });
+      return;
+    }
 
-    $("listDueTomorrow").innerHTML = drawList(
-      dueTomorrow,
-      "tomorrow",
-      "Aucun retour prévu demain.",
-      r => `Demain (${fmtFr(r.end_date)})`,
-      r => `Client : ${r.client_name || "—"}`
-    );
+    const delBtn = e.target.closest("[data-ldel]");
+    if (!delBtn) return;
+    if (!confirm("Supprimer ce dossier ?")) return;
+    const { error } = await sb.from("reservation_logs").delete().eq("id", delBtn.dataset.ldel);
+    if (error) return showToast("Erreur : " + error.message, "err");
+    showToast("Dossier supprimé.");
+    await loadData();
+  });
+
+  function renderSimulator() {
+    const price = Math.max(0, num($("simPrice").value));
+    const deposit = Math.max(0, Math.min(price, num($("simDeposit").value)));
+    const months = Math.max(1, Math.floor(num($("simMonths").value || 36)));
+    const paidMonths = Math.max(0, Math.min(months, Math.floor(num($("simPaidMonths").value || 0))));
+    const marginPct = Math.max(0, num($("simMarginPct").value));
+    const autoMonthly = Math.max(1, num($("simAutoMonthly").value || 1500));
+
+    // Option Leasing
+    const financed = Math.max(0, price - deposit);
+    const leaseTotalCost = Math.round((deposit + financed * (1 + marginPct / 100)) * 1000) / 1000;
+    const leaseMonthly = Math.round(((leaseTotalCost - deposit) / months) * 1000) / 1000;
+    const leasePaid = Math.min(leaseTotalCost, Math.round((deposit + leaseMonthly * paidMonths) * 1000) / 1000);
+    const leaseRem = Math.max(0, Math.round((leaseTotalCost - leasePaid) * 1000) / 1000);
+    const leaseMonthsLeft = Math.max(0, months - paidMonths);
+
+    // Option Autofinancement (apport + mensualités épargnées / versées)
+    const autoPaid = Math.min(price, Math.round((deposit + autoMonthly * paidMonths) * 1000) / 1000);
+    const autoRem = Math.max(0, Math.round((price - autoPaid) * 1000) / 1000);
+    const autoMonthsTotal = Math.ceil(Math.max(0, price - deposit) / autoMonthly);
+    const autoMonthsLeft = Math.ceil(autoRem / autoMonthly);
+
+    $("simResultsCards").innerHTML = `
+      <div class="stat info no-click"><div class="lbl">Charge Leasing / Mois</div><div class="val">${leaseMonthly.toFixed(3)} DT</div><div class="sub">Reste : ${leaseRem.toFixed(3)} DT (${leaseMonthsLeft} mois)</div></div>
+      <div class="stat warn no-click"><div class="lbl">Coût Total Leasing</div><div class="val">${leaseTotalCost.toFixed(3)} DT</div><div class="sub">Déjà payé : ${leasePaid.toFixed(3)} DT</div></div>
+      <div class="stat good no-click"><div class="lbl">Autofinancement / Mois</div><div class="val">${autoMonthly.toFixed(3)} DT</div><div class="sub">Reste : ${autoRem.toFixed(3)} DT (${autoMonthsLeft} mois)</div></div>
+      <div class="stat info no-click"><div class="lbl">Autofinancement Soldé En</div><div class="val">${autoMonthsTotal} mois</div><div class="sub">Déjà couvert : ${autoPaid.toFixed(3)} DT</div></div>
+    `;
+
+    $("simCompareTbody").innerHTML = `
+      <tr>
+        <td><b>Leasing (${marginPct}% marge)</b></td>
+        <td class="num">${deposit.toFixed(3)} DT</td>
+        <td class="num">${leaseMonthly.toFixed(3)} DT/mois</td>
+        <td class="num">${leaseTotalCost.toFixed(3)} DT</td>
+        <td class="num">${leasePaid.toFixed(3)} DT</td>
+        <td class="num" style="color:var(--bad)">${leaseRem.toFixed(3)} DT</td>
+        <td><b>${leaseMonthsLeft} mois restants</b> (${paidMonths}/${months})</td>
+      </tr>
+      <tr>
+        <td><b>Autofinancement (Sans marge)</b></td>
+        <td class="num">${deposit.toFixed(3)} DT</td>
+        <td class="num">${autoMonthly.toFixed(3)} DT/mois</td>
+        <td class="num">${price.toFixed(3)} DT</td>
+        <td class="num">${autoPaid.toFixed(3)} DT</td>
+        <td class="num" style="color:var(--ok)">${autoRem.toFixed(3)} DT</td>
+        <td><b>${autoMonthsLeft} mois restants</b> (total ${autoMonthsTotal} mois)</td>
+      </tr>
+    `;
   }
+
+  ["simPrice", "simDeposit", "simMonths", "simPaidMonths", "simMarginPct", "simAutoMonthly"].forEach(id => {
+    $(id).addEventListener("input", renderSimulator);
+  });
 
   async function loadData() {
     $("dbStatus").textContent = "Actualisation...";
-    const [cRes, mRes] = await Promise.all([
+    const [cRes, mRes, lRes] = await Promise.all([
       sb.from("cargo_contracts").select("*").order("created_at", { ascending: false }).limit(1000),
-      sb.from("reservation_logs").select("*").eq("action_type", "MAINTENANCE_LOG").order("created_at", { ascending: false }).limit(1000)
+      sb.from("reservation_logs").select("*").eq("action_type", "MAINTENANCE_LOG").order("created_at", { ascending: false }).limit(1000),
+      sb.from("reservation_logs").select("*").eq("action_type", "LEASING_PLAN").order("created_at", { ascending: false }).limit(200)
     ]);
     if (cRes.error) showToast("Erreur contrats : " + cRes.error.message, "err");
     if (mRes.error) showToast("Erreur maintenance : " + mRes.error.message, "err");
+    if (lRes.error) showToast("Erreur leasing : " + lRes.error.message, "err");
 
     contracts = cRes.data || [];
     hydrateMaint(mRes.data || []);
+    hydrateLeases(lRes.data || []);
 
     renderFleet7Cards();
     renderContracts();
     renderCalendar();
     renderMaintenance();
-    renderReturns();
+    renderTvaFiscalite();
+    renderLeases();
+    renderSimulator();
     $("dbStatus").textContent = "Connecté à Supabase · " + new Date().toLocaleTimeString("fr-FR");
   }
 
@@ -1607,6 +2082,8 @@
     $("userLabel").textContent = session.user.email || "";
     populateCarSelects();
     syncContractCalc();
+    syncLeasingLiveCalc();
+    renderSimulator();
     await loadData();
   }
 
