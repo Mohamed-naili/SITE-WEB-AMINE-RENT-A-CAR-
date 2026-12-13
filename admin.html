@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Amine Rent A Car — Contrats, TVA &amp; Échéancier Leasing</title>
+<title>Amine Rent A Car — Parc X2 (7 Véhicules)</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
   :root {
     --bg: #f1f5f9;
     --card: #ffffff;
+    --soft: #f8fafc;
     --ink: #0f172a;
     --muted: #475569;
     --line: #cbd5e1;
@@ -24,7 +25,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 16px;
+    font-size: 15px;
     line-height: 1.5;
     color: var(--ink);
     background: var(--bg);
@@ -32,33 +33,33 @@
   }
   [hidden] { display: none !important; }
 
-  .wrap { max-width: 1340px; margin: 0 auto; }
+  .wrap { max-width: 1360px; margin: 0 auto; }
 
   .topbar {
     background: var(--card);
     border: 2px solid var(--line);
     border-radius: 10px;
     padding: 14px 18px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
   }
-  .topbar h1 { font-size: 22px; font-weight: bold; }
-  .topbar small { display: block; color: var(--muted); font-size: 14px; }
+  .topbar h1 { font-size: 21px; font-weight: bold; }
+  .topbar small { display: block; color: var(--muted); font-size: 13px; }
 
   .tabs {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
   .tab-btn {
-    font-size: 15px;
+    font-size: 14px;
     font-weight: bold;
-    padding: 10px 16px;
+    padding: 9px 15px;
     border-radius: 8px;
     border: 2px solid var(--line);
     background: var(--card);
@@ -79,61 +80,21 @@
     margin-bottom: 16px;
   }
   .box h2 {
-    font-size: 19px;
+    font-size: 18px;
     font-weight: bold;
     margin-bottom: 12px;
     padding-bottom: 8px;
     border-bottom: 2px solid var(--bg);
-  }
-  .hint {
-    color: var(--muted);
-    font-size: 14px;
-    margin-bottom: 14px;
-  }
-
-  .seuil-banner {
-    border-radius: 10px;
-    padding: 16px 18px;
-    margin-bottom: 16px;
-    border: 2px solid var(--line);
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
     justify-content: space-between;
-    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
   }
-  .seuil-banner.reached {
-    background: var(--green-bg);
-    border-color: #86efac;
-  }
-  .seuil-banner.not-reached {
-    background: var(--amber-bg);
-    border-color: #fcd34d;
-  }
-  .seuil-title { font-size: 20px; font-weight: bold; }
-  .seuil-banner.reached .seuil-title { color: var(--green); }
-  .seuil-banner.not-reached .seuil-title { color: var(--amber); }
-  .seuil-sub { font-size: 15px; margin-top: 4px; color: var(--ink); }
-
-  .two-zones {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-    gap: 16px;
-    margin-bottom: 16px;
-  }
-  .zone-card {
-    background: #f8fafc;
-    border: 2px solid var(--line);
-    border-radius: 10px;
-    padding: 16px;
-  }
-  .zone-card.zone-achat { border-top: 5px solid var(--red); }
-  .zone-card.zone-loc { border-top: 5px solid var(--green); }
-  .zone-card h3 { font-size: 17px; margin-bottom: 12px; }
 
   .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
     gap: 12px;
     margin-bottom: 16px;
   }
@@ -142,74 +103,119 @@
     border: 2px solid var(--line);
     border-radius: 10px;
     padding: 14px 16px;
+    text-align: left;
+    cursor: pointer;
   }
-  .stat .lbl { font-size: 13px; font-weight: bold; color: var(--muted); text-transform: uppercase; }
-  .stat .val { font-size: 23px; font-weight: bold; margin: 4px 0; font-family: "Courier New", monospace; }
-  .stat .sub { font-size: 13px; color: var(--muted); }
+  .stat.no-click { cursor: default; }
+  .stat.selected { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(30,64,175,.15); }
+  .stat .lbl { font-size: 12px; font-weight: bold; color: var(--muted); text-transform: uppercase; }
+  .stat .val { font-size: 21px; font-weight: bold; margin: 4px 0; font-family: "Courier New", monospace; }
+  .stat .sub { font-size: 12px; color: var(--muted); }
   .stat.good .val { color: var(--green); }
   .stat.bad .val { color: var(--red); }
   .stat.info .val { color: var(--blue); }
   .stat.warn .val { color: var(--amber); }
 
+  .fleet-7-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .car-card {
+    background: var(--soft);
+    border: 2px solid var(--line);
+    border-radius: 9px;
+    padding: 12px 14px;
+    text-align: left;
+    cursor: pointer;
+    display: grid;
+    gap: 3px;
+  }
+  .car-card:hover { border-color: var(--blue); background: #fff; }
+  .car-card.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .car-card .c-name { font-size: 14px; font-weight: bold; }
+  .car-card .c-rec { font-size: 14px; font-weight: bold; font-family: "Courier New", monospace; color: var(--green); }
+  .car-card.active .c-rec { color: #bbf7d0; }
+  .car-card .c-exp { font-size: 12px; font-weight: bold; font-family: "Courier New", monospace; color: var(--red); }
+  .car-card.active .c-exp { color: #fecdd3; }
+  .car-card .c-meta { font-size: 12px; color: var(--muted); }
+  .car-card.active .c-meta { color: #dbeafe; }
+
   .grid-form {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
     gap: 12px;
   }
   .field { margin-bottom: 10px; }
   .field label {
     display: block;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: bold;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
   }
   .field input, .field select {
     width: 100%;
-    font-size: 15px;
-    padding: 9px 11px;
+    font-size: 14px;
+    padding: 8px 10px;
     border: 2px solid var(--line);
     border-radius: 7px;
     background: #ffffff;
     color: var(--ink);
   }
-  .field input:focus, .field select:focus {
-    outline: none;
-    border-color: var(--blue);
-  }
+  .field input:focus, .field select:focus { outline: none; border-color: var(--blue); }
 
-  .result-bar {
-    margin-top: 14px;
-    padding: 14px;
+  .tick-row {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 7px 10px;
+    border: 2px solid var(--line);
+    border-radius: 7px;
+    background: var(--soft);
+    min-height: 38px;
+  }
+  .tick-opt {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .tick-opt input[type="checkbox"] { width: 16px; height: 16px; cursor: pointer; }
+
+  .calc-bar {
+    margin-top: 10px;
+    padding: 12px 14px;
     border-radius: 8px;
     background: var(--blue-bg);
     border: 2px solid #93c5fd;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
   }
-  .result-item .lbl { font-size: 13px; font-weight: bold; color: var(--muted); }
-  .result-item .val { font-size: 20px; font-weight: bold; font-family: "Courier New", monospace; color: var(--ink); }
-  .result-item .val.green { color: var(--green); }
-  .result-item .val.red { color: var(--red); }
-  .result-item .val.amber { color: var(--amber); }
+  .calc-item .lbl { font-size: 12px; font-weight: bold; color: var(--muted); }
+  .calc-item .val { font-size: 18px; font-weight: bold; font-family: "Courier New", monospace; }
+  .calc-item.tax .val { color: var(--amber); }
+  .calc-item.ttc .val { color: var(--green); }
 
   .btn {
-    font-size: 14px;
+    font-size: 13px;
     font-weight: bold;
-    padding: 9px 14px;
+    padding: 8px 13px;
     border-radius: 7px;
     border: 2px solid var(--blue);
     background: var(--blue);
     color: #ffffff;
     cursor: pointer;
-    text-decoration: none;
     display: inline-block;
   }
   .btn:hover { opacity: 0.92; }
   .btn.green { background: var(--green); border-color: var(--green); }
   .btn.red { background: var(--red); border-color: var(--red); }
   .btn.light { background: #ffffff; color: var(--ink); border-color: var(--line); }
-  .btn.sm { padding: 6px 10px; font-size: 13px; }
+  .btn.sm { padding: 5px 9px; font-size: 12px; }
 
   .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
@@ -221,13 +227,13 @@
   }
   table { width: 100%; border-collapse: collapse; }
   th, td {
-    padding: 10px 12px;
+    padding: 9px 11px;
     border-bottom: 1px solid var(--line);
     text-align: left;
-    font-size: 14px;
+    font-size: 13.5px;
   }
   th {
-    background: #f8fafc;
+    background: var(--soft);
     font-weight: bold;
     color: var(--muted);
     white-space: nowrap;
@@ -237,26 +243,87 @@
 
   .tag {
     display: inline-block;
-    padding: 3px 8px;
+    padding: 2px 8px;
     border-radius: 5px;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: bold;
   }
   .tag.ok { background: var(--green-bg); color: var(--green); border: 1px solid #86efac; }
-  .tag.wait { background: var(--amber-bg); color: var(--amber); border: 1px solid #fcd34d; }
-  .tag.null { background: #f1f5f9; color: var(--muted); border: 1px solid var(--line); }
+  .tag.bad { background: var(--red-bg); color: var(--red); border: 1px solid #fca5a5; }
+  .tag.warn { background: var(--amber-bg); color: var(--amber); border: 1px solid #fcd34d; }
   .tag.info { background: var(--blue-bg); color: var(--blue); border: 1px solid #93c5fd; }
 
+  .cal-grid {
+    display: grid;
+    grid-template-columns: 230px repeat(14, minmax(66px, 1fr));
+    gap: 5px;
+    min-width: 1120px;
+  }
+  .cal-head {
+    font-size: 11.5px;
+    font-weight: bold;
+    text-align: center;
+    padding: 7px 4px;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+  .cal-car {
+    font-size: 12.5px;
+    font-weight: bold;
+    padding: 8px 10px;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+  }
+  .cal-cell {
+    min-height: 46px;
+    border-radius: 6px;
+    padding: 4px;
+    font-size: 10.5px;
+    font-weight: bold;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: 1px solid transparent;
+  }
+  .cal-free { background: var(--green-bg); color: var(--green); border-color: #86efac; }
+  .cal-rent { background: var(--red-bg); color: var(--red); border-color: #fca5a5; }
+  .cal-maint { background: var(--amber-bg); color: var(--amber); border-color: #fcd34d; }
+  .cal-sub { font-size: 9.5px; font-weight: normal; margin-top: 2px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .alert-item {
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1.5px solid var(--line);
+    background: var(--soft);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .alert-item:last-child { margin-bottom: 0; }
+  .alert-item.today { border-left: 5px solid var(--blue); background: var(--blue-bg); }
+  .alert-item.tomorrow { border-left: 5px solid var(--amber); background: var(--amber-bg); }
+  .alert-item.past { border-left: 5px solid var(--green); background: var(--green-bg); }
+  .alert-item.depart { border-left: 5px solid var(--red); background: var(--red-bg); }
+
   .login-box {
-    max-width: 420px;
-    margin: 60px auto;
+    max-width: 400px;
+    margin: 70px auto;
     background: var(--card);
     border: 2px solid var(--line);
     border-radius: 10px;
     padding: 24px;
   }
-  .login-box h2 { font-size: 21px; margin-bottom: 14px; }
-  .err-msg { color: var(--red); font-weight: bold; font-size: 14px; margin-bottom: 10px; min-height: 20px; }
+  .login-box h2 { font-size: 20px; margin-bottom: 14px; }
+  .err-msg { color: var(--red); font-weight: bold; font-size: 13px; margin-bottom: 10px; min-height: 18px; }
 
   .toast {
     position: fixed;
@@ -264,10 +331,10 @@
     bottom: 16px;
     background: var(--ink);
     color: #ffffff;
-    padding: 12px 16px;
+    padding: 11px 15px;
     border-radius: 8px;
     font-weight: bold;
-    font-size: 14px;
+    font-size: 13.5px;
     z-index: 200;
   }
   .toast.err { background: var(--red); }
@@ -277,7 +344,7 @@
 <body>
 
 <div id="loginScreen" class="login-box" hidden>
-  <h2>Connexion — Amine Rent A Car</h2>
+  <h2>Connexion — Parc X2</h2>
   <form id="loginForm">
     <div class="field">
       <label for="loginEmail">E-mail</label>
@@ -295,299 +362,259 @@
 <div id="mainApp" class="wrap" hidden>
   <div class="topbar">
     <div>
-      <h1>Amine Rent A Car — Contrats, TVA &amp; Échéancier Leasing</h1>
+      <h1>Parc X2 — 7 Véhicules</h1>
       <small id="dbStatus">Connexion Supabase...</small>
     </div>
     <div class="actions">
-      <span id="userLabel" style="font-size:14px;font-weight:bold"></span>
-      <button type="button" class="btn light sm" id="refreshAllBtn">Actualiser tout</button>
+      <span id="userLabel" style="font-size:13px;font-weight:bold"></span>
+      <button type="button" class="btn light sm" id="refreshBtn">Actualiser</button>
       <button type="button" class="btn red sm" id="logoutBtn">Déconnexion</button>
     </div>
   </div>
 
   <div class="tabs">
-    <button type="button" class="tab-btn active" data-tab="tva">1. TVA (Seuil en Haut · Zone Achat / Zone Location)</button>
-    <button type="button" class="tab-btn" data-tab="leasing">2. Leasing + Échéancier Mois/Date + Autofinancement</button>
-    <button type="button" class="tab-btn" data-tab="contracts">3. Tous les Contrats (Supabase)</button>
+    <button type="button" class="tab-btn active" data-tab="contracts">1. Contrats Parc X2</button>
+    <button type="button" class="tab-btn" data-tab="calendar">2. Calendrier 14 Jours</button>
+    <button type="button" class="tab-btn" data-tab="maintenance">3. Maintenance &amp; Dépenses</button>
+    <button type="button" class="tab-btn" data-tab="alerts">4. Retours &amp; Départs</button>
   </div>
 
-  <!-- ONGLET 1 : TVA SÉPARÉE + SEUIL EN HAUT -->
-  <section id="tab-tva" class="box">
-    <div id="seuilTopBanner" class="seuil-banner not-reached">
-      <div>
-        <div class="seuil-title" id="seuilStatusTitle">SEUIL NON ATTEINT</div>
-        <div class="seuil-sub" id="seuilStatusDetail">Chargement du calcul...</div>
-      </div>
-      <div style="text-align:right;font-family:'Courier New',monospace">
-        <div style="font-size:13px;color:var(--muted);font-weight:bold">PROGRESSION</div>
-        <div style="font-size:24px;font-weight:bold" id="seuilPctVal">0.0%</div>
-      </div>
-    </div>
+  <!-- 1. CONTRATS PARC X2 -->
+  <section id="tab-contracts" class="box">
+    <div id="x2Kpis" class="cards"></div>
 
+    <h2>
+      <span>Les 7 Véhicules Parc X2</span>
+      <button type="button" class="btn light sm" id="resetCarBtn">Toutes les 7 voitures</button>
+    </h2>
+    <div class="fleet-7-grid" id="fleet7Cards"></div>
+
+    <h2>Saisir / Modifier un Contrat (Parc X2)</h2>
+    <form id="contractForm" style="margin-bottom:18px">
+      <input type="hidden" id="editContractId">
+      <div class="grid-form">
+        <div class="field">
+          <label for="cNo">N° Contrat *</label>
+          <input id="cNo" type="text" required>
+        </div>
+        <div class="field">
+          <label>Type</label>
+          <div class="tick-row">
+            <label class="tick-opt"><input type="checkbox" id="tickPerso"> Perso</label>
+            <label class="tick-opt"><input type="checkbox" id="tickAn"> AN</label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="cCar">Véhicule (7 voitures) *</label>
+          <select id="cCar" required></select>
+        </div>
+        <div class="field">
+          <label for="cClient">Client</label>
+          <input id="cClient" type="text">
+        </div>
+        <div class="field">
+          <label for="cStart">Date Départ (JJ/MM/AAAA)</label>
+          <input id="cStart" type="text" maxlength="10" placeholder="JJ/MM/AAAA">
+        </div>
+        <div class="field">
+          <label for="cEnd">Date Retour (JJ/MM/AAAA)</label>
+          <input id="cEnd" type="text" maxlength="10" placeholder="JJ/MM/AAAA">
+        </div>
+        <div class="field">
+          <label for="cDays">Jours (N)</label>
+          <input id="cDays" type="number" min="0" step="1">
+        </div>
+        <div class="field">
+          <label for="cPrice">Prix / jour HT (DT)</label>
+          <input id="cPrice" type="number" min="0" step="0.001">
+        </div>
+        <div class="field">
+          <label for="cNotes">Remarques</label>
+          <input id="cNotes" type="text">
+        </div>
+      </div>
+
+      <div class="calc-bar">
+        <div class="calc-item">
+          <div class="lbl">Durée / Tarif</div>
+          <div class="val" id="calcDaysRate">0 j · 0.000 DT</div>
+        </div>
+        <div class="calc-item">
+          <div class="lbl">Total HT</div>
+          <div class="val" id="calcHt">0.000 DT</div>
+        </div>
+        <div class="calc-item tax">
+          <div class="lbl">Taxe (N × 2 + 1)</div>
+          <div class="val" id="calcTax">0.000 DT</div>
+        </div>
+        <div class="calc-item ttc">
+          <div class="lbl">Total Contrat</div>
+          <div class="val" id="calcTotal">0.000 DT</div>
+        </div>
+      </div>
+
+      <div class="actions" style="margin-top:12px">
+        <button type="submit" class="btn" id="saveContractBtn">Enregistrer</button>
+        <button type="button" class="btn light" id="clearContractBtn">Réinitialiser</button>
+      </div>
+    </form>
+
+    <h2>
+      <span id="contractsTitle">Contrats Parc X2</span>
+      <div class="actions">
+        <input id="filterNo" type="search" placeholder="N° contrat..." style="font-size:13px;padding:6px 10px;border:2px solid var(--line);border-radius:7px;width:150px">
+        <input id="filterDate" type="search" placeholder="Date..." style="font-size:13px;padding:6px 10px;border:2px solid var(--line);border-radius:7px;width:150px">
+        <button type="button" class="btn light sm" id="clearFilterBtn">Effacer filtre</button>
+      </div>
+    </h2>
     <div class="table-wrap" style="margin-bottom:18px">
       <table>
         <thead>
           <tr>
-            <th>État du Seuil</th>
-            <th class="num">TVA Achat Voiture</th>
-            <th class="num">TVA Location Cumulée</th>
-            <th class="num">Reste Avant Seuil</th>
-            <th class="num">Gain Après Seuil</th>
-            <th>Mois Estimé d'Atteinte</th>
+            <th>N°</th>
+            <th>Type</th>
+            <th>Véhicule (7)</th>
+            <th>Client</th>
+            <th>Départ</th>
+            <th>Retour</th>
+            <th class="num">Jours</th>
+            <th class="num">HT</th>
+            <th class="num">Taxe</th>
+            <th class="num">Total</th>
+            <th>Action</th>
           </tr>
         </thead>
-        <tbody id="seuilSummaryTableBody"></tbody>
-      </table>
-    </div>
-
-    <div class="two-zones">
-      <div class="zone-card zone-achat">
-        <h3>Zone 1 : TVA Achat Voiture</h3>
-        <div class="field">
-          <label for="tvaCarPriceHt">Prix achat voiture HT (DT)</label>
-          <input type="number" id="tvaCarPriceHt" step="0.001" min="0" value="50000">
-        </div>
-        <div class="field">
-          <label for="tvaCarRate">Taux TVA achat voiture (%)</label>
-          <input type="number" id="tvaCarRate" step="0.01" min="0" value="19">
-        </div>
-        <div class="stat bad" style="margin-bottom:0">
-          <div class="lbl">Total TVA Achat Voiture</div>
-          <div class="val" id="zonePurchaseTva">0.000 DT</div>
-          <div class="sub">Montant à couvrir par la TVA location</div>
-        </div>
-      </div>
-
-      <div class="zone-card zone-loc">
-        <h3>Zone 2 : TVA Location (Contrats)</h3>
-        <div class="field">
-          <label for="tvaRentMonthlyHt">Recette location HT / mois (DT)</label>
-          <input type="number" id="tvaRentMonthlyHt" step="0.001" min="0" value="2000">
-        </div>
-        <div class="field">
-          <label for="tvaRentRate">Taux TVA location (%)</label>
-          <input type="number" id="tvaRentRate" step="0.01" min="0" value="19">
-        </div>
-        <div class="field">
-          <label for="tvaMonthsCount">Nombre de mois à simuler</label>
-          <input type="number" id="tvaMonthsCount" step="1" min="1" max="120" value="36">
-        </div>
-        <div class="stat good" style="margin-bottom:0">
-          <div class="lbl">TVA Location / Mois</div>
-          <div class="val" id="zoneMonthlyRentTva">0.000 DT</div>
-          <div class="sub">Collectée chaque mois sur la location</div>
-        </div>
-      </div>
-    </div>
-
-    <h2>Détail Mois par Mois</h2>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Mois</th>
-            <th class="num">TVA Location Mois</th>
-            <th class="num">TVA Location Cumulée</th>
-            <th class="num">Reste TVA Voiture</th>
-            <th class="num">Gain Après Seuil</th>
-            <th>Seuil</th>
-          </tr>
-        </thead>
-        <tbody id="tvaScheduleTbody"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- ONGLET 2 : LEASING + ÉCHÉANCIER MOIS/DATE + AUTOFINANCEMENT -->
-  <section id="tab-leasing" class="box" hidden>
-    <h2>Leasing (Calcul Mensuel Auto + Échéancier Mois / Date) &amp; Autofinancement</h2>
-    <p class="hint">
-      Chaque voiture calcule automatiquement sa traite mensuelle et génère son <b>échéancier complet mois par mois avec la date de chaque échéance</b> (13/01, 13/02, 13/03... jusqu'à la fin de la durée). Clique sur <b>Voir Échéances</b> pour afficher le détail d'une voiture.
-    </p>
-
-    <form id="leasingPlanForm" style="margin-bottom:20px">
-      <div class="grid-form">
-        <div class="field">
-          <label for="lpCar">Voiture / Matricule</label>
-          <input type="text" id="lpCar" placeholder="Ex: Kia Picanto — 261 TUN 9315" required>
-        </div>
-        <div class="field">
-          <label for="lpAmount">Montant financé (DT)</label>
-          <input type="number" id="lpAmount" step="0.001" min="0" value="50000" required>
-        </div>
-        <div class="field">
-          <label for="lpRate">Taux annuel (%)</label>
-          <input type="number" id="lpRate" step="0.01" min="0" value="12" required>
-        </div>
-        <div class="field">
-          <label for="lpMonths">Durée (mois)</label>
-          <input type="number" id="lpMonths" step="1" min="1" value="36" required>
-        </div>
-        <div class="field">
-          <label for="lpStartDate">Date début</label>
-          <input type="date" id="lpStartDate" required>
-        </div>
-        <div class="field">
-          <label for="lpDueDate">Date 1ère échéance</label>
-          <input type="date" id="lpDueDate" required>
-        </div>
-      </div>
-
-      <div class="result-bar">
-        <div class="result-item">
-          <div class="lbl">Traite / Mois (Auto)</div>
-          <div class="val" id="lpPreviewMonthly">0.000 DT</div>
-        </div>
-        <div class="result-item">
-          <div class="lbl">Total Leasing (sur durée)</div>
-          <div class="val red" id="lpPreviewTotal">0.000 DT</div>
-        </div>
-        <div class="result-item">
-          <div class="lbl">Total Intérêts</div>
-          <div class="val amber" id="lpPreviewInterest">0.000 DT</div>
-        </div>
-      </div>
-
-      <div class="actions" style="margin-top:12px">
-        <button type="submit" class="btn">Enregistrer ce leasing voiture</button>
-      </div>
-    </form>
-
-    <h2>Tableau Leasing par Voiture</h2>
-    <div class="table-wrap" style="margin-bottom:20px">
-      <table>
-        <thead>
-          <tr>
-            <th>Voiture</th>
-            <th>Date Début</th>
-            <th>1ère Échéance</th>
-            <th class="num">Durée</th>
-            <th class="num">Taux</th>
-            <th class="num">Traite / Mois</th>
-            <th class="num">Total Leasing</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody id="leasingPlansTbody">
-          <tr><td colspan="8">Aucun leasing enregistré.</td></tr>
+        <tbody id="contractsTbody">
+          <tr><td colspan="11">Chargement...</td></tr>
         </tbody>
       </table>
     </div>
 
-    <div id="schedulePanel" style="margin-bottom:24px" hidden>
-      <h2 id="schedulePanelTitle">Échéancier Mois par Mois</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>N° Mois</th>
-              <th>Date Échéance</th>
-              <th class="num">Traite Mensuelle</th>
-              <th class="num">Cumul Payé</th>
-              <th class="num">Reste à Payer (Total)</th>
-              <th>État</th>
-            </tr>
-          </thead>
-          <tbody id="leasingScheduleTbody"></tbody>
-        </table>
-      </div>
-    </div>
+    <h2>Tranches de 10 Contrats (1, 2, 3...)</h2>
+    <div id="batchCards" class="cards"></div>
+    <div id="batchDetailBox" class="box" style="background:var(--soft)" hidden></div>
+  </section>
 
-    <h2>Autofinancement &amp; Autres Dépenses</h2>
-    <p class="hint">
-      Ajoute l'<b>Autofinancement</b> (part propre sur la voiture, distincte d'un leasing payé en totalité) ou toute charge avec sa date.
-    </p>
-    <form id="expenseForm">
+  <!-- 2. CALENDRIER 14 JOURS -->
+  <section id="tab-calendar" class="box" hidden>
+    <h2>
+      <span>Calendrier Parc X2 (14 Jours)</span>
+      <div class="actions">
+        <input id="calStart" type="date" style="font-size:13px;padding:6px 10px;border:2px solid var(--line);border-radius:7px">
+        <button type="button" class="btn light sm" id="calTodayBtn">Aujourd'hui</button>
+      </div>
+    </h2>
+    <div class="actions" style="margin-bottom:12px">
+      <span class="tag ok">Libre</span>
+      <span class="tag bad">Contrat</span>
+      <span class="tag warn">Maintenance</span>
+    </div>
+    <div style="overflow-x:auto">
+      <div id="calendarGrid"></div>
+    </div>
+  </section>
+
+  <!-- 3. MAINTENANCE & DÉPENSES -->
+  <section id="tab-maintenance" class="box" hidden>
+    <h2>Maintenance &amp; Dépenses (7 Véhicules Parc X2)</h2>
+    <form id="maintForm" style="margin-bottom:18px">
+      <input type="hidden" id="editMaintId">
       <div class="grid-form">
         <div class="field">
-          <label for="expCar">Voiture / Matricule</label>
-          <input type="text" id="expCar" placeholder="Ex: 261 TUN 9315" required>
+          <label for="mCar">Véhicule (7 voitures) *</label>
+          <select id="mCar" required></select>
         </div>
         <div class="field">
-          <label for="expType">Type</label>
-          <select id="expType">
-            <option value="Autofinancement">Autofinancement</option>
-            <option value="Échéance Leasing">Échéance Leasing</option>
+          <label for="mKind">Type</label>
+          <select id="mKind">
             <option value="Vidange">Vidange</option>
-            <option value="GPS">GPS</option>
-            <option value="Assurance">Assurance</option>
-            <option value="Réparation">Réparation</option>
+            <option value="Dégâts">Dégâts</option>
+            <option value="Pneus & Freins">Pneus &amp; Freins</option>
+            <option value="Mécanique">Mécanique</option>
+            <option value="Assurance / Visite">Assurance / Visite</option>
+            <option value="Facture Avoir">Facture Avoir</option>
           </select>
         </div>
         <div class="field">
-          <label for="expDate">Date d'échéance / opération</label>
-          <input type="date" id="expDate" required>
+          <label for="mDate">Date *</label>
+          <input id="mDate" type="date" required>
         </div>
         <div class="field">
-          <label for="expAmount">Montant (DT)</label>
-          <input type="number" id="expAmount" step="0.001" min="0" required>
+          <label for="mFacture">N° Facture / Avoir</label>
+          <input id="mFacture" type="text">
         </div>
         <div class="field">
-          <label for="expNote">Note</label>
-          <input type="text" id="expNote" placeholder="Ex: Autofinancement apport initial">
+          <label for="mCheque">N° Chèque</label>
+          <input id="mCheque" type="text">
+        </div>
+        <div class="field">
+          <label for="mAmount">Montant (DT) *</label>
+          <input id="mAmount" type="number" step="0.001" required>
+        </div>
+        <div class="field">
+          <label>Facture Avoir</label>
+          <div class="tick-row">
+            <label class="tick-opt"><input type="checkbox" id="mIsAvoir"> Déduire (Avoir)</label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="mNotes">Note</label>
+          <input id="mNotes" type="text">
         </div>
       </div>
-      <div class="actions" style="margin-top:12px">
-        <button type="submit" class="btn green">Enregistrer</button>
+      <div class="actions" style="margin-top:10px">
+        <button type="submit" class="btn green" id="saveMaintBtn">Enregistrer</button>
+        <button type="button" class="btn light" id="clearMaintBtn">Réinitialiser</button>
       </div>
     </form>
 
-    <div class="table-wrap" style="margin-top:16px">
+    <h2>Total Masrouf par Véhicule (7 Voitures)</h2>
+    <div id="maintPerCarGrid" class="fleet-7-grid" style="margin-bottom:18px"></div>
+
+    <h2>Historique Maintenance Parc X2</h2>
+    <div class="table-wrap">
       <table>
         <thead>
           <tr>
             <th>Date</th>
-            <th>Voiture</th>
+            <th>Véhicule (7)</th>
             <th>Type</th>
+            <th>Facture / Chèque</th>
             <th class="num">Montant (DT)</th>
             <th>Note</th>
             <th>Action</th>
           </tr>
         </thead>
-        <tbody id="expensesTbody">
-          <tr><td colspan="6">Chargement...</td></tr>
+        <tbody id="maintTbody">
+          <tr><td colspan="7">Chargement...</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
-  <!-- ONGLET 3 : TOUS LES CONTRATS SANS RIEN CACHER -->
-  <section id="tab-contracts" class="box" hidden>
-    <h2>Tous les Contrats dans Supabase (Aucun contrat masqué)</h2>
-    <p class="hint">
-      Affiche les lignes de <b>cargo_contracts</b> sans supprimer les contrats où la voiture est vide (null) ou différente.
-    </p>
+  <!-- 4. RETOURS & DÉPARTS -->
+  <section id="tab-alerts" class="box" hidden>
+    <h2>Retours &amp; Départs (Parc X2)</h2>
+    <div id="alertsKpis" class="cards"></div>
 
-    <div id="contractsStats" class="cards"></div>
-
-    <div class="actions" style="margin-bottom:14px">
-      <input type="search" id="searchContract" placeholder="Chercher N° contrat ou client..." style="font-size:15px;padding:8px 12px;border:2px solid var(--line);border-radius:7px;min-width:260px">
-      <select id="filterCarPresence" style="font-size:15px;padding:8px 12px;border:2px solid var(--line);border-radius:7px">
-        <option value="ALL">Tous les contrats</option>
-        <option value="WITH_CAR">Avec voiture renseignée</option>
-        <option value="WITHOUT_CAR">Sans voiture (null / vide)</option>
-      </select>
-      <button type="button" class="btn light sm" id="resetContractFiltersBtn">Réinitialiser filtre</button>
+    <div class="box" style="background:var(--soft)">
+      <h2>Tarja3 Lyoum (Retours Aujourd'hui)</h2>
+      <div id="listDueToday"></div>
     </div>
 
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>N° Contrat</th>
-            <th>Client</th>
-            <th>Voiture / Matricule</th>
-            <th>Départ</th>
-            <th>Retour</th>
-            <th class="num">Montant (DT)</th>
-            <th>Créé le</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody id="contractsTbody">
-          <tr><td colspan="8">Chargement...</td></tr>
-        </tbody>
-      </table>
+    <div class="box" style="background:var(--soft)">
+      <h2>Tarja3 Ghodwa (Retours Demain)</h2>
+      <div id="listDueTomorrow"></div>
+    </div>
+
+    <div class="box" style="background:var(--soft)">
+      <h2>Date Retour Fatet (Ray Raja3at)</h2>
+      <div id="listReturnedPast"></div>
+    </div>
+
+    <div class="box" style="background:var(--soft)">
+      <h2>Départs Aujourd'hui</h2>
+      <div id="listDepartToday"></div>
     </div>
   </section>
 </div>
@@ -597,9 +624,19 @@
 <script>
 (() => {
   "use strict";
+
   const SUPABASE_URL = "https://tadaqaqvtjcnanspcboj.supabase.co";
   const SUPABASE_KEY = "sb_publishable_fA2Est6rYrP6Sx1xfyhdOA_IA5TQ6MO";
-  const LEASING_PLANS_KEY = "amine_rac_leasing_plans_v3";
+
+  const FLEET_7 = [
+    "Kia Picanto — 261 TUN 9315",
+    "Kia Picanto — 261 TUN 9316",
+    "Kia Picanto — 261 TUN 9317",
+    "Renault Clio 5 — 262 TUN 981",
+    "Renault Clio 5 — 262 TUN 982",
+    "Seat Ibiza — 262 TUN 8439",
+    "Seat Ibiza — 262 TUN 8440"
+  ];
 
   const sb = (window.supabase && typeof window.supabase.createClient === "function")
     ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
@@ -613,39 +650,60 @@
     const n = Number(v);
     return Number.isFinite(n) ? n : 0;
   };
-  const todayStr = () => new Date().toISOString().slice(0, 10);
-  const fmtDate = d => d ? String(d).slice(0, 10) : "—";
+  const fmtIso = d => d ? String(d).slice(0, 10) : "";
+  const fmtFr = d => {
+    const s = fmtIso(d);
+    const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return m ? `${m[3]}/${m[2]}/${m[1]}` : "—";
+  };
 
-  function addMonthsKeepDay(isoDate, addM) {
-    const parts = String(isoDate || "").split("-").map(Number);
-    if (parts.length !== 3 || !parts[0] || !parts[1] || !parts[2]) return "—";
-    const [y, m, d] = parts;
-    const targetMonthIndex = (m - 1) + addM;
-    const ty = y + Math.floor(targetMonthIndex / 12);
-    const tm = ((targetMonthIndex % 12) + 12) % 12;
-    const lastDayOfTargetMonth = new Date(Date.UTC(ty, tm + 1, 0)).getUTCDate();
-    const td = Math.min(d, lastDayOfTargetMonth);
-    const mm = String(tm + 1).padStart(2, "0");
-    const dd = String(td).padStart(2, "0");
-    return `${ty}-${mm}-${dd}`;
+  function todayIso() {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  }
+  function offsetIso(base, days) {
+    const p = String(base || todayIso()).split("-").map(Number);
+    const d = new Date(Date.UTC(p[0], (p[1] || 1) - 1, (p[2] || 1) + days));
+    return d.toISOString().slice(0, 10);
+  }
+  function parseFrDateToIso(raw) {
+    const s = String(raw || "").trim();
+    if (!s) return "";
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    const m = s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/);
+    if (!m) return "";
+    return `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+  }
+  function isoToFrDate(iso) {
+    const m = String(iso || "").slice(0, 10).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return m ? `${m[3]}/${m[2]}/${m[1]}` : "";
+  }
+  function diffDays(aIso, bIso) {
+    if (!aIso || !bIso) return null;
+    const a = new Date(aIso + "T00:00:00Z");
+    const b = new Date(bIso + "T00:00:00Z");
+    if (isNaN(a) || isNaN(b)) return null;
+    return Math.round((b - a) / 86400000);
+  }
+  function addDays(iso, d) {
+    if (!iso || !Number.isFinite(d)) return "";
+    const dt = new Date(iso + "T00:00:00Z");
+    if (isNaN(dt)) return "";
+    dt.setUTCDate(dt.getUTCDate() + d);
+    return dt.toISOString().slice(0, 10);
   }
 
-  let contracts = [];
-  let expenses = [];
-  let leasingPlans = [];
-  let selectedPlanIdx = null;
-
-  function loadPlans() {
-    try {
-      const raw = localStorage.getItem(LEASING_PLANS_KEY);
-      const arr = raw ? JSON.parse(raw) : [];
-      leasingPlans = Array.isArray(arr) ? arr : [];
-    } catch (_) {
-      leasingPlans = [];
-    }
+  function match7(targetCar, rawCar) {
+    const a = String(targetCar || "").trim().toLowerCase();
+    const b = String(rawCar || "").trim().toLowerCase();
+    if (!a || !b) return false;
+    return a === b || a.includes(b) || b.includes(a);
   }
-  function savePlans() {
-    try { localStorage.setItem(LEASING_PLANS_KEY, JSON.stringify(leasingPlans)); } catch (_) {}
+  function find7(rawCar) {
+    return FLEET_7.find(f => match7(f, rawCar)) || "";
+  }
+  function is7(rawCar) {
+    return Boolean(find7(rawCar));
   }
 
   function showToast(msg, type = "ok") {
@@ -653,17 +711,25 @@
     el.textContent = msg;
     el.className = "toast " + type;
     el.hidden = false;
-    clearTimeout(el._timer);
-    el._timer = setTimeout(() => { el.hidden = true; }, 3500);
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.hidden = true; }, 3200);
   }
+
+  let contracts = [];
+  let maintList = [];
+  let selectedCar = "ALL";
+  let selectedBatch = null;
 
   document.querySelectorAll(".tab-btn").forEach(btn => {
     btn.addEventListener("click", () => {
-      const target = btn.dataset.tab;
+      const t = btn.dataset.tab;
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
-      ["tva", "leasing", "contracts"].forEach(name => {
-        $("tab-" + name).hidden = (name !== target);
+      ["contracts", "calendar", "maintenance", "alerts"].forEach(sec => {
+        $("tab-" + sec).hidden = (sec !== t);
       });
+      if (t === "calendar") renderCalendar();
+      if (t === "maintenance") renderMaintenance();
+      if (t === "alerts") renderAlerts();
     });
   });
 
@@ -688,408 +754,593 @@
     location.reload();
   });
 
-  function computeTva() {
-    const carHt = Math.max(0, num($("tvaCarPriceHt").value));
-    const carRate = Math.max(0, num($("tvaCarRate").value)) / 100;
-    const rentHt = Math.max(0, num($("tvaRentMonthlyHt").value));
-    const rentRate = Math.max(0, num($("tvaRentRate").value)) / 100;
-    const months = Math.max(1, Math.min(120, Math.floor(num($("tvaMonthsCount").value)) || 36));
+  function populateCarSelects() {
+    const opts = FLEET_7.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+    $("cCar").innerHTML = `<option value="">— Choisir une voiture (7) —</option>` + opts;
+    $("mCar").innerHTML = `<option value="">— Choisir une voiture (7) —</option>` + opts;
+  }
 
-    const purchaseTva = carHt * carRate;
-    const monthlyRentTva = rentHt * rentRate;
+  function calcContract(days, price) {
+    const d = Math.max(0, Math.floor(num(days)));
+    const p = Math.max(0, num(price));
+    const ht = Math.round(d * p * 1000) / 1000;
+    const tax = d > 0 ? Math.round(((d * 2) + 1) * 1000) / 1000 : 0;
+    const total = Math.round((ht + tax) * 1000) / 1000;
+    return { days: d, price: p, ht, tax, total };
+  }
 
-    $("zonePurchaseTva").textContent = purchaseTva.toFixed(3) + " DT";
-    $("zoneMonthlyRentTva").textContent = monthlyRentTva.toFixed(3) + " DT";
+  function syncContractCalc(source = "") {
+    const sIso = parseFrDateToIso($("cStart").value);
+    const eIso = parseFrDateToIso($("cEnd").value);
+    let dVal = parseInt($("cDays").value, 10);
 
-    let cumRentTva = 0;
-    let firstReachedMonth = null;
-    let rowsHtml = "";
-
-    for (let m = 1; m <= months; m++) {
-      cumRentTva += monthlyRentTva;
-      const remaining = Math.max(0, purchaseTva - cumRentTva);
-      const gainAfter = Math.max(0, cumRentTva - purchaseTva);
-      const reached = cumRentTva >= purchaseTva;
-      if (reached && firstReachedMonth === null) {
-        firstReachedMonth = m;
+    if (source === "start" || source === "end") {
+      if (sIso && eIso) {
+        const diff = diffDays(sIso, eIso);
+        if (diff !== null && diff >= 0) {
+          dVal = diff === 0 ? 1 : diff;
+          $("cDays").value = dVal;
+        }
+      } else if (sIso && !$("cEnd").value.trim() && Number.isFinite(dVal) && dVal > 0) {
+        $("cEnd").value = isoToFrDate(addDays(sIso, dVal));
+      } else if (!$("cStart").value.trim() && eIso && Number.isFinite(dVal) && dVal > 0) {
+        $("cStart").value = isoToFrDate(addDays(eIso, -dVal));
       }
-
-      rowsHtml += `
-        <tr>
-          <td><b>Mois ${m}</b></td>
-          <td class="num">${monthlyRentTva.toFixed(3)}</td>
-          <td class="num">${cumRentTva.toFixed(3)}</td>
-          <td class="num">${remaining.toFixed(3)}</td>
-          <td class="num">${gainAfter.toFixed(3)}</td>
-          <td>${reached
-            ? `<span class="tag ok">Seuil atteint</span>`
-            : `<span class="tag wait">Pas encore au seuil</span>`}</td>
-        </tr>
-      `;
+    } else if (source === "days" && Number.isFinite(dVal) && dVal > 0) {
+      if (sIso) $("cEnd").value = isoToFrDate(addDays(sIso, dVal));
+      else if (eIso) $("cStart").value = isoToFrDate(addDays(eIso, -dVal));
     }
 
-    const totalCumOverHorizon = monthlyRentTva * months;
-    const isReachedOverall = purchaseTva <= 0 || totalCumOverHorizon >= purchaseTva;
-    const resteAvantSeuil = Math.max(0, purchaseTva - totalCumOverHorizon);
-    const gainApresSeuil = Math.max(0, totalCumOverHorizon - purchaseTva);
-    const pct = purchaseTva > 0 ? Math.min(100, (totalCumOverHorizon / purchaseTva) * 100) : 100;
-
-    const banner = $("seuilTopBanner");
-    banner.className = "seuil-banner " + (isReachedOverall ? "reached" : "not-reached");
-    $("seuilStatusTitle").textContent = isReachedOverall
-      ? "OUI — SEUIL TVA ATTEINT"
-      : "NON — SEUIL TVA PAS ENCORE ATTEINT";
-    $("seuilStatusDetail").textContent = isReachedOverall
-      ? `TVA achat (${purchaseTva.toFixed(3)} DT) couverte. Gain après seuil sur ${months} mois : ${gainApresSeuil.toFixed(3)} DT.`
-      : `Il manque encore ${resteAvantSeuil.toFixed(3)} DT de TVA location pour atteindre le seuil sur ${months} mois.`;
-    $("seuilPctVal").textContent = pct.toFixed(1) + "%";
-
-    const moisLabel = firstReachedMonth !== null
-      ? `Mois ${firstReachedMonth}`
-      : (monthlyRentTva > 0 ? `Après ${months} mois` : "Jamais");
-
-    $("seuilSummaryTableBody").innerHTML = `
-      <tr>
-        <td>${isReachedOverall
-          ? `<span class="tag ok">SEUIL ATTEINT</span>`
-          : `<span class="tag wait">PAS ATTEINT</span>`}</td>
-        <td class="num">${purchaseTva.toFixed(3)} DT</td>
-        <td class="num">${totalCumOverHorizon.toFixed(3)} DT</td>
-        <td class="num">${resteAvantSeuil.toFixed(3)} DT</td>
-        <td class="num">${gainApresSeuil.toFixed(3)} DT</td>
-        <td><b>${esc(moisLabel)}</b></td>
-      </tr>
-    `;
-
-    $("tvaScheduleTbody").innerHTML = rowsHtml;
+    const f = calcContract($("cDays").value, $("cPrice").value);
+    $("calcDaysRate").textContent = `${f.days} j · ${f.price.toFixed(3)} DT`;
+    $("calcHt").textContent = f.ht.toFixed(3) + " DT";
+    $("calcTax").textContent = f.tax.toFixed(3) + " DT";
+    $("calcTotal").textContent = f.total.toFixed(3) + " DT";
+    return f;
   }
 
-  ["tvaCarPriceHt", "tvaCarRate", "tvaRentMonthlyHt", "tvaRentRate", "tvaMonthsCount"].forEach(id => {
-    $(id).addEventListener("input", computeTva);
-  });
+  $("tickPerso").addEventListener("change", () => { if ($("tickPerso").checked) $("tickAn").checked = false; });
+  $("tickAn").addEventListener("change", () => { if ($("tickAn").checked) $("tickPerso").checked = false; });
+  $("cStart").addEventListener("input", () => syncContractCalc("start"));
+  $("cEnd").addEventListener("input", () => syncContractCalc("end"));
+  $("cDays").addEventListener("input", () => syncContractCalc("days"));
+  $("cPrice").addEventListener("input", () => syncContractCalc("price"));
 
-  function calcMonthly(P, annualPct, n) {
-    if (P <= 0 || n <= 0) return 0;
-    const r = (annualPct / 100) / 12;
-    if (r === 0) return P / n;
-    const f = Math.pow(1 + r, n);
-    return P * (r * f) / (f - 1);
+  function packContract(notes, f, type) {
+    const clean = String(notes || "").replace(/\s*\[X2_META:[^\]]+\]/g, "").trim();
+    const meta = encodeURIComponent(JSON.stringify({
+      type: type || "",
+      days: f.days,
+      price: f.price,
+      ht: f.ht,
+      tax: f.tax,
+      notes: clean
+    }));
+    return `[X2_META:${meta}] ${clean}`.trim();
   }
 
-  function updateLeasingPreview() {
-    const P = Math.max(0, num($("lpAmount").value));
-    const rate = Math.max(0, num($("lpRate").value));
-    const n = Math.max(1, Math.floor(num($("lpMonths").value)) || 1);
-    const monthly = calcMonthly(P, rate, n);
-    const total = monthly * n;
-    const interest = Math.max(0, total - P);
-    $("lpPreviewMonthly").textContent = monthly.toFixed(3) + " DT";
-    $("lpPreviewTotal").textContent = total.toFixed(3) + " DT";
-    $("lpPreviewInterest").textContent = interest.toFixed(3) + " DT";
+  function unpackContract(r) {
+    const raw = String(r.notes || "");
+    const m = raw.match(/\[X2_META:([^\]]+)\]/);
+    let d = {};
+    if (m) {
+      try { d = JSON.parse(decodeURIComponent(m[1])); } catch (_) {}
+    }
+    const cleanNotes = d.notes !== undefined ? d.notes : raw.replace(/\s*\[X2_META:[^\]]+\]/g, "").trim();
+    const sIso = fmtIso(r.start_date), eIso = fmtIso(r.end_date);
+    const diff = (sIso && eIso) ? Math.max(1, diffDays(sIso, eIso) || 0) : 0;
+    const days = Number(d.days ?? diff) || 0;
+    const total = num(r.total_amount);
+    const tax = Number(d.tax ?? (days > 0 ? (days * 2) + 1 : 0)) || 0;
+    const ht = Number(d.ht ?? Math.max(0, Math.round((total - tax) * 1000) / 1000)) || 0;
+    const price = Number(d.price ?? (days > 0 ? Math.round((ht / days) * 1000) / 1000 : 0)) || 0;
+    return { type: d.type || "", days, price, ht, tax, total, notes: cleanNotes };
   }
 
-  ["lpAmount", "lpRate", "lpMonths"].forEach(id => {
-    $(id).addEventListener("input", updateLeasingPreview);
-  });
-
-  function renderScheduleForPlan(idx) {
-    const p = leasingPlans[idx];
-    if (!p) {
-      $("schedulePanel").hidden = true;
-      return;
-    }
-    const n = Math.max(1, parseInt(p.months, 10) || 1);
-    const monthly = calcMonthly(num(p.amount), num(p.rate), n);
-    const total = monthly * n;
-    const baseDue = p.dueDate || p.startDate || todayStr();
-    const today = todayStr();
-
-    $("schedulePanel").hidden = false;
-    $("schedulePanelTitle").textContent = `Échéancier Mois par Mois — ${p.car} (${monthly.toFixed(3)} DT / mois)`;
-
-    let cum = 0;
-    let html = "";
-    for (let m = 1; m <= n; m++) {
-      cum += monthly;
-      const rem = Math.max(0, total - cum);
-      const dueD = addMonthsKeepDay(baseDue, m - 1);
-      const isPassed = dueD !== "—" && dueD <= today;
-      html += `
-        <tr>
-          <td><b>Mois ${m}</b></td>
-          <td><b>${esc(dueD)}</b></td>
-          <td class="num">${monthly.toFixed(3)}</td>
-          <td class="num">${cum.toFixed(3)}</td>
-          <td class="num">${rem.toFixed(3)}</td>
-          <td>${isPassed
-            ? `<span class="tag ok">Échue / passée</span>`
-            : `<span class="tag info">À venir</span>`}</td>
-        </tr>
-      `;
-    }
-    $("leasingScheduleTbody").innerHTML = html;
+  function contractCarName(r) {
+    const label = [r.vehicle_model, r.matricule].filter(Boolean).join(" — ") || r.vehicle_name || "";
+    return find7(label) || label;
   }
 
-  function renderLeasingPlans() {
-    if (!leasingPlans.length) {
-      $("leasingPlansTbody").innerHTML = `<tr><td colspan="8">Aucun leasing enregistré.</td></tr>`;
-      $("schedulePanel").hidden = true;
-      return;
-    }
-    $("leasingPlansTbody").innerHTML = leasingPlans.map((p, idx) => {
-      const n = Math.max(1, parseInt(p.months, 10) || 1);
-      const monthly = calcMonthly(num(p.amount), num(p.rate), n);
-      const total = monthly * n;
-      return `
-        <tr>
-          <td><b>${esc(p.car)}</b></td>
-          <td>${esc(fmtDate(p.startDate))}</td>
-          <td><b>${esc(fmtDate(p.dueDate))}</b></td>
-          <td class="num">${n} m</td>
-          <td class="num">${num(p.rate).toFixed(2)}%</td>
-          <td class="num">${monthly.toFixed(3)} DT</td>
-          <td class="num">${total.toFixed(3)} DT</td>
-          <td class="actions">
-            <button type="button" class="btn light sm" data-show-sched="${idx}">Voir Échéances</button>
-            <button type="button" class="btn red sm" data-del-plan="${idx}">Supprimer</button>
-          </td>
-        </tr>
-      `;
-    }).join("");
-
-    if (selectedPlanIdx !== null && selectedPlanIdx < leasingPlans.length) {
-      renderScheduleForPlan(selectedPlanIdx);
-    } else {
-      selectedPlanIdx = 0;
-      renderScheduleForPlan(0);
-    }
+  function contractOrderNum(no) {
+    const m = String(no || "").match(/\d+/g);
+    return m && m.length ? Number(m[m.length - 1]) || 0 : 0;
   }
 
-  $("leasingPlanForm").addEventListener("submit", e => {
-    e.preventDefault();
-    const car = $("lpCar").value.trim();
-    const amount = num($("lpAmount").value);
-    const rate = num($("lpRate").value);
-    const months = Math.max(1, parseInt($("lpMonths").value, 10) || 1);
-    const startDate = $("lpStartDate").value || todayStr();
-    const dueDate = $("lpDueDate").value || startDate;
-    if (!car || amount <= 0) return showToast("Renseignez voiture et montant.", "err");
-    leasingPlans.push({ car, amount, rate, months, startDate, dueDate });
-    selectedPlanIdx = leasingPlans.length - 1;
-    savePlans();
-    renderLeasingPlans();
-    showToast("Leasing enregistré pour " + car);
-  });
-
-  $("leasingPlansTbody").addEventListener("click", e => {
-    const schedBtn = e.target.closest("[data-show-sched]");
-    if (schedBtn) {
-      selectedPlanIdx = Number(schedBtn.dataset.showSched);
-      renderScheduleForPlan(selectedPlanIdx);
-      return;
-    }
-    const delBtn = e.target.closest("[data-del-plan]");
-    if (!delBtn) return;
-    const idx = Number(delBtn.dataset.delPlan);
-    leasingPlans.splice(idx, 1);
-    if (selectedPlanIdx >= leasingPlans.length) selectedPlanIdx = leasingPlans.length ? 0 : null;
-    savePlans();
-    renderLeasingPlans();
-    showToast("Leasing supprimé.");
-  });
-
-  async function loadExpenses() {
-    const { data, error } = await sb
-      .from("reservation_logs")
-      .select("*")
-      .eq("action_type", "MAINTENANCE_LOG")
-      .order("created_at", { ascending: false })
-      .limit(1000);
-    if (error) {
-      showToast("Erreur chargement : " + error.message, "err");
-      return;
-    }
-    expenses = data || [];
-    renderExpenses();
+  function getExpensesByCar(carFilter = "ALL") {
+    return maintList.reduce((acc, item) => {
+      if (!is7(item.car)) return acc;
+      if (carFilter !== "ALL" && !match7(carFilter, item.car)) return acc;
+      return acc + num(item.amount);
+    }, 0);
   }
 
-  function renderExpenses() {
-    if (!expenses.length) {
-      $("expensesTbody").innerHTML = `<tr><td colspan="6">Aucune ligne enregistrée.</td></tr>`;
-      return;
+  function renderFleet7Cards() {
+    const recMap = new Map(FLEET_7.map(c => [c, { rec: 0, count: 0 }]));
+    for (const r of contracts) {
+      const f7 = find7(contractCarName(r));
+      if (!f7) continue;
+      const u = unpackContract(r);
+      const entry = recMap.get(f7);
+      entry.rec += u.total;
+      entry.count += 1;
     }
-    $("expensesTbody").innerHTML = expenses.map(x => {
-      const rawN = String(x.notes || "");
-      const dm = rawN.match(/\[DATE:(\d{4}-\d{2}-\d{2})\]/);
-      const dShow = dm ? dm[1] : fmtDate(x.created_at);
-      const cleanNote = rawN.replace(/\s*\[DATE:\d{4}-\d{2}-\d{2}\]/g, "").trim() || "—";
-      return `
-        <tr>
-          <td><b>${esc(dShow)}</b></td>
-          <td><b>${esc(x.vehicle_name || "—")}</b></td>
-          <td>${esc(x.client_name || "Autofinancement")}</td>
-          <td class="num">${num(x.total_tnd).toFixed(3)}</td>
-          <td>${esc(cleanNote)}</td>
-          <td><button type="button" class="btn red sm" data-del-exp="${esc(x.id)}">Supprimer</button></td>
-        </tr>
-      `;
+
+    $("fleet7Cards").innerHTML = FLEET_7.map(car => {
+      const rInfo = recMap.get(car);
+      const exp = getExpensesByCar(car);
+      const isAct = selectedCar === car;
+      return `<button type="button" class="car-card${isAct ? " active" : ""}" data-car="${esc(car)}">
+        <span class="c-name">${esc(car)}</span>
+        <span class="c-rec">Recettes : ${rInfo.rec.toFixed(3)} DT</span>
+        <span class="c-exp">Masrouf : ${exp.toFixed(3)} DT</span>
+        <span class="c-meta">${rInfo.count} contrat(s)</span>
+      </button>`;
     }).join("");
   }
 
-  $("expenseForm").addEventListener("submit", async e => {
-    e.preventDefault();
-    const amt = num($("expAmount").value);
-    const car = $("expCar").value.trim();
-    const type = $("expType").value;
-    const dt = $("expDate").value || todayStr();
-    const note = $("expNote").value.trim();
-    if (!car || amt <= 0) return showToast("Renseignez voiture et montant.", "err");
-
-    const { error } = await sb.from("reservation_logs").insert([{
-      booking_code: "FIN-" + Date.now(),
-      action_type: "MAINTENANCE_LOG",
-      client_name: type,
-      vehicle_name: car,
-      deposit_pct: 0,
-      total_tnd: amt,
-      deposit_tnd: amt,
-      remaining_tnd: 0,
-      status: "maintenance",
-      notes: `${note} [DATE:${dt}]`.trim()
-    }]);
-    if (error) return showToast("Erreur enregistrement : " + error.message, "err");
-    showToast("Enregistré.");
-    $("expenseForm").reset();
-    $("expDate").value = todayStr();
-    loadExpenses();
-  });
-
-  $("expensesTbody").addEventListener("click", async e => {
-    const btn = e.target.closest("[data-del-exp]");
+  $("fleet7Cards").addEventListener("click", e => {
+    const btn = e.target.closest("[data-car]");
     if (!btn) return;
-    if (!confirm("Supprimer cette ligne ?")) return;
-    const { error } = await sb.from("reservation_logs").delete().eq("id", btn.dataset.delExp);
-    if (error) return showToast("Erreur suppression : " + error.message, "err");
-    showToast("Supprimé.");
-    loadExpenses();
+    const car = btn.dataset.car;
+    selectedCar = (selectedCar === car) ? "ALL" : car;
+    if (selectedCar !== "ALL") $("cCar").value = selectedCar;
+    renderFleet7Cards();
+    renderContracts();
   });
 
-  async function loadContracts() {
-    const { data, error } = await sb
-      .from("cargo_contracts")
-      .select("*")
-      .order("created_at", { ascending: false })
-      .limit(1000);
-    if (error) {
-      showToast("Erreur contrats : " + error.message, "err");
-      return;
-    }
-    contracts = data || [];
+  $("resetCarBtn").addEventListener("click", () => {
+    selectedCar = "ALL";
+    renderFleet7Cards();
     renderContracts();
-  }
-
-  function getCarLabel(r) {
-    const parts = [r.vehicle_name, r.vehicle_model, r.matricule].map(x => String(x || "").trim()).filter(Boolean);
-    return parts.length ? [...new Set(parts)].join(" · ") : "";
-  }
+  });
 
   function renderContracts() {
-    const q = ($("searchContract").value || "").trim().toLowerCase();
-    const presence = $("filterCarPresence").value;
-
-    const totalAll = contracts.length;
-    const withCar = contracts.filter(r => getCarLabel(r) !== "").length;
-    const withoutCar = totalAll - withCar;
-    const sumAmount = contracts.reduce((acc, r) => acc + num(r.total_amount), 0);
-
-    $("contractsStats").innerHTML = `
-      <div class="stat info">
-        <div class="lbl">Total Contrats Supabase</div>
-        <div class="val">${totalAll}</div>
-        <div class="sub">Tous les enregistrements</div>
-      </div>
-      <div class="stat good">
-        <div class="lbl">Avec Voiture</div>
-        <div class="val">${withCar}</div>
-        <div class="sub">Voiture ou matricule présent</div>
-      </div>
-      <div class="stat warn">
-        <div class="lbl">Sans Voiture (null)</div>
-        <div class="val">${withoutCar}</div>
-        <div class="sub">Affichés quand même</div>
-      </div>
-      <div class="stat good">
-        <div class="lbl">Somme Montants</div>
-        <div class="val">${sumAmount.toFixed(3)} DT</div>
-        <div class="sub">Colonne total_amount</div>
-      </div>
-    `;
-
-    const filtered = contracts.filter(r => {
-      const car = getCarLabel(r);
-      if (presence === "WITH_CAR" && !car) return false;
-      if (presence === "WITHOUT_CAR" && car) return false;
-      if (q) {
-        const hay = `${r.contract_no || ""} ${r.client_name || ""} ${car}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
+    const sorted = [...contracts].sort((a, b) => {
+      const na = contractOrderNum(a.contract_no);
+      const nb = contractOrderNum(b.contract_no);
+      if (nb !== na) return nb - na;
+      return String(b.contract_no || "").localeCompare(String(a.contract_no || ""), "fr", { numeric: true });
     });
 
-    if (!filtered.length) {
-      $("contractsTbody").innerHTML = `<tr><td colspan="8">Aucun contrat trouvé.</td></tr>`;
-      return;
+    const qNo = ($("filterNo").value || "").trim().toLowerCase();
+    const qDateRaw = ($("filterDate").value || "").trim();
+    const qDateIso = qDateRaw ? parseFrDateToIso(qDateRaw) : "";
+
+    let list = sorted;
+    if (selectedCar !== "ALL") list = list.filter(r => match7(selectedCar, contractCarName(r)));
+    if (qNo) list = list.filter(r => String(r.contract_no || "").toLowerCase().includes(qNo));
+    if (qDateRaw) {
+      list = list.filter(r => {
+        const sIso = fmtIso(r.start_date), eIso = fmtIso(r.end_date);
+        const sFr = fmtFr(r.start_date), eFr = fmtFr(r.end_date);
+        const needle = (qDateIso || qDateRaw).toLowerCase();
+        return sIso.includes(needle) || eIso.includes(needle) || sFr.includes(qDateRaw.toLowerCase()) || eFr.includes(qDateRaw.toLowerCase());
+      });
     }
 
-    $("contractsTbody").innerHTML = filtered.map(r => {
-      const car = getCarLabel(r);
-      return `
-        <tr>
-          <td><b>${esc(r.contract_no || "—")}</b></td>
-          <td>${esc(r.client_name || "—")}</td>
-          <td>${car ? `<b>${esc(car)}</b>` : `<span class="tag null">Non renseignée (null)</span>`}</td>
-          <td>${esc(fmtDate(r.start_date))}</td>
-          <td>${esc(fmtDate(r.end_date))}</td>
-          <td class="num">${num(r.total_amount).toFixed(3)}</td>
-          <td>${esc(fmtDate(r.created_at))}</td>
-          <td><button type="button" class="btn red sm" data-del-contract="${esc(r.id)}">Supprimer</button></td>
-        </tr>
-      `;
-    }).join("");
+    const totalRec = contracts.reduce((s, r) => s + num(r.total_amount), 0);
+    const totalExp = getExpensesByCar("ALL");
+    const net = totalRec - totalExp;
+
+    $("x2Kpis").innerHTML = `
+      <div class="stat info no-click"><div class="lbl">Contrats Parc X2</div><div class="val">${contracts.length}</div><div class="sub">7 véhicules</div></div>
+      <div class="stat good no-click"><div class="lbl">Recettes</div><div class="val">${totalRec.toFixed(3)} DT</div><div class="sub">Total contrats</div></div>
+      <div class="stat bad no-click"><div class="lbl">Masrouf</div><div class="val">${totalExp.toFixed(3)} DT</div><div class="sub">Maintenance &amp; Avoirs</div></div>
+      <div class="stat ${net >= 0 ? "good" : "bad"} no-click"><div class="lbl">Solde Net</div><div class="val">${net.toFixed(3)} DT</div><div class="sub">Recettes − Masrouf</div></div>
+    `;
+
+    $("contractsTitle").textContent = selectedCar !== "ALL"
+      ? `Contrats — ${selectedCar} (${list.length})`
+      : `Contrats Parc X2 (${list.length})`;
+
+    $("contractsTbody").innerHTML = list.length ? list.map(r => {
+      const u = unpackContract(r);
+      return `<tr>
+        <td><b>${esc(r.contract_no || "—")}</b></td>
+        <td>${u.type ? `<span class="tag info">${esc(u.type)}</span>` : "—"}</td>
+        <td><b>${esc(contractCarName(r) || "—")}</b></td>
+        <td>${esc(r.client_name || "—")}</td>
+        <td>${esc(fmtFr(r.start_date))}</td>
+        <td><b>${esc(fmtFr(r.end_date))}</b></td>
+        <td class="num">${u.days} j</td>
+        <td class="num">${u.ht.toFixed(3)}</td>
+        <td class="num">${u.tax.toFixed(3)}</td>
+        <td class="num">${u.total.toFixed(3)} DT</td>
+        <td class="actions">
+          <button type="button" class="btn light sm" data-cedit="${esc(r.id)}">Modifier</button>
+          <button type="button" class="btn red sm" data-cdel="${esc(r.id)}">Supprimer</button>
+        </td>
+      </tr>`;
+    }).join("") : `<tr><td colspan="11">Aucun contrat.</td></tr>`;
+
+    // Tranches de 10 contrats
+    const batches = new Map();
+    sorted.forEach((r, idx) => {
+      const n = contractOrderNum(r.contract_no);
+      const bNum = n > 0 ? Math.ceil(n / 10) : (Math.floor(idx / 10) + 1);
+      const u = unpackContract(r);
+      if (!batches.has(bNum)) batches.set(bNum, { items: [], total: 0 });
+      const b = batches.get(bNum);
+      b.items.push(r);
+      b.total += u.total;
+    });
+
+    const sortedBatches = [...batches.entries()].sort((a, b) => a[0] - b[0]);
+    $("batchCards").innerHTML = sortedBatches.length ? sortedBatches.map(([bNum, b]) => {
+      const from = (bNum - 1) * 10 + 1, to = bNum * 10;
+      const isSel = selectedBatch === bNum;
+      return `<button type="button" class="stat info${isSel ? " selected" : ""}" data-batch="${bNum}">
+        <div class="lbl">Tranche ${bNum} (${from}..${to})</div>
+        <div class="val">${b.total.toFixed(3)} DT</div>
+        <div class="sub">${b.items.length} contrat(s)</div>
+      </button>`;
+    }).join("") : `<div class="sub">Aucune tranche.</div>`;
+
+    const detailBox = $("batchDetailBox");
+    if (selectedBatch && batches.has(selectedBatch)) {
+      const bObj = batches.get(selectedBatch);
+      const from = (selectedBatch - 1) * 10 + 1, to = selectedBatch * 10;
+      detailBox.hidden = false;
+      detailBox.innerHTML = `<h2><span>Tranche ${selectedBatch} (N° ${from} à ${to}) — ${bObj.total.toFixed(3)} DT</span><button type="button" class="btn light sm" id="closeBatchBtn">Fermer</button></h2>
+        <div class="table-wrap"><table><thead><tr><th>N°</th><th>Véhicule</th><th>Client</th><th>Retour</th><th class="num">Total</th></tr></thead><tbody>
+        ${bObj.items.map(r => `<tr><td><b>${esc(r.contract_no || "—")}</b></td><td>${esc(contractCarName(r) || "—")}</td><td>${esc(r.client_name || "—")}</td><td>${esc(fmtFr(r.end_date))}</td><td class="num">${num(r.total_amount).toFixed(3)} DT</td></tr>`).join("")}
+        </tbody></table></div>`;
+      $("closeBatchBtn").onclick = () => { selectedBatch = null; renderContracts(); };
+    } else {
+      detailBox.hidden = true;
+    }
   }
 
-  $("contractsTbody").addEventListener("click", async e => {
-    const btn = e.target.closest("[data-del-contract]");
-    if (!btn) return;
-    if (!confirm("Supprimer ce contrat de Supabase ?")) return;
-    const { error } = await sb.from("cargo_contracts").delete().eq("id", btn.dataset.delContract);
-    if (error) return showToast("Erreur suppression : " + error.message, "err");
-    showToast("Contrat supprimé.");
-    loadContracts();
-  });
-
-  $("searchContract").addEventListener("input", renderContracts);
-  $("filterCarPresence").addEventListener("change", renderContracts);
-  $("resetContractFiltersBtn").addEventListener("click", () => {
-    $("searchContract").value = "";
-    $("filterCarPresence").value = "ALL";
+  $("batchCards").addEventListener("click", e => {
+    const card = e.target.closest("[data-batch]");
+    if (!card) return;
+    const n = Number(card.dataset.batch);
+    selectedBatch = (selectedBatch === n) ? null : n;
     renderContracts();
   });
 
-  async function refreshAll() {
-    $("dbStatus").textContent = "Actualisation en cours...";
-    await Promise.all([loadContracts(), loadExpenses()]);
+  $("filterNo").addEventListener("input", renderContracts);
+  $("filterDate").addEventListener("input", renderContracts);
+  $("clearFilterBtn").addEventListener("click", () => {
+    $("filterNo").value = "";
+    $("filterDate").value = "";
+    renderContracts();
+  });
+
+  function clearContractForm() {
+    $("contractForm").reset();
+    $("editContractId").value = "";
+    $("tickPerso").checked = false;
+    $("tickAn").checked = false;
+    $("saveContractBtn").textContent = "Enregistrer";
+    if (selectedCar !== "ALL") $("cCar").value = selectedCar;
+    syncContractCalc();
+  }
+  $("clearContractBtn").addEventListener("click", clearContractForm);
+
+  $("contractForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const id = $("editContractId").value.trim();
+    const cNo = $("cNo").value.trim();
+    const car = $("cCar").value.trim();
+    if (!cNo || !car) return showToast("N° contrat et véhicule obligatoires.", "err");
+
+    const dup = contracts.some(r => {
+      if (id && String(r.id) === String(id)) return false;
+      return String(r.contract_no || "").trim().toLowerCase() === cNo.toLowerCase();
+    });
+    if (dup) return showToast("N° contrat déjà existant : " + cNo, "err");
+
+    const startRaw = $("cStart").value.trim();
+    const endRaw = $("cEnd").value.trim();
+    const startIso = startRaw ? parseFrDateToIso(startRaw) : null;
+    const endIso = endRaw ? parseFrDateToIso(endRaw) : null;
+    if (startRaw && !startIso) return showToast("Date départ invalide (JJ/MM/AAAA).", "err");
+    if (endRaw && !endIso) return showToast("Date retour invalide (JJ/MM/AAAA).", "err");
+
+    const f = syncContractCalc();
+    const type = $("tickPerso").checked ? "Perso" : ($("tickAn").checked ? "AN" : "");
+    const [model, plate] = car.includes("—") ? car.split("—").map(s => s.trim()) : [car, ""];
+
+    const payload = {
+      contract_no: cNo,
+      start_date: startIso,
+      end_date: endIso,
+      vehicle_model: model || null,
+      matricule: plate || null,
+      client_name: $("cClient").value.trim() || "—",
+      vehicle_name: car,
+      total_amount: f.total,
+      advance_amount: f.total,
+      remaining_amount: 0,
+      notes: packContract($("cNotes").value, f, type),
+      sort_order: contractOrderNum(cNo)
+    };
+
+    const res = id
+      ? await sb.from("cargo_contracts").update(payload).eq("id", id).select()
+      : await sb.from("cargo_contracts").insert([payload]).select();
+    if (res.error) return showToast("Erreur : " + res.error.message, "err");
+    showToast(id ? "Contrat mis à jour." : "Contrat enregistré.");
+    clearContractForm();
+    await loadData();
+  });
+
+  $("contractsTbody").addEventListener("click", async e => {
+    const editBtn = e.target.closest("[data-cedit]");
+    if (editBtn) {
+      const r = contracts.find(x => String(x.id) === String(editBtn.dataset.cedit));
+      if (!r) return;
+      const u = unpackContract(r);
+      $("editContractId").value = r.id;
+      $("saveContractBtn").textContent = "Mettre à jour";
+      $("cNo").value = r.contract_no || "";
+      $("tickPerso").checked = u.type === "Perso";
+      $("tickAn").checked = u.type === "AN";
+      $("cCar").value = find7(contractCarName(r)) || "";
+      $("cClient").value = (r.client_name && r.client_name !== "—") ? r.client_name : "";
+      $("cStart").value = isoToFrDate(r.start_date);
+      $("cEnd").value = isoToFrDate(r.end_date);
+      $("cDays").value = u.days || "";
+      $("cPrice").value = u.price || "";
+      $("cNotes").value = u.notes || "";
+      syncContractCalc();
+      $("contractForm").scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+
+    const delBtn = e.target.closest("[data-cdel]");
+    if (!delBtn) return;
+    if (!confirm("Supprimer ce contrat ?")) return;
+    const { error } = await sb.from("cargo_contracts").delete().eq("id", delBtn.dataset.cdel);
+    if (error) return showToast("Erreur : " + error.message, "err");
+    showToast("Contrat supprimé.");
+    await loadData();
+  });
+
+  // 2. CALENDRIER 14 JOURS
+  function renderCalendar() {
+    if (!$("calStart").value) $("calStart").value = todayIso();
+    const base = $("calStart").value || todayIso();
+    const days = Array.from({ length: 14 }, (_, i) => offsetIso(base, i));
+
+    const head = `<div class="cal-head">Véhicule (7)</div>` + days.map(d =>
+      `<div class="cal-head">${esc(fmtFr(d).slice(0, 5))}<div style="font-size:10px;color:var(--muted)">${esc(d)}</div></div>`
+    ).join("");
+
+    const rows = FLEET_7.map(car => {
+      const cells = days.map(dayIso => {
+        const cHit = contracts.find(r => {
+          if (!match7(car, contractCarName(r))) return false;
+          const s = fmtIso(r.start_date), e = fmtIso(r.end_date);
+          return s && e && s <= dayIso && dayIso <= e;
+        });
+        if (cHit) {
+          return `<div class="cal-cell cal-rent"><span>CONTRAT</span><span class="cal-sub">N° ${esc(cHit.contract_no || "—")}</span></div>`;
+        }
+        const mHit = maintList.find(m => match7(car, m.car) && m.date === dayIso);
+        if (mHit) {
+          return `<div class="cal-cell cal-maint"><span>MAINT</span><span class="cal-sub">${esc(mHit.kind)}</span></div>`;
+        }
+        return `<div class="cal-cell cal-free"><span>LIBRE</span></div>`;
+      }).join("");
+      return `<div class="cal-car">${esc(car)}</div>${cells}`;
+    }).join("");
+
+    $("calendarGrid").innerHTML = `<div class="cal-grid">${head}${rows}</div>`;
+  }
+
+  $("calStart").addEventListener("change", renderCalendar);
+  $("calTodayBtn").addEventListener("click", () => { $("calStart").value = todayIso(); renderCalendar(); });
+
+  // 3. MAINTENANCE & DÉPENSES
+  function hydrateMaint(rows) {
+    const out = [];
+    for (const r of (rows || [])) {
+      if (r.action_type !== "MAINTENANCE_LOG") continue;
+      const raw = String(r.notes || "");
+      const m = raw.match(/\[M7_META:([^\]]+)\]/);
+      let d = {};
+      if (m) {
+        try { d = JSON.parse(decodeURIComponent(m[1])); } catch (_) {}
+      }
+      const cleanNote = d.notes !== undefined ? d.notes : raw.replace(/\s*\[M7_META:[^\]]+\]/g, "").trim();
+      const rawAmt = num(d.amount ?? r.total_tnd);
+      const isAvoir = Boolean(d.isAvoir || d.kind === "Facture Avoir" || rawAmt < 0);
+      const amt = isAvoir ? -Math.abs(rawAmt) : Math.abs(rawAmt);
+      out.push({
+        id: r.id,
+        car: find7(d.car || r.vehicle_name) || r.vehicle_name || "—",
+        kind: d.kind || r.client_name || "Maintenance",
+        date: d.date || fmtIso(r.created_at),
+        facture: d.facture || "",
+        cheque: d.cheque || "",
+        isAvoir,
+        amount: amt,
+        notes: cleanNote,
+        created_at: r.created_at || ""
+      });
+    }
+    out.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")) || String(b.created_at || "").localeCompare(String(a.created_at || "")));
+    maintList = out;
+  }
+
+  $("mIsAvoir").addEventListener("change", () => {
+    if ($("mIsAvoir").checked) $("mKind").value = "Facture Avoir";
+  });
+
+  function clearMaintForm() {
+    $("maintForm").reset();
+    $("editMaintId").value = "";
+    $("saveMaintBtn").textContent = "Enregistrer";
+    $("mDate").value = todayIso();
+    if (selectedCar !== "ALL") $("mCar").value = selectedCar;
+  }
+  $("clearMaintBtn").addEventListener("click", clearMaintForm);
+
+  function renderMaintenance() {
+    if (!$("mDate").value) $("mDate").value = todayIso();
+
+    $("maintPerCarGrid").innerHTML = FLEET_7.map(car => {
+      const tot = getExpensesByCar(car);
+      const count = maintList.filter(x => match7(car, x.car)).length;
+      return `<div class="car-card">
+        <span class="c-name">${esc(car)}</span>
+        <span class="c-exp">${tot.toFixed(3)} DT</span>
+        <span class="c-meta">${count} opération(s)</span>
+      </div>`;
+    }).join("");
+
+    const x2Maint = maintList.filter(x => is7(x.car));
+    $("maintTbody").innerHTML = x2Maint.length ? x2Maint.map(m => {
+      const refs = [m.facture ? `Fact/Av: ${m.facture}` : "", m.cheque ? `Chq: ${m.cheque}` : ""].filter(Boolean).join(" · ") || "—";
+      return `<tr>
+        <td><b>${esc(fmtFr(m.date))}</b></td>
+        <td><b>${esc(m.car)}</b></td>
+        <td><span class="tag ${m.amount < 0 ? "ok" : "warn"}">${esc(m.kind)}</span></td>
+        <td>${esc(refs)}</td>
+        <td class="num" style="color:${m.amount < 0 ? "var(--green)" : "var(--red)"}">${m.amount > 0 ? "+" : ""}${m.amount.toFixed(3)} DT</td>
+        <td>${esc(m.notes || "—")}</td>
+        <td class="actions">
+          <button type="button" class="btn light sm" data-medit="${esc(m.id)}">Modifier</button>
+          <button type="button" class="btn red sm" data-mdel="${esc(m.id)}">Supprimer</button>
+        </td>
+      </tr>`;
+    }).join("") : `<tr><td colspan="7">Aucune opération.</td></tr>`;
+  }
+
+  $("maintForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const id = $("editMaintId").value.trim();
+    const car = $("mCar").value.trim();
+    const date = $("mDate").value.trim();
+    const rawAmt = num($("mAmount").value);
+    if (!car || !date || rawAmt === 0) return showToast("Véhicule, date et montant obligatoires.", "err");
+
+    const isAvoir = $("mIsAvoir").checked || $("mKind").value === "Facture Avoir" || rawAmt < 0;
+    const amount = isAvoir ? -Math.abs(rawAmt) : Math.abs(rawAmt);
+    const kind = $("mKind").value;
+    const facture = $("mFacture").value.trim();
+    const cheque = $("mCheque").value.trim();
+    const notes = $("mNotes").value.trim();
+
+    const meta = encodeURIComponent(JSON.stringify({ car, kind, date, facture, cheque, isAvoir, amount, notes }));
+    const payload = {
+      booking_code: facture || cheque || "M7-" + date,
+      action_type: "MAINTENANCE_LOG",
+      client_name: kind,
+      vehicle_name: car,
+      deposit_pct: 0,
+      total_tnd: amount,
+      deposit_tnd: amount,
+      remaining_tnd: 0,
+      status: isAvoir ? "avoir" : "maintenance",
+      notes: `[M7_META:${meta}] ${notes}`.trim()
+    };
+
+    const res = id
+      ? await sb.from("reservation_logs").update(payload).eq("id", id).select()
+      : await sb.from("reservation_logs").insert([payload]).select();
+    if (res.error) return showToast("Erreur : " + res.error.message, "err");
+    showToast(id ? "Opération mise à jour." : "Opération enregistrée.");
+    clearMaintForm();
+    await loadData();
+  });
+
+  $("maintTbody").addEventListener("click", async e => {
+    const editBtn = e.target.closest("[data-medit]");
+    if (editBtn) {
+      const m = maintList.find(x => String(x.id) === String(editBtn.dataset.medit));
+      if (!m) return;
+      $("editMaintId").value = m.id;
+      $("saveMaintBtn").textContent = "Mettre à jour";
+      $("mCar").value = find7(m.car) || "";
+      $("mKind").value = m.kind || "Vidange";
+      $("mDate").value = fmtIso(m.date) || todayIso();
+      $("mFacture").value = m.facture || "";
+      $("mCheque").value = m.cheque || "";
+      $("mAmount").value = m.amount;
+      $("mIsAvoir").checked = Boolean(m.isAvoir || m.amount < 0);
+      $("mNotes").value = m.notes || "";
+      $("maintForm").scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+
+    const delBtn = e.target.closest("[data-mdel]");
+    if (!delBtn) return;
+    if (!confirm("Supprimer cette opération ?")) return;
+    const { error } = await sb.from("reservation_logs").delete().eq("id", delBtn.dataset.mdel);
+    if (error) return showToast("Erreur : " + error.message, "err");
+    showToast("Opération supprimée.");
+    await loadData();
+  });
+
+  // 4. RETOURS & DÉPARTS
+  function renderAlerts() {
+    const today = todayIso();
+    const tomorrow = offsetIso(today, 1);
+    const dueToday = [], dueTomorrow = [], returnedPast = [], departToday = [];
+
+    for (const r of contracts) {
+      const s = fmtIso(r.start_date), e = fmtIso(r.end_date);
+      if (s === today) departToday.push(r);
+      if (e) {
+        if (e === today) dueToday.push(r);
+        else if (e === tomorrow) dueTomorrow.push(r);
+        else if (e < today) returnedPast.push(r);
+      }
+    }
+
+    $("alertsKpis").innerHTML = `
+      <div class="stat info no-click"><div class="lbl">Tarja3 Lyoum</div><div class="val">${dueToday.length}</div><div class="sub">${esc(fmtFr(today))}</div></div>
+      <div class="stat warn no-click"><div class="lbl">Tarja3 Ghodwa</div><div class="val">${dueTomorrow.length}</div><div class="sub">${esc(fmtFr(tomorrow))}</div></div>
+      <div class="stat good no-click"><div class="lbl">Ray Raja3at</div><div class="val">${returnedPast.length}</div><div class="sub">Retour passé</div></div>
+      <div class="stat bad no-click"><div class="lbl">Départs Lyoum</div><div class="val">${departToday.length}</div><div class="sub">${esc(fmtFr(today))}</div></div>
+    `;
+
+    const drawList = (arr, cls, emptyMsg, makeText) => {
+      if (!arr.length) return `<div class="sub">${esc(emptyMsg)}</div>`;
+      return arr.map(r => `<div class="alert-item ${cls}">
+        <div><b>${esc(makeText(r))}</b><div class="sub">Contrat N° ${esc(r.contract_no || "—")} · ${esc(r.client_name || "—")}</div></div>
+        <span class="tag info">${esc(fmtFr(r.end_date || r.start_date))}</span>
+      </div>`).join("");
+    };
+
+    $("listDueToday").innerHTML = drawList(dueToday, "today", "Aucune voiture ne rentre aujourd'hui.",
+      r => `${contractCarName(r) || "Véhicule"} tarja3 lyoum (Contrat N° ${r.contract_no || "—"})`);
+    $("listDueTomorrow").innerHTML = drawList(dueTomorrow, "tomorrow", "Aucune voiture ne rentre demain.",
+      r => `${contractCarName(r) || "Véhicule"} tarja3 ghodwa (Contrat N° ${r.contract_no || "—"})`);
+    $("listReturnedPast").innerHTML = drawList(returnedPast, "past", "Aucune voiture avec date retour passée.",
+      r => `${contractCarName(r) || "Véhicule"} fatet date retour mte3ha (${fmtFr(r.end_date)}) — ray raja3at`);
+    $("listDepartToday").innerHTML = drawList(departToday, "depart", "Aucun départ aujourd'hui.",
+      r => `${contractCarName(r) || "Véhicule"} tekhroj lyoum (Contrat N° ${r.contract_no || "—"})`);
+  }
+
+  async function loadData() {
+    $("dbStatus").textContent = "Actualisation...";
+    const [cRes, mRes] = await Promise.all([
+      sb.from("cargo_contracts").select("*").order("created_at", { ascending: false }).limit(1000),
+      sb.from("reservation_logs").select("*").eq("action_type", "MAINTENANCE_LOG").order("created_at", { ascending: false }).limit(1000)
+    ]);
+    if (cRes.error) showToast("Erreur contrats : " + cRes.error.message, "err");
+    if (mRes.error) showToast("Erreur maintenance : " + mRes.error.message, "err");
+
+    contracts = cRes.data || [];
+    hydrateMaint(mRes.data || []);
+
+    renderFleet7Cards();
+    renderContracts();
+    renderCalendar();
+    renderMaintenance();
+    renderAlerts();
     $("dbStatus").textContent = "Connecté à Supabase · " + new Date().toLocaleTimeString("fr-FR");
   }
 
-  $("refreshAllBtn").addEventListener("click", refreshAll);
+  $("refreshBtn").addEventListener("click", loadData);
 
   async function startApp() {
-    if (!sb) {
-      $("loginScreen").hidden = false;
-      $("loginErr").textContent = "SDK Supabase introuvable.";
-      return;
-    }
+    if (!sb) return;
     const { data: { session } } = await sb.auth.getSession();
     if (!session) {
       $("loginScreen").hidden = false;
@@ -1099,16 +1350,9 @@
     $("loginScreen").hidden = true;
     $("mainApp").hidden = false;
     $("userLabel").textContent = session.user.email || "";
-
-    loadPlans();
-    if (!$("lpStartDate").value) $("lpStartDate").value = todayStr();
-    if (!$("lpDueDate").value) $("lpDueDate").value = todayStr();
-    if (!$("expDate").value) $("expDate").value = todayStr();
-
-    computeTva();
-    updateLeasingPreview();
-    renderLeasingPlans();
-    await refreshAll();
+    populateCarSelects();
+    syncContractCalc();
+    await loadData();
   }
 
   startApp();
