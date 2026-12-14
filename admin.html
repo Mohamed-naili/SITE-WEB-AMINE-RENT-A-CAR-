@@ -6,7 +6,6 @@
 <title>Cargo Rent Car & Amine Rent A Car — ERP Parc X2 (7 Véhicules)</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
-  /* ===== VARIABLES ===== */
   :root {
     --bg:#eef2f8; --surface:#fff; --surface-alt:#f8fafc; --surface-muted:#f1f5f9;
     --ink:#0f172a; --ink-2:#334155; --muted:#64748b; --line:#cbd5e1; --line-soft:#e2e8f0;
@@ -25,7 +24,6 @@
     --navy-soft:#16264a; --ok-bg:#10281b; --bad-bg:#2d1414; --warn-bg:#2d2410; --info-bg:#14233f; --cargo-soft:#2d2410;
   }
 
-  /* ===== BASE ===== */
   * { box-sizing:border-box; margin:0; padding:0; }
   html { scroll-behavior:smooth; }
   body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -35,7 +33,7 @@
   [hidden] { display:none !important; }
   .wrap { max-width:1440px; margin:0 auto; }
 
-  /* ===== EN-TÊTE ===== */
+  /* EN-TÊTE */
   .topbar { background:linear-gradient(135deg,var(--surface),var(--surface-alt)); border:1px solid var(--line);
     border-top:4px solid var(--navy); border-radius:var(--radius-lg); padding:16px 22px; margin-bottom:14px;
     display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; box-shadow:var(--shadow-md); }
@@ -46,13 +44,11 @@
   .brand-badge.amine { background:var(--cargo-soft); border-color:var(--cargo-line); color:#78350f; }
   html[data-theme="dark"] .brand-badge.amine { color:#fcd34d; }
   .brand-badge svg { width:21px; height:21px; flex-shrink:0; }
-  .brand-title-group h1 { font-size:19px; font-weight:800; letter-spacing:-.01em; }
-  .brand-title-group small { display:block; font-size:12px; color:var(--muted); font-weight:600; margin-top:2px; }
   .company-pill-bar { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
   .company-pill { font-size:11.5px; font-weight:700; background:var(--surface-muted); color:var(--ink-2);
     padding:3px 10px; border-radius:999px; border:1px solid var(--line-soft); }
 
-  /* ===== ONGLETS (collants en haut) ===== */
+  /* ONGLETS */
   .tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; background:var(--surface); padding:10px 12px;
     border-radius:var(--radius-lg); border:1px solid var(--line); box-shadow:var(--shadow-sm);
     position:sticky; top:8px; z-index:50; }
@@ -64,7 +60,7 @@
   .tab-btn.active { background:linear-gradient(135deg,var(--navy),var(--navy-2)); border-color:var(--navy);
     color:#fff; box-shadow:0 3px 10px rgba(11,36,71,.28); }
 
-  /* ===== PANNEAUX ===== */
+  /* PANNEAUX */
   .box { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg);
     padding:20px 22px; margin-bottom:18px; box-shadow:var(--shadow-sm); }
   .box h2 { font-size:17px; font-weight:800; margin-bottom:15px; padding-bottom:10px;
@@ -76,14 +72,12 @@
     padding:16px 18px; margin-bottom:16px; }
   .sub-panel:last-child { margin-bottom:0; }
 
-  /* ===== KPI & CARTES VÉHICULES ===== */
+  /* KPI & CARTES VÉHICULES */
   .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:12px; margin-bottom:18px; }
   .stat { background:var(--surface-alt); border:1px solid var(--line); border-radius:var(--radius-md);
-    padding:14px 16px; text-align:left; cursor:pointer; font-family:inherit; color:inherit;
+    padding:14px 16px; text-align:left; font-family:inherit; color:inherit;
     transition:transform .15s ease, box-shadow .15s ease; }
   .stat:hover { box-shadow:var(--shadow-md); transform:translateY(-2px); }
-  .stat.no-click { cursor:default; }
-  .stat.selected { background:var(--navy-soft); border-color:var(--navy); box-shadow:0 0 0 2px rgba(11,36,71,.16); }
   .stat .lbl { font-size:11.5px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
   .stat .val { font-size:20px; font-weight:800; margin:5px 0; font-variant-numeric:tabular-nums;
     font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
@@ -107,14 +101,13 @@
   .car-card.active .c-rec { color:#86efac; } .car-card.active .c-exp { color:#fca5a5; }
   .car-card.active .c-net { color:#93c5fd; } .car-card.active .c-meta { color:#cbd5e1; }
 
-  /* ===== FORMULAIRES ===== */
+  /* FORMULAIRES */
   .grid-form { display:grid; grid-template-columns:repeat(auto-fit,minmax(195px,1fr)); gap:12px; }
   .field { margin-bottom:10px; }
   .field label { display:block; font-size:12.5px; font-weight:700; color:var(--ink-2); margin-bottom:4px; }
   .field input, .field select, .field textarea { width:100%; font-family:inherit; font-size:14px; padding:9px 11px;
     border:1px solid var(--line); border-radius:var(--radius-sm); background:var(--surface); color:var(--ink);
     transition:border-color .15s, box-shadow .15s; }
-  .field input:hover, .field select:hover { border-color:#94a3b8; }
   .field input:focus, .field select:focus, .field textarea:focus { outline:none; border-color:var(--navy);
     box-shadow:0 0 0 3px rgba(25,55,109,.18); }
   .tick-row { display:flex; gap:14px; align-items:center; padding:7px 10px; border:1px solid var(--line);
@@ -128,7 +121,7 @@
   html[data-theme="dark"] .calc-item .val { color:#93c5fd; }
   .calc-item.tax .val { color:var(--warn); } .calc-item.ttc .val { color:var(--ok); }
 
-  /* ===== BOUTONS & BADGES ===== */
+  /* BOUTONS & BADGES */
   .btn { font-family:inherit; font-size:13px; font-weight:700; padding:8px 14px; border-radius:10px;
     border:1px solid var(--navy); background:var(--navy); color:#fff; cursor:pointer; display:inline-flex;
     align-items:center; justify-content:center; gap:6px; letter-spacing:.01em;
@@ -146,7 +139,7 @@
   .tag.warn { background:var(--warn-bg); color:var(--warn); border:1px solid var(--warn-line); }
   .tag.info { background:var(--info-bg); color:var(--info); border:1px solid var(--info-line); }
 
-  /* ===== CONTRAT & TABLEAUX ===== */
+  /* CONTRAT & TABLEAUX */
   .latest-contract-card { background:var(--surface-alt); border:1px solid var(--line); border-left:4px solid var(--navy);
     border-radius:var(--radius-md); padding:15px 17px; margin-bottom:14px; }
   .latest-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(155px,1fr)); gap:10px; margin-top:10px; }
@@ -165,7 +158,7 @@
   td input[type="text"], td input[type="number"] { width:100%; padding:6px 8px; border:1px solid var(--line);
     border-radius:7px; font:inherit; background:var(--surface); color:var(--ink); }
 
-  /* ===== CALENDRIER 14 JOURS ===== */
+  /* CALENDRIER 14 JOURS */
   .cal-grid { display:grid; grid-template-columns:240px repeat(14,minmax(68px,1fr)); gap:5px; min-width:1160px; }
   .cal-head { font-size:11.5px; font-weight:800; text-align:center; padding:7px 4px; background:var(--surface-alt);
     border:1px solid var(--line); border-radius:8px; }
@@ -179,7 +172,7 @@
   .cal-sub { font-size:9.5px; font-weight:600; margin-top:2px; max-width:100%; overflow:hidden;
     text-overflow:ellipsis; white-space:nowrap; }
 
-  /* ===== PROGRESSION & COFFRE-FORT ===== */
+  /* PROGRESSION & COFFRE-FORT */
   .progress-track { width:100%; height:11px; background:var(--line-soft); border-radius:999px; overflow:hidden; margin:6px 0 3px; }
   .progress-fill { height:100%; background:linear-gradient(90deg,var(--navy),var(--navy-2)); transition:width .3s ease; }
   .progress-fill.done { background:var(--ok); }
@@ -189,7 +182,7 @@
   .vault-card:hover { box-shadow:var(--shadow-md); transform:translateY(-2px); }
   .vault-card-head { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
 
-  /* ===== DOCUMENT A4 (Facture / Offre de prix) — toujours clair ===== */
+  /* DOCUMENT A4 */
   .doc-preview-shell { background:#cbd5e1; padding:20px; border-radius:var(--radius-md); overflow-x:auto; }
   .a4-sheet { width:210mm; min-height:285mm; margin:0 auto; background:#fff; color:#0f172a; padding:16mm 16mm 14mm;
     box-shadow:0 10px 30px rgba(15,23,42,.2); border:1px solid #94a3b8; font-size:13px; line-height:1.45;
@@ -220,7 +213,7 @@
     border-top:1px dashed #94a3b8; font-size:12px; font-weight:700; color:#0f172a; }
   .a4-footer { border-top:2px solid #0b2447; padding-top:8px; margin-top:18px; font-size:11px; color:#475569; text-align:center; }
 
-  /* ===== CONNEXION, ALERTES, TOAST ===== */
+  /* CONNEXION, ALERTES, TOAST */
   .login-box { max-width:430px; margin:64px auto; background:var(--surface); border:1px solid var(--line);
     border-top:4px solid var(--navy); border-radius:var(--radius-lg); padding:26px; box-shadow:var(--shadow-md); }
   .login-box h2 { font-size:19px; margin-bottom:14px; }
@@ -234,14 +227,11 @@
   #x2Top { position:fixed; left:16px; bottom:16px; width:42px; height:42px; border-radius:50%; border:none;
     background:var(--navy); color:#fff; font-size:18px; cursor:pointer; box-shadow:var(--shadow-md); z-index:250; }
 
-  /* ===== RESPONSIVE MOBILE ===== */
   @media (max-width:720px) {
     body { padding:10px; } .box { padding:14px; }
     .topbar { padding:12px; } .tabs { top:4px; }
     .tab-btn { font-size:12.5px; padding:8px 10px; }
   }
-
-  /* ===== IMPRESSION ===== */
   @media print {
     body { background:#fff !important; padding:0 !important; }
     .topbar, .tabs, .no-print, #toastBox, #x2Banner, #x2Top { display:none !important; }
@@ -252,27 +242,21 @@
 </style>
 </head>
 <body>
-<!-- =====================================================================
-     PARTIE 2/6 — à coller juste après <body> (remplace le marqueur de la partie 1)
-     ===================================================================== -->
 
-<!-- ===== ÉCRAN DE CONNEXION SUPABASE ===== -->
+<!-- ÉCRAN DE CONNEXION -->
 <div id="loginScreen" class="login-box" hidden>
   <div class="brand-lockup" style="margin-bottom:14px">
     <span class="brand-badge cargo">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <rect x="2" y="7" width="14" height="9" rx="1"/>
-        <path d="M16 10h4l2 3v3h-6v-6z"/>
-        <circle cx="6.5" cy="17" r="1.5"/>
-        <circle cx="18.5" cy="17" r="1.5"/>
+        <rect x="2" y="7" width="14" height="9" rx="1"/><path d="M16 10h4l2 3v3h-6v-6z"/>
+        <circle cx="6.5" cy="17" r="1.5"/><circle cx="18.5" cy="17" r="1.5"/>
       </svg>
       CARGO RENT CAR
     </span>
     <span class="brand-badge amine">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M3 13l2-5h14l2 5v5h-2v-2H5v2H3v-5z"/>
-        <circle cx="7.5" cy="14" r="1.5"/>
-        <circle cx="16.5" cy="14" r="1.5"/>
+        <circle cx="7.5" cy="14" r="1.5"/><circle cx="16.5" cy="14" r="1.5"/>
       </svg>
       AMINE RENT A CAR
     </span>
@@ -289,10 +273,11 @@
     </div>
     <div id="loginErr" class="err-msg"></div>
     <button type="submit" class="btn" id="loginBtn" style="width:100%">Se connecter</button>
+    <button type="button" class="btn light" id="offlineModeBtn" style="width:100%;margin-top:8px">Ouvrir en Mode Local (Hors-ligne)</button>
   </form>
 </div>
 
-<!-- ===== APPLICATION PRINCIPALE (fermée à la fin de la partie 5) ===== -->
+<!-- APPLICATION PRINCIPALE -->
 <div id="mainApp" class="wrap" hidden>
 
   <!-- EN-TÊTE ENTREPRISE -->
@@ -301,18 +286,15 @@
       <div class="brand-lockup">
         <span class="brand-badge cargo">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="2" y="7" width="14" height="9" rx="1"/>
-            <path d="M16 10h4l2 3v3h-6v-6z"/>
-            <circle cx="6.5" cy="17" r="1.5"/>
-            <circle cx="18.5" cy="17" r="1.5"/>
+            <rect x="2" y="7" width="14" height="9" rx="1"/><path d="M16 10h4l2 3v3h-6v-6z"/>
+            <circle cx="6.5" cy="17" r="1.5"/><circle cx="18.5" cy="17" r="1.5"/>
           </svg>
           CARGO RENT CAR — كارقو لكراء السيارات
         </span>
         <span class="brand-badge amine">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M3 13l2-5h14l2 5v5h-2v-2H5v2H3v-5z"/>
-            <circle cx="7.5" cy="14" r="1.5"/>
-            <circle cx="16.5" cy="14" r="1.5"/>
+            <circle cx="7.5" cy="14" r="1.5"/><circle cx="16.5" cy="14" r="1.5"/>
           </svg>
           AMINE RENT A CAR (Parc X2 — 7 Véhicules)
         </span>
@@ -323,19 +305,23 @@
         <span class="company-pill">GSM : 21 289 073</span>
         <span class="company-pill">Code TVA : 1912350 B / A / M / 000</span>
       </div>
-      <small id="dbStatus" style="display:block;margin-top:6px;color:var(--muted);font-weight:600">Connexion Supabase...</small>
+      <small id="dbStatus" style="display:block;margin-top:6px;color:var(--muted);font-weight:600">Initialisation...</small>
     </div>
 
     <div class="actions">
       <span id="userLabel" style="font-size:12.5px;font-weight:700;color:var(--ink-2)"></span>
       <button type="button" class="btn light sm" id="themeBtn">Mode sombre</button>
       <button type="button" class="btn light sm" id="exportBackupBtn">Sauvegarde JSON</button>
+      <label class="btn light sm" style="cursor:pointer">
+        Restaurer JSON
+        <input id="importBackupInput" type="file" accept=".json" hidden>
+      </label>
       <button type="button" class="btn light sm" id="refreshBtn">Actualiser</button>
       <button type="button" class="btn red sm" id="logoutBtn">Déconnexion</button>
     </div>
   </div>
 
-  <!-- BANDEAU D'ALERTES (rempli par la partie 6) -->
+  <!-- BANDEAU D'ALERTES -->
   <div id="x2Banner" hidden></div>
 
   <!-- NAVIGATION : 7 MODULES -->
@@ -349,9 +335,7 @@
     <button type="button" class="tab-btn" data-tab="vault">7. Coffre-Fort Documents</button>
   </div>
 
-  <!-- =======================================================================
-       MODULE 1 : CONTRATS PARC X2 (7 VÉHICULES)
-       ======================================================================= -->
+  <!-- MODULE 1 : CONTRATS PARC X2 -->
   <section id="tab-contracts" class="box">
     <div id="x2Kpis" class="cards"></div>
 
@@ -425,7 +409,6 @@
         </div>
       </div>
 
-      <!-- Avertissement de chevauchement (rempli par la partie 6) -->
       <div id="overlapWarn" class="tag bad" style="margin-top:10px;display:none"></div>
 
       <div class="actions" style="margin-top:12px">
@@ -437,14 +420,14 @@
     <h2>
       <span>Dernier Contrat Enregistré</span>
       <div class="actions">
-        <input id="filterNo" type="search" placeholder="Rechercher N° contrat..." style="font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;width:170px;background:var(--surface);color:var(--ink)">
+        <input id="filterNo" type="search" placeholder="Rechercher N° / Client..." style="font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;width:185px;background:var(--surface);color:var(--ink)">
         <input id="filterDate" type="search" placeholder="Date (JJ/MM/AAAA)..." style="font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;width:165px;background:var(--surface);color:var(--ink)">
         <button type="button" class="btn light sm" id="clearFilterBtn">Effacer filtre</button>
       </div>
     </h2>
 
     <div id="latestContractPanel" class="latest-contract-card">
-      <div style="color:var(--muted);font-size:13px">Chargement du dernier contrat...</div>
+      <div style="color:var(--muted);font-size:13px">Aucun contrat enregistré pour le moment.</div>
     </div>
 
     <div style="margin-bottom:18px">
@@ -453,21 +436,12 @@
         <table>
           <thead>
             <tr>
-              <th>N°</th>
-              <th>Type</th>
-              <th>Véhicule (7)</th>
-              <th>Client</th>
-              <th>Départ</th>
-              <th>Retour</th>
-              <th class="num">Jours</th>
-              <th class="num">HT</th>
-              <th class="num">Taxe</th>
-              <th class="num">Total</th>
-              <th>Actions</th>
+              <th>N°</th><th>Type</th><th>Véhicule (7)</th><th>Client</th><th>Départ</th><th>Retour</th>
+              <th class="num">Jours</th><th class="num">HT</th><th class="num">Taxe</th><th class="num">Total</th><th>Actions</th>
             </tr>
           </thead>
           <tbody id="contractsTbody">
-            <tr><td colspan="11">Chargement...</td></tr>
+            <tr><td colspan="11">Aucun contrat.</td></tr>
           </tbody>
         </table>
       </div>
@@ -477,13 +451,8 @@
     <div id="batchCards" class="cards"></div>
     <div id="batchDetailBox" class="box" style="background:var(--surface-alt)" hidden></div>
   </section>
-  <!-- =====================================================================
-       PARTIE 3/6 — à coller après la partie 2 (à la place du commentaire final)
-       ===================================================================== -->
 
-  <!-- =======================================================================
-       MODULE 2 : FACTURE PROFESSIONNELLE & OFFRE DE PRIX (AVEC RETENUE À LA SOURCE)
-       ======================================================================= -->
+  <!-- MODULE 2 : FACTURE & OFFRE DE PRIX -->
   <section id="tab-billing" class="box" hidden>
     <h2 class="no-print">
       <span>Générateur Facture Professionnelle &amp; Offre de Prix (Retenue à la Source)</span>
@@ -617,7 +586,7 @@
       </div>
     </div>
 
-    <!-- APERÇU DOCUMENT A4 OFFICIEL PRÊT À IMPRIMER -->
+    <!-- APERÇU DOCUMENT A4 -->
     <div class="doc-preview-shell">
       <div class="a4-sheet" id="a4Sheet">
         <div>
@@ -675,42 +644,15 @@
             </div>
 
             <table class="a4-totals">
-              <tr>
-                <td>Total Brut HT</td>
-                <td class="num" id="prevSubHt">0.000 DT</td>
-              </tr>
-              <tr id="prevDiscRow" hidden>
-                <td>Remise (<span id="prevDiscPct">0</span>%)</td>
-                <td class="num" id="prevDiscAmt">-0.000 DT</td>
-              </tr>
-              <tr>
-                <td>Net Commercial HT</td>
-                <td class="num" id="prevNetHt">0.000 DT</td>
-              </tr>
-              <tr>
-                <td>TVA (<span id="prevTvaPct">19</span>%)</td>
-                <td class="num" id="prevTvaAmt">0.000 DT</td>
-              </tr>
-              <tr>
-                <td>Droit de Timbre Fiscal</td>
-                <td class="num" id="prevTimbreAmt">1.000 DT</td>
-              </tr>
-              <tr class="grand">
-                <td>TOTAL TTC</td>
-                <td class="num" id="prevTotalTtc">0.000 DT</td>
-              </tr>
-              <tr id="prevRsRow" hidden>
-                <td>Retenue à la Source (<span id="prevRsPct">0</span>%)</td>
-                <td class="num" style="color:#b91c1c" id="prevRsAmt">-0.000 DT</td>
-              </tr>
-              <tr id="prevAdvRow" hidden>
-                <td>Avance / Acompte versé</td>
-                <td class="num" id="prevAdvAmt">-0.000 DT</td>
-              </tr>
-              <tr class="netpay">
-                <td>NET À PAYER</td>
-                <td class="num" id="prevNetToPay">0.000 DT</td>
-              </tr>
+              <tr><td>Total Brut HT</td><td class="num" id="prevSubHt">0.000 DT</td></tr>
+              <tr id="prevDiscRow" hidden><td>Remise (<span id="prevDiscPct">0</span>%)</td><td class="num" id="prevDiscAmt">-0.000 DT</td></tr>
+              <tr><td>Net Commercial HT</td><td class="num" id="prevNetHt">0.000 DT</td></tr>
+              <tr><td>TVA (<span id="prevTvaPct">19</span>%)</td><td class="num" id="prevTvaAmt">0.000 DT</td></tr>
+              <tr><td>Droit de Timbre Fiscal</td><td class="num" id="prevTimbreAmt">1.000 DT</td></tr>
+              <tr class="grand"><td>TOTAL TTC</td><td class="num" id="prevTotalTtc">0.000 DT</td></tr>
+              <tr id="prevRsRow" hidden><td>Retenue à la Source (<span id="prevRsPct">0</span>%)</td><td class="num" style="color:#b91c1c" id="prevRsAmt">-0.000 DT</td></tr>
+              <tr id="prevAdvRow" hidden><td>Avance / Acompte versé</td><td class="num" id="prevAdvAmt">-0.000 DT</td></tr>
+              <tr class="netpay"><td>NET À PAYER</td><td class="num" id="prevNetToPay">0.000 DT</td></tr>
             </table>
           </div>
         </div>
@@ -728,9 +670,7 @@
     </div>
   </section>
 
-  <!-- =======================================================================
-       MODULE 3 : CALENDRIER 14 JOURS & ALERTES ÉCHÉANCES FLOTTE
-       ======================================================================= -->
+  <!-- MODULE 3 : CALENDRIER & ALERTES -->
   <section id="tab-calendar" class="box" hidden>
     <h2>
       <span>Calendrier Parc X2 (14 Jours)</span>
@@ -782,31 +722,18 @@
     <div class="table-wrap">
       <table>
         <thead>
-          <tr>
-            <th>Véhicule</th>
-            <th>Échéance</th>
-            <th>Date Limite</th>
-            <th>Statut</th>
-            <th>Note</th>
-            <th>Action</th>
-          </tr>
+          <tr><th>Véhicule</th><th>Échéance</th><th>Date Limite</th><th>Statut</th><th>Note</th><th>Action</th></tr>
         </thead>
         <tbody id="alertsTbody">
           <tr><td colspan="6">Aucune échéance enregistrée.</td></tr>
         </tbody>
       </table>
     </div>
-  </sectiont
-    <!-- =====================================================================
-       PARTIE 4/6 — à coller après la partie 3 (à la place du commentaire final)
-       ===================================================================== -->
+  </section>
 
-  <!-- =======================================================================
-       MODULE 4 : DÉPENSES & MAINTENANCE PRO (PAR VOITURE & PAR CATÉGORIE)
-       ======================================================================= -->
+  <!-- MODULE 4 : DÉPENSES & MAINTENANCE PRO -->
   <section id="tab-maintenance" class="box" hidden>
     <h2>Dépenses &amp; Maintenance Pro (7 Véhicules Parc X2)</h2>
-
     <div id="maintKpis" class="cards"></div>
 
     <div class="sub-panel">
@@ -899,26 +826,16 @@
     <div class="table-wrap">
       <table>
         <thead>
-          <tr>
-            <th>Date</th>
-            <th>Véhicule (7)</th>
-            <th>Catégorie</th>
-            <th>Fournisseur</th>
-            <th>Facture / Paiement</th>
-            <th class="num">Montant TTC</th>
-            <th>Actions</th>
-          </tr>
+          <tr><th>Date</th><th>Véhicule (7)</th><th>Catégorie</th><th>Fournisseur</th><th>Facture / Paiement</th><th class="num">Montant TTC</th><th>Actions</th></tr>
         </thead>
         <tbody id="maintTbody">
-          <tr><td colspan="7">Chargement...</td></tr>
+          <tr><td colspan="7">Aucune dépense.</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
-  <!-- =======================================================================
-       MODULE 5 : COMPTABILITÉ GÉNÉRALE, TVA, RS & RÉSULTAT NET
-       ======================================================================= -->
+  <!-- MODULE 5 : COMPTABILITÉ & TVA -->
   <section id="tab-compta" class="box" hidden>
     <h2>
       <span>Comptabilité, Déclaration TVA &amp; Résultat Net — Parc X2</span>
@@ -934,39 +851,27 @@
 
     <div id="tvaKpis" class="cards"></div>
 
-    <!-- COMPTE DE RÉSULTAT ANALYTIQUE -->
     <div class="sub-panel">
       <h3>Compte de Résultat Analytique (Recettes − Dépenses − Charges Leasing)</h3>
       <div class="table-wrap">
         <table>
           <thead>
-            <tr>
-              <th>Poste Comptable</th>
-              <th>Détail / Base de Calcul</th>
-              <th class="num">Montant (DT)</th>
-            </tr>
+            <tr><th>Poste Comptable</th><th>Détail / Base de Calcul</th><th class="num">Montant (DT)</th></tr>
           </thead>
           <tbody id="pnlTbody"></tbody>
         </table>
       </div>
     </div>
 
-    <!-- TABLEAU RÉCAPITULATIF MENSUEL -->
     <div class="sub-panel">
       <h3>Synthèse Mensuelle (Chiffre d'Affaires, TVA Collectée, TVA Déductible, Solde)</h3>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Mois</th>
-              <th class="num">Contrats</th>
-              <th class="num">CA HT</th>
-              <th class="num">TVA Collectée</th>
-              <th class="num">Taxes (N×2+1)</th>
-              <th class="num">Dépenses TTC</th>
-              <th class="num">TVA Déductible</th>
-              <th class="num">TVA Nette</th>
-              <th class="num">Résultat Net</th>
+              <th>Mois</th><th class="num">Contrats</th><th class="num">CA HT</th><th class="num">TVA Collectée</th>
+              <th class="num">Taxes (N×2+1)</th><th class="num">Dépenses TTC</th><th class="num">TVA Déductible</th>
+              <th class="num">TVA Nette</th><th class="num">Résultat Net</th>
             </tr>
           </thead>
           <tbody id="monthlyComptaTbody"></tbody>
@@ -980,14 +885,8 @@
         <table>
           <thead>
             <tr>
-              <th>N°</th>
-              <th>Véhicule</th>
-              <th>Date Départ</th>
-              <th class="num">Jours</th>
-              <th class="num">Base HT</th>
-              <th class="num">TVA Collectée</th>
-              <th class="num">Taxe (N×2+1)</th>
-              <th class="num">Total Contrat</th>
+              <th>N°</th><th>Véhicule</th><th>Date Départ</th><th class="num">Jours</th>
+              <th class="num">Base HT</th><th class="num">TVA Collectée</th><th class="num">Taxe (N×2+1)</th><th class="num">Total Contrat</th>
             </tr>
           </thead>
           <tbody id="tvaContractsTbody"></tbody>
@@ -995,16 +894,10 @@
       </div>
     </div>
   </section>
-  <!-- =====================================================================
-       PARTIE 5/6 — à coller après la partie 4 (à la place du commentaire final)
-       ===================================================================== -->
 
-  <!-- =======================================================================
-       MODULE 6 : LEASING & SIMULATEUR PRO (CHARGE, RESTE À PAYER, AUTOFINANCEMENT)
-       ======================================================================= -->
+  <!-- MODULE 6 : LEASING & SIMULATEUR PRO -->
   <section id="tab-leasing" class="box" hidden>
     <h2>Gestion Professionnelle Leasing &amp; Autofinancement (7 Véhicules)</h2>
-
     <div id="leasingKpis" class="cards"></div>
 
     <div class="sub-panel">
@@ -1058,22 +951,10 @@
         </div>
 
         <div class="calc-bar">
-          <div class="calc-item">
-            <div class="lbl">Charge Mensuelle</div>
-            <div class="val" id="lLiveMonthly">0.000 DT/mois</div>
-          </div>
-          <div class="calc-item tax">
-            <div class="lbl">Déjà Payé (Apport + Éch.)</div>
-            <div class="val" id="lLivePaid">0.000 DT</div>
-          </div>
-          <div class="calc-item">
-            <div class="lbl">Reste à Payer (Pour Solder)</div>
-            <div class="val" id="lLiveRemaining">0.000 DT</div>
-          </div>
-          <div class="calc-item ttc">
-            <div class="lbl">Mois Restants &amp; Fin</div>
-            <div class="val" id="lLiveMonthsLeft">0 mois</div>
-          </div>
+          <div class="calc-item"><div class="lbl">Charge Mensuelle</div><div class="val" id="lLiveMonthly">0.000 DT/mois</div></div>
+          <div class="calc-item tax"><div class="lbl">Déjà Payé (Apport + Éch.)</div><div class="val" id="lLivePaid">0.000 DT</div></div>
+          <div class="calc-item"><div class="lbl">Reste à Payer (Pour Solder)</div><div class="val" id="lLiveRemaining">0.000 DT</div></div>
+          <div class="calc-item ttc"><div class="lbl">Mois Restants &amp; Fin</div><div class="val" id="lLiveMonthsLeft">0 mois</div></div>
         </div>
 
         <div class="actions" style="margin-top:12px">
@@ -1089,14 +970,8 @@
         <table>
           <thead>
             <tr>
-              <th>Mode</th>
-              <th>Véhicule</th>
-              <th>Organisme / Réf</th>
-              <th class="num">Charge / Mois</th>
-              <th class="num">Déjà Payé</th>
-              <th class="num">Reste à Payer</th>
-              <th>Avancement &amp; Mois Restants</th>
-              <th>Actions</th>
+              <th>Mode</th><th>Véhicule</th><th>Organisme / Réf</th><th class="num">Charge / Mois</th>
+              <th class="num">Déjà Payé</th><th class="num">Reste à Payer</th><th>Avancement &amp; Mois Restants</th><th>Actions</th>
             </tr>
           </thead>
           <tbody id="leasesTbody">
@@ -1106,38 +981,16 @@
       </div>
     </div>
 
-    <!-- SIMULATEUR LEASING VS AUTOFINANCEMENT + RENTABILITÉ -->
     <div class="sub-panel">
       <h3>Simulateur Décisionnel : Leasing vs Autofinancement &amp; Seuil de Rentabilité</h3>
       <div class="grid-form">
-        <div class="field">
-          <label for="simPrice">Prix Véhicule TTC (DT)</label>
-          <input id="simPrice" type="number" step="100" value="60900">
-        </div>
-        <div class="field">
-          <label for="simDeposit">Apport / Autofinancement Initial (DT)</label>
-          <input id="simDeposit" type="number" step="100" value="15000">
-        </div>
-        <div class="field">
-          <label for="simMonths">Durée Leasing (Mois)</label>
-          <input id="simMonths" type="number" min="1" max="120" value="36">
-        </div>
-        <div class="field">
-          <label for="simPaidMonths">Mois Déjà Payés (Simulation)</label>
-          <input id="simPaidMonths" type="number" min="0" max="120" value="12">
-        </div>
-        <div class="field">
-          <label for="simMarginPct">Marge / Frais Leasing (%)</label>
-          <input id="simMarginPct" type="number" step="0.1" min="0" value="12.5">
-        </div>
-        <div class="field">
-          <label for="simAutoMonthly">Charge Autofinancement / Mois (DT)</label>
-          <input id="simAutoMonthly" type="number" step="10" value="1500">
-        </div>
-        <div class="field">
-          <label for="simDailyRent">Tarif Location Moyen / Jour (DT)</label>
-          <input id="simDailyRent" type="number" step="5" value="100">
-        </div>
+        <div class="field"><label for="simPrice">Prix Véhicule TTC (DT)</label><input id="simPrice" type="number" step="100" value="60900"></div>
+        <div class="field"><label for="simDeposit">Apport / Autofinancement Initial (DT)</label><input id="simDeposit" type="number" step="100" value="15000"></div>
+        <div class="field"><label for="simMonths">Durée Leasing (Mois)</label><input id="simMonths" type="number" min="1" max="120" value="36"></div>
+        <div class="field"><label for="simPaidMonths">Mois Déjà Payés (Simulation)</label><input id="simPaidMonths" type="number" min="0" max="120" value="12"></div>
+        <div class="field"><label for="simMarginPct">Marge / Frais Leasing (%)</label><input id="simMarginPct" type="number" step="0.1" min="0" value="12.5"></div>
+        <div class="field"><label for="simAutoMonthly">Charge Autofinancement / Mois (DT)</label><input id="simAutoMonthly" type="number" step="10" value="1500"></div>
+        <div class="field"><label for="simDailyRent">Tarif Location Moyen / Jour (DT)</label><input id="simDailyRent" type="number" step="5" value="100"></div>
       </div>
 
       <div id="simResultsCards" class="cards" style="margin-top:8px"></div>
@@ -1146,13 +999,8 @@
         <table>
           <thead>
             <tr>
-              <th>Option de Financement</th>
-              <th class="num">Apport Initial</th>
-              <th class="num">Charge Mensuelle</th>
-              <th class="num">Coût Total</th>
-              <th class="num">Déjà Payé</th>
-              <th class="num">Reste à Payer</th>
-              <th>Temps Restant &amp; Jours Location / Mois</th>
+              <th>Option de Financement</th><th class="num">Apport Initial</th><th class="num">Charge Mensuelle</th>
+              <th class="num">Coût Total</th><th class="num">Déjà Payé</th><th class="num">Reste à Payer</th><th>Temps Restant &amp; Jours Location / Mois</th>
             </tr>
           </thead>
           <tbody id="simCompareTbody"></tbody>
@@ -1161,9 +1009,7 @@
     </div>
   </section>
 
-  <!-- =======================================================================
-       MODULE 7 : COFFRE-FORT DOCUMENTS (ARCHIVAGE FICHIERS & PIÈCES)
-       ======================================================================= -->
+  <!-- MODULE 7 : COFFRE-FORT DOCUMENTS -->
   <section id="tab-vault" class="box" hidden>
     <h2>
       <span>Coffre-Fort Documents &amp; Archives (Cartes Grises, Contrats, Factures, Leasing)</span>
@@ -1184,10 +1030,7 @@
       <h3>Ajouter un Document dans le Coffre-Fort</h3>
       <form id="vaultForm">
         <div class="grid-form">
-          <div class="field">
-            <label for="vTitle">Titre du Document *</label>
-            <input id="vTitle" type="text" placeholder="Ex: Carte Grise Seat Ibiza 262 TUN 8440" required>
-          </div>
+          <div class="field"><label for="vTitle">Titre du Document *</label><input id="vTitle" type="text" placeholder="Ex: Carte Grise Seat Ibiza 262 TUN 8440" required></div>
           <div class="field">
             <label for="vCat">Catégorie *</label>
             <select id="vCat">
@@ -1199,32 +1042,12 @@
               <option value="Autre Document">Autre Document</option>
             </select>
           </div>
-          <div class="field">
-            <label for="vCar">Véhicule Associé</label>
-            <select id="vCar">
-              <option value="Général / Société">Général / Société</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="vRef">N° Référence / Série</label>
-            <input id="vRef" type="text" placeholder="Ex: N° Police, N° Facture...">
-          </div>
-          <div class="field">
-            <label for="vDate">Date Document</label>
-            <input id="vDate" type="date">
-          </div>
-          <div class="field">
-            <label for="vFile">Fichier (PDF, Image, Scan — max 2 Mo)</label>
-            <input id="vFile" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.doc,.docx,.xlsx">
-          </div>
-          <div class="field">
-            <label for="vLink">Ou Lien Cloud (Google Drive / URL)</label>
-            <input id="vLink" type="url" placeholder="https://...">
-          </div>
-          <div class="field">
-            <label for="vNotes">Notes</label>
-            <input id="vNotes" type="text" placeholder="Emplacement physique ou remarque">
-          </div>
+          <div class="field"><label for="vCar">Véhicule Associé</label><select id="vCar"><option value="Général / Société">Général / Société</option></select></div>
+          <div class="field"><label for="vRef">N° Référence / Série</label><input id="vRef" type="text" placeholder="Ex: N° Police, N° Facture..."></div>
+          <div class="field"><label for="vDate">Date Document</label><input id="vDate" type="date"></div>
+          <div class="field"><label for="vFile">Fichier (PDF, Image, Scan — max 2 Mo)</label><input id="vFile" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.doc,.docx,.xlsx"></div>
+          <div class="field"><label for="vLink">Ou Lien Cloud (Google Drive / URL)</label><input id="vLink" type="url" placeholder="https://..."></div>
+          <div class="field"><label for="vNotes">Notes</label><input id="vNotes" type="text" placeholder="Emplacement physique ou remarque"></div>
         </div>
         <button type="submit" class="btn" id="saveVaultBtn">Enregistrer dans le Coffre-Fort</button>
       </form>
@@ -1233,25 +1056,18 @@
     <div id="vaultGrid" class="vault-grid"></div>
   </section>
 
-</div><!-- fin #mainApp -->
+</div>
 
 <div id="toastBox" class="toast" hidden></div>
 <button type="button" id="x2Top" title="Haut de page" hidden>↑</button>
+
 <script>
 (() => {
   "use strict";
 
-  /* =====================================================================
-     PARTIE 6A/6E — à coller après la partie 5.
-     NE PAS fermer le script : les parties 6B à 6E continuent ici.
-     ===================================================================== */
-
-  // =========================================================================
-  // CONFIGURATION SUPABASE & PARC X2 (7 VÉHICULES)
-  // =========================================================================
   const SUPABASE_URL = "https://tadaqaqvtjcnanspcboj.supabase.co";
   const SUPABASE_KEY = "sb_publishable_fA2Est6rYrP6Sx1xfyhdOA_IA5TQ6MO";
-  const AGENCE_TEL = "21 289 073";
+  const LOCAL_STORAGE_KEY = "cargo_erp_x2_data_v1";
 
   const FLEET_7 = [
     "Kia Picanto — 261 TUN 9315",
@@ -1271,10 +1087,8 @@
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   }[c]));
-  const num = v => {
-    const n = Number(v);
-    return Number.isFinite(n) ? n : 0;
-  };
+  const num = v => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
+  const fmtMoney = v => num(v).toFixed(3) + " DT";
   const fmtIso = d => d ? String(d).slice(0, 10) : "";
   const fmtFr = d => {
     const s = fmtIso(d);
@@ -1322,27 +1136,11 @@
     return Math.round((b - a) / 86400000);
   }
 
-  function addDays(iso, d) {
-    if (!iso || !Number.isFinite(d)) return "";
-    const dt = new Date(iso + "T00:00:00Z");
-    if (isNaN(dt)) return "";
-    dt.setUTCDate(dt.getUTCDate() + d);
-    return dt.toISOString().slice(0, 10);
-  }
-
   function match7(targetCar, rawCar) {
     const a = String(targetCar || "").trim().toLowerCase();
     const b = String(rawCar || "").trim().toLowerCase();
     if (!a || !b) return false;
     return a === b || a.includes(b) || b.includes(a);
-  }
-
-  function find7(rawCar) {
-    return FLEET_7.find(f => match7(f, rawCar)) || "";
-  }
-
-  function is7(rawCar) {
-    return Boolean(find7(rawCar));
   }
 
   function showToast(msg, type = "ok") {
@@ -1354,11 +1152,7 @@
     el._t = setTimeout(() => { el.hidden = true; }, 3400);
   }
 
-  // =========================================================================
-  // MONTANT EN LETTRES (DINARS TUNISIENS & MILLIMES) — ACCORDS CORRIGÉS
-  // « quatre-vingts » et « cents » prennent le s seulement en fin de nombre
-  // (ex : quatre-vingt mille, deux cent mille, deux cents dinars)
-  // =========================================================================
+  // MONTANT EN LETTRES (TND)
   function numberToFrenchWords(n) {
     const units = ["", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix",
       "onze", "douze", "treize", "quatorze", "quinze", "seize", "dix-sept", "dix-huit", "dix-neuf"];
@@ -1381,12 +1175,8 @@
       const h = Math.floor(x / 100);
       const r = x % 100;
       let res = "";
-      if (h > 0) {
-        res += (h === 1 ? "cent" : units[h] + " cent" + (r === 0 && terminal ? "s" : ""));
-      }
-      if (r > 0) {
-        res += (res ? " " : "") + under100(r, terminal);
-      }
+      if (h > 0) res += (h === 1 ? "cent" : units[h] + " cent" + (r === 0 && terminal ? "s" : ""));
+      if (r > 0) res += (res ? " " : "") + under100(r, terminal);
       return res;
     }
 
@@ -1397,15 +1187,9 @@
     const thousands = Math.floor((n % 1000000) / 1000);
     const rest = n % 1000;
 
-    if (millions > 0) {
-      parts.push(under1000(millions, false) + " million" + (millions > 1 ? "s" : ""));
-    }
-    if (thousands > 0) {
-      parts.push(thousands === 1 ? "mille" : under1000(thousands, false) + " mille");
-    }
-    if (rest > 0) {
-      parts.push(under1000(rest, true));
-    }
+    if (millions > 0) parts.push(under1000(millions, false) + " million" + (millions > 1 ? "s" : ""));
+    if (thousands > 0) parts.push(thousands === 1 ? "mille" : under1000(thousands, false) + " mille");
+    if (rest > 0) parts.push(under1000(rest, true));
     return parts.join(" ");
   }
 
@@ -1418,9 +1202,8 @@
     return (dWords + mWords).toUpperCase();
   }
 
-  // =========================================================================
-  // ÉTAT GLOBAL
-  // =========================================================================
+  // ÉTAT GLOBAL & SAUVEGARDE LOCALE
+  let offlineMode = false;
   let contracts = [];
   let maintList = [];
   let leasesList = [];
@@ -1429,14 +1212,32 @@
   let selectedCar = "ALL";
   let selectedBatch = null;
   let showAllContracts = false;
-
   let docLines = [
-    { desc: "Location Seat Ibiza — 262 TUN 8440", period: "Du 21/11/2026 au 28/11/2026", qty: 7, price: 100.000 }
+    { desc: "Location Seat Ibiza — 262 TUN 8440", period: "Du " + fmtFr(todayIso()) + " au " + fmtFr(offsetIso(todayIso(), 7)), qty: 7, price: 100.000 }
   ];
 
-  // =========================================================================
-  // THÈME CLAIR / SOMBRE (mémorisé) & BOUTON HAUT DE PAGE
-  // =========================================================================
+  function saveLocalCache() {
+    try {
+      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify({
+        contracts, maintList, leasesList, alertsList, vaultList, savedAt: new Date().toISOString()
+      }));
+    } catch (_) {}
+  }
+
+  function loadLocalCache() {
+    try {
+      const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+      if (!raw) return;
+      const d = JSON.parse(raw);
+      contracts = Array.isArray(d.contracts) ? d.contracts : [];
+      maintList = Array.isArray(d.maintList) ? d.maintList : [];
+      leasesList = Array.isArray(d.leasesList) ? d.leasesList : [];
+      alertsList = Array.isArray(d.alertsList) ? d.alertsList : [];
+      vaultList = Array.isArray(d.vaultList) ? d.vaultList : [];
+    } catch (_) {}
+  }
+
+  // THÈME & NAVIGATION
   function applyTheme(t) {
     document.documentElement.dataset.theme = t;
     const b = $("themeBtn");
@@ -1453,27 +1254,12 @@
   $("x2Top").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   window.addEventListener("scroll", () => { $("x2Top").hidden = window.scrollY < 400; }, { passive: true });
 
-  // Raccourci clavier : Ctrl+K (ou Cmd+K) = recherche de contrat
-  document.addEventListener("keydown", e => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
-      e.preventDefault();
-      document.querySelector('[data-tab="contracts"]').click();
-      $("filterNo").focus();
-    }
-  });
-
-  // =========================================================================
-  // NAVIGATION ONGLETS
-  // =========================================================================
   const ALL_SECTIONS = ["contracts", "billing", "calendar", "maintenance", "compta", "leasing", "vault"];
-
   document.querySelectorAll(".tab-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       const t = btn.dataset.tab;
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
-      ALL_SECTIONS.forEach(sec => {
-        $("tab-" + sec).hidden = (sec !== t);
-      });
+      ALL_SECTIONS.forEach(sec => { $("tab-" + sec).hidden = (sec !== t); });
       if (t === "billing") renderDocBuilder();
       if (t === "calendar") { renderCalendar(); renderAlerts(); }
       if (t === "maintenance") renderMaintenance();
@@ -1482,34 +1268,6 @@
       if (t === "vault") renderVault();
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
-  });
-
-  // =========================================================================
-  // AUTHENTIFICATION SUPABASE
-  // =========================================================================
-  $("loginForm").addEventListener("submit", async e => {
-    e.preventDefault();
-    $("loginErr").textContent = "";
-    if (!sb) {
-      $("loginErr").textContent = "Connexion impossible : la bibliothèque Supabase n'est pas chargée (vérifiez Internet).";
-      return;
-    }
-    $("loginBtn").disabled = true;
-    const { error } = await sb.auth.signInWithPassword({
-      email: $("loginEmail").value.trim(),
-      password: $("loginPass").value
-    });
-    $("loginBtn").disabled = false;
-    if (error) {
-      $("loginErr").textContent = error.message;
-      return;
-    }
-    startApp();
-  });
-
-  $("logoutBtn").addEventListener("click", async () => {
-    if (sb) await sb.auth.signOut();
-    location.reload();
   });
 
   function populateCarSelects() {
@@ -1523,4 +1281,1084 @@
     $("vCar").innerHTML = `<option value="Général / Société">Général / Société</option>` + opts;
   }
 
-  
+  // AUTHENTIFICATION & DÉMARRAGE
+  $("loginForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    $("loginErr").textContent = "";
+    if (!sb) {
+      $("loginErr").textContent = "Supabase indisponible. Utilisez le bouton Mode Local ci-dessous.";
+      return;
+    }
+    $("loginBtn").disabled = true;
+    const { data, error } = await sb.auth.signInWithPassword({
+      email: $("loginEmail").value.trim(),
+      password: $("loginPass").value
+    });
+    $("loginBtn").disabled = false;
+    if (error) { $("loginErr").textContent = error.message; return; }
+    offlineMode = false;
+    startApp(data?.user);
+  });
+
+  $("offlineModeBtn").addEventListener("click", () => {
+    offlineMode = true;
+    startApp({ email: "Mode Local (Hors-ligne)" });
+  });
+
+  $("logoutBtn").addEventListener("click", async () => {
+    if (sb && !offlineMode) await sb.auth.signOut();
+    location.reload();
+  });
+
+  async function initAuth() {
+    populateCarSelects();
+    $("docDate").value = todayIso();
+    $("calStart").value = todayIso();
+    $("mDate").value = todayIso();
+    $("vDate").value = todayIso();
+
+    if (!sb) {
+      $("loginScreen").hidden = false;
+      $("loginErr").textContent = "CDN Supabase non chargé — cliquez sur « Ouvrir en Mode Local ».";
+      return;
+    }
+    try {
+      const { data: { session } } = await sb.auth.getSession();
+      if (session?.user) {
+        offlineMode = false;
+        startApp(session.user);
+      } else {
+        $("loginScreen").hidden = false;
+      }
+    } catch (err) {
+      $("loginScreen").hidden = false;
+      $("loginErr").textContent = "Erreur réseau Supabase. Vous pouvez passer en Mode Local.";
+    }
+  }
+
+  async function startApp(user) {
+    $("loginScreen").hidden = true;
+    $("mainApp").hidden = false;
+    $("userLabel").textContent = user?.email || "Administrateur";
+    await loadAllData();
+  }
+
+  async function loadAllData() {
+    loadLocalCache();
+    if (!offlineMode && sb) {
+      $("dbStatus").textContent = "Synchronisation Supabase en cours...";
+      try {
+        const [rC, rM, rL, rA, rV] = await Promise.all([
+          sb.from("contracts").select("*").order("created_at", { ascending: false }),
+          sb.from("maintenance").select("*").order("date", { ascending: false }),
+          sb.from("leases").select("*").order("created_at", { ascending: false }),
+          sb.from("alerts").select("*").order("due_date", { ascending: true }),
+          sb.from("vault").select("*").order("created_at", { ascending: false })
+        ]);
+        if (!rC.error && rC.data) contracts = rC.data;
+        if (!rM.error && rM.data) maintList = rM.data;
+        if (!rL.error && rL.data) leasesList = rL.data;
+        if (!rA.error && rA.data) alertsList = rA.data;
+        if (!rV.error && rV.data) vaultList = rV.data;
+        saveLocalCache();
+        $("dbStatus").textContent = "Connecté à Supabase (Parc X2 — 7 Véhicules)";
+      } catch (e) {
+        $("dbStatus").textContent = "Mode Local de secours actif (Cache navigateur)";
+      }
+    } else {
+      $("dbStatus").textContent = "Mode Local actif (Données enregistrées sur cet appareil)";
+    }
+    renderAll();
+  }
+
+  function renderAll() {
+    renderBanner();
+    renderContractsModule();
+    renderDocBuilder();
+    renderCalendar();
+    renderAlerts();
+    renderMaintenance();
+    renderCompta();
+    renderLeases();
+    renderSimulator();
+    renderVault();
+  }
+
+  // BANDEAU ALERTES ÉCHÉANCES
+  function renderBanner() {
+    const today = todayIso();
+    const urgent = alertsList.filter(a => {
+      const d = diffDays(today, fmtIso(a.due_date));
+      return d !== null && d <= 15;
+    });
+    const ban = $("x2Banner");
+    if (!urgent.length) { ban.hidden = true; return; }
+    const expired = urgent.filter(a => diffDays(today, fmtIso(a.due_date)) < 0);
+    ban.className = expired.length ? "bad" : "warn";
+    ban.innerHTML = `ALERTE FLOTTE (${urgent.length}) : ` + urgent.slice(0, 3).map(a => {
+      const d = diffDays(today, fmtIso(a.due_date));
+      return `<b>${esc(a.car)}</b> — ${esc(a.kind)} (${d < 0 ? "Expiré depuis " + Math.abs(d) + "j" : "dans " + d + "j"})`;
+    }).join(" | ");
+    ban.hidden = false;
+  }
+
+  // =========================================================================
+  // MODULE 1 : CONTRATS PARC X2
+  // =========================================================================
+  function calcContractValues() {
+    const startIso = parseFrDateToIso($("cStart").value);
+    const endIso = parseFrDateToIso($("cEnd").value);
+    let days = num($("cDays").value);
+    if (startIso && endIso) {
+      const diff = diffDays(startIso, endIso);
+      if (diff !== null && diff >= 0) {
+        days = Math.max(1, diff);
+        $("cDays").value = days;
+      }
+    }
+    const price = num($("cPrice").value);
+    const ht = Math.round(days * price * 1000) / 1000;
+    const tax = days > 0 ? (days * 2 + 1) : 0;
+    const total = Math.round((ht + tax) * 1000) / 1000;
+
+    $("calcDaysRate").textContent = `${days} j · ${price.toFixed(3)} DT`;
+    $("calcHt").textContent = fmtMoney(ht);
+    $("calcTax").textContent = fmtMoney(tax);
+    $("calcTotal").textContent = fmtMoney(total);
+    checkOverlap();
+    return { days, price, ht, tax, total, startIso, endIso };
+  }
+
+  function checkOverlap() {
+    const car = $("cCar").value;
+    const s = parseFrDateToIso($("cStart").value);
+    const e = parseFrDateToIso($("cEnd").value);
+    const editId = $("editContractId").value;
+    const warn = $("overlapWarn");
+    if (!car || !s || !e) { warn.style.display = "none"; return; }
+    const hit = contracts.find(c => {
+      if (String(c.id) === String(editId)) return false;
+      if (!match7(car, c.car)) return false;
+      const cs = fmtIso(c.start_date);
+      const ce = fmtIso(c.end_date);
+      return cs && ce && s <= ce && e >= cs;
+    });
+    if (hit) {
+      warn.textContent = `Attention : Chevauchement détecté avec le Contrat N° ${hit.contract_no} (${fmtFr(hit.start_date)} au ${fmtFr(hit.end_date)}) !`;
+      warn.style.display = "inline-block";
+    } else {
+      warn.style.display = "none";
+    }
+  }
+
+  ["cStart", "cEnd", "cDays", "cPrice", "cCar"].forEach(id => {
+    $(id).addEventListener("input", calcContractValues);
+    $(id).addEventListener("change", calcContractValues);
+  });
+
+  // Auto-slash JJ/MM/AAAA
+  ["cStart", "cEnd"].forEach(id => {
+    $(id).addEventListener("input", e => {
+      let v = e.target.value.replace(/\D/g, "").slice(0, 8);
+      if (v.length >= 5) v = v.slice(0, 2) + "/" + v.slice(2, 4) + "/" + v.slice(4);
+      else if (v.length >= 3) v = v.slice(0, 2) + "/" + v.slice(2);
+      e.target.value = v;
+    });
+  });
+
+  $("contractForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const { days, price, ht, tax, total, startIso, endIso } = calcContractValues();
+    const types = [];
+    if ($("tickPerso").checked) types.push("Perso");
+    if ($("tickAn").checked) types.push("AN");
+
+    const payload = {
+      contract_no: $("cNo").value.trim(),
+      contract_type: types.join("+") || "Standard",
+      car: $("cCar").value,
+      client: $("cClient").value.trim() || "Client Passager",
+      start_date: startIso || todayIso(),
+      end_date: endIso || startIso || todayIso(),
+      days,
+      daily_price: price,
+      ht_amount: ht,
+      tax_amount: tax,
+      total_amount: total,
+      notes: $("cNotes").value.trim()
+    };
+
+    const editId = $("editContractId").value;
+    if (!offlineMode && sb) {
+      const q = editId
+        ? sb.from("contracts").update(payload).eq("id", editId).select()
+        : sb.from("contracts").insert([payload]).select();
+      const { data, error } = await q;
+      if (error) {
+        // Fallback local si la table n'a pas toutes les colonnes
+        saveContractLocal(payload, editId);
+        showToast("Enregistré en local (Vérifiez schéma Supabase)", "warn");
+      } else {
+        if (editId) contracts = contracts.map(c => String(c.id) === String(editId) ? (data[0] || { ...c, ...payload }) : c);
+        else contracts.unshift(data[0] || { id: Date.now(), ...payload });
+        saveLocalCache();
+        showToast(editId ? "Contrat mis à jour !" : "Contrat enregistré !");
+      }
+    } else {
+      saveContractLocal(payload, editId);
+      showToast(editId ? "Contrat modifié (Local)" : "Contrat enregistré (Local)");
+    }
+
+    resetContractForm();
+    renderAll();
+  });
+
+  function saveContractLocal(payload, editId) {
+    if (editId) {
+      contracts = contracts.map(c => String(c.id) === String(editId) ? { ...c, ...payload } : c);
+    } else {
+      contracts.unshift({ id: "loc_" + Date.now(), created_at: new Date().toISOString(), ...payload });
+    }
+    saveLocalCache();
+  }
+
+  function resetContractForm() {
+    $("contractForm").reset();
+    $("editContractId").value = "";
+    $("saveContractBtn").textContent = "Enregistrer Contrat";
+    $("overlapWarn").style.display = "none";
+    calcContractValues();
+  }
+
+  $("clearContractBtn").addEventListener("click", resetContractForm);
+  $("resetCarBtn").addEventListener("click", () => { selectedCar = "ALL"; renderContractsModule(); });
+  $("clearFilterBtn").addEventListener("click", () => { $("filterNo").value = ""; $("filterDate").value = ""; renderContractsModule(); });
+  $("filterNo").addEventListener("input", renderContractsModule);
+  $("filterDate").addEventListener("input", renderContractsModule);
+  $("toggleAllContractsBtn").addEventListener("click", () => {
+    showAllContracts = !showAllContracts;
+    $("allContractsWrap").hidden = !showAllContracts;
+    renderContractsModule();
+  });
+
+  function renderContractsModule() {
+    const fNo = $("filterNo").value.trim().toLowerCase();
+    const fDate = $("filterDate").value.trim();
+
+    const filtered = contracts.filter(c => {
+      if (selectedCar !== "ALL" && !match7(selectedCar, c.car)) return false;
+      if (fNo && !String(c.contract_no || "").toLowerCase().includes(fNo) && !String(c.client || "").toLowerCase().includes(fNo)) return false;
+      if (fDate && !fmtFr(c.start_date).includes(fDate) && !fmtFr(c.end_date).includes(fDate)) return false;
+      return true;
+    });
+
+    const totRec = filtered.reduce((s, c) => s + num(c.total_amount), 0);
+    const totHt = filtered.reduce((s, c) => s + num(c.ht_amount), 0);
+    const totExp = maintList
+      .filter(m => selectedCar === "ALL" || match7(selectedCar, m.car))
+      .reduce((s, m) => s + (m.is_avoir ? -Math.abs(num(m.amount)) : num(m.amount)), 0);
+    const net = totRec - totExp;
+
+    $("x2Kpis").innerHTML = `
+      <div class="stat info"><div class="lbl">Contrats (${selectedCar === "ALL" ? "Parc X2" : selectedCar})</div><div class="val">${filtered.length}</div><div class="sub">Base HT : ${fmtMoney(totHt)}</div></div>
+      <div class="stat good"><div class="lbl">Recettes Contrats</div><div class="val">${fmtMoney(totRec)}</div><div class="sub">Total TTC encaissable</div></div>
+      <div class="stat bad"><div class="lbl">Dépenses &amp; Maintenance</div><div class="val">${fmtMoney(totExp)}</div><div class="sub">Masrouf &amp; entretien</div></div>
+      <div class="stat ${net >= 0 ? "good" : "bad"}"><div class="lbl">Résultat Net Brut</div><div class="val">${fmtMoney(net)}</div><div class="sub">Recettes − Dépenses</div></div>
+    `;
+
+    // Cartes des 7 véhicules
+    $("fleet7Cards").innerHTML = FLEET_7.map(car => {
+      const cList = contracts.filter(c => match7(car, c.car));
+      const rec = cList.reduce((s, c) => s + num(c.total_amount), 0);
+      const exp = maintList.filter(m => match7(car, m.car)).reduce((s, m) => s + (m.is_avoir ? -Math.abs(num(m.amount)) : num(m.amount)), 0);
+      const cNet = rec - exp;
+      const active = selectedCar === car ? "active" : "";
+      return `
+        <button type="button" class="car-card ${active}" data-car="${esc(car)}">
+          <div class="c-name">${esc(car)}</div>
+          <div class="c-rec">+ Recettes : ${fmtMoney(rec)}</div>
+          <div class="c-exp">− Masrouf : ${fmtMoney(exp)}</div>
+          <div class="c-net">= Net : ${fmtMoney(cNet)}</div>
+          <div class="c-meta">${cList.length} contrat(s)</div>
+        </button>
+      `;
+    }).join("");
+
+    document.querySelectorAll("#fleet7Cards .car-card").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedCar = (selectedCar === btn.dataset.car) ? "ALL" : btn.dataset.car;
+        renderContractsModule();
+      });
+    });
+
+    // Dernier contrat
+    const last = filtered[0];
+    if (!last) {
+      $("latestContractPanel").innerHTML = `<div style="color:var(--muted);font-size:13px">Aucun contrat trouvé.</div>`;
+    } else {
+      $("latestContractPanel").innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <div><span class="tag info">N° ${esc(last.contract_no)}</span> <span class="tag ok">${esc(last.contract_type || "Standard")}</span> <b>${esc(last.car)}</b></div>
+          <div class="actions">
+            <button type="button" class="btn light sm" onclick="window._editContract('${esc(last.id)}')">Modifier</button>
+            <button type="button" class="btn red sm" onclick="window._delContract('${esc(last.id)}')">Supprimer</button>
+          </div>
+        </div>
+        <div class="latest-grid">
+          <div class="latest-cell"><div class="k">Client</div><div class="v">${esc(last.client)}</div></div>
+          <div class="latest-cell"><div class="k">Période</div><div class="v">${fmtFr(last.start_date)} → ${fmtFr(last.end_date)} (${num(last.days)}j)</div></div>
+          <div class="latest-cell"><div class="k">Total HT</div><div class="v">${fmtMoney(last.ht_amount)}</div></div>
+          <div class="latest-cell"><div class="k">Total TTC</div><div class="v mono">${fmtMoney(last.total_amount)}</div></div>
+        </div>
+      `;
+    }
+
+    $("toggleAllContractsBtn").textContent = `${showAllContracts ? "Masquer" : "Afficher"} l'historique complet des contrats (${filtered.length})`;
+    $("contractsTbody").innerHTML = filtered.length ? filtered.map(c => `
+      <tr>
+        <td><b>${esc(c.contract_no)}</b></td>
+        <td><span class="tag info">${esc(c.contract_type || "Std")}</span></td>
+        <td>${esc(c.car)}</td>
+        <td>${esc(c.client)}</td>
+        <td>${fmtFr(c.start_date)}</td>
+        <td>${fmtFr(c.end_date)}</td>
+        <td class="num">${num(c.days)}</td>
+        <td class="num">${fmtMoney(c.ht_amount)}</td>
+        <td class="num">${fmtMoney(c.tax_amount)}</td>
+        <td class="num"><b>${fmtMoney(c.total_amount)}</b></td>
+        <td class="actions">
+          <button type="button" class="btn light sm" onclick="window._editContract('${esc(c.id)}')">Éditer</button>
+          <button type="button" class="btn red sm" onclick="window._delContract('${esc(c.id)}')">Suppr.</button>
+        </td>
+      </tr>
+    `).join("") : `<tr><td colspan="11">Aucun contrat enregistré.</td></tr>`;
+
+    // Tranches de 10 contrats
+    const batches = [];
+    for (let i = 0; i < filtered.length; i += 10) batches.push(filtered.slice(i, i + 10));
+    $("batchCards").innerHTML = batches.map((b, idx) => {
+      const sum = b.reduce((s, c) => s + num(c.total_amount), 0);
+      return `<button type="button" class="stat" onclick="window._openBatch(${idx})">
+        <div class="lbl">Tranche #${idx + 1} (${b.length} contrats)</div>
+        <div class="val">${fmtMoney(sum)}</div>
+        <div class="sub">Cliquez pour détailler</div>
+      </button>`;
+    }).join("") || `<div style="color:var(--muted)">Aucune tranche disponible.</div>`;
+
+    window._openBatch = idx => {
+      const b = batches[idx];
+      if (!b) return;
+      const box = $("batchDetailBox");
+      box.hidden = false;
+      box.innerHTML = `<h3>Détail Tranche #${idx + 1}</h3>` + b.map(c =>
+        `<div style="padding:6px 0;border-bottom:1px solid var(--line-soft)"><b>${esc(c.contract_no)}</b> · ${esc(c.car)} · ${esc(c.client)} · <b>${fmtMoney(c.total_amount)}</b></div>`
+      ).join("");
+    };
+  }
+
+  window._editContract = id => {
+    const c = contracts.find(x => String(x.id) === String(id));
+    if (!c) return;
+    $("editContractId").value = c.id;
+    $("cNo").value = c.contract_no || "";
+    $("tickPerso").checked = String(c.contract_type || "").includes("Perso");
+    $("tickAn").checked = String(c.contract_type || "").includes("AN");
+    $("cCar").value = c.car || "";
+    $("cClient").value = c.client || "";
+    $("cStart").value = isoToFrDate(c.start_date);
+    $("cEnd").value = isoToFrDate(c.end_date);
+    $("cDays").value = num(c.days);
+    $("cPrice").value = num(c.daily_price);
+    $("cNotes").value = c.notes || "";
+    $("saveContractBtn").textContent = "Mettre à jour Contrat";
+    calcContractValues();
+    $("contractForm").scrollIntoView({ behavior: "smooth" });
+  };
+
+  window._delContract = async id => {
+    if (!confirm("Supprimer ce contrat définitivement ?")) return;
+    if (!offlineMode && sb && !String(id).startsWith("loc_")) {
+      await sb.from("contracts").delete().eq("id", id);
+    }
+    contracts = contracts.filter(x => String(x.id) !== String(id));
+    saveLocalCache();
+    showToast("Contrat supprimé", "err");
+    renderAll();
+  };
+
+  // =========================================================================
+  // MODULE 2 : FACTURE & OFFRE DE PRIX (A4)
+  // =========================================================================
+  function renderDocBuilder() {
+    // Peupler la liste des contrats importables
+    const sel = $("docFromContract");
+    const curVal = sel.value;
+    sel.innerHTML = `<option value="">— Sélectionner un contrat existant —</option>` + contracts.map(c =>
+      `<option value="${esc(c.id)}">N° ${esc(c.contract_no)} — ${esc(c.client)} (${esc(c.car)})</option>`
+    ).join("");
+    sel.value = curVal;
+
+    // Lignes éditables
+    $("docLinesTbody").innerHTML = docLines.map((ln, idx) => {
+      const tot = num(ln.qty) * num(ln.price);
+      return `
+        <tr>
+          <td><input type="text" value="${esc(ln.desc)}" oninput="window._updDocLine(${idx},'desc',this.value)"></td>
+          <td><input type="text" value="${esc(ln.period)}" oninput="window._updDocLine(${idx},'period',this.value)"></td>
+          <td class="num"><input type="number" step="1" min="0" value="${num(ln.qty)}" oninput="window._updDocLine(${idx},'qty',this.value)"></td>
+          <td class="num"><input type="number" step="0.001" min="0" value="${num(ln.price)}" oninput="window._updDocLine(${idx},'price',this.value)"></td>
+          <td class="num">${fmtMoney(tot)}</td>
+          <td><button type="button" class="btn red sm" onclick="window._delDocLine(${idx})">×</button></td>
+        </tr>
+      `;
+    }).join("");
+
+    updateA4Preview();
+  }
+
+  window._updDocLine = (idx, field, val) => {
+    if (!docLines[idx]) return;
+    docLines[idx][field] = (field === "qty" || field === "price") ? num(val) : val;
+    renderDocBuilder();
+  };
+
+  window._delDocLine = idx => {
+    docLines.splice(idx, 1);
+    renderDocBuilder();
+  };
+
+  $("addDocLineBtn").addEventListener("click", () => {
+    docLines.push({ desc: "Location véhicule", period: "", qty: 1, price: 100 });
+    renderDocBuilder();
+  });
+
+  $("resetDocLinesBtn").addEventListener("click", () => {
+    docLines = [{ desc: "Location véhicule", period: "", qty: 1, price: 100 }];
+    renderDocBuilder();
+  });
+
+  $("docAutoNumBtn").addEventListener("click", () => {
+    const prefix = $("docType").value === "OFFRE DE PRIX" ? "DEV" : "FAC";
+    $("docNumber").value = `${prefix}-${new Date().getFullYear()}-${String(Math.floor(100 + Math.random() * 900))}`;
+    updateA4Preview();
+  });
+
+  $("docFromContract").addEventListener("change", e => {
+    const c = contracts.find(x => String(x.id) === String(e.target.value));
+    if (!c) return;
+    $("docClientName").value = c.client || "";
+    docLines = [{
+      desc: `Location ${c.car} (Contrat N° ${c.contract_no})`,
+      period: `Du ${fmtFr(c.start_date)} au ${fmtFr(c.end_date)}`,
+      qty: num(c.days) || 1,
+      price: num(c.daily_price) || 0
+    }];
+    renderDocBuilder();
+  });
+
+  ["docType", "docNumber", "docDate", "docValidity", "docPayMode", "docClientName", "docClientMf",
+   "docClientAddr", "docClientPhone", "docTvaRate", "docTimbre", "docRsRate", "docDiscountPct", "docAdvance", "docNotes"
+  ].forEach(id => {
+    $(id).addEventListener("input", updateA4Preview);
+    $(id).addEventListener("change", updateA4Preview);
+  });
+
+  function updateA4Preview() {
+    $("prevDocType").textContent = $("docType").value;
+    $("prevDocNo").textContent = $("docNumber").value || "—";
+    $("prevDocDate").textContent = fmtFr($("docDate").value);
+    $("prevDocPayMode").textContent = $("docPayMode").value;
+    $("prevDocValidity").textContent = $("docValidity").value;
+
+    $("prevClientName").textContent = $("docClientName").value || "Client Passager";
+    $("prevClientMf").textContent = $("docClientMf").value || "—";
+    $("prevClientAddr").textContent = $("docClientAddr").value || "—";
+    $("prevClientPhone").textContent = $("docClientPhone").value || "—";
+    $("prevDocNotes").textContent = $("docNotes").value || "";
+
+    $("prevLinesTbody").innerHTML = docLines.map(ln => `
+      <tr>
+        <td><b>${esc(ln.desc)}</b></td>
+        <td>${esc(ln.period)}</td>
+        <td class="num">${num(ln.qty)}</td>
+        <td class="num">${num(ln.price).toFixed(3)}</td>
+        <td class="num">${(num(ln.qty) * num(ln.price)).toFixed(3)}</td>
+      </tr>
+    `).join("");
+
+    const subHt = docLines.reduce((s, ln) => s + num(ln.qty) * num(ln.price), 0);
+    const discPct = num($("docDiscountPct").value);
+    const discAmt = subHt * (discPct / 100);
+    const netHt = Math.max(0, subHt - discAmt);
+    const tvaPct = num($("docTvaRate").value);
+    const tvaAmt = netHt * (tvaPct / 100);
+    const timbre = num($("docTimbre").value);
+    const totalTtc = netHt + tvaAmt + timbre;
+    const rsPct = num($("docRsRate").value);
+    const rsAmt = totalTtc * (rsPct / 100);
+    const advAmt = num($("docAdvance").value);
+    const netToPay = Math.max(0, totalTtc - rsAmt - advAmt);
+
+    $("prevSubHt").textContent = fmtMoney(subHt);
+    $("prevDiscRow").hidden = discPct <= 0;
+    $("prevDiscPct").textContent = discPct;
+    $("prevDiscAmt").textContent = "-" + fmtMoney(discAmt);
+    $("prevNetHt").textContent = fmtMoney(netHt);
+    $("prevTvaPct").textContent = tvaPct;
+    $("prevTvaAmt").textContent = fmtMoney(tvaAmt);
+    $("prevTimbreAmt").textContent = fmtMoney(timbre);
+    $("prevTotalTtc").textContent = fmtMoney(totalTtc);
+
+    $("prevRsRow").hidden = rsPct <= 0;
+    $("prevRsPct").textContent = rsPct;
+    $("prevRsAmt").textContent = "-" + fmtMoney(rsAmt);
+
+    $("prevAdvRow").hidden = advAmt <= 0;
+    $("prevAdvAmt").textContent = "-" + fmtMoney(advAmt);
+
+    $("prevNetToPay").textContent = fmtMoney(netToPay);
+    $("prevAmountWords").textContent = amountToTndWords(netToPay);
+  }
+
+  $("docWhatsappBtn").addEventListener("click", () => {
+    const txt = `CARGO RENT CAR\n${$("docType").value} N° ${$("docNumber").value}\nClient : ${$("docClientName").value || "Client"}\nNet à payer : ${$("prevNetToPay").textContent}\nGSM : 21 289 073`;
+    window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank");
+  });
+
+  $("saveDocToVaultBtn").addEventListener("click", async () => {
+    const item = {
+      id: "loc_" + Date.now(),
+      title: `${$("docType").value} ${$("docNumber").value} — ${$("docClientName").value || "Client"}`,
+      category: "Facture / Offre de Prix",
+      car: "Général / Société",
+      ref_no: $("docNumber").value,
+      doc_date: $("docDate").value || todayIso(),
+      notes: `Net à payer : ${$("prevNetToPay").textContent}`
+    };
+    vaultList.unshift(item);
+    saveLocalCache();
+    showToast("Document archivé dans le Coffre-Fort !");
+  });
+
+  // =========================================================================
+  // MODULE 3 : CALENDRIER 14 JOURS & ALERTES
+  // =========================================================================
+  $("calTodayBtn").addEventListener("click", () => { $("calStart").value = todayIso(); renderCalendar(); });
+  $("calStart").addEventListener("change", renderCalendar);
+
+  function renderCalendar() {
+    const start = $("calStart").value || todayIso();
+    const days = Array.from({ length: 14 }, (_, i) => offsetIso(start, i));
+
+    let html = `<div class="cal-grid"><div class="cal-head">Véhicule (7)</div>`;
+    days.forEach(d => { html += `<div class="cal-head">${fmtFr(d).slice(0, 5)}</div>`; });
+
+    FLEET_7.forEach(car => {
+      html += `<div class="cal-car">${esc(car)}</div>`;
+      days.forEach(d => {
+        const hit = contracts.find(c => match7(car, c.car) && fmtIso(c.start_date) <= d && fmtIso(c.end_date) >= d);
+        if (hit) {
+          html += `<div class="cal-cell cal-rent">Loué<div class="cal-sub">${esc(hit.client)}</div></div>`;
+        } else {
+          html += `<div class="cal-cell cal-free">Libre</div>`;
+        }
+      });
+    });
+    html += `</div>`;
+    $("calendarGrid").innerHTML = html;
+  }
+
+  $("alertForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const payload = {
+      car: $("alCar").value,
+      kind: $("alKind").value,
+      due_date: $("alDueDate").value,
+      note: $("alNote").value.trim()
+    };
+    if (!offlineMode && sb) {
+      const { data, error } = await sb.from("alerts").insert([payload]).select();
+      if (!error && data) alertsList.push(data[0]);
+      else alertsList.push({ id: "loc_" + Date.now(), ...payload });
+    } else {
+      alertsList.push({ id: "loc_" + Date.now(), ...payload });
+    }
+    saveLocalCache();
+    $("alertForm").reset();
+    showToast("Échéance enregistrée !");
+    renderAlerts();
+    renderBanner();
+  });
+
+  function renderAlerts() {
+    const today = todayIso();
+    $("alertsTbody").innerHTML = alertsList.length ? alertsList.map(a => {
+      const d = diffDays(today, fmtIso(a.due_date));
+      const badge = d < 0 ? `<span class="tag bad">Expiré (${Math.abs(d)}j)</span>`
+        : d <= 15 ? `<span class="tag warn">Dans ${d}j</span>`
+        : `<span class="tag ok">Valide (${d}j)</span>`;
+      return `
+        <tr>
+          <td><b>${esc(a.car)}</b></td>
+          <td>${esc(a.kind)}</td>
+          <td>${fmtFr(a.due_date)}</td>
+          <td>${badge}</td>
+          <td>${esc(a.note || "—")}</td>
+          <td><button type="button" class="btn red sm" onclick="window._delAlert('${esc(a.id)}')">Suppr.</button></td>
+        </tr>
+      `;
+    }).join("") : `<tr><td colspan="6">Aucune échéance enregistrée.</td></tr>`;
+  }
+
+  window._delAlert = async id => {
+    if (!offlineMode && sb && !String(id).startsWith("loc_")) await sb.from("alerts").delete().eq("id", id);
+    alertsList = alertsList.filter(a => String(a.id) !== String(id));
+    saveLocalCache();
+    renderAlerts();
+    renderBanner();
+  };
+
+  // =========================================================================
+  // MODULE 4 : DÉPENSES & MAINTENANCE PRO
+  // =========================================================================
+  $("maintForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const payload = {
+      car: $("mCar").value,
+      kind: $("mKind").value,
+      date: $("mDate").value || todayIso(),
+      supplier: $("mSupplier").value.trim(),
+      facture_no: $("mFacture").value.trim(),
+      pay_method: $("mPayMethod").value,
+      cheque_no: $("mCheque").value.trim(),
+      amount: Math.abs(num($("mAmount").value)),
+      is_avoir: $("mIsAvoir").checked || $("mKind").value === "Facture Avoir"
+    };
+
+    const editId = $("editMaintId").value;
+    if (!offlineMode && sb) {
+      const q = editId
+        ? sb.from("maintenance").update(payload).eq("id", editId).select()
+        : sb.from("maintenance").insert([payload]).select();
+      const { data, error } = await q;
+      if (!error && data) {
+        if (editId) maintList = maintList.map(m => String(m.id) === String(editId) ? data[0] : m);
+        else maintList.unshift(data[0]);
+      } else {
+        saveMaintLocal(payload, editId);
+      }
+    } else {
+      saveMaintLocal(payload, editId);
+    }
+
+    saveLocalCache();
+    $("maintForm").reset();
+    $("editMaintId").value = "";
+    $("mDate").value = todayIso();
+    showToast("Dépense enregistrée !");
+    renderAll();
+  });
+
+  function saveMaintLocal(payload, editId) {
+    if (editId) maintList = maintList.map(m => String(m.id) === String(editId) ? { ...m, ...payload } : m);
+    else maintList.unshift({ id: "loc_" + Date.now(), ...payload });
+  }
+
+  $("clearMaintBtn").addEventListener("click", () => { $("maintForm").reset(); $("editMaintId").value = ""; $("mDate").value = todayIso(); });
+  $("mFilterCar").addEventListener("change", renderMaintenance);
+  $("mFilterKind").addEventListener("change", renderMaintenance);
+
+  function renderMaintenance() {
+    const fCar = $("mFilterCar").value;
+    const fKind = $("mFilterKind").value;
+    const list = maintList.filter(m =>
+      (fCar === "ALL" || match7(fCar, m.car)) &&
+      (fKind === "ALL" || m.kind === fKind)
+    );
+
+    const totalExp = list.reduce((s, m) => s + (m.is_avoir ? -Math.abs(num(m.amount)) : num(m.amount)), 0);
+    $("maintKpis").innerHTML = `
+      <div class="stat bad"><div class="lbl">Total Dépenses (Filtre)</div><div class="val">${fmtMoney(totalExp)}</div><div class="sub">${list.length} opération(s)</div></div>
+      <div class="stat info"><div class="lbl">TVA Déductible Estimée (19%)</div><div class="val">${fmtMoney(totalExp - (totalExp / 1.19))}</div><div class="sub">Sur achats TTC</div></div>
+    `;
+
+    $("maintPerCarGrid").innerHTML = FLEET_7.map(car => {
+      const sum = maintList.filter(m => match7(car, m.car)).reduce((s, m) => s + (m.is_avoir ? -Math.abs(num(m.amount)) : num(m.amount)), 0);
+      return `<div class="car-card"><div class="c-name">${esc(car)}</div><div class="c-exp">${fmtMoney(sum)}</div></div>`;
+    }).join("");
+
+    $("maintTbody").innerHTML = list.length ? list.map(m => `
+      <tr>
+        <td>${fmtFr(m.date)}</td>
+        <td><b>${esc(m.car)}</b></td>
+        <td><span class="tag ${m.is_avoir ? "ok" : "warn"}">${esc(m.kind)}</span></td>
+        <td>${esc(m.supplier || "—")}</td>
+        <td>${esc(m.facture_no || "—")} (${esc(m.pay_method || "Espèces")})</td>
+        <td class="num" style="color:${m.is_avoir ? "var(--ok)" : "var(--bad)"}">${m.is_avoir ? "-" : ""}${fmtMoney(m.amount)}</td>
+        <td><button type="button" class="btn red sm" onclick="window._delMaint('${esc(m.id)}')">Suppr.</button></td>
+      </tr>
+    `).join("") : `<tr><td colspan="7">Aucune dépense trouvée.</td></tr>`;
+  }
+
+  window._delMaint = async id => {
+    if (!offlineMode && sb && !String(id).startsWith("loc_")) await sb.from("maintenance").delete().eq("id", id);
+    maintList = maintList.filter(m => String(m.id) !== String(id));
+    saveLocalCache();
+    showToast("Dépense supprimée", "err");
+    renderAll();
+  };
+
+  // =========================================================================
+  // MODULE 5 : COMPTABILITÉ & TVA
+  // =========================================================================
+  $("tvaRateInput").addEventListener("input", renderCompta);
+  $("tvaMonthFilter").addEventListener("change", renderCompta);
+  $("tvaAllMonthsBtn").addEventListener("click", () => { $("tvaMonthFilter").value = ""; renderCompta(); });
+
+  function renderCompta() {
+    const tvaRate = num($("tvaRateInput").value) / 100;
+    const monthFilter = $("tvaMonthFilter").value; // YYYY-MM
+
+    const fContracts = contracts.filter(c => !monthFilter || fmtIso(c.start_date).startsWith(monthFilter));
+    const fMaint = maintList.filter(m => !monthFilter || fmtIso(m.date).startsWith(monthFilter));
+
+    const caHt = fContracts.reduce((s, c) => s + num(c.ht_amount), 0);
+    const tvaCollectee = caHt * tvaRate;
+    const taxesContrat = fContracts.reduce((s, c) => s + num(c.tax_amount), 0);
+    const depTtc = fMaint.reduce((s, m) => s + (m.is_avoir ? -Math.abs(num(m.amount)) : num(m.amount)), 0);
+    const tvaDeductible = depTtc - (depTtc / (1 + tvaRate));
+    const tvaNette = tvaCollectee - tvaDeductible;
+    const chargeLeasingMensuelle = leasesList.reduce((s, l) => s + num(l.monthly_amount), 0);
+    const resultatNet = caHt - (depTtc / (1 + tvaRate)) - (monthFilter ? chargeLeasingMensuelle : 0);
+
+    $("tvaKpis").innerHTML = `
+      <div class="stat info"><div class="lbl">Chiffre d'Affaires HT</div><div class="val">${fmtMoney(caHt)}</div><div class="sub">${fContracts.length} contrat(s)</div></div>
+      <div class="stat warn"><div class="lbl">TVA Collectée</div><div class="val">${fmtMoney(tvaCollectee)}</div><div class="sub">Taux ${num($("tvaRateInput").value)}%</div></div>
+      <div class="stat good"><div class="lbl">TVA Déductible</div><div class="val">${fmtMoney(tvaDeductible)}</div><div class="sub">Sur dépenses TTC</div></div>
+      <div class="stat ${tvaNette > 0 ? "bad" : "good"}"><div class="lbl">Solde TVA à Payer</div><div class="val">${fmtMoney(tvaNette)}</div><div class="sub">Collectée − Déductible</div></div>
+    `;
+
+    $("pnlTbody").innerHTML = `
+      <tr><td><b>Chiffre d'Affaires Location (HT)</b></td><td>Total base HT des contrats</td><td class="num">${fmtMoney(caHt)}</td></tr>
+      <tr><td><b>Taxes Contrats (N×2+1)</b></td><td>Timbres &amp; taxes forfaitaires</td><td class="num">${fmtMoney(taxesContrat)}</td></tr>
+      <tr><td><b>Dépenses &amp; Maintenance (HT)</b></td><td>Entretien, pièces, assurances</td><td class="num" style="color:var(--bad)">-${fmtMoney(depTtc / (1 + tvaRate))}</td></tr>
+      <tr><td><b>Charges Leasing Mensuelles</b></td><td>Portefeuille leasing actif</td><td class="num" style="color:var(--bad)">-${fmtMoney(chargeLeasingMensuelle)}</td></tr>
+      <tr><td><b>RÉSULTAT NET COMPTABLE ESTIMÉ</b></td><td>Après déduction charges</td><td class="num"><b>${fmtMoney(resultatNet)}</b></td></tr>
+    `;
+
+    // Synthèse mensuelle
+    const monthsMap = {};
+    contracts.forEach(c => {
+      const m = fmtIso(c.start_date).slice(0, 7);
+      if (!m) return;
+      if (!monthsMap[m]) monthsMap[m] = { count: 0, ht: 0, tax: 0, exp: 0 };
+      monthsMap[m].count++;
+      monthsMap[m].ht += num(c.ht_amount);
+      monthsMap[m].tax += num(c.tax_amount);
+    });
+    maintList.forEach(x => {
+      const m = fmtIso(x.date).slice(0, 7);
+      if (!m) return;
+      if (!monthsMap[m]) monthsMap[m] = { count: 0, ht: 0, tax: 0, exp: 0 };
+      monthsMap[m].exp += (x.is_avoir ? -Math.abs(num(x.amount)) : num(x.amount));
+    });
+
+    const sortedMonths = Object.keys(monthsMap).sort().reverse();
+    $("monthlyComptaTbody").innerHTML = sortedMonths.length ? sortedMonths.map(m => {
+      const row = monthsMap[m];
+      const tCol = row.ht * tvaRate;
+      const tDed = row.exp - (row.exp / (1 + tvaRate));
+      const net = row.ht - (row.exp / (1 + tvaRate));
+      return `<tr>
+        <td><b>${m}</b></td><td class="num">${row.count}</td><td class="num">${fmtMoney(row.ht)}</td>
+        <td class="num">${fmtMoney(tCol)}</td><td class="num">${fmtMoney(row.tax)}</td><td class="num">${fmtMoney(row.exp)}</td>
+        <td class="num">${fmtMoney(tDed)}</td><td class="num">${fmtMoney(tCol - tDed)}</td><td class="num"><b>${fmtMoney(net)}</b></td>
+      </tr>`;
+    }).join("") : `<tr><td colspan="9">Aucune donnée mensuelle.</td></tr>`;
+
+    $("tvaContractsTbody").innerHTML = fContracts.map(c => `
+      <tr>
+        <td><b>${esc(c.contract_no)}</b></td><td>${esc(c.car)}</td><td>${fmtFr(c.start_date)}</td>
+        <td class="num">${num(c.days)}</td><td class="num">${fmtMoney(c.ht_amount)}</td>
+        <td class="num">${fmtMoney(num(c.ht_amount) * tvaRate)}</td><td class="num">${fmtMoney(c.tax_amount)}</td>
+        <td class="num"><b>${fmtMoney(c.total_amount)}</b></td>
+      </tr>
+    `).join("") || `<tr><td colspan="8">Aucun contrat sur cette période.</td></tr>`;
+  }
+
+  $("exportComptaCsvBtn").addEventListener("click", () => {
+    const rows = [["Numero", "Vehicule", "Client", "Depart", "Retour", "Jours", "HT", "Taxe", "Total"]];
+    contracts.forEach(c => rows.push([c.contract_no, c.car, c.client, fmtIso(c.start_date), fmtIso(c.end_date), c.days, c.ht_amount, c.tax_amount, c.total_amount]));
+    const csv = rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")).join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" }));
+    a.download = `comptabilite_parc_x2_${todayIso()}.csv`;
+    a.click();
+  });
+
+  // =========================================================================
+  // MODULE 6 : LEASING & SIMULATEUR PRO
+  // =========================================================================
+  function syncLeasingLiveCalc() {
+    const dep = num($("lDeposit").value);
+    const mon = num($("lMonthly").value);
+    const totM = Math.max(1, num($("lMonthsTotal").value));
+    const paidM = Math.min(totM, Math.max(0, num($("lMonthsPaid").value)));
+    const paidAmt = dep + paidM * mon;
+    const remM = Math.max(0, totM - paidM);
+    const remAmt = remM * mon;
+    const endIso = $("lStartDate").value ? addMonthsIso($("lStartDate").value, totM) : "";
+
+    $("lLiveMonthly").textContent = fmtMoney(mon) + "/mois";
+    $("lLivePaid").textContent = fmtMoney(paidAmt);
+    $("lLiveRemaining").textContent = fmtMoney(remAmt);
+    $("lLiveMonthsLeft").textContent = `${remM} mois` + (endIso ? ` (Fin ${fmtFr(endIso)})` : "");
+  }
+
+  ["lDeposit", "lMonthly", "lMonthsTotal", "lMonthsPaid", "lStartDate"].forEach(id => {
+    $(id).addEventListener("input", syncLeasingLiveCalc);
+  });
+
+  $("leasingForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const payload = {
+      mode: $("lMode").value,
+      car: $("lCar").value,
+      organisme: $("lOrg").value.trim(),
+      contract_ref: $("lContractRef").value.trim(),
+      total_cost: num($("lTotalCost").value),
+      deposit: num($("lDeposit").value),
+      monthly_amount: num($("lMonthly").value),
+      months_total: Math.max(1, num($("lMonthsTotal").value)),
+      months_paid: Math.max(0, num($("lMonthsPaid").value)),
+      start_date: $("lStartDate").value || todayIso()
+    };
+
+    if (!offlineMode && sb) {
+      const { data, error } = await sb.from("leases").insert([payload]).select();
+      if (!error && data) leasesList.unshift(data[0]);
+      else leasesList.unshift({ id: "loc_" + Date.now(), ...payload });
+    } else {
+      leasesList.unshift({ id: "loc_" + Date.now(), ...payload });
+    }
+    saveLocalCache();
+    $("leasingForm").reset();
+    syncLeasingLiveCalc();
+    showToast("Dossier Leasing enregistré !");
+    renderLeases();
+  });
+
+  function renderLeases() {
+    let totMon = 0, totPaid = 0, totRem = 0;
+    leasesList.forEach(l => {
+      const mon = num(l.monthly_amount);
+      const paid = num(l.deposit) + num(l.months_paid) * mon;
+      const rem = Math.max(0, num(l.months_total) - num(l.months_paid)) * mon;
+      totMon += mon; totPaid += paid; totRem += rem;
+    });
+
+    $("leasingKpis").innerHTML = `
+      <div class="stat warn"><div class="lbl">Charge Mensuelle Flotte</div><div class="val">${fmtMoney(totMon)}</div><div class="sub">${leasesList.length} dossier(s) actif(s)</div></div>
+      <div class="stat good"><div class="lbl">Déjà Payé (Cumul)</div><div class="val">${fmtMoney(totPaid)}</div><div class="sub">Apports + mensualités</div></div>
+      <div class="stat bad"><div class="lbl">Reste à Payer Total</div><div class="val">${fmtMoney(totRem)}</div><div class="sub">Encours leasing</div></div>
+    `;
+
+    $("leasesTbody").innerHTML = leasesList.length ? leasesList.map(l => {
+      const mon = num(l.monthly_amount);
+      const totM = Math.max(1, num(l.months_total));
+      const paidM = Math.min(totM, num(l.months_paid));
+      const pct = Math.round((paidM / totM) * 100);
+      const paid = num(l.deposit) + paidM * mon;
+      const rem = Math.max(0, totM - paidM) * mon;
+      return `
+        <tr>
+          <td><span class="tag info">${esc(l.mode)}</span></td>
+          <td><b>${esc(l.car)}</b></td>
+          <td>${esc(l.organisme || "—")} ${l.contract_ref ? `(${esc(l.contract_ref)})` : ""}</td>
+          <td class="num">${fmtMoney(mon)}</td>
+          <td class="num" style="color:var(--ok)">${fmtMoney(paid)}</td>
+          <td class="num" style="color:var(--bad)">${fmtMoney(rem)}</td>
+          <td>
+            <div style="font-size:12px;font-weight:700">${paidM}/${totM} mois (${pct}%)</div>
+            <div class="progress-track"><div class="progress-fill ${pct >= 100 ? "done" : ""}" style="width:${pct}%"></div></div>
+          </td>
+          <td class="actions">
+            <button type="button" class="btn green sm" onclick="window._payLeaseMonth('${esc(l.id)}')">+1 Mois</button>
+            <button type="button" class="btn red sm" onclick="window._delLease('${esc(l.id)}')">Suppr.</button>
+          </td>
+        </tr>
+      `;
+    }).join("") : `<tr><td colspan="8">Aucun dossier enregistré.</td></tr>`;
+  }
+
+  window._payLeaseMonth = async id => {
+    const l = leasesList.find(x => String(x.id) === String(id));
+    if (!l) return;
+    l.months_paid = Math.min(num(l.months_total), num(l.months_paid) + 1);
+    if (!offlineMode && sb && !String(id).startsWith("loc_")) {
+      await sb.from("leases").update({ months_paid: l.months_paid }).eq("id", id);
+    }
+    saveLocalCache();
+    showToast("Mensualité validée (+1 mois)");
+    renderLeases();
+  };
+
+  window._delLease = async id => {
+    if (!offlineMode && sb && !String(id).startsWith("loc_")) await sb.from("leases").delete().eq("id", id);
+    leasesList = leasesList.filter(x => String(x.id) !== String(id));
+    saveLocalCache();
+    renderLeases();
+  };
+
+  ["simPrice", "simDeposit", "simMonths", "simPaidMonths", "simMarginPct", "simAutoMonthly", "simDailyRent"].forEach(id => {
+    $(id).addEventListener("input", renderSimulator);
+  });
+
+  function renderSimulator() {
+    const price = num($("simPrice").value);
+    const dep = num($("simDeposit").value);
+    const months = Math.max(1, num($("simMonths").value));
+    const paidM = Math.min(months, Math.max(0, num($("simPaidMonths").value)));
+    const margin = num($("simMarginPct").value) / 100;
+    const autoMon = Math.max(1, num($("simAutoMonthly").value));
+    const daily = Math.max(1, num($("simDailyRent").value));
+
+    const financed = Math.max(0, price - dep);
+    const leaseTotal = dep + financed * (1 + margin);
+    const leaseMon = (financed * (1 + margin)) / months;
+    const leasePaid = dep + paidM * leaseMon;
+    const leaseRem = Math.max(0, leaseTotal - leasePaid);
+    const daysToCover = Math.ceil(leaseMon / daily);
+
+    const autoMonths = Math.ceil(financed / autoMon);
+    const autoPaid = Math.min(price, dep + paidM * autoMon);
+    const autoRem = Math.max(0, price - autoPaid);
+
+    $("simResultsCards").innerHTML = `
+      <div class="stat info"><div class="lbl">Mensualité Leasing</div><div class="val">${fmtMoney(leaseMon)}</div><div class="sub">Seuil : ${daysToCover} j/mois à ${daily} DT</div></div>
+      <div class="stat warn"><div class="lbl">Coût Total Leasing</div><div class="val">${fmtMoney(leaseTotal)}</div><div class="sub">Surcoût intérêts : ${fmtMoney(leaseTotal - price)}</div></div>
+      <div class="stat good"><div class="lbl">Économie Autofinancement</div><div class="val">${fmtMoney(leaseTotal - price)}</div><div class="sub">Amorti en ${autoMonths} mois</div></div>
+    `;
+
+    $("simCompareTbody").innerHTML = `
+      <tr>
+        <td><b>Leasing Bancaire</b></td><td class="num">${fmtMoney(dep)}</td><td class="num">${fmtMoney(leaseMon)}</td>
+        <td class="num">${fmtMoney(leaseTotal)}</td><td class="num">${fmtMoney(leasePaid)}</td><td class="num">${fmtMoney(leaseRem)}</td>
+        <td>${months - paidM} mois restants · ${daysToCover} j loc/mois</td>
+      </tr>
+      <tr>
+        <td><b>Autofinancement</b></td><td class="num">${fmtMoney(dep)}</td><td class="num">${fmtMoney(autoMon)}</td>
+        <td class="num">${fmtMoney(price)}</td><td class="num">${fmtMoney(autoPaid)}</td><td class="num">${fmtMoney(autoRem)}</td>
+        <td>${Math.max(0, autoMonths - paidM)} mois restants · ${Math.ceil(autoMon / daily)} j loc/mois</td>
+      </tr>
+    `;
+  }
+
+  // =========================================================================
+  // MODULE 7 : COFFRE-FORT DOCUMENTS
+  // =========================================================================
+  $("vFilterCat").addEventListener("change", renderVault);
+
+  $("vaultForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const fileInput = $("vFile");
+    let fileData = "", fileName = "";
+    if (fileInput.files && fileInput.files[0]) {
+      const f = fileInput.files[0];
+      if (f.size > 2 * 1024 * 1024) { showToast("Fichier trop lourd (Max 2 Mo)", "err"); return; }
+      fileName = f.name;
+      fileData = await new Promise(res => {
+        const r = new FileReader();
+        r.onload = () => res(r.result);
+        r.readAsDataURL(f);
+      });
+    }
+
+    const item = {
+      id: "loc_" + Date.now(),
+      title: $("vTitle").value.trim(),
+      category: $("vCat").value,
+      car: $("vCar").value,
+      ref_no: $("vRef").value.trim(),
+      doc_date: $("vDate").value || todayIso(),
+      link_url: $("vLink").value.trim(),
+      file_data: fileData,
+      file_name: fileName,
+      notes: $("vNotes").value.trim()
+    };
+
+    vaultList.unshift(item);
+    saveLocalCache();
+    $("vaultForm").reset();
+    $("vDate").value = todayIso();
+    showToast("Document ajouté au Coffre-Fort !");
+    renderVault();
+  });
+
+  function renderVault() {
+    const cat = $("vFilterCat").value;
+    const list = vaultList.filter(v => cat === "ALL" || v.category === cat);
+    $("vaultGrid").innerHTML = list.length ? list.map(v => `
+      <div class="vault-card">
+        <div>
+          <div class="vault-card-head">
+            <span class="tag info">${esc(v.category)}</span>
+            <small style="color:var(--muted)">${fmtFr(v.doc_date)}</small>
+          </div>
+          <h3 style="margin:8px 0 4px">${esc(v.title)}</h3>
+          <div style="font-size:12.5px;color:var(--ink-2)"><b>Véhicule :</b> ${esc(v.car)}</div>
+          ${v.ref_no ? `<div style="font-size:12.5px;color:var(--ink-2)"><b>Réf :</b> ${esc(v.ref_no)}</div>` : ""}
+          ${v.notes ? `<div style="font-size:12px;color:var(--muted);margin-top:4px">${esc(v.notes)}</div>` : ""}
+        </div>
+        <div class="actions">
+          ${v.file_data ? `<a class="btn sm" href="${v.file_data}" download="${esc(v.file_name || "document")}">Télécharger</a>` : ""}
+          ${v.link_url ? `<a class="btn light sm" href="${esc(v.link_url)}" target="_blank">Ouvrir Lien</a>` : ""}
+          <button type="button" class="btn red sm" onclick="window._delVault('${esc(v.id)}')">Suppr.</button>
+        </div>
+      </div>
+    `).join("") : `<div style="color:var(--muted)">Aucun document dans cette catégorie.</div>`;
+  }
+
+  window._delVault = id => {
+    vaultList = vaultList.filter(v => String(v.id) !== String(id));
+    saveLocalCache();
+    renderVault();
+  };
+
+  // SAUVEGARDE & RESTAURATION JSON
+  $("exportBackupBtn").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify({ contracts, maintList, leasesList, alertsList, vaultList }, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `backup_erp_parc_x2_${todayIso()}.json`;
+    a.click();
+    showToast("Sauvegarde JSON téléchargée !");
+  });
+
+  $("importBackupInput").addEventListener("change", async e => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    try {
+      const d = JSON.parse(await f.text());
+      if (Array.isArray(d.contracts)) contracts = d.contracts;
+      if (Array.isArray(d.maintList)) maintList = d.maintList;
+      if (Array.isArray(d.leasesList)) leasesList = d.leasesList;
+      if (Array.isArray(d.alertsList)) alertsList = d.alertsList;
+      if (Array.isArray(d.vaultList)) vaultList = d.vaultList;
+      saveLocalCache();
+      renderAll();
+      showToast("Sauvegarde JSON restaurée avec succès !");
+    } catch (_) {
+      showToast("Fichier JSON invalide", "err");
+    }
+    e.target.value = "";
+  });
+
+  $("refreshBtn").addEventListener("click", loadAllData);
+
+  // LANCEMENT
+  initAuth();
+})();
+</script>
+</body>
+</html>
