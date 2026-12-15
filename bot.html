@@ -145,7 +145,13 @@
   /* Accès réservé à l'administration : session Supabase partagée avec admin.html */
   (async () => {
     let ok = false;
-    try { const { data } = await sb.auth.getSession(); ok = Boolean(data && data.session); } catch (_) {}
+    try {
+      const { data } = await sb.auth.getSession();
+      if (data && data.session) {
+        const r = await sb.from("admin_users").select("active").eq("user_id", data.session.user.id).maybeSingle();
+        ok = !r.error && !!r.data && r.data.active === true;
+      }
+    } catch (_) {}
     if (ok) return;
     const d = document.createElement("div");
     d.style.cssText = "position:fixed;inset:0;z-index:99999;background:#0f172a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font-family:system-ui,sans-serif";
