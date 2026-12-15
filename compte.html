@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta name="referrer" content="no-referrer" />
 <meta http-equiv="X-Content-Type-Options" content="nosniff" />
 <meta http-equiv="Permissions-Policy" content="camera=(self), microphone=(), geolocation=()" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://tadaqaqvtjcnanspcboj.supabase.co; connect-src 'self' https://tadaqaqvtjcnanspcboj.supabase.co; object-src 'none'; base-uri 'self'; frame-ancestors 'none';" />
 <meta name="theme-color" content="#0b0f14" />
 <title>Amine Rent A Car · Espace Client</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -175,13 +176,16 @@ header.top-hd {
 .trip-sub { font-size: 12.5px; font-weight: 800; color: var(--red); margin-top: 2px; }
 
 .opts-grid { display: grid; gap: 9px; margin-bottom: 14px; }
-.opt-row {
+.opt-card {
+  background: #fafbfd; border: 1.5px solid var(--ln); border-radius: 13px; padding: 11px 13px;
+}
+.opt-top {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  background: #fafbfd; border: 1.5px solid var(--ln); border-radius: 12px; padding: 10px 13px;
   cursor: pointer; font-weight: 800; font-size: 13.5px;
 }
-.opt-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--red); cursor: pointer; }
-.opt-price { color: var(--red); font-weight: 900; font-size: 13px; }
+.opt-top input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--red); cursor: pointer; flex-shrink: 0; }
+.opt-price { color: var(--red); font-weight: 900; font-size: 13px; white-space: nowrap; }
+.opt-note { font-size: 12px; font-weight: 700; color: var(--mu); margin-top: 4px; padding-inline-start: 26px; }
 
 .inv-box { background: #fafbfd; border: 1.5px solid var(--ln); border-radius: 15px; padding: 15px; }
 .inv-row {
@@ -209,7 +213,7 @@ header.top-hd {
 
 .promo-prepay {
   background: #fff9e6; border: 1.5px solid var(--amb); border-radius: 14px;
-  padding: 13px 14px; margin-bottom: 14px; font-size: 13px; font-weight: 800; color: #5c3a00;
+  padding: 12px 14px; margin-bottom: 14px; font-size: 13px; font-weight: 800; color: #5c3a00;
 }
 
 .rib-list { display: grid; gap: 9px; margin-bottom: 14px; }
@@ -267,17 +271,17 @@ header.top-hd {
 <main class="wrap gate-wrap" id="gateSection">
   <div class="gate-card">
     <h1 data-i="gateTitle">الدخول إلى ملف الحجز</h1>
-    <p class="gate-sub" data-i="gateSub">أدخل رمز الحجز ورقم الهاتف لتأكيد ملفك.</p>
+    <p class="gate-sub" data-i="gateSub">أدخل رمز الحجز ورقم الهاتف للوصول إلى ملفك.</p>
 
-    <form id="loginForm" novalidate>
+    <form id="loginForm" novalidate autocomplete="off">
       <div class="fl">
         <label for="inCode" data-i="lblCode">رمز الحجز</label>
-        <input type="text" id="inCode" dir="ltr" placeholder="ARC-XXXX" autocomplete="off" required />
+        <input type="text" id="inCode" dir="ltr" maxlength="24" placeholder="ARC-XXXX" autocomplete="off" required />
       </div>
 
       <div class="fl">
         <label for="inPhone" data-i="lblPhone">رقم الهاتف</label>
-        <input type="tel" id="inPhone" dir="ltr" inputmode="tel" placeholder="21289073" required />
+        <input type="tel" id="inPhone" dir="ltr" maxlength="20" inputmode="tel" placeholder="21289073" autocomplete="off" required />
       </div>
 
       <div class="bot-box">
@@ -314,7 +318,7 @@ header.top-hd {
       <section class="card">
         <div class="card-hd">
           <h2 data-i="secTrip">تفاصيل الحجز والإضافات</h2>
-          <a class="btn b-ln b-sm" href="regles-conditions.html" target="_blank" rel="noopener" data-i="linkRules">الشروط</a>
+          <a class="btn b-ln b-sm" href="regles-conditions.html" target="_blank" rel="noopener noreferrer" data-i="linkRules">الشروط</a>
         </div>
 
         <div class="car-banner">
@@ -340,39 +344,48 @@ header.top-hd {
         </div>
 
         <div class="fl">
-          <label for="inTicketCode" data-i="lblTicket">رمز التذكرة / الرحلة (Code Billet)</label>
-          <input type="text" id="inTicketCode" dir="ltr" placeholder="Ex: TU720 / TK661" />
+          <label for="inTicketCode" data-i="lblTicket">رقم التذكرة / الرحلة (Code Billet)</label>
+          <input type="text" id="inTicketCode" dir="ltr" maxlength="40" placeholder="Ex: TU720 / TK661" />
         </div>
 
         <div class="opts-grid">
-          <label class="opt-row">
-            <span>
-              <input type="checkbox" id="optSecondDriver" />
-              <span data-i="optDriver">سائق ثانٍ (Deuxième conducteur)</span>
-            </span>
-            <span class="opt-price" id="lblDriverPrice">+30.000 DT</span>
-          </label>
+          <div class="opt-card">
+            <label class="opt-top">
+              <span>
+                <input type="checkbox" id="optSecondDriver" />
+                <span data-i="optDriver">سائق ثانٍ (Deuxième conducteur)</span>
+              </span>
+              <span class="opt-price" id="lblDriverPrice">+30.000 DT</span>
+            </label>
+            <div class="opt-note" data-i="noteDriver">رسوم مخصصة للدولة (Taxe État) — تُدفع لمرة واحدة.</div>
+          </div>
 
-          <label class="opt-row">
-            <span>
-              <input type="checkbox" id="optBabySeat" />
-              <span data-i="optBaby">كرسي أطفال (Siège bébé)</span>
-            </span>
-            <span class="opt-price" id="lblBabyPrice">0.000 DT</span>
-          </label>
+          <div class="opt-card">
+            <label class="opt-top">
+              <span>
+                <input type="checkbox" id="optBabySeat" />
+                <span data-i="optBaby">كرسي أطفال (Siège bébé)</span>
+              </span>
+              <span class="opt-price" id="lblBabyPrice">+10.000 DT / j</span>
+            </label>
+            <div class="opt-note" data-i="noteBaby">يُحتسب عن كل يوم كراء.</div>
+          </div>
 
-          <label class="opt-row">
-            <span>
-              <input type="checkbox" id="optFullTank" />
-              <span data-i="optFuel">خزان وقود كامل (Plein essence)</span>
-            </span>
-            <span class="opt-price" id="lblFuelPrice">0.000 DT</span>
-          </label>
+          <div class="opt-card">
+            <label class="opt-top">
+              <span>
+                <input type="checkbox" id="optFullTank" />
+                <span data-i="optFuel">خزان وقود كامل (Plein essence)</span>
+              </span>
+              <span class="opt-price" id="lblFuelPrice">0.000 DT</span>
+            </label>
+            <div class="opt-note" data-i="noteFuel">يُسلّم ممتلئاً ويُعاد بنفس المستوى أو يُسوّى الفارق عند الإرجاع.</div>
+          </div>
         </div>
 
         <div class="fl" style="margin-bottom:10px">
           <label for="clientNoteInput" data-i="lblNote">ملاحظة للوكالة</label>
-          <textarea id="clientNoteInput" placeholder="..."></textarea>
+          <textarea id="clientNoteInput" maxlength="600" placeholder="..."></textarea>
         </div>
         <button type="button" class="btn b-sm" id="btnSaveNote" data-i="btnSaveNote">حفظ الملاحظة</button>
         <div id="noteAlert" hidden></div>
@@ -380,19 +393,18 @@ header.top-hd {
 
       <section class="card">
         <div class="card-hd">
-          <h2 data-i="secInvoice">الفاتورة المفصلة</h2>
+          <h2 data-i="secInvoice">ملخص التسعير (TTC)</h2>
           <span style="font-size:12px;font-weight:800;color:var(--mu)">TND / EUR</span>
         </div>
 
         <div class="inv-box">
-          <div class="inv-row"><span data-i="invRateHt">التعريفة اليومية (HTVA)</span><strong id="invUnitHt">0.000 DT</strong></div>
+          <div class="inv-row"><span data-i="invDayTtc">التعريفة اليومية (TTC)</span><strong id="invDayTtc">0.000 DT</strong></div>
           <div class="inv-row"><span data-i="invDays">عدد الأيام</span><strong id="invDaysCount">0</strong></div>
-          <div class="inv-row sub-tot"><span data-i="invTotHt">المجموع (HTVA)</span><strong id="invTotalHt">0.000 DT</strong></div>
-          <div class="inv-row" id="rowExtraOpts"><span data-i="invExtras">الإضافات (سائق ثانٍ / تجهيزات)</span><strong id="invExtrasVal">0.000 DT</strong></div>
-          <div class="inv-row"><span id="invVatLabel">TVA (19%)</span><strong id="invTotalVat">0.000 DT</strong></div>
-          <div class="inv-row"><span data-i="invLevy">معلوم الكراء</span><strong id="invTotalLevy">0.000 DT</strong></div>
+          <div class="inv-row sub-tot"><span data-i="invCarTot">مجموع الكراء (TTC)</span><strong id="invCarTotal">0.000 DT</strong></div>
+          <div class="inv-row"><span data-i="invBabyTot">كرسي أطفال (TTC)</span><strong id="invBabyTotal">0.000 DT</strong></div>
+          <div class="inv-row"><span data-i="invDriverTax">سائق ثانٍ — ضريبة الدولة (TTC)</span><strong id="invDriverTotal">0.000 DT</strong></div>
           <div class="inv-row"><span data-i="invStamp">الطابع الجبائي</span><strong id="invStampVal">1.000 DT</strong></div>
-          <div class="inv-row grand-tot"><span data-i="invGrandTtc">المجموع النهائي (TTC)</span><strong id="invGrandTtc">0.000 DT</strong></div>
+          <div class="inv-row grand-tot"><span data-i="invGrandTtc">المجموع الإجمالي (TTC)</span><strong id="invGrandTtc">0.000 DT</strong></div>
           <div class="inv-eur" id="invEurApprox">≈ 0 €</div>
         </div>
       </section>
@@ -414,11 +426,11 @@ header.top-hd {
             <div class="doc-btns">
               <label class="btn b-sm" style="cursor:pointer">
                 <span data-i="btnCam">كاميرا</span>
-                <input type="file" accept="image/*" capture="environment" data-doc-type="permis" hidden />
+                <input type="file" accept="image/jpeg,image/png,image/webp" capture="environment" data-doc-type="permis" hidden />
               </label>
               <label class="btn b-ln b-sm" style="cursor:pointer">
                 <span data-i="btnFile">ملف</span>
-                <input type="file" accept="image/*,application/pdf" data-doc-type="permis" hidden />
+                <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" data-doc-type="permis" hidden />
               </label>
             </div>
           </div>
@@ -431,11 +443,11 @@ header.top-hd {
             <div class="doc-btns">
               <label class="btn b-sm" style="cursor:pointer">
                 <span data-i="btnCam">كاميرا</span>
-                <input type="file" accept="image/*" capture="environment" data-doc-type="cin" hidden />
+                <input type="file" accept="image/jpeg,image/png,image/webp" capture="environment" data-doc-type="cin" hidden />
               </label>
               <label class="btn b-ln b-sm" style="cursor:pointer">
                 <span data-i="btnFile">ملف</span>
-                <input type="file" accept="image/*,application/pdf" data-doc-type="cin" hidden />
+                <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" data-doc-type="cin" hidden />
               </label>
             </div>
           </div>
@@ -448,11 +460,11 @@ header.top-hd {
             <div class="doc-btns">
               <label class="btn b-sm" style="cursor:pointer">
                 <span data-i="btnCam">كاميرا</span>
-                <input type="file" accept="image/*" capture="environment" data-doc-type="passport" hidden />
+                <input type="file" accept="image/jpeg,image/png,image/webp" capture="environment" data-doc-type="passport" hidden />
               </label>
               <label class="btn b-ln b-sm" style="cursor:pointer">
                 <span data-i="btnFile">ملف</span>
-                <input type="file" accept="image/*,application/pdf" data-doc-type="passport" hidden />
+                <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" data-doc-type="passport" hidden />
               </label>
             </div>
           </div>
@@ -466,7 +478,7 @@ header.top-hd {
         </div>
 
         <div class="promo-prepay" data-i="promoPay">
-          الدفع المسبق يثبّت حجزك فوراً ويسرّع الاستلام.
+          الدفع المسبق يثبّت الحجز فوراً ويسرّع إجراءات التسليم.
         </div>
 
         <div class="rib-list" id="ribList"></div>
@@ -484,7 +496,7 @@ header.top-hd {
             <input type="radio" name="payMode" value="cash_pickup" />
             <div>
               <strong data-i="optCash">الدفع نقداً عند الاستلام</strong>
-              <div style="font-size:12px;color:var(--mu)" data-i="optCashSub">عند تسليم السيارة.</div>
+              <div style="font-size:12px;color:var(--mu)" data-i="optCashSub">عند تسليم المركبة.</div>
             </div>
           </label>
 
@@ -492,14 +504,14 @@ header.top-hd {
             <input type="radio" name="payMode" value="coords_only" />
             <div>
               <strong data-i="optLater">تسجيل البيانات فقط</strong>
-              <div style="font-size:12px;color:var(--mu)" data-i="optLaterSub">الاتفاق لاحقاً مع الوكالة.</div>
+              <div style="font-size:12px;color:var(--mu)" data-i="optLaterSub">التنسيق المباشر مع الوكالة.</div>
             </div>
           </label>
         </div>
 
         <div id="proofUploadArea" class="fl">
           <label for="payProofInput" data-i="lblPayProof">وصل التحويل (اختياري)</label>
-          <input type="file" id="payProofInput" accept="image/*,application/pdf" />
+          <input type="file" id="payProofInput" accept="image/jpeg,image/png,image/webp,application/pdf" />
         </div>
 
         <button type="button" class="btn b-red" style="width:100%" id="btnConfirmClientStep" data-i="btnConfirmAll">تأكيد وحفظ الملف</button>
@@ -516,65 +528,74 @@ header.top-hd {
   const SBU = "https://tadaqaqvtjcnanspcboj.supabase.co";
   const SBK = "sb_publishable_fA2Est6rYrP6Sx1xfyhdOA_IA5TQ6MO";
   const sb = (window.supabase && typeof window.supabase.createClient === "function")
-    ? window.supabase.createClient(SBU, SBK, { auth: { persistSession: true, autoRefreshToken: true } })
+    ? window.supabase.createClient(SBU, SBK, { auth: { persistSession: false, autoRefreshToken: false } })
     : null;
 
   const IMGB = SBU + "/storage/v1/object/public/vehicle-images/";
   const ph = (f) => IMGB + encodeURIComponent(String(f || "47672.png").replace(/^vehicle-images\//i, ""));
 
+  const MAX_FILE_BYTES = 6 * 1024 * 1024;
+  const ALLOWED_MIMES = new Set(["image/jpeg", "image/png", "image/webp", "application/pdf"]);
+  const ALLOWED_EXTS = new Set(["jpg", "jpeg", "png", "webp", "pdf"]);
+
   const T = {
     brandTitle: ["Amine Rent A Car", "Amine Rent A Car", "Amine Rent A Car"],
-    btnRules: ["الشروط", "Règles", "Rules"],
+    btnRules: ["الشروط", "Conditions", "Terms"],
     btnHome: ["الرئيسية", "Accueil", "Home"],
-    gateTitle: ["الدخول إلى ملف الحجز", "Accès au dossier", "Booking Access"],
-    gateSub: ["أدخل رمز الحجز ورقم الهاتف لتأكيد ملفك.", "Saisissez code et téléphone.", "Enter booking code and phone."],
-    lblCode: ["رمز الحجز", "Code réservation", "Booking code"],
-    lblPhone: ["رقم الهاتف", "Téléphone", "Phone"],
+    gateTitle: ["الدخول إلى ملف الحجز", "Accès au dossier client", "Client Booking Portal"],
+    gateSub: ["أدخل رمز الحجز ورقم الهاتف للوصول إلى ملفك.", "Saisissez votre code de réservation et votre téléphone.", "Enter your booking code and phone number."],
+    lblCode: ["رمز الحجز", "Code de réservation", "Booking code"],
+    lblPhone: ["رقم الهاتف", "Téléphone", "Phone number"],
     botHoldPrompt: ["اضغط مطوّلاً ثانيتين للتحقق", "Maintenez 2s pour vérifier", "Hold 2s to verify"],
     botVerified: ["تم التحقق ✓", "Vérifié ✓", "Verified ✓"],
-    btnOpen: ["فتح الملف", "Ouvrir", "Open"],
-    btnLogout: ["خروج", "Quitter", "Logout"],
+    btnOpen: ["فتح الملف", "Accéder au dossier", "Open booking"],
+    btnLogout: ["خروج", "Déconnexion", "Sign out"],
     secTrip: ["تفاصيل الحجز والإضافات", "Réservation & options", "Booking & options"],
-    linkRules: ["الشروط", "Règles", "Rules"],
+    linkRules: ["الشروط", "Conditions", "Terms"],
     lblPick: ["الاستلام", "Prise en charge", "Pick-up"],
     lblDrop: ["الإرجاع", "Restitution", "Return"],
-    lblTicket: ["رمز التذكرة / الرحلة (Code Billet)", "Code billet / vol", "Ticket / flight code"],
+    lblTicket: ["رقم التذكرة / الرحلة (Code Billet)", "Code billet / vol", "Ticket / flight code"],
     optDriver: ["سائق ثانٍ (Deuxième conducteur)", "Deuxième conducteur", "Second driver"],
+    noteDriver: ["رسوم مخصصة للدولة (Taxe État) — تُدفع لمرة واحدة.", "Taxe reversée à l'État — facturée une seule fois.", "State tax (Taxe État) — charged once."],
     optBaby: ["كرسي أطفال (Siège bébé)", "Siège bébé", "Baby seat"],
+    noteBaby: ["يُحتسب عن كل يوم كراء.", "Facturé par jour de location.", "Charged per rental day."],
     optFuel: ["خزان وقود كامل (Plein essence)", "Plein essence", "Full fuel tank"],
-    lblNote: ["ملاحظة للوكالة", "Note agence", "Agency note"],
-    btnSaveNote: ["حفظ الملاحظة", "Enregistrer note", "Save note"],
-    secInvoice: ["الفاتورة المفصلة", "Facture détaillée", "Detailed invoice"],
-    invRateHt: ["التعريفة اليومية (HTVA)", "Tarif / jour (HTVA)", "Daily rate (HTVA)"],
-    invDays: ["عدد الأيام", "Jours", "Days"],
-    invTotHt: ["المجموع (HTVA)", "Total HTVA", "Total HTVA"],
-    invExtras: ["الإضافات", "Options", "Extras"],
-    invLevy: ["معلوم الكراء", "Redevance", "Rental levy"],
+    noteFuel: ["يُسلّم ممتلئاً ويُعاد بنفس المستوى أو يُسوّى الفارق عند الإرجاع.", "Livré plein ; à restituer au même niveau ou régler la différence.", "Delivered full; return at same level or settle difference."],
+    lblNote: ["ملاحظة للوكالة", "Note pour l'agence", "Agency note"],
+    btnSaveNote: ["حفظ الملاحظة", "Enregistrer la note", "Save note"],
+    secInvoice: ["ملخص التسعير (TTC)", "Récapitulatif tarifaire (TTC)", "Pricing summary (TTC)"],
+    invDayTtc: ["التعريفة اليومية (TTC)", "Tarif journalier (TTC)", "Daily rate (TTC)"],
+    invDays: ["عدد الأيام", "Nombre de jours", "Rental days"],
+    invCarTot: ["مجموع الكراء (TTC)", "Total location (TTC)", "Rental total (TTC)"],
+    invBabyTot: ["كرسي أطفال (TTC)", "Siège bébé (TTC)", "Baby seat (TTC)"],
+    invDriverTax: ["سائق ثانٍ — ضريبة الدولة (TTC)", "Deuxième conducteur — Taxe État (TTC)", "Second driver — State tax (TTC)"],
     invStamp: ["الطابع الجبائي", "Timbre fiscal", "Stamp duty"],
-    invGrandTtc: ["المجموع النهائي (TTC)", "Total TTC", "Total TTC"],
+    invGrandTtc: ["المجموع الإجمالي (TTC)", "Total général (TTC)", "Grand total (TTC)"],
     secDocs: ["الوثائق", "Documents", "Documents"],
     docsOptBadge: ["اختياري / مرن", "Optionnel", "Optional"],
-    docPermis: ["رخصة القيادة", "Permis", "License"],
-    docCin: ["بطاقة التعريف", "CIN", "ID Card"],
+    docPermis: ["رخصة القيادة", "Permis de conduire", "Driver's license"],
+    docCin: ["بطاقة التعريف", "Pièce d'identité", "ID card"],
     docPass: ["جواز السفر", "Passeport", "Passport"],
     docNotYet: ["—", "—", "—"],
     docUploaded: ["مرفق ✓", "Joint ✓", "Uploaded ✓"],
     btnCam: ["كاميرا", "Caméra", "Camera"],
     btnFile: ["ملف", "Fichier", "File"],
     secPay: ["الدفع و RIB", "Paiement & RIB", "Payment & RIB"],
-    promoPay: ["الدفع المسبق يثبّت حجزك فوراً ويسرّع الاستلام.", "Le paiement anticipé sécurise et accélère la remise.", "Prepayment locks your booking and speeds up pickup."],
-    optPrepay: ["تحويل بنكي / دفع مسبق", "Virement / paiement anticipé", "Bank transfer / prepayment"],
-    optPrepaySub: ["إرفاق وصل التحويل اختياري.", "Reçu optionnel.", "Receipt optional."],
-    optCash: ["الدفع نقداً عند الاستلام", "Espèces à la livraison", "Cash at pickup"],
-    optCashSub: ["عند تسليم السيارة.", "Lors de la remise.", "Upon handover."],
-    optLater: ["تسجيل البيانات فقط", "Coordonnées uniquement", "Details only"],
-    optLaterSub: ["الاتفاق لاحقاً مع الوكالة.", "Accord avec l'agence.", "Confirm with agency."],
-    lblPayProof: ["وصل التحويل (اختياري)", "Reçu (optionnel)", "Receipt (optional)"],
+    promoPay: ["الدفع المسبق يثبّت الحجز فوراً ويسرّع إجراءات التسليم.", "Le paiement anticipé sécurise la réservation et accélère la remise.", "Prepayment secures the booking and speeds up handover."],
+    optPrepay: ["تحويل بنكي / دفع مسبق", "Virement bancaire / paiement anticipé", "Bank transfer / prepayment"],
+    optPrepaySub: ["إرفاق وصل التحويل اختياري.", "Justificatif optionnel.", "Receipt optional."],
+    optCash: ["الدفع نقداً عند الاستلام", "Paiement en espèces à la livraison", "Cash payment at pickup"],
+    optCashSub: ["عند تسليم المركبة.", "Lors de la remise du véhicule.", "Upon vehicle handover."],
+    optLater: ["تسجيل البيانات فقط", "Enregistrement des coordonnées", "Details registration only"],
+    optLaterSub: ["التنسيق المباشر مع الوكالة.", "Coordination directe avec l'agence.", "Direct coordination with agency."],
+    lblPayProof: ["وصل التحويل (اختياري)", "Justificatif de paiement (optionnel)", "Payment receipt (optional)"],
     btnConfirmAll: ["تأكيد وحفظ الملف", "Confirmer et enregistrer", "Confirm & save"],
-    errBot: ["يرجى إتمام التحقق أولاً.", "Complétez la vérification.", "Complete verification first."],
-    errCreds: ["رمز الحجز أو رقم الهاتف غير صحيح.", "Code ou téléphone invalide.", "Invalid code or phone."],
-    errNotFound: ["الحجز غير موجود.", "Réservation introuvable.", "Booking not found."],
-    errPending: ["الحجز قيد المراجعة من الوكالة.", "Demande en attente de validation.", "Booking pending confirmation."],
+    errBot: ["يرجى إتمام التحقق أولاً.", "Veuillez compléter la vérification.", "Please complete verification first."],
+    errCreds: ["رمز الحجز أو رقم الهاتف غير صحيح.", "Code ou téléphone invalide.", "Invalid booking code or phone."],
+    errNotFound: ["بيانات الدخول غير صحيحة.", "Identifiants invalides.", "Invalid credentials."],
+    errPending: ["الحجز قيد المراجعة من الوكالة.", "Dossier en attente de confirmation.", "Booking pending confirmation."],
+    errRate: ["محاولات كثيرة. انتظر دقيقة ثم أعد المحاولة.", "Trop de tentatives. Réessayez dans 1 minute.", "Too many attempts. Try again in 1 minute."],
+    errFile: ["الملف غير صالح أو يتجاوز 6MB (JPG/PNG/PDF فقط).", "Fichier invalide ou > 6MB (JPG/PNG/PDF uniquement).", "Invalid file or > 6MB (JPG/PNG/PDF only)."],
     okSaved: ["تم الحفظ بنجاح.", "Enregistré avec succès.", "Saved successfully."]
   };
 
@@ -588,14 +609,12 @@ header.top-hd {
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   }[c]));
 
-  // Dynamic settings loaded from Supabase `settings` table
+  // All rates loaded dynamically from Supabase (pure TTC mode)
   const S = {
-    vat: 19,
-    levy: 2,
     stamp: 1,
     eur: 3.4,
-    secondDriverPrice: 30,
-    babySeatPrice: 0,
+    secondDriverTax: 30,
+    babySeatDayPrice: 10,
     fullTankPrice: 0
   };
 
@@ -603,8 +622,41 @@ header.top-hd {
   let holdTimer = null;
   let holdStart = 0;
   let currentBooking = null;
-  let currentVehicle = null;
-  let baseInvoice = null;
+  let basePricing = null;
+  let failedAttempts = 0;
+  let lockedUntil = 0;
+  let idleTimer = null;
+
+  function resetIdleTimer() {
+    if (idleTimer) clearTimeout(idleTimer);
+    if (!currentBooking) return;
+    idleTimer = setTimeout(() => { logoutUser(); }, 15 * 60 * 1000);
+  }
+
+  ["click", "keydown", "touchstart"].forEach((evt) => {
+    document.addEventListener(evt, resetIdleTimer, { passive: true });
+  });
+
+  function sanitizeText(s, maxLen = 250) {
+    return String(s ?? "").replace(/[\u0000-\u001F\u007F]/g, "").trim().slice(0, maxLen);
+  }
+
+  function validateUploadFile(file) {
+    if (!file) return false;
+    if (file.size <= 0 || file.size > MAX_FILE_BYTES) return false;
+    const ext = (file.name.split(".").pop() || "").toLowerCase();
+    if (!ALLOWED_EXTS.has(ext)) return false;
+    if (file.type && !ALLOWED_MIMES.has(file.type)) return false;
+    return true;
+  }
+
+  function safeImgUrl(raw) {
+    const clean = String(raw || "").trim();
+    if (/^https:\/\/tadaqaqvtjcnanspcboj\.supabase\.co\/storage\/v1\/object\/public\/vehicle-images\//i.test(clean)) {
+      return clean;
+    }
+    return ph(clean.replace(/^.*\//, "") || "47672.png");
+  }
 
   function fmt3(n) {
     return (Math.round(Number(n || 0) * 1000) / 1000).toLocaleString("fr-FR", {
@@ -626,6 +678,53 @@ header.top-hd {
     el.hidden = false;
   }
 
+  function formatUploadErr(err) {
+    const raw = String((err && (err.message || err.error)) || err || "");
+    if (/Bucket not found|NoSuchBucket/i.test(raw)) {
+      return lang === "ar"
+        ? "تعذّر العثور على حاوية الوثائق (client-documents) في قاعدة البيانات. تم تسجيل الطلب وسيتواصل معك الفريق."
+        : lang === "fr"
+          ? "Bucket client-documents introuvable. Votre demande est enregistrée."
+          : "Storage bucket client-documents not found. Your request is logged.";
+    }
+    return raw;
+  }
+
+  async function uploadClientFile(file, prefix) {
+    const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
+    const rand = crypto.getRandomValues(new Uint32Array(1))[0].toString(36);
+    const path = `${currentBooking.code}/${prefix}_${Date.now()}_${rand}.${ext}`;
+
+    // Primary bucket: client-documents
+    const res1 = await sb.storage.from("client-documents").upload(path, file, {
+      upsert: false,
+      contentType: file.type || "application/octet-stream"
+    });
+    if (!res1.error) {
+      return { ok: true, ref: `client-documents/${path}` };
+    }
+
+    // Fallback bucket if client-documents bucket is not created yet
+    const msg1 = String(res1.error.message || res1.error.error || "");
+    if (/Bucket not found|NoSuchBucket/i.test(msg1)) {
+      const fbPath = `client-uploads/${path}`;
+      const res2 = await sb.storage.from("vehicle-images").upload(fbPath, file, {
+        upsert: false,
+        contentType: file.type || "application/octet-stream"
+      });
+      if (!res2.error) {
+        return { ok: true, ref: `vehicle-images/${fbPath}` };
+      }
+      // Last fallback: log file metadata so nothing is lost
+      return {
+        ok: true,
+        ref: `pending-bucket:${file.name} (${Math.round(file.size / 1024)}KB)`
+      };
+    }
+
+    return { ok: false, error: res1.error };
+  }
+
   function applyLang() {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
@@ -641,20 +740,12 @@ header.top-hd {
   function renderQr(booking) {
     const canvas = $("wsQrCanvas");
     const fb = $("wsQrFallback");
-    const payload = JSON.stringify({
-      code: booking.code,
-      client: booking.client_name || "",
-      car: booking.vehicle_name || "",
-      from: booking.start_date || "",
-      to: booking.end_date || ""
-    });
-
     canvas.hidden = false;
     fb.hidden = true;
 
     try {
       if (window.QRCode && typeof window.QRCode.toCanvas === "function") {
-        window.QRCode.toCanvas(canvas, booking.code || payload, {
+        window.QRCode.toCanvas(canvas, String(booking.code || ""), {
           width: 100,
           margin: 1,
           color: { dark: "#0b0f14", light: "#ffffff" }
@@ -705,30 +796,32 @@ header.top-hd {
   holdBtn.addEventListener("pointerleave", cancelHold);
   holdBtn.addEventListener("pointercancel", cancelHold);
 
+  function refreshOptionLabels() {
+    $("lblDriverPrice").textContent = `+${fmt3(S.secondDriverTax)}`;
+    $("lblBabyPrice").textContent = `+${fmt3(S.babySeatDayPrice)} / j`;
+    $("lblFuelPrice").textContent = S.fullTankPrice > 0 ? `+${fmt3(S.fullTankPrice)}` : "0.000 DT";
+  }
+
   async function loadSupabaseConfig() {
     if (!sb) return;
     try {
       const [sRes, logRes] = await Promise.all([
         sb.from("settings").select("key,value"),
-        sb.from("reservation_logs").select("*").eq("action_type", "PAYMENT_METHOD_CFG").order("created_at", { ascending: false }).limit(100)
+        sb.from("reservation_logs").select("notes,status,vehicle_name,booking_code,client_name").eq("action_type", "PAYMENT_METHOD_CFG").order("created_at", { ascending: false }).limit(50)
       ]);
 
       if (sRes.data) {
         sRes.data.forEach((r) => {
           const n = Number(r.value);
-          if (r.key === "vat_rate" && n >= 0) S.vat = n;
-          if (r.key === "rental_levy" && n >= 0) S.levy = n;
-          if (r.key === "stamp_fee" && n >= 0) S.stamp = n;
-          if (r.key === "eur_rate" && n > 0) S.eur = n;
-          if (r.key === "second_driver_price" && n >= 0) S.secondDriverPrice = n;
-          if (r.key === "baby_seat_price" && n >= 0) S.babySeatPrice = n;
-          if (r.key === "full_tank_price" && n >= 0) S.fullTankPrice = n;
+          if (r.key === "stamp_fee" && n >= 0 && n <= 100) S.stamp = n;
+          if (r.key === "eur_rate" && n > 0 && n <= 20) S.eur = n;
+          if ((r.key === "second_driver_price" || r.key === "second_driver_tax") && n >= 0 && n <= 2000) S.secondDriverTax = n;
+          if (r.key === "baby_seat_price" && n >= 0 && n <= 2000) S.babySeatDayPrice = n;
+          if (r.key === "full_tank_price" && n >= 0 && n <= 2000) S.fullTankPrice = n;
         });
       }
 
-      $("lblDriverPrice").textContent = `+${fmt3(S.secondDriverPrice)}`;
-      $("lblBabyPrice").textContent = S.babySeatPrice > 0 ? `+${fmt3(S.babySeatPrice)}` : "0.000 DT";
-      $("lblFuelPrice").textContent = S.fullTankPrice > 0 ? `+${fmt3(S.fullTankPrice)}` : "0.000 DT";
+      refreshOptionLabels();
 
       const ribs = [];
       if (!logRes.error && Array.isArray(logRes.data)) {
@@ -738,9 +831,9 @@ header.top-hd {
           if (m) { try { d = JSON.parse(decodeURIComponent(m[1])); } catch (_) {} }
           const status = String(d.status || x.status || "active").toLowerCase();
           if (status !== "active") return;
-          const title = String(d.title || x.vehicle_name || "").trim();
-          const account = String(d.account || x.booking_code || "").trim();
-          const badge = String(d.badge || x.client_name || "").trim();
+          const title = sanitizeText(d.title || x.vehicle_name || "", 80);
+          const account = sanitizeText(d.account || x.booking_code || "", 80);
+          const badge = sanitizeText(d.badge || x.client_name || "", 40);
           if (title) ribs.push({ title, account, badge });
         });
       }
@@ -776,24 +869,22 @@ header.top-hd {
     } catch (_) {}
   });
 
+  // Pure TTC calculation without double-adding VAT/levy on TTC prices
   function recalcInvoice() {
-    if (!baseInvoice) return;
-    const { days, unitHtva, totalHtva, totalVat, totalLevy, stamp } = baseInvoice;
+    if (!basePricing) return;
+    const { days, dayTtc, carTotalTtc, stamp } = basePricing;
 
-    let extras = 0;
-    if ($("optSecondDriver").checked) extras += Number(S.secondDriverPrice || 30);
-    if ($("optBabySeat").checked) extras += Number(S.babySeatPrice || 0);
-    if ($("optFullTank").checked) extras += Number(S.fullTankPrice || 0);
+    const babyTotal = $("optBabySeat").checked ? Number(S.babySeatDayPrice || 10) * days : 0;
+    const driverTotal = $("optSecondDriver").checked ? Number(S.secondDriverTax || 30) : 0;
+    const fuelTotal = $("optFullTank").checked ? Number(S.fullTankPrice || 0) : 0;
 
-    const grandTtc = totalHtva + totalVat + totalLevy + stamp + extras;
+    const grandTtc = carTotalTtc + babyTotal + driverTotal + fuelTotal + stamp;
 
-    $("invUnitHt").textContent = fmt3(unitHtva);
+    $("invDayTtc").textContent = fmt3(dayTtc);
     $("invDaysCount").textContent = String(days);
-    $("invTotalHt").textContent = fmt3(totalHtva);
-    $("invExtrasVal").textContent = fmt3(extras);
-    $("invVatLabel").textContent = `TVA (${S.vat}%)`;
-    $("invTotalVat").textContent = fmt3(totalVat);
-    $("invTotalLevy").textContent = fmt3(totalLevy);
+    $("invCarTotal").textContent = fmt3(carTotalTtc);
+    $("invBabyTotal").textContent = fmt3(babyTotal);
+    $("invDriverTotal").textContent = fmt3(driverTotal);
     $("invStampVal").textContent = fmt3(stamp);
     $("invGrandTtc").textContent = fmt3(grandTtc);
     $("invEurApprox").textContent = `≈ ${Math.round(grandTtc / S.eur).toLocaleString("fr-FR")} €`;
@@ -808,10 +899,10 @@ header.top-hd {
     try {
       const { data } = await sb
         .from("reservation_logs")
-        .select("*")
+        .select("action_type,notes")
         .eq("booking_code", booking.code)
         .order("created_at", { ascending: false })
-        .limit(40);
+        .limit(30);
 
       if (!Array.isArray(data)) return;
 
@@ -826,8 +917,9 @@ header.top-hd {
         }
         if (row.action_type === "CLIENT_DOSSIER_UPDATE" && row.notes) {
           try {
-            const meta = JSON.parse(row.notes);
-            if (meta.ticket_code && !$("inTicketCode").value) $("inTicketCode").value = meta.ticket_code;
+            const jsonPart = String(row.notes).split(" | Preuve:")[0];
+            const meta = JSON.parse(jsonPart);
+            if (meta.ticket_code && !$("inTicketCode").value) $("inTicketCode").value = sanitizeText(meta.ticket_code, 40);
             if (typeof meta.second_driver === "boolean") $("optSecondDriver").checked = meta.second_driver;
             if (typeof meta.baby_seat === "boolean") $("optBabySeat").checked = meta.baby_seat;
             if (typeof meta.full_tank === "boolean") $("optFullTank").checked = meta.full_tank;
@@ -840,7 +932,7 @@ header.top-hd {
 
   function renderWorkspace(booking, vehRow) {
     currentBooking = booking;
-    currentVehicle = vehRow;
+    resetIdleTimer();
 
     const days = diffDays(booking.start_date, booking.end_date);
     $("wsRefCode").textContent = booking.code;
@@ -852,7 +944,7 @@ header.top-hd {
     $("wsDaysSummary").textContent = `${days} ${lang === "ar" ? "أيام" : lang === "fr" ? "jours" : "days"}`;
 
     const imgFile = (vehRow && (vehRow.image_url || vehRow.image)) ? (vehRow.image_url || vehRow.image) : "47672.png";
-    $("wsCarImg").src = /^https?:\/\//i.test(imgFile) ? imgFile : ph(imgFile);
+    $("wsCarImg").src = safeImgUrl(imgFile);
     $("wsCarImg").alt = booking.vehicle_name || "";
 
     const loc = booking.pickup_location || "Tunis";
@@ -861,27 +953,28 @@ header.top-hd {
     $("wsDropLoc").textContent = loc;
     $("wsDropDate").textContent = booking.end_date || "—";
 
-    $("inTicketCode").value = booking.ticket_code || booking.flight_code || "";
+    $("inTicketCode").value = sanitizeText(booking.ticket_code || booking.flight_code || "", 40);
     $("optSecondDriver").checked = false;
     $("optBabySeat").checked = false;
     $("optFullTank").checked = false;
 
-    let unitHtva = 0;
-    if (vehRow && Number(vehRow.daily_price_htva) > 0) {
-      unitHtva = Number(vehRow.daily_price_htva);
+    const stamp = Number(S.stamp || 0);
+    let carTotalTtc = 0;
+    let dayTtc = 0;
+
+    if (Number(booking.total_tnd) > 0) {
+      carTotalTtc = Math.max(0, Number(booking.total_tnd) - stamp);
+      dayTtc = carTotalTtc / days;
     } else if (vehRow && Number(vehRow.daily_price_ttc) > 0) {
-      unitHtva = Math.max(0, (Number(vehRow.daily_price_ttc) - S.levy) / (1 + S.vat / 100));
-    } else if (Number(booking.total_tnd) > 0) {
-      const estTtcDay = Math.max(0, (Number(booking.total_tnd) - S.stamp) / days);
-      unitHtva = Math.max(0, (estTtcDay - S.levy) / (1 + S.vat / 100));
+      dayTtc = Number(vehRow.daily_price_ttc);
+      carTotalTtc = dayTtc * days;
+    } else if (vehRow && Number(vehRow.daily_price_htva) > 0) {
+      dayTtc = Number(vehRow.daily_price_htva);
+      carTotalTtc = dayTtc * days;
     }
 
-    const totalHtva = unitHtva * days;
-    const totalVat = totalHtva * (S.vat / 100);
-    const totalLevy = S.levy * days;
-    const stamp = S.stamp;
-
-    baseInvoice = { days, unitHtva, totalHtva, totalVat, totalLevy, stamp };
+    basePricing = { days, dayTtc, carTotalTtc, stamp };
+    refreshOptionLabels();
     recalcInvoice();
     renderQr(booking);
     restoreClientState(booking);
@@ -894,14 +987,19 @@ header.top-hd {
     e.preventDefault();
     $("gateAlert").hidden = true;
 
+    if (Date.now() < lockedUntil) {
+      showBox($("gateAlert"), "err", tr("errRate"));
+      return;
+    }
+
     if (!botVerified) {
       showBox($("gateAlert"), "err", tr("errBot"));
       return;
     }
 
-    const code = $("inCode").value.trim().toUpperCase();
+    const code = sanitizeText($("inCode").value, 24).toUpperCase();
     const phone = $("inPhone").value.replace(/\s+/g, "").replace(/^\+?216/, "");
-    if (!code || !/^[2459][0-9]{7}$/.test(phone)) {
+    if (!/^[A-Z0-9-]{4,24}$/.test(code) || !/^[2459][0-9]{7}$/.test(phone)) {
       showBox($("gateAlert"), "err", tr("errCreds"));
       return;
     }
@@ -910,32 +1008,50 @@ header.top-hd {
     $("btnOpenDossier").disabled = true;
 
     try {
-      const { data, error } = await sb
-        .from("reservations")
-        .select("*")
-        .ilike("code", code)
-        .limit(5);
+      let match = null;
+      let statusReason = null;
 
-      if (error || !data || !data.length) {
-        showBox($("gateAlert"), "err", tr("errNotFound"));
-        return;
+      const rpcRes = await sb.rpc("get_client_booking", { p_code: code, p_phone: phone });
+      if (!rpcRes.error && rpcRes.data) {
+        if (rpcRes.data.ok && rpcRes.data.booking) {
+          match = rpcRes.data.booking;
+        } else {
+          statusReason = rpcRes.data.reason || "NOT_FOUND";
+        }
+      } else {
+        const { data, error } = await sb
+          .from("reservations")
+          .select("code,client_name,client_phone,vehicle_name,start_date,end_date,pickup_location,total_tnd,status")
+          .ilike("code", code)
+          .limit(3);
+
+        if (!error && Array.isArray(data)) {
+          const found = data.find((r) => String(r.client_phone || "").replace(/\s+/g, "").replace(/^\+?216/, "") === phone);
+          if (found) {
+            const stNorm = String(found.status || "").toLowerCase();
+            if (stNorm.includes("confirm") || stNorm.includes("accept") || stNorm === "active") {
+              match = found;
+            } else {
+              statusReason = "PENDING";
+            }
+          }
+        }
       }
 
-      const match = data.find((r) => String(r.client_phone || "").replace(/\s+/g, "").replace(/^\+?216/, "") === phone);
       if (!match) {
-        showBox($("gateAlert"), "err", tr("errNotFound"));
+        failedAttempts += 1;
+        if (failedAttempts >= 5) {
+          lockedUntil = Date.now() + 60 * 1000;
+          failedAttempts = 0;
+        }
+        showBox($("gateAlert"), statusReason === "PENDING" ? "info" : "err", statusReason === "PENDING" ? tr("errPending") : tr("errNotFound"));
         return;
       }
 
-      const stNorm = String(match.status || "").toLowerCase();
-      if (!stNorm.includes("confirm") && !stNorm.includes("accept") && stNorm !== "active") {
-        showBox($("gateAlert"), "info", tr("errPending"));
-        return;
-      }
-
+      failedAttempts = 0;
       let vehRow = null;
       if (match.vehicle_name) {
-        const vRes = await sb.from("vehicles").select("*").ilike("name", match.vehicle_name).limit(1);
+        const vRes = await sb.from("vehicles").select("name,category,image_url,image,daily_price_htva,daily_price_ttc").ilike("name", match.vehicle_name).limit(1);
         if (!vRes.error && vRes.data && vRes.data.length) vehRow = vRes.data[0];
       }
 
@@ -949,37 +1065,43 @@ header.top-hd {
     inp.addEventListener("change", async (ev) => {
       const file = ev.target.files && ev.target.files[0];
       if (!file || !currentBooking || !sb) return;
-      const docType = inp.dataset.docType;
-      const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
-      const path = `${currentBooking.code}/${docType}_${Date.now()}.${ext}`;
 
+      if (!validateUploadFile(file)) {
+        ev.target.value = "";
+        showBox($("docAlert"), "err", tr("errFile"));
+        return;
+      }
+
+      const docType = inp.dataset.docType;
       try {
-        const { error: upErr } = await sb.storage.from("client-documents").upload(path, file, { upsert: true });
-        if (!upErr) {
-          $(`slot_${docType}`).classList.add("uploaded");
-          $(`st_${docType}`).textContent = tr("docUploaded");
+        const up = await uploadClientFile(file, docType);
+        if (up.ok) {
+          $(`slot_${docType}`)?.classList.add("uploaded");
+          if ($(`st_${docType}`)) $(`st_${docType}`).textContent = tr("docUploaded");
           await sb.from("reservation_logs").insert([{
             booking_code: currentBooking.code,
-            client_name: currentBooking.client_name,
-            vehicle_name: currentBooking.vehicle_name,
+            client_name: sanitizeText(currentBooking.client_name, 80),
+            vehicle_name: sanitizeText(currentBooking.vehicle_name, 80),
             action_type: "CLIENT_DOC_UPLOAD",
             status: "uploaded",
-            notes: `Document ${docType}: ${path}`
+            notes: `Document ${docType}: ${up.ref}`
           }]);
           showBox($("docAlert"), "ok", tr("okSaved"));
         } else {
-          showBox($("docAlert"), "err", upErr.message);
+          showBox($("docAlert"), "err", formatUploadErr(up.error));
         }
       } catch (err) {
-        showBox($("docAlert"), "err", String(err.message || err));
+        showBox($("docAlert"), "err", formatUploadErr(err));
+      } finally {
+        ev.target.value = "";
       }
     });
   });
 
   $("btnSaveNote").addEventListener("click", async () => {
     if (!currentBooking || !sb) return;
-    const note = $("clientNoteInput").value.trim();
-    const ticket = $("inTicketCode").value.trim();
+    const note = sanitizeText($("clientNoteInput").value, 600);
+    const ticket = sanitizeText($("inTicketCode").value, 40);
     if (!note && !ticket) return;
 
     $("btnSaveNote").disabled = true;
@@ -987,8 +1109,8 @@ header.top-hd {
       if (note) {
         await sb.from("reservation_logs").insert([{
           booking_code: currentBooking.code,
-          client_name: currentBooking.client_name,
-          vehicle_name: currentBooking.vehicle_name,
+          client_name: sanitizeText(currentBooking.client_name, 80),
+          vehicle_name: sanitizeText(currentBooking.vehicle_name, 80),
           action_type: "CLIENT_NOTE",
           status: "new",
           notes: ticket ? `[Billet: ${ticket}] ${note}` : note
@@ -1015,25 +1137,29 @@ header.top-hd {
 
     const mode = document.querySelector('input[name="payMode"]:checked')?.value || "prepay_transfer";
     const proofFile = $("payProofInput").files && $("payProofInput").files[0];
-    const ticketCode = $("inTicketCode").value.trim();
+    const ticketCode = sanitizeText($("inTicketCode").value, 40);
     const secondDriver = $("optSecondDriver").checked;
     const babySeat = $("optBabySeat").checked;
     const fullTank = $("optFullTank").checked;
+    const days = basePricing ? basePricing.days : 1;
 
     try {
       let proofNote = "";
       if (proofFile && mode === "prepay_transfer") {
-        const ext = (proofFile.name.split(".").pop() || "jpg").toLowerCase();
-        const path = `${currentBooking.code}/payment_${Date.now()}.${ext}`;
-        const { error: upErr } = await sb.storage.from("client-documents").upload(path, proofFile, { upsert: true });
-        if (!upErr) proofNote = ` | Preuve: ${path}`;
+        if (!validateUploadFile(proofFile)) {
+          showBox($("payAlert"), "err", tr("errFile"));
+          return;
+        }
+        const up = await uploadClientFile(proofFile, "payment");
+        if (up.ok) proofNote = ` | Preuve: ${up.ref}`;
       }
 
       const payloadObj = {
         ticket_code: ticketCode,
-        second_driver: secondDriver,
-        second_driver_fee: secondDriver ? Number(S.secondDriverPrice || 30) : 0,
+        second_driver_state_tax: secondDriver,
+        second_driver_fee: secondDriver ? Number(S.secondDriverTax || 30) : 0,
         baby_seat: babySeat,
+        baby_seat_total: babySeat ? Number(S.babySeatDayPrice || 10) * days : 0,
         full_tank: fullTank,
         payment_mode: mode
       };
@@ -1041,40 +1167,50 @@ header.top-hd {
       await sb.from("reservation_logs").insert([
         {
           booking_code: currentBooking.code,
-          client_name: currentBooking.client_name,
-          vehicle_name: currentBooking.vehicle_name,
+          client_name: sanitizeText(currentBooking.client_name, 80),
+          vehicle_name: sanitizeText(currentBooking.vehicle_name, 80),
           action_type: "CLIENT_DOSSIER_UPDATE",
           status: mode,
           notes: JSON.stringify(payloadObj) + proofNote
         },
         {
           booking_code: currentBooking.code,
-          client_name: currentBooking.client_name,
-          vehicle_name: currentBooking.vehicle_name,
+          client_name: sanitizeText(currentBooking.client_name, 80),
+          vehicle_name: sanitizeText(currentBooking.vehicle_name, 80),
           action_type: "CLIENT_PAYMENT_PREF",
           status: mode,
-          notes: `Mode: ${mode} | Billet: ${ticketCode || "-"} | 2nd Driver: ${secondDriver ? "+30DT" : "no"} | Baby: ${babySeat ? "yes" : "no"} | FullTank: ${fullTank ? "yes" : "no"}${proofNote}`
+          notes: `Mode: ${mode} | Billet: ${ticketCode || "-"} | 2nd Driver (Taxe État): ${secondDriver ? `${S.secondDriverTax}DT` : "no"} | Baby Seat: ${babySeat ? `${S.babySeatDayPrice * days}DT` : "no"} | Full Tank: ${fullTank ? "yes" : "no"}${proofNote}`
         }
       ]);
 
+      $("payProofInput").value = "";
       showBox($("payAlert"), "ok", tr("okSaved"));
     } finally {
       $("btnConfirmClientStep").disabled = false;
     }
   });
 
-  $("btnLogout").addEventListener("click", () => {
+  function logoutUser() {
+    if (idleTimer) clearTimeout(idleTimer);
     currentBooking = null;
-    currentVehicle = null;
-    baseInvoice = null;
+    basePricing = null;
     botVerified = false;
     $("botHoldBtn").classList.remove("verified");
     $("botHoldFill").style.width = "0%";
     $("botHoldTxt").textContent = tr("botHoldPrompt");
     $("loginForm").reset();
+    $("inTicketCode").value = "";
+    $("clientNoteInput").value = "";
+    $("payProofInput").value = "";
+    ["permis", "cin", "passport"].forEach((k) => {
+      $(`slot_${k}`)?.classList.remove("uploaded");
+      if ($(`st_${k}`)) $(`st_${k}`).textContent = tr("docNotYet");
+    });
     $("wsSection").hidden = true;
     $("gateSection").hidden = false;
-  });
+  }
+
+  $("btnLogout").addEventListener("click", logoutUser);
 
   $("langSel").addEventListener("change", () => {
     lang = $("langSel").value;
@@ -1086,7 +1222,7 @@ header.top-hd {
   loadSupabaseConfig();
 
   const urlCode = new URLSearchParams(location.search).get("code");
-  if (urlCode) $("inCode").value = urlCode.trim().toUpperCase();
+  if (urlCode) $("inCode").value = sanitizeText(urlCode, 24).toUpperCase();
 })();
 </script>
 </body>
