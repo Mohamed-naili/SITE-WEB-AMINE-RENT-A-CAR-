@@ -522,6 +522,16 @@ table.dt th {
 </style>
 </head>
 <body>
+<div id="authGate" style="position:fixed;inset:0;z-index:99999;background:#0b0f14;display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui,sans-serif">
+  <form id="gateForm" style="background:#fff;border-radius:16px;padding:26px;width:100%;max-width:370px;display:grid;gap:12px">
+    <div style="font-weight:900;font-size:18px">AMINE RENT A CAR — Comptabilité</div>
+    <div style="font-size:13px;color:#555">Accès réservé au personnel autorisé.</div>
+    <input id="gateEmail" type="email" autocomplete="username" placeholder="Email" required style="padding:11px;border:1px solid #ccc;border-radius:10px">
+    <input id="gatePass" type="password" autocomplete="current-password" placeholder="Mot de passe" required style="padding:11px;border:1px solid #ccc;border-radius:10px">
+    <button id="gateBtn" type="submit" style="padding:12px;border:0;border-radius:10px;background:#d3202a;color:#fff;font-weight:800;cursor:pointer">Se connecter</button>
+    <div id="gateErr" role="alert" style="color:#b00020;font-size:13px;min-height:16px"></div>
+  </form>
+</div>
 
 <div class="screen-only">
   <!-- CARGO RENT A CAR BRAND HEADER -->
@@ -1054,9 +1064,34 @@ table.dt th {
 
   applyLang();
   renderCalc();
-  loadData();
+
+  /* --- Accès réservé : session + compte actif dans admin_users --- */
+  const gate = $("authGate");
+  async function isStaff() {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) return false;
+    const { data, error } = await sb.from("admin_users")
+      .select("active").eq("user_id", session.user.id).maybeSingle();
+    return !error && !!data && data.active === true;
+  }
+  async function bootSecure() {
+    if (!sb) { $("gateErr").textContent = "Connexion indisponible."; return; }
+    if (await isStaff()) { gate.hidden = true; gate.style.display = "none"; await loadData(); return; }
+    gate.hidden = false; gate.style.display = "flex";
+  }
+  $("gateForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    $("gateBtn").disabled = true; $("gateErr").textContent = "";
+    const { error } = await sb.auth.signInWithPassword({
+      email: $("gateEmail").value.trim(), password: $("gatePass").value
+    });
+    $("gateBtn").disabled = false;
+    if (error) { $("gateErr").textContent = "Identifiants incorrects."; return; }
+    if (await isStaff()) { await bootSecure(); }
+    else { await sb.auth.signOut(); $("gateErr").textContent = "Ce compte n'a pas accès à la comptabilité."; }
+  });
+  bootSecure();
 })();
 </script>
 </body>
 </html>
-
