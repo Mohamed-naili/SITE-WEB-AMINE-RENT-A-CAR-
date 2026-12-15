@@ -7,7 +7,7 @@
 <meta http-equiv="X-Content-Type-Options" content="nosniff" />
 <meta http-equiv="Permissions-Policy" content="camera=(self), microphone=(), geolocation=()" />
 <meta name="theme-color" content="#0b0f14" />
-<title>فضاء الحريف | Amine Rent A Car</title>
+<title>Amine Rent A Car · Espace Client</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -17,7 +17,6 @@
 :root {
   --ink: #0b0f14;
   --ink2: #151e29;
-  --ink3: #1f2b3a;
   --red: #d3202a;
   --red-d: #a6161e;
   --amb: #ffc629;
@@ -33,677 +32,210 @@
   --warn-tx: #7a4902;
   --err-bg: #fdecec;
   --err-bd: #f5b7ba;
-  --info-bg: #edf5ff;
-  --info-bd: #bfd9ff;
-  --info-tx: #123b78;
-  --r: 20px;
-  --shadow-sm: 0 4px 16px rgba(11, 15, 20, 0.06);
-  --shadow-md: 0 14px 36px rgba(11, 15, 20, 0.11);
-  --shadow-lg: 0 24px 60px rgba(11, 15, 20, 0.22);
+  --r: 18px;
+  --shadow-sm: 0 4px 14px rgba(11, 15, 20, 0.06);
+  --shadow-md: 0 14px 32px rgba(11, 15, 20, 0.11);
 }
 
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
-}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
 body {
-  font: 15.5px/1.6 "Cairo", "Archivo", system-ui, -apple-system, sans-serif;
+  font: 15px/1.55 "Cairo", "Archivo", system-ui, -apple-system, sans-serif;
   color: var(--ink);
   background: var(--cl);
   overflow-x: clip;
-  padding-bottom: calc(40px + env(safe-area-inset-bottom));
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
 }
 
-[dir="ltr"] body,
-[dir="ltr"] button,
-[dir="ltr"] input,
-[dir="ltr"] select,
-[dir="ltr"] textarea {
+[dir="ltr"] body, [dir="ltr"] button, [dir="ltr"] input, [dir="ltr"] select, [dir="ltr"] textarea {
   font-family: "Archivo", "Cairo", system-ui, sans-serif;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; height: auto; }
+button, input, select, textarea { font: inherit; }
+[hidden] { display: none !important; }
 
-img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-}
+.wrap { width: 100%; max-width: 1160px; margin: 0 auto; padding-inline: 18px; }
+h1, h2, h3 { line-height: 1.25; font-weight: 900; }
 
-button, input, select, textarea {
-  font: inherit;
-}
-
-[hidden] {
-  display: none !important;
-}
-
-.wrap {
-  width: 100%;
-  max-width: 1180px;
-  margin: 0 auto;
-  padding-inline: 18px;
-}
-
-h1, h2, h3, h4 {
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  font-weight: 900;
-}
-
-/* Buttons */
 .btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border: 0;
-  border-radius: 13px;
-  padding: 12px 18px;
-  min-height: 46px;
-  font-weight: 800;
-  font-size: 14.5px;
-  line-height: 1.2;
-  cursor: pointer;
-  color: #ffffff;
-  background: var(--ink);
-  transition: transform 0.16s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-  touch-action: manipulation;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  border: 0; border-radius: 12px; padding: 11px 16px; min-height: 44px;
+  font-weight: 800; font-size: 14px; cursor: pointer; color: #fff; background: var(--ink);
+  transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
   white-space: nowrap;
 }
-
-.btn:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-sm);
-}
-
-.btn:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
+.btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
 .b-red { background: var(--red); }
 .b-red:hover:not(:disabled) { background: var(--red-d); }
 .b-amb { background: var(--amb); color: var(--ink); }
 .b-amb:hover:not(:disabled) { background: var(--amb-d); }
-.b-ok { background: var(--ok); }
-.b-ln { background: #ffffff; color: var(--ink); border: 1.5px solid var(--ln); }
+.b-ln { background: #fff; color: var(--ink); border: 1.5px solid var(--ln); }
 .b-ln:hover:not(:disabled) { background: var(--cl); }
-.b-sm { padding: 8px 14px; min-height: 38px; font-size: 13px; border-radius: 10px; }
+.b-sm { padding: 8px 13px; min-height: 36px; font-size: 13px; border-radius: 10px; }
 
-/* Header */
 header.top-hd {
-  background: linear-gradient(125deg, var(--ink) 0%, var(--ink2) 70%, #2a0d11 100%);
-  color: #ffffff;
-  border-bottom: 3px solid var(--red);
-  position: sticky;
-  top: 0;
-  z-index: 50;
+  background: linear-gradient(125deg, var(--ink) 0%, var(--ink2) 72%, #2a0d11 100%);
+  color: #fff; border-bottom: 3px solid var(--red); position: sticky; top: 0; z-index: 50;
   box-shadow: var(--shadow-md);
 }
-
-.hd-in {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 68px;
-  flex-wrap: wrap;
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 11px;
-  font-weight: 900;
-  font-size: 19px;
-}
-
+.hd-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 900; font-size: 18px; }
 .logo-box {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: var(--red);
-  border: 2px solid var(--amb);
-  display: grid;
-  place-items: center;
-  box-shadow: 0 6px 16px rgba(211, 32, 42, 0.3);
+  width: 38px; height: 38px; border-radius: 11px; background: var(--red);
+  border: 2px solid var(--amb); display: grid; place-items: center;
 }
-
-.hd-r {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
+.hd-r { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .hd-r select {
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  border-radius: 10px;
-  padding: 6px 11px;
-  min-height: 40px;
-  font-weight: 800;
-  cursor: pointer;
+  background: rgba(255,255,255,0.09); color: #fff; border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 10px; padding: 6px 10px; min-height: 38px; font-weight: 800; cursor: pointer;
 }
+.hd-r option { color: var(--ink); }
 
-.hd-r option {
-  color: var(--ink);
-}
-
-/* Auth Gate Card */
-.gate-wrap {
-  padding-block: 36px;
-}
-
+.gate-wrap { padding-block: 34px; }
 .gate-card {
-  max-width: 540px;
-  margin: 0 auto;
-  background: #ffffff;
-  border: 1.5px solid var(--ln);
-  border-radius: 24px;
-  padding: 28px 24px;
-  box-shadow: var(--shadow-lg);
+  max-width: 500px; margin: 0 auto; background: #fff; border: 1.5px solid var(--ln);
+  border-radius: 22px; padding: 26px 22px; box-shadow: var(--shadow-md);
+}
+.gate-card h1 { font-size: 25px; margin-bottom: 6px; }
+.gate-sub { color: var(--mu); font-size: 13.5px; margin-bottom: 18px; }
+
+.fl { margin-bottom: 14px; }
+.fl label { display: block; font-size: 13px; font-weight: 800; margin-bottom: 5px; }
+.fl input, .fl select, .fl textarea {
+  width: 100%; padding: 11px 13px; border: 1.5px solid #cfd6e0; border-radius: 12px;
+  background: #fafbfd; color: var(--ink); font-size: 14.5px; font-weight: 700; min-height: 44px;
+}
+.fl textarea { min-height: 76px; resize: vertical; }
+.fl input:focus, .fl select:focus, .fl textarea:focus {
+  outline: none; background: #fff; border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(211,32,42,0.12);
 }
 
-.gate-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--info-bg);
-  color: var(--info-tx);
-  border: 1px solid var(--info-bd);
-  border-radius: 999px;
-  padding: 5px 13px;
-  font-size: 12.5px;
-  font-weight: 800;
-  margin-bottom: 12px;
-}
-
-.gate-card h1 {
-  font-size: clamp(23px, 3.6vw, 30px);
-  margin-bottom: 8px;
-}
-
-.gate-sub {
-  color: var(--mu);
-  font-size: 14px;
-  margin-bottom: 20px;
-}
-
-/* Form Inputs */
-.fl {
-  margin-bottom: 15px;
-}
-
-.fl label {
-  display: block;
-  font-size: 13px;
-  font-weight: 900;
-  color: var(--ink);
-  margin-bottom: 6px;
-}
-
-.fl input,
-.fl select,
-.fl textarea {
-  width: 100%;
-  padding: 12px 14px;
-  border: 1.5px solid #cfd6e0;
-  border-radius: 13px;
-  background: #fafbfd;
-  color: var(--ink);
-  font-size: 15px;
-  font-weight: 700;
-  min-height: 48px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-}
-
-.fl textarea {
-  min-height: 86px;
-  resize: vertical;
-}
-
-.fl input:focus,
-.fl select:focus,
-.fl textarea:focus {
-  outline: none;
-  background: #ffffff;
-  border-color: var(--red);
-  box-shadow: 0 0 0 3px rgba(211, 32, 42, 0.12);
-}
-
-/* Human Press-and-Hold Anti-Bot */
-.bot-box {
-  background: #fafbfd;
-  border: 1.5px solid var(--ln);
-  border-radius: 15px;
-  padding: 14px;
-  margin-bottom: 16px;
-}
-
+.bot-box { background: #fafbfd; border: 1.5px solid var(--ln); border-radius: 14px; padding: 12px; margin-bottom: 16px; }
 .bot-hold-btn {
-  position: relative;
-  width: 100%;
-  min-height: 50px;
-  border: 1.5px solid var(--ink);
-  border-radius: 12px;
-  background: #ffffff;
-  color: var(--ink);
-  font-weight: 900;
-  font-size: 14px;
-  overflow: hidden;
-  cursor: pointer;
-  user-select: none;
-  -webkit-user-select: none;
-  touch-action: manipulation;
+  position: relative; width: 100%; min-height: 46px; border: 1.5px solid var(--ink);
+  border-radius: 11px; background: #fff; color: var(--ink); font-weight: 900; font-size: 13.5px;
+  overflow: hidden; cursor: pointer; user-select: none; touch-action: manipulation;
 }
+.bot-hold-fill { position: absolute; inset-block: 0; inset-inline-start: 0; width: 0%; background: var(--amb); z-index: 1; }
+.bot-hold-txt { position: relative; z-index: 2; }
+.bot-hold-btn.verified { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+.bot-hold-btn.verified .bot-hold-fill { width: 100%; background: var(--ok-bg); }
 
-.bot-hold-fill {
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: 0;
-  width: 0%;
-  background: var(--amb);
-  z-index: 1;
-  transition: width 0.05s linear;
-}
+.banner { padding: 11px 14px; border-radius: 12px; font-size: 13px; font-weight: 800; margin-top: 11px; }
+.banner.err { background: var(--err-bg); border: 1px solid var(--err-bd); color: var(--red-d); }
+.banner.ok { background: var(--ok-bg); border: 1px solid var(--ok-bd); color: var(--ok); }
+.banner.info { background: var(--warn-bg); border: 1px solid var(--warn-bd); color: var(--warn-tx); }
 
-.bot-hold-txt {
-  position: relative;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
-.bot-hold-btn.verified {
-  border-color: var(--ok);
-  background: var(--ok-bg);
-  color: var(--ok);
-}
-
-.bot-hold-btn.verified .bot-hold-fill {
-  width: 100%;
-  background: var(--ok-bg);
-}
-
-/* Banners */
-.banner {
-  padding: 12px 15px;
-  border-radius: 13px;
-  font-size: 13.5px;
-  font-weight: 700;
-  line-height: 1.5;
-  margin-top: 12px;
-}
-
-.banner.err {
-  background: var(--err-bg);
-  border: 1px solid var(--err-bd);
-  color: var(--red-d);
-}
-
-.banner.ok {
-  background: var(--ok-bg);
-  border: 1px solid var(--ok-bd);
-  color: var(--ok);
-}
-
-.banner.info {
-  background: var(--warn-bg);
-  border: 1px solid var(--warn-bd);
-  color: var(--warn-tx);
-}
-
-.banner.tip {
-  background: var(--info-bg);
-  border: 1px solid var(--info-bd);
-  color: var(--info-tx);
-}
-
-/* Workspace Layout */
-.ws-wrap {
-  padding-block: 24px;
-}
-
+.ws-wrap { padding-block: 22px; }
 .ws-hero {
   background: linear-gradient(130deg, var(--ink) 0%, var(--ink2) 68%, #290e12 100%);
-  color: #ffffff;
-  border-radius: 22px;
-  padding: 22px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-bottom: 20px;
-  box-shadow: var(--shadow-md);
+  color: #fff; border-radius: 20px; padding: 20px; display: flex; align-items: center;
+  justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; box-shadow: var(--shadow-md);
 }
-
 .ws-ref {
-  display: inline-block;
-  background: var(--amb);
-  color: var(--ink);
-  font-weight: 900;
-  padding: 4px 12px;
-  border-radius: 999px;
-  font-size: 13px;
-  margin-bottom: 6px;
+  display: inline-block; background: var(--amb); color: var(--ink); font-weight: 900;
+  padding: 3px 11px; border-radius: 999px; font-size: 12.5px; margin-bottom: 5px;
 }
 
-.ws-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 20px;
-  align-items: start;
+.qr-box {
+  background: #fff; border: 2px solid var(--amb); border-radius: 14px; padding: 8px;
+  width: 118px; height: 118px; display: grid; place-items: center; position: relative;
+}
+.qr-fallback {
+  font-family: "Archivo", monospace; font-size: 11px; font-weight: 900; color: var(--ink);
+  text-align: center; line-height: 1.25; word-break: break-all;
 }
 
+.ws-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 18px; align-items: start; }
 .card {
-  background: #ffffff;
-  border: 1.5px solid var(--ln);
-  border-radius: var(--r);
-  padding: 22px;
-  box-shadow: var(--shadow-sm);
-  margin-bottom: 20px;
+  background: #fff; border: 1.5px solid var(--ln); border-radius: var(--r);
+  padding: 20px; box-shadow: var(--shadow-sm); margin-bottom: 18px;
 }
-
 .card-hd {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  padding-bottom: 12px;
-  margin-bottom: 16px;
-  border-bottom: 1.5px solid var(--cl);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  flex-wrap: wrap; padding-bottom: 11px; margin-bottom: 15px; border-bottom: 1.5px solid var(--cl);
 }
+.card-hd h2 { font-size: 18px; }
 
-.card-hd h2 {
-  font-size: 19px;
-}
-
-/* Reservation Summary */
 .car-banner {
-  display: grid;
-  grid-template-columns: 150px 1fr;
-  gap: 16px;
-  align-items: center;
-  background: #fafbfd;
-  border: 1.5px solid var(--ln);
-  border-radius: 16px;
-  padding: 12px;
-  margin-bottom: 16px;
+  display: grid; grid-template-columns: 140px 1fr; gap: 14px; align-items: center;
+  background: #fafbfd; border: 1.5px solid var(--ln); border-radius: 15px; padding: 11px; margin-bottom: 14px;
 }
+.car-banner img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; }
 
-.car-banner img {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  border-radius: 11px;
+.trip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-bottom: 14px; }
+.trip-box { background: #fafbfd; border: 1.5px solid var(--ln); border-radius: 13px; padding: 12px; }
+.trip-lbl { font-size: 11.5px; font-weight: 800; color: var(--mu); margin-bottom: 3px; }
+.trip-val { font-size: 14.5px; font-weight: 900; }
+.trip-sub { font-size: 12.5px; font-weight: 800; color: var(--red); margin-top: 2px; }
+
+.opts-grid { display: grid; gap: 9px; margin-bottom: 14px; }
+.opt-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: #fafbfd; border: 1.5px solid var(--ln); border-radius: 12px; padding: 10px 13px;
+  cursor: pointer; font-weight: 800; font-size: 13.5px;
 }
+.opt-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--red); cursor: pointer; }
+.opt-price { color: var(--red); font-weight: 900; font-size: 13px; }
 
-.trip-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-.trip-box {
-  background: #fafbfd;
-  border: 1.5px solid var(--ln);
-  border-radius: 14px;
-  padding: 13px 14px;
-}
-
-.trip-lbl {
-  font-size: 12px;
-  font-weight: 800;
-  color: var(--mu);
-  margin-bottom: 4px;
-}
-
-.trip-val {
-  font-size: 15px;
-  font-weight: 900;
-  color: var(--ink);
-}
-
-.trip-sub {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--red);
-  margin-top: 2px;
-}
-
-/* Detailed Invoice (Facture Détaillée) */
-.inv-box {
-  background: #fafbfd;
-  border: 1.5px solid var(--ln);
-  border-radius: 16px;
-  padding: 16px;
-}
-
+.inv-box { background: #fafbfd; border: 1.5px solid var(--ln); border-radius: 15px; padding: 15px; }
 .inv-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  padding-block: 8px;
-  border-bottom: 1px dashed var(--ln);
-  font-size: 14px;
-  font-weight: 700;
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding-block: 7px; border-bottom: 1px dashed var(--ln); font-size: 13.5px; font-weight: 700;
 }
-
-.inv-row:last-child {
-  border-bottom: 0;
-}
-
-.inv-row.sub-tot {
-  font-weight: 900;
-  color: var(--ink);
-  font-size: 15px;
-}
-
+.inv-row:last-child { border-bottom: 0; }
+.inv-row.sub-tot { font-weight: 900; font-size: 14.5px; }
 .inv-row.grand-tot {
-  background: var(--ink);
-  color: var(--amb);
-  padding: 12px 15px;
-  border-radius: 13px;
-  margin-top: 10px;
-  font-size: 17px;
-  font-weight: 900;
+  background: var(--ink); color: var(--amb); padding: 11px 14px; border-radius: 12px;
+  margin-top: 9px; font-size: 16.5px; font-weight: 900;
 }
+.inv-eur { text-align: end; font-size: 12px; font-weight: 800; color: var(--mu); margin-top: 5px; }
 
-.inv-eur {
-  text-align: end;
-  font-size: 12.5px;
-  font-weight: 800;
-  color: var(--mu);
-  margin-top: 6px;
-}
-
-/* Prepayment Incentive Card */
-.promo-prepay {
-  background: linear-gradient(135deg, #fff9e6 0%, #fff2cc 100%);
-  border: 2px solid var(--amb);
-  border-radius: 16px;
-  padding: 16px;
-  margin-bottom: 16px;
-}
-
-.promo-prepay h3 {
-  font-size: 16.5px;
-  color: var(--ink);
-  margin-bottom: 6px;
-}
-
-.promo-perks {
-  list-style: none;
-  display: grid;
-  gap: 5px;
-  font-size: 13.5px;
-  font-weight: 800;
-  color: #5c3a00;
-}
-
-.promo-perks li::before {
-  content: "★ ";
-  color: var(--red);
-}
-
-/* RIB & Payment Options */
-.rib-list {
-  display: grid;
-  gap: 10px;
-  margin-bottom: 16px;
-}
-
-.rib-item {
-  background: #fafbfd;
-  border: 1.5px solid var(--ln);
-  border-radius: 14px;
-  padding: 12px 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.rib-code {
-  font-family: "Archivo", monospace;
-  font-size: 14px;
-  font-weight: 900;
-  color: var(--ink);
-  background: #ffffff;
-  border: 1px solid var(--ln);
-  padding: 4px 10px;
-  border-radius: 8px;
-  margin-top: 4px;
-  display: inline-block;
-  word-break: break-all;
-}
-
-.pay-choices {
-  display: grid;
-  gap: 10px;
-  margin-bottom: 14px;
-}
-
-.pay-opt {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 12px 14px;
-  border: 1.5px solid var(--ln);
-  border-radius: 13px;
-  background: #ffffff;
-  cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
-}
-
-.pay-opt.active {
-  border-color: var(--red);
-  background: #fff9f9;
-}
-
-.pay-opt input[type="radio"] {
-  margin-top: 4px;
-  width: 18px;
-  height: 18px;
-  accent-color: var(--red);
-}
-
-/* Documents Upload Cards (Optional / Non-Blocking) */
-.doc-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-bottom: 14px;
-}
-
+.doc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
 .doc-slot {
-  background: #fafbfd;
-  border: 1.5px dashed #bcc6d4;
-  border-radius: 15px;
-  padding: 14px 12px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 8px;
+  background: #fafbfd; border: 1.5px dashed #bcc6d4; border-radius: 14px; padding: 12px 10px;
+  text-align: center; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+}
+.doc-slot.uploaded { border-style: solid; border-color: var(--ok); background: var(--ok-bg); }
+.doc-title { font-size: 13.5px; font-weight: 900; }
+.doc-status { font-size: 11.5px; font-weight: 800; color: var(--mu); }
+.doc-slot.uploaded .doc-status { color: var(--ok); }
+.doc-btns { display: grid; gap: 6px; }
+
+.promo-prepay {
+  background: #fff9e6; border: 1.5px solid var(--amb); border-radius: 14px;
+  padding: 13px 14px; margin-bottom: 14px; font-size: 13px; font-weight: 800; color: #5c3a00;
 }
 
-.doc-slot.uploaded {
-  border-style: solid;
-  border-color: var(--ok);
-  background: var(--ok-bg);
+.rib-list { display: grid; gap: 9px; margin-bottom: 14px; }
+.rib-item {
+  background: #fafbfd; border: 1.5px solid var(--ln); border-radius: 13px;
+  padding: 11px 13px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+.rib-code {
+  font-family: "Archivo", monospace; font-size: 13px; font-weight: 900; background: #fff;
+  border: 1px solid var(--ln); padding: 3px 9px; border-radius: 7px; margin-top: 4px; display: inline-block; word-break: break-all;
 }
 
-.doc-title {
-  font-size: 14px;
-  font-weight: 900;
+.pay-choices { display: grid; gap: 9px; margin-bottom: 13px; }
+.pay-opt {
+  display: flex; align-items: flex-start; gap: 10px; padding: 11px 13px;
+  border: 1.5px solid var(--ln); border-radius: 12px; background: #fff; cursor: pointer;
 }
+.pay-opt.active { border-color: var(--red); background: #fff9f9; }
+.pay-opt input[type="radio"] { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--red); }
 
-.doc-status {
-  font-size: 12px;
-  font-weight: 800;
-  color: var(--mu);
-}
-
-.doc-slot.uploaded .doc-status {
-  color: var(--ok);
-}
-
-.doc-btns {
-  display: grid;
-  gap: 6px;
-}
-
-.qr-mini-box {
-  background: #ffffff;
-  border: 2px solid var(--ink);
-  border-radius: 14px;
-  padding: 8px;
-  width: 124px;
-  height: 124px;
-  display: grid;
-  place-items: center;
-}
-
-@media (max-width: 940px) {
-  .ws-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 680px) {
-  .wrap {
-    padding-inline: 14px;
-  }
-  .car-banner, .trip-grid, .doc-grid {
-    grid-template-columns: 1fr;
-  }
-  .btn {
-    width: 100%;
-  }
-  .hd-r .btn, .b-sm {
-    width: auto;
-  }
+@media (max-width: 920px) { .ws-grid { grid-template-columns: 1fr; } }
+@media (max-width: 660px) {
+  .wrap { padding-inline: 14px; }
+  .car-banner, .trip-grid, .doc-grid { grid-template-columns: 1fr; }
+  .btn { width: 100%; }
+  .hd-r .btn, .b-sm { width: auto; }
 }
 </style>
 </head>
@@ -713,11 +245,11 @@ header.top-hd {
   <div class="wrap hd-in">
     <a class="brand" href="index.html">
       <span class="logo-box" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 120 120" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round">
+        <svg width="19" height="19" viewBox="0 0 120 120" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round">
           <path d="M35 38v44M60 38v44M85 38v44M35 60h50" />
         </svg>
       </span>
-      <span data-i="brandTitle">Amine Rent A Car · فضاء الحريف</span>
+      <span data-i="brandTitle">Amine Rent A Car</span>
     </a>
 
     <div class="hd-r">
@@ -726,22 +258,20 @@ header.top-hd {
         <option value="fr">FR</option>
         <option value="en">EN</option>
       </select>
-      <a class="btn b-amb b-sm" href="regles-conditions.html" data-i="btnRules">القواعد والشروط</a>
+      <a class="btn b-amb b-sm" href="regles-conditions.html" data-i="btnRules">الشروط</a>
       <a class="btn b-ln b-sm" href="index.html" data-i="btnHome">الرئيسية</a>
     </div>
   </div>
 </header>
 
-<!-- 1. PROTECTED LOGIN GATE -->
 <main class="wrap gate-wrap" id="gateSection">
   <div class="gate-card">
-    <div class="gate-badge" data-i="gateBadge">فضاء آمن ومخصص للحجوزات المؤكدة</div>
     <h1 data-i="gateTitle">الدخول إلى ملف الحجز</h1>
-    <p class="gate-sub" data-i="gateSub">أدخل رمز الحجز ورقم الهاتف المسجّل في الطلب، ثم أكمل التحقق البشري لفتح ملفك.</p>
+    <p class="gate-sub" data-i="gateSub">أدخل رمز الحجز ورقم الهاتف لتأكيد ملفك.</p>
 
     <form id="loginForm" novalidate>
       <div class="fl">
-        <label for="inCode" data-i="lblCode">رمز الحجز (مثال: ARC-XXXX)</label>
+        <label for="inCode" data-i="lblCode">رمز الحجز</label>
         <input type="text" id="inCode" dir="ltr" placeholder="ARC-XXXX" autocomplete="off" required />
       </div>
 
@@ -751,122 +281,143 @@ header.top-hd {
       </div>
 
       <div class="bot-box">
-        <div style="font-size:12.5px;font-weight:800;color:var(--mu);margin-bottom:8px" data-i="botLabel">التحقق البشري (حماية ضد الروبوتات)</div>
         <button type="button" class="bot-hold-btn" id="botHoldBtn">
           <span class="bot-hold-fill" id="botHoldFill"></span>
-          <span class="bot-hold-txt" id="botHoldTxt" data-i="botHoldPrompt">اضغط مطوّلاً لمدة ثانيتين للتأكيد أنك إنسان</span>
+          <span class="bot-hold-txt" id="botHoldTxt" data-i="botHoldPrompt">اضغط مطوّلاً ثانيتين للتحقق</span>
         </button>
       </div>
 
-      <button type="submit" class="btn b-red" style="width:100%" id="btnOpenDossier" data-i="btnOpen">فتح ملف الحجز</button>
+      <button type="submit" class="btn b-red" style="width:100%" id="btnOpenDossier" data-i="btnOpen">فتح الملف</button>
       <div id="gateAlert" hidden></div>
     </form>
   </div>
 </main>
 
-<!-- 2. CLIENT WORKSPACE (UNLOCKED WHEN CONFIRMED) -->
 <main class="wrap ws-wrap" id="wsSection" hidden>
   <div class="ws-hero">
     <div>
       <div class="ws-ref" id="wsRefCode">ARC-XXXX</div>
-      <h1 id="wsClientName" style="font-size:clamp(22px,3.2vw,28px)">—</h1>
-      <p style="color:#cbd3de;font-size:13.5px;margin-top:4px" id="wsStatusLine">—</p>
+      <h1 id="wsClientName" style="font-size:clamp(21px,3vw,27px)">—</h1>
+      <p style="color:#cbd3de;font-size:13px;margin-top:4px" id="wsStatusLine">—</p>
     </div>
     <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-      <div class="qr-mini-box">
-        <canvas id="wsQrCanvas" width="104" height="104"></canvas>
+      <div class="qr-box" id="qrBox">
+        <canvas id="wsQrCanvas" width="100" height="100"></canvas>
+        <div class="qr-fallback" id="wsQrFallback" hidden></div>
       </div>
       <button type="button" class="btn b-ln b-sm" id="btnLogout" data-i="btnLogout">خروج</button>
     </div>
   </div>
 
   <div class="ws-grid">
-    <!-- LEFT / MAIN COLUMN: RESERVATION SUMMARY + DETAILED INVOICE + NOTES -->
     <div>
-      <!-- Reservation Summary -->
       <section class="card">
         <div class="card-hd">
-          <h2 data-i="secTrip">1. ملخص الحجز ومواعيد الاستلام والإرجاع</h2>
-          <a class="btn b-ln b-sm" href="regles-conditions.html" target="_blank" rel="noopener" data-i="linkRules">الاطلاع على قواعد المؤسسة</a>
+          <h2 data-i="secTrip">تفاصيل الحجز والإضافات</h2>
+          <a class="btn b-ln b-sm" href="regles-conditions.html" target="_blank" rel="noopener" data-i="linkRules">الشروط</a>
         </div>
 
         <div class="car-banner">
           <img id="wsCarImg" alt="" />
           <div>
-            <div style="font-size:12px;font-weight:800;color:var(--red)" id="wsCarTier">—</div>
-            <h3 id="wsCarName" style="font-size:21px;margin-top:2px">—</h3>
-            <p style="font-size:13px;color:var(--mu);font-weight:700;margin-top:4px" id="wsDaysSummary">—</p>
+            <div style="font-size:11.5px;font-weight:800;color:var(--red)" id="wsCarTier">—</div>
+            <h3 id="wsCarName" style="font-size:20px;margin-top:2px">—</h3>
+            <p style="font-size:12.5px;color:var(--mu);font-weight:700;margin-top:3px" id="wsDaysSummary">—</p>
           </div>
         </div>
 
         <div class="trip-grid">
           <div class="trip-box">
-            <div class="trip-lbl" data-i="lblPick">مكان وتاريخ أخذ السيارة (الاستلام)</div>
+            <div class="trip-lbl" data-i="lblPick">الاستلام</div>
             <div class="trip-val" id="wsPickLoc">—</div>
             <div class="trip-sub" id="wsPickDate">—</div>
           </div>
           <div class="trip-box">
-            <div class="trip-lbl" data-i="lblDrop">مكان وتاريخ إرجاع السيارة</div>
+            <div class="trip-lbl" data-i="lblDrop">الإرجاع</div>
             <div class="trip-val" id="wsDropLoc">—</div>
             <div class="trip-sub" id="wsDropDate">—</div>
           </div>
         </div>
 
-        <!-- Client Note / Question to Agency -->
-        <div class="fl" style="margin-bottom:10px">
-          <label for="clientNoteInput" data-i="lblNote">ملاحظة أو استفسار للوكالة (إذا كانت هناك نقطة غير واضحة)</label>
-          <textarea id="clientNoteInput" placeholder="اكتب ملاحظتك أو توقيت وصول رحلتك أو أي استفسار..."></textarea>
+        <div class="fl">
+          <label for="inTicketCode" data-i="lblTicket">رمز التذكرة / الرحلة (Code Billet)</label>
+          <input type="text" id="inTicketCode" dir="ltr" placeholder="Ex: TU720 / TK661" />
         </div>
-        <button type="button" class="btn b-sm" id="btnSaveNote" data-i="btnSaveNote">إرسال الملاحظة للوكالة</button>
+
+        <div class="opts-grid">
+          <label class="opt-row">
+            <span>
+              <input type="checkbox" id="optSecondDriver" />
+              <span data-i="optDriver">سائق ثانٍ (Deuxième conducteur)</span>
+            </span>
+            <span class="opt-price" id="lblDriverPrice">+30.000 DT</span>
+          </label>
+
+          <label class="opt-row">
+            <span>
+              <input type="checkbox" id="optBabySeat" />
+              <span data-i="optBaby">كرسي أطفال (Siège bébé)</span>
+            </span>
+            <span class="opt-price" id="lblBabyPrice">0.000 DT</span>
+          </label>
+
+          <label class="opt-row">
+            <span>
+              <input type="checkbox" id="optFullTank" />
+              <span data-i="optFuel">خزان وقود كامل (Plein essence)</span>
+            </span>
+            <span class="opt-price" id="lblFuelPrice">0.000 DT</span>
+          </label>
+        </div>
+
+        <div class="fl" style="margin-bottom:10px">
+          <label for="clientNoteInput" data-i="lblNote">ملاحظة للوكالة</label>
+          <textarea id="clientNoteInput" placeholder="..."></textarea>
+        </div>
+        <button type="button" class="btn b-sm" id="btnSaveNote" data-i="btnSaveNote">حفظ الملاحظة</button>
         <div id="noteAlert" hidden></div>
       </section>
 
-      <!-- Detailed Invoice (Facture Détaillée) -->
       <section class="card">
         <div class="card-hd">
-          <h2 data-i="secInvoice">2. الفاتورة المفصلة والرسوم</h2>
-          <span style="font-size:12.5px;font-weight:800;color:var(--mu)">TND / EUR</span>
+          <h2 data-i="secInvoice">الفاتورة المفصلة</h2>
+          <span style="font-size:12px;font-weight:800;color:var(--mu)">TND / EUR</span>
         </div>
 
         <div class="inv-box">
-          <div class="inv-row"><span data-i="invRateHt">التعريفة اليومية (بدون أداء HTVA)</span><strong id="invUnitHt">0.000 DT</strong></div>
+          <div class="inv-row"><span data-i="invRateHt">التعريفة اليومية (HTVA)</span><strong id="invUnitHt">0.000 DT</strong></div>
           <div class="inv-row"><span data-i="invDays">عدد الأيام</span><strong id="invDaysCount">0</strong></div>
-          <div class="inv-row sub-tot"><span data-i="invTotHt">المجموع قبل الأداء (Total HTVA)</span><strong id="invTotalHt">0.000 DT</strong></div>
-          <div class="inv-row"><span id="invVatLabel">الأداء على القيمة المضافة (TVA 19%)</span><strong id="invTotalVat">0.000 DT</strong></div>
-          <div class="inv-row"><span data-i="invLevy">معلوم الكراء الإجمالي</span><strong id="invTotalLevy">0.000 DT</strong></div>
-          <div class="inv-row"><span data-i="invStamp">الطابع الجبائي (Timbre fiscal)</span><strong id="invStampVal">1.000 DT</strong></div>
-          <div class="inv-row grand-tot"><span data-i="invGrandTtc">المجموع النهائي شامل الأداء (TTC)</span><strong id="invGrandTtc">0.000 DT</strong></div>
+          <div class="inv-row sub-tot"><span data-i="invTotHt">المجموع (HTVA)</span><strong id="invTotalHt">0.000 DT</strong></div>
+          <div class="inv-row" id="rowExtraOpts"><span data-i="invExtras">الإضافات (سائق ثانٍ / تجهيزات)</span><strong id="invExtrasVal">0.000 DT</strong></div>
+          <div class="inv-row"><span id="invVatLabel">TVA (19%)</span><strong id="invTotalVat">0.000 DT</strong></div>
+          <div class="inv-row"><span data-i="invLevy">معلوم الكراء</span><strong id="invTotalLevy">0.000 DT</strong></div>
+          <div class="inv-row"><span data-i="invStamp">الطابع الجبائي</span><strong id="invStampVal">1.000 DT</strong></div>
+          <div class="inv-row grand-tot"><span data-i="invGrandTtc">المجموع النهائي (TTC)</span><strong id="invGrandTtc">0.000 DT</strong></div>
           <div class="inv-eur" id="invEurApprox">≈ 0 €</div>
         </div>
       </section>
     </div>
 
-    <!-- RIGHT COLUMN: DOCUMENTS (OPTIONAL) + PREPAYMENT & RIB -->
     <div>
-      <!-- Documents Upload (Optional, Camera / Image / PDF) -->
       <section class="card">
         <div class="card-hd">
-          <h2 data-i="secDocs">3. الوثائق (صورة، كاميرا، أو PDF)</h2>
-          <span style="font-size:12px;font-weight:800;color:var(--ok)" data-i="docsOptBadge">مرن — حتى لو نقصت وثيقة</span>
+          <h2 data-i="secDocs">الوثائق</h2>
+          <span style="font-size:12px;font-weight:800;color:var(--ok)" data-i="docsOptBadge">اختياري / مرن</span>
         </div>
-
-        <p style="font-size:13.5px;color:var(--mu);margin-bottom:14px" data-i="docsHelp">
-          يمكنك تصوير الوثيقة مباشرة أو رفع صورة أو ملف PDF. إذا نقصت إحدى الوثائق حالياً يمكنك المتابعة وتقديمها عند الاستلام.
-        </p>
 
         <div class="doc-grid">
           <div class="doc-slot" id="slot_permis">
             <div>
               <div class="doc-title" data-i="docPermis">رخصة القيادة</div>
-              <div class="doc-status" id="st_permis" data-i="docNotYet">غير مرفقة بعد</div>
+              <div class="doc-status" id="st_permis" data-i="docNotYet">—</div>
             </div>
             <div class="doc-btns">
               <label class="btn b-sm" style="cursor:pointer">
-                <span data-i="btnCam">تصوير</span>
+                <span data-i="btnCam">كاميرا</span>
                 <input type="file" accept="image/*" capture="environment" data-doc-type="permis" hidden />
               </label>
               <label class="btn b-ln b-sm" style="cursor:pointer">
-                <span data-i="btnFile">صورة / PDF</span>
+                <span data-i="btnFile">ملف</span>
                 <input type="file" accept="image/*,application/pdf" data-doc-type="permis" hidden />
               </label>
             </div>
@@ -874,16 +425,16 @@ header.top-hd {
 
           <div class="doc-slot" id="slot_cin">
             <div>
-              <div class="doc-title" data-i="docCin">بطاقة التعريف (ID)</div>
-              <div class="doc-status" id="st_cin" data-i="docNotYet">غير مرفقة بعد</div>
+              <div class="doc-title" data-i="docCin">بطاقة التعريف</div>
+              <div class="doc-status" id="st_cin" data-i="docNotYet">—</div>
             </div>
             <div class="doc-btns">
               <label class="btn b-sm" style="cursor:pointer">
-                <span data-i="btnCam">تصوير</span>
+                <span data-i="btnCam">كاميرا</span>
                 <input type="file" accept="image/*" capture="environment" data-doc-type="cin" hidden />
               </label>
               <label class="btn b-ln b-sm" style="cursor:pointer">
-                <span data-i="btnFile">صورة / PDF</span>
+                <span data-i="btnFile">ملف</span>
                 <input type="file" accept="image/*,application/pdf" data-doc-type="cin" hidden />
               </label>
             </div>
@@ -892,74 +443,66 @@ header.top-hd {
           <div class="doc-slot" id="slot_passport">
             <div>
               <div class="doc-title" data-i="docPass">جواز السفر</div>
-              <div class="doc-status" id="st_passport" data-i="docNotYet">اختياري</div>
+              <div class="doc-status" id="st_passport" data-i="docNotYet">—</div>
             </div>
             <div class="doc-btns">
               <label class="btn b-sm" style="cursor:pointer">
-                <span data-i="btnCam">تصوير</span>
+                <span data-i="btnCam">كاميرا</span>
                 <input type="file" accept="image/*" capture="environment" data-doc-type="passport" hidden />
               </label>
               <label class="btn b-ln b-sm" style="cursor:pointer">
-                <span data-i="btnFile">صورة / PDF</span>
+                <span data-i="btnFile">ملف</span>
                 <input type="file" accept="image/*,application/pdf" data-doc-type="passport" hidden />
               </label>
             </div>
           </div>
         </div>
-
         <div id="docAlert" hidden></div>
       </section>
 
-      <!-- Prepayment Incentive + RIB + Flexible Cash Option -->
       <section class="card">
         <div class="card-hd">
-          <h2 data-i="secPay">4. الدفع وبيانات الحساب (RIB)</h2>
+          <h2 data-i="secPay">الدفع و RIB</h2>
         </div>
 
-        <div class="promo-prepay">
-          <h3 data-i="promoTitle">الدفع المسبق أونلاين أو بالتحويل البنكي هو الخيار الأفضل لك</h3>
-          <ul class="promo-perks">
-            <li data-i="perk1">تثبيت نهائي وفوري لحجزك وأولوية قصوى في تسليم السيارة</li>
-            <li data-i="perk2">استلام سريع في المطار أو الوكالة دون انتظار إجراءات الدفع</li>
-            <li data-i="perk3">ضمان السعر النهائي المعتمد في الفاتورة دون أي تغيير</li>
-          </ul>
+        <div class="promo-prepay" data-i="promoPay">
+          الدفع المسبق يثبّت حجزك فوراً ويسرّع الاستلام.
         </div>
 
-        <div style="font-size:13px;font-weight:900;margin-bottom:8px" data-i="ribTitle">بيانات الحساب البنكي (RIB) ووسائل الدفع المعتمدة:</div>
         <div class="rib-list" id="ribList"></div>
 
         <div class="pay-choices" id="payChoices">
           <label class="pay-opt active">
             <input type="radio" name="payMode" value="prepay_transfer" checked />
             <div>
-              <strong data-i="optPrepay">الدفع المسبق (تحويل بنكي RIB / دفع إلكتروني) — موصى به</strong>
-              <div style="font-size:12.5px;color:var(--mu)" data-i="optPrepaySub">أرفق وصل التحويل أو أكد الدفع المسبق لتسريع التسليم.</div>
+              <strong data-i="optPrepay">تحويل بنكي / دفع مسبق</strong>
+              <div style="font-size:12px;color:var(--mu)" data-i="optPrepaySub">إرفاق وصل التحويل اختياري.</div>
             </div>
           </label>
 
           <label class="pay-opt">
             <input type="radio" name="payMode" value="cash_pickup" />
             <div>
-              <strong data-i="optCash">الدفع نقداً (Cash) عند استلام السيارة</strong>
-              <div style="font-size:12.5px;color:var(--mu)" data-i="optCashSub">تُدفع القيمة نقداً مباشرة عند استلام السيارة في الوكالة أو المطار.</div>
+              <strong data-i="optCash">الدفع نقداً عند الاستلام</strong>
+              <div style="font-size:12px;color:var(--mu)" data-i="optCashSub">عند تسليم السيارة.</div>
             </div>
           </label>
 
           <label class="pay-opt">
             <input type="radio" name="payMode" value="coords_only" />
             <div>
-              <strong data-i="optLater">الاكتفاء بتسجيل معطياتي الآن والاتفاق مع الوكالة</strong>
-              <div style="font-size:12.5px;color:var(--mu)" data-i="optLaterSub">يمكنك تأكيد بياناتك دون إتمام الدفع حالياً.</div>
+              <strong data-i="optLater">تسجيل البيانات فقط</strong>
+              <div style="font-size:12px;color:var(--mu)" data-i="optLaterSub">الاتفاق لاحقاً مع الوكالة.</div>
             </div>
           </label>
         </div>
 
         <div id="proofUploadArea" class="fl">
-          <label for="payProofInput" data-i="lblPayProof">إرفاق وصل الدفع أو التحويل (اختياري — صورة أو PDF)</label>
+          <label for="payProofInput" data-i="lblPayProof">وصل التحويل (اختياري)</label>
           <input type="file" id="payProofInput" accept="image/*,application/pdf" />
         </div>
 
-        <button type="button" class="btn b-red" style="width:100%" id="btnConfirmClientStep" data-i="btnConfirmAll">تأكيد اختياراتي وحفظ الملف</button>
+        <button type="button" class="btn b-red" style="width:100%" id="btnConfirmClientStep" data-i="btnConfirmAll">تأكيد وحفظ الملف</button>
         <div id="payAlert" hidden></div>
       </section>
     </div>
@@ -980,62 +523,59 @@ header.top-hd {
   const ph = (f) => IMGB + encodeURIComponent(String(f || "47672.png").replace(/^vehicle-images\//i, ""));
 
   const T = {
-    brandTitle: ["Amine Rent A Car · فضاء الحريف", "Amine Rent A Car · Espace Client", "Amine Rent A Car · Client Portal"],
-    btnRules: ["القواعد والشروط", "Règles & Conditions", "Rules & Conditions"],
+    brandTitle: ["Amine Rent A Car", "Amine Rent A Car", "Amine Rent A Car"],
+    btnRules: ["الشروط", "Règles", "Rules"],
     btnHome: ["الرئيسية", "Accueil", "Home"],
-    gateBadge: ["فضاء آمن ومخصص للحجوزات المؤكدة", "Espace sécurisé pour réservations confirmées", "Secure space for confirmed bookings"],
-    gateTitle: ["الدخول إلى ملف الحجز", "Accéder à votre dossier", "Access your booking"],
-    gateSub: ["أدخل رمز الحجز ورقم الهاتف المسجّل في الطلب، ثم أكمل التحقق البشري لفتح ملفك.", "Saisissez votre code de réservation et votre téléphone, puis validez la vérification humaine.", "Enter your booking code and phone number, then complete human verification."],
-    lblCode: ["رمز الحجز (مثال: ARC-XXXX)", "Code de réservation (ex: ARC-XXXX)", "Booking code (e.g. ARC-XXXX)"],
-    lblPhone: ["رقم الهاتف", "Numéro de téléphone", "Phone number"],
-    botLabel: ["التحقق البشري (حماية ضد الروبوتات)", "Vérification humaine (anti-robot)", "Human verification (anti-bot)"],
-    botHoldPrompt: ["اضغط مطوّلاً لمدة ثانيتين للتأكيد أنك إنسان", "Maintenez appuyé 2 secondes pour confirmer", "Press and hold for 2 seconds to verify"],
-    botVerified: ["تم التحقق البشري بنجاح ✓", "Vérification humaine réussie ✓", "Human verified ✓"],
-    btnOpen: ["فتح ملف الحجز", "Ouvrir mon dossier", "Open booking"],
-    btnLogout: ["خروج", "Déconnexion", "Sign out"],
-    secTrip: ["1. ملخص الحجز ومواعيد الاستلام والإرجاع", "1. Résumé de la réservation", "1. Reservation summary"],
-    linkRules: ["الاطلاع على قواعد المؤسسة", "Règles de l'entreprise", "Company rules"],
-    lblPick: ["مكان وتاريخ أخذ السيارة (الاستلام)", "Lieu et date de prise en charge", "Pick-up location & date"],
-    lblDrop: ["مكان وتاريخ إرجاع السيارة", "Lieu et date de restitution", "Return location & date"],
-    lblNote: ["ملاحظة أو استفسار للوكالة (إذا كانت هناك نقطة غير واضحة)", "Note ou question pour l'agence", "Note or question for the agency"],
-    btnSaveNote: ["إرسال الملاحظة للوكالة", "Envoyer la note à l'agence", "Send note to agency"],
-    secInvoice: ["2. الفاتورة المفصلة والرسوم", "2. Facture détaillée & taxes", "2. Detailed invoice & taxes"],
-    invRateHt: ["التعريفة اليومية (بدون أداء HTVA)", "Tarif journalier (HTVA)", "Daily rate (HTVA)"],
-    invDays: ["عدد الأيام", "Nombre de jours", "Number of days"],
-    invTotHt: ["المجموع قبل الأداء (Total HTVA)", "Total HTVA", "Total HTVA"],
-    invLevy: ["معلوم الكراء الإجمالي", "Redevance totale", "Total rental levy"],
-    invStamp: ["الطابع الجبائي (Timbre fiscal)", "Timbre fiscal", "Stamp duty"],
-    invGrandTtc: ["المجموع النهائي شامل الأداء (TTC)", "Total TTC à payer", "Total TTC"],
-    secDocs: ["3. الوثائق (صورة، كاميرا، أو PDF)", "3. Documents (photo, caméra ou PDF)", "3. Documents (photo, camera, or PDF)"],
-    docsOptBadge: ["مرن — حتى لو نقصت وثيقة", "Souple — même si un document manque", "Flexible — even if a doc is missing"],
-    docsHelp: ["يمكنك تصوير الوثيقة مباشرة أو رفع صورة أو ملف PDF. إذا نقصت إحدى الوثائق حالياً يمكنك المتابعة وتقديمها عند الاستلام.", "Prenez une photo directe ou importez une image / PDF. Si un document manque, vous pouvez continuer.", "Take a direct photo or upload an image / PDF. If any document is missing, you can still proceed."],
-    docPermis: ["رخصة القيادة", "Permis de conduire", "Driver's license"],
-    docCin: ["بطاقة التعريف (ID)", "Carte d'identité (CIN)", "ID Card"],
+    gateTitle: ["الدخول إلى ملف الحجز", "Accès au dossier", "Booking Access"],
+    gateSub: ["أدخل رمز الحجز ورقم الهاتف لتأكيد ملفك.", "Saisissez code et téléphone.", "Enter booking code and phone."],
+    lblCode: ["رمز الحجز", "Code réservation", "Booking code"],
+    lblPhone: ["رقم الهاتف", "Téléphone", "Phone"],
+    botHoldPrompt: ["اضغط مطوّلاً ثانيتين للتحقق", "Maintenez 2s pour vérifier", "Hold 2s to verify"],
+    botVerified: ["تم التحقق ✓", "Vérifié ✓", "Verified ✓"],
+    btnOpen: ["فتح الملف", "Ouvrir", "Open"],
+    btnLogout: ["خروج", "Quitter", "Logout"],
+    secTrip: ["تفاصيل الحجز والإضافات", "Réservation & options", "Booking & options"],
+    linkRules: ["الشروط", "Règles", "Rules"],
+    lblPick: ["الاستلام", "Prise en charge", "Pick-up"],
+    lblDrop: ["الإرجاع", "Restitution", "Return"],
+    lblTicket: ["رمز التذكرة / الرحلة (Code Billet)", "Code billet / vol", "Ticket / flight code"],
+    optDriver: ["سائق ثانٍ (Deuxième conducteur)", "Deuxième conducteur", "Second driver"],
+    optBaby: ["كرسي أطفال (Siège bébé)", "Siège bébé", "Baby seat"],
+    optFuel: ["خزان وقود كامل (Plein essence)", "Plein essence", "Full fuel tank"],
+    lblNote: ["ملاحظة للوكالة", "Note agence", "Agency note"],
+    btnSaveNote: ["حفظ الملاحظة", "Enregistrer note", "Save note"],
+    secInvoice: ["الفاتورة المفصلة", "Facture détaillée", "Detailed invoice"],
+    invRateHt: ["التعريفة اليومية (HTVA)", "Tarif / jour (HTVA)", "Daily rate (HTVA)"],
+    invDays: ["عدد الأيام", "Jours", "Days"],
+    invTotHt: ["المجموع (HTVA)", "Total HTVA", "Total HTVA"],
+    invExtras: ["الإضافات", "Options", "Extras"],
+    invLevy: ["معلوم الكراء", "Redevance", "Rental levy"],
+    invStamp: ["الطابع الجبائي", "Timbre fiscal", "Stamp duty"],
+    invGrandTtc: ["المجموع النهائي (TTC)", "Total TTC", "Total TTC"],
+    secDocs: ["الوثائق", "Documents", "Documents"],
+    docsOptBadge: ["اختياري / مرن", "Optionnel", "Optional"],
+    docPermis: ["رخصة القيادة", "Permis", "License"],
+    docCin: ["بطاقة التعريف", "CIN", "ID Card"],
     docPass: ["جواز السفر", "Passeport", "Passport"],
-    docNotYet: ["غير مرفقة بعد", "Non joint", "Not uploaded"],
-    docUploaded: ["تم الإرفاق ✓", "Joint ✓", "Uploaded ✓"],
-    btnCam: ["تصوير", "Caméra", "Camera"],
-    btnFile: ["صورة / PDF", "Image / PDF", "Image / PDF"],
-    secPay: ["4. الدفع وبيانات الحساب (RIB)", "4. Paiement & coordonnées RIB", "4. Payment & RIB details"],
-    promoTitle: ["الدفع المسبق أونلاين أو بالتحويل البنكي هو الخيار الأفضل لك", "Le paiement anticipé en ligne ou par virement est le meilleur choix", "Prepaying online or by bank transfer is your best option"],
-    perk1: ["تثبيت نهائي وفوري لحجزك وأولوية قصوى في تسليم السيارة", "Confirmation immédiate et priorité maximale à la remise", "Immediate lock-in and top priority at vehicle handover"],
-    perk2: ["استلام سريع في المطار أو الوكالة دون انتظار إجراءات الدفع", "Prise en charge rapide à l'aéroport ou en agence sans attente", "Fast pickup at airport or branch without payment wait"],
-    perk3: ["ضمان السعر النهائي المعتمد في الفاتورة دون أي تغيير", "Garantie du tarif final indiqué sur la facture", "Guaranteed final invoice rate with zero surprises"],
-    ribTitle: ["بيانات الحساب البنكي (RIB) ووسائل الدفع المعتمدة:", "Coordonnées bancaires (RIB) et moyens actifs :", "Bank account (RIB) and active payment methods:"],
-    optPrepay: ["الدفع المسبق (تحويل بنكي RIB / دفع إلكتروني) — موصى به", "Paiement anticipé (Virement RIB / en ligne) — Recommandé", "Prepayment (RIB transfer / online) — Recommended"],
-    optPrepaySub: ["أرفق وصل التحويل أو أكد الدفع المسبق لتسريع التسليم.", "Joignez le reçu ou confirmez le paiement anticipé.", "Attach receipt or confirm prepayment for faster handover."],
-    optCash: ["الدفع نقداً (Cash) عند استلام السيارة", "Paiement en espèces (Cash) à la prise du véhicule", "Cash payment at vehicle pickup"],
-    optCashSub: ["تُدفع القيمة نقداً مباشرة عند استلام السيارة في الوكالة أو المطار.", "Règlement en espèces lors de la remise des clés.", "Paid in cash directly when picking up the vehicle."],
-    optLater: ["الاكتفاء بتسجيل معطياتي الآن والاتفاق مع الوكالة", "Enregistrer mes coordonnées uniquement", "Save my details only"],
-    optLaterSub: ["يمكنك تأكيد بياناتك دون إتمام الدفع حالياً.", "Vous pouvez valider vos informations sans payer maintenant.", "You can confirm your details without paying now."],
-    lblPayProof: ["إرفاق وصل الدفع أو التحويل (اختياري — صورة أو PDF)", "Reçu de paiement / virement (optionnel — image ou PDF)", "Payment / transfer receipt (optional — image or PDF)"],
-    btnConfirmAll: ["تأكيد اختياراتي وحفظ الملف", "Confirmer mes choix et enregistrer", "Confirm choices & save"],
-    errBot: ["يرجى إتمام التحقق البشري بالضغط المطوّل أولاً.", "Veuillez maintenir le bouton de vérification humaine.", "Please complete the human verification hold first."],
-    errCreds: ["يرجى إدخال رمز الحجز ورقم الهاتف الصحيح.", "Veuillez saisir un code et un téléphone valides.", "Please enter a valid booking code and phone."],
-    errNotFound: ["لم يتم العثور على حجز مطابق لهذه البيانات.", "Aucune réservation trouvée avec ces coordonnées.", "No matching booking found."],
-    errPending: ["طلبك لا يزال قيد المراجعة من طرف الوكالة. يُفتح هذا الفضاء فور قبول الطلب.", "Votre demande est encore en attente de validation. Cet espace s'ouvre dès acceptation.", "Your request is still pending agency review. This portal unlocks once confirmed."],
-    okNoteSaved: ["تم إرسال ملاحظتك بنجاح إلى إدارة الوكالة.", "Votre note a bien été transmise à l'agence.", "Your note has been sent to the agency."],
-    okChoicesSaved: ["تم حفظ اختيارات الدفع والملف بنجاح.", "Vos choix et votre dossier ont été enregistrés.", "Your choices and file have been saved."]
+    docNotYet: ["—", "—", "—"],
+    docUploaded: ["مرفق ✓", "Joint ✓", "Uploaded ✓"],
+    btnCam: ["كاميرا", "Caméra", "Camera"],
+    btnFile: ["ملف", "Fichier", "File"],
+    secPay: ["الدفع و RIB", "Paiement & RIB", "Payment & RIB"],
+    promoPay: ["الدفع المسبق يثبّت حجزك فوراً ويسرّع الاستلام.", "Le paiement anticipé sécurise et accélère la remise.", "Prepayment locks your booking and speeds up pickup."],
+    optPrepay: ["تحويل بنكي / دفع مسبق", "Virement / paiement anticipé", "Bank transfer / prepayment"],
+    optPrepaySub: ["إرفاق وصل التحويل اختياري.", "Reçu optionnel.", "Receipt optional."],
+    optCash: ["الدفع نقداً عند الاستلام", "Espèces à la livraison", "Cash at pickup"],
+    optCashSub: ["عند تسليم السيارة.", "Lors de la remise.", "Upon handover."],
+    optLater: ["تسجيل البيانات فقط", "Coordonnées uniquement", "Details only"],
+    optLaterSub: ["الاتفاق لاحقاً مع الوكالة.", "Accord avec l'agence.", "Confirm with agency."],
+    lblPayProof: ["وصل التحويل (اختياري)", "Reçu (optionnel)", "Receipt (optional)"],
+    btnConfirmAll: ["تأكيد وحفظ الملف", "Confirmer et enregistrer", "Confirm & save"],
+    errBot: ["يرجى إتمام التحقق أولاً.", "Complétez la vérification.", "Complete verification first."],
+    errCreds: ["رمز الحجز أو رقم الهاتف غير صحيح.", "Code ou téléphone invalide.", "Invalid code or phone."],
+    errNotFound: ["الحجز غير موجود.", "Réservation introuvable.", "Booking not found."],
+    errPending: ["الحجز قيد المراجعة من الوكالة.", "Demande en attente de validation.", "Booking pending confirmation."],
+    okSaved: ["تم الحفظ بنجاح.", "Enregistré avec succès.", "Saved successfully."]
   };
 
   let lang = localStorage.getItem("lang") || "ar";
@@ -1048,13 +588,23 @@ header.top-hd {
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   }[c]));
 
-  const S = { vat: 19, levy: 2, stamp: 1, eur: 3.4 };
+  // Dynamic settings loaded from Supabase `settings` table
+  const S = {
+    vat: 19,
+    levy: 2,
+    stamp: 1,
+    eur: 3.4,
+    secondDriverPrice: 30,
+    babySeatPrice: 0,
+    fullTankPrice: 0
+  };
+
   let botVerified = false;
   let holdTimer = null;
   let holdStart = 0;
   let currentBooking = null;
   let currentVehicle = null;
-  let uploadedDocs = { permis: false, cin: false, passport: false };
+  let baseInvoice = null;
 
   function fmt3(n) {
     return (Math.round(Number(n || 0) * 1000) / 1000).toLocaleString("fr-FR", {
@@ -1081,20 +631,57 @@ header.top-hd {
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     $("langSel").value = lang;
     document.querySelectorAll("[data-i]").forEach((el) => {
-      if (el.id === "botHoldTxt" && botVerified) {
-        el.textContent = tr("botVerified");
-      } else {
-        el.textContent = tr(el.dataset.i);
-      }
+      if (el.id === "botHoldTxt" && botVerified) el.textContent = tr("botVerified");
+      else el.textContent = tr(el.dataset.i);
     });
+    if (currentBooking) renderQr(currentBooking);
+    recalcInvoice();
   }
 
-  // Human Press-and-Hold Verification
+  function renderQr(booking) {
+    const canvas = $("wsQrCanvas");
+    const fb = $("wsQrFallback");
+    const payload = JSON.stringify({
+      code: booking.code,
+      client: booking.client_name || "",
+      car: booking.vehicle_name || "",
+      from: booking.start_date || "",
+      to: booking.end_date || ""
+    });
+
+    canvas.hidden = false;
+    fb.hidden = true;
+
+    try {
+      if (window.QRCode && typeof window.QRCode.toCanvas === "function") {
+        window.QRCode.toCanvas(canvas, booking.code || payload, {
+          width: 100,
+          margin: 1,
+          color: { dark: "#0b0f14", light: "#ffffff" }
+        }, (err) => {
+          if (err) {
+            canvas.hidden = true;
+            fb.textContent = booking.code || "ARC";
+            fb.hidden = false;
+          }
+        });
+      } else {
+        canvas.hidden = true;
+        fb.textContent = booking.code || "ARC";
+        fb.hidden = false;
+      }
+    } catch (_) {
+      canvas.hidden = true;
+      fb.textContent = booking.code || "ARC";
+      fb.hidden = false;
+    }
+  }
+
   function startHold() {
     if (botVerified) return;
     holdStart = Date.now();
     holdTimer = setInterval(() => {
-      const pct = Math.min(100, ((Date.now() - holdStart) / 1600) * 100);
+      const pct = Math.min(100, ((Date.now() - holdStart) / 2000) * 100);
       $("botHoldFill").style.width = pct + "%";
       if (pct >= 100) {
         clearInterval(holdTimer);
@@ -1108,10 +695,7 @@ header.top-hd {
 
   function cancelHold() {
     if (botVerified) return;
-    if (holdTimer) {
-      clearInterval(holdTimer);
-      holdTimer = null;
-    }
+    if (holdTimer) { clearInterval(holdTimer); holdTimer = null; }
     $("botHoldFill").style.width = "0%";
   }
 
@@ -1121,13 +705,14 @@ header.top-hd {
   holdBtn.addEventListener("pointerleave", cancelHold);
   holdBtn.addEventListener("pointercancel", cancelHold);
 
-  async function loadSettingsAndRibs() {
+  async function loadSupabaseConfig() {
     if (!sb) return;
     try {
       const [sRes, logRes] = await Promise.all([
         sb.from("settings").select("key,value"),
         sb.from("reservation_logs").select("*").eq("action_type", "PAYMENT_METHOD_CFG").order("created_at", { ascending: false }).limit(100)
       ]);
+
       if (sRes.data) {
         sRes.data.forEach((r) => {
           const n = Number(r.value);
@@ -1135,17 +720,22 @@ header.top-hd {
           if (r.key === "rental_levy" && n >= 0) S.levy = n;
           if (r.key === "stamp_fee" && n >= 0) S.stamp = n;
           if (r.key === "eur_rate" && n > 0) S.eur = n;
+          if (r.key === "second_driver_price" && n >= 0) S.secondDriverPrice = n;
+          if (r.key === "baby_seat_price" && n >= 0) S.babySeatPrice = n;
+          if (r.key === "full_tank_price" && n >= 0) S.fullTankPrice = n;
         });
       }
+
+      $("lblDriverPrice").textContent = `+${fmt3(S.secondDriverPrice)}`;
+      $("lblBabyPrice").textContent = S.babySeatPrice > 0 ? `+${fmt3(S.babySeatPrice)}` : "0.000 DT";
+      $("lblFuelPrice").textContent = S.fullTankPrice > 0 ? `+${fmt3(S.fullTankPrice)}` : "0.000 DT";
 
       const ribs = [];
       if (!logRes.error && Array.isArray(logRes.data)) {
         logRes.data.forEach((x) => {
           let d = {};
           const m = String(x.notes || "").match(/\[PAY_META:([^\]]+)\]/);
-          if (m) {
-            try { d = JSON.parse(decodeURIComponent(m[1])); } catch (_) {}
-          }
+          if (m) { try { d = JSON.parse(decodeURIComponent(m[1])); } catch (_) {} }
           const status = String(d.status || x.status || "active").toLowerCase();
           if (status !== "active") return;
           const title = String(d.title || x.vehicle_name || "").trim();
@@ -1154,23 +744,23 @@ header.top-hd {
           if (title) ribs.push({ title, account, badge });
         });
       }
-
       renderRibs(ribs);
+      if (currentBooking) recalcInvoice();
     } catch (_) {}
   }
 
   function renderRibs(ribs) {
     const list = ribs.length ? ribs : [
-      { title: "Virement Bancaire (RIB Agence)", account: "Contactez l'agence au +216 21 289 073 pour le RIB", badge: "Virement" }
+      { title: "RIB Agence", account: "+216 21 289 073", badge: "Virement" }
     ];
     $("ribList").innerHTML = list.map((r) => `
       <div class="rib-item">
         <div>
           <strong>${esc(r.title)}</strong>
-          ${r.badge ? `<span style="margin-inline-start:6px;font-size:11.5px;font-weight:800;color:var(--ok)">(${esc(r.badge)})</span>` : ""}
+          ${r.badge ? `<span style="margin-inline-start:6px;font-size:11px;font-weight:800;color:var(--ok)">(${esc(r.badge)})</span>` : ""}
           ${r.account ? `<div><span class="rib-code">${esc(r.account)}</span></div>` : ""}
         </div>
-        ${r.account ? `<button type="button" class="btn b-ln b-sm" data-copy="${esc(r.account)}">نسخ</button>` : ""}
+        ${r.account ? `<button type="button" class="btn b-ln b-sm" data-copy="${esc(r.account)}">Copy</button>` : ""}
       </div>
     `).join("");
   }
@@ -1182,9 +772,71 @@ header.top-hd {
       await navigator.clipboard.writeText(btn.dataset.copy);
       const orig = btn.textContent;
       btn.textContent = "✓";
-      setTimeout(() => { btn.textContent = orig; }, 1200);
+      setTimeout(() => { btn.textContent = orig; }, 1100);
     } catch (_) {}
   });
+
+  function recalcInvoice() {
+    if (!baseInvoice) return;
+    const { days, unitHtva, totalHtva, totalVat, totalLevy, stamp } = baseInvoice;
+
+    let extras = 0;
+    if ($("optSecondDriver").checked) extras += Number(S.secondDriverPrice || 30);
+    if ($("optBabySeat").checked) extras += Number(S.babySeatPrice || 0);
+    if ($("optFullTank").checked) extras += Number(S.fullTankPrice || 0);
+
+    const grandTtc = totalHtva + totalVat + totalLevy + stamp + extras;
+
+    $("invUnitHt").textContent = fmt3(unitHtva);
+    $("invDaysCount").textContent = String(days);
+    $("invTotalHt").textContent = fmt3(totalHtva);
+    $("invExtrasVal").textContent = fmt3(extras);
+    $("invVatLabel").textContent = `TVA (${S.vat}%)`;
+    $("invTotalVat").textContent = fmt3(totalVat);
+    $("invTotalLevy").textContent = fmt3(totalLevy);
+    $("invStampVal").textContent = fmt3(stamp);
+    $("invGrandTtc").textContent = fmt3(grandTtc);
+    $("invEurApprox").textContent = `≈ ${Math.round(grandTtc / S.eur).toLocaleString("fr-FR")} €`;
+  }
+
+  ["optSecondDriver", "optBabySeat", "optFullTank"].forEach((id) => {
+    $(id).addEventListener("change", recalcInvoice);
+  });
+
+  async function restoreClientState(booking) {
+    if (!sb || !booking) return;
+    try {
+      const { data } = await sb
+        .from("reservation_logs")
+        .select("*")
+        .eq("booking_code", booking.code)
+        .order("created_at", { ascending: false })
+        .limit(40);
+
+      if (!Array.isArray(data)) return;
+
+      for (const row of data) {
+        if (row.action_type === "CLIENT_DOC_UPLOAD") {
+          const m = String(row.notes || "").match(/Document\s+(permis|cin|passport):/i);
+          if (m) {
+            const k = m[1].toLowerCase();
+            $(`slot_${k}`)?.classList.add("uploaded");
+            if ($(`st_${k}`)) $(`st_${k}`).textContent = tr("docUploaded");
+          }
+        }
+        if (row.action_type === "CLIENT_DOSSIER_UPDATE" && row.notes) {
+          try {
+            const meta = JSON.parse(row.notes);
+            if (meta.ticket_code && !$("inTicketCode").value) $("inTicketCode").value = meta.ticket_code;
+            if (typeof meta.second_driver === "boolean") $("optSecondDriver").checked = meta.second_driver;
+            if (typeof meta.baby_seat === "boolean") $("optBabySeat").checked = meta.baby_seat;
+            if (typeof meta.full_tank === "boolean") $("optFullTank").checked = meta.full_tank;
+          } catch (_) {}
+        }
+      }
+      recalcInvoice();
+    } catch (_) {}
+  }
 
   function renderWorkspace(booking, vehRow) {
     currentBooking = booking;
@@ -1193,11 +845,11 @@ header.top-hd {
     const days = diffDays(booking.start_date, booking.end_date);
     $("wsRefCode").textContent = booking.code;
     $("wsClientName").textContent = booking.client_name || "Client";
-    $("wsStatusLine").textContent = `${booking.vehicle_name} · ${days} ${lang === "ar" ? "أيام" : lang === "fr" ? "jours" : "days"}`;
+    $("wsStatusLine").textContent = `${booking.vehicle_name || ""} · ${days}d`;
 
     $("wsCarName").textContent = booking.vehicle_name || "Véhicule";
-    $("wsCarTier").textContent = (vehRow && vehRow.category) ? String(vehRow.category).toUpperCase() : "AMINE FLEET";
-    $("wsDaysSummary").textContent = `${days} ${lang === "ar" ? "أيام كراء" : lang === "fr" ? "jours de location" : "rental days"}`;
+    $("wsCarTier").textContent = (vehRow && vehRow.category) ? String(vehRow.category).toUpperCase() : "FLEET";
+    $("wsDaysSummary").textContent = `${days} ${lang === "ar" ? "أيام" : lang === "fr" ? "jours" : "days"}`;
 
     const imgFile = (vehRow && (vehRow.image_url || vehRow.image)) ? (vehRow.image_url || vehRow.image) : "47672.png";
     $("wsCarImg").src = /^https?:\/\//i.test(imgFile) ? imgFile : ph(imgFile);
@@ -1209,7 +861,11 @@ header.top-hd {
     $("wsDropLoc").textContent = loc;
     $("wsDropDate").textContent = booking.end_date || "—";
 
-    // Detailed Invoice Calculation
+    $("inTicketCode").value = booking.ticket_code || booking.flight_code || "";
+    $("optSecondDriver").checked = false;
+    $("optBabySeat").checked = false;
+    $("optFullTank").checked = false;
+
     let unitHtva = 0;
     if (vehRow && Number(vehRow.daily_price_htva) > 0) {
       unitHtva = Number(vehRow.daily_price_htva);
@@ -1224,25 +880,11 @@ header.top-hd {
     const totalVat = totalHtva * (S.vat / 100);
     const totalLevy = S.levy * days;
     const stamp = S.stamp;
-    const grandTtc = totalHtva + totalVat + totalLevy + stamp;
 
-    $("invUnitHt").textContent = fmt3(unitHtva);
-    $("invDaysCount").textContent = String(days);
-    $("invTotalHt").textContent = fmt3(totalHtva);
-    $("invVatLabel").textContent = `TVA (${S.vat}%)`;
-    $("invTotalVat").textContent = fmt3(totalVat);
-    $("invTotalLevy").textContent = fmt3(totalLevy);
-    $("invStampVal").textContent = fmt3(stamp);
-    $("invGrandTtc").textContent = fmt3(grandTtc);
-    $("invEurApprox").textContent = `≈ ${Math.round(grandTtc / S.eur).toLocaleString("fr-FR")} €`;
-
-    if (window.QRCode && typeof window.QRCode.toCanvas === "function") {
-      window.QRCode.toCanvas($("wsQrCanvas"), booking.code, {
-        width: 104,
-        margin: 1,
-        color: { dark: "#0b0f14", light: "#ffffff" }
-      });
-    }
+    baseInvoice = { days, unitHtva, totalHtva, totalVat, totalLevy, stamp };
+    recalcInvoice();
+    renderQr(booking);
+    restoreClientState(booking);
 
     $("gateSection").hidden = true;
     $("wsSection").hidden = false;
@@ -1303,7 +945,6 @@ header.top-hd {
     }
   });
 
-  // Document Upload (Optional, Image or PDF)
   document.querySelectorAll("[data-doc-type]").forEach((inp) => {
     inp.addEventListener("change", async (ev) => {
       const file = ev.target.files && ev.target.files[0];
@@ -1315,7 +956,6 @@ header.top-hd {
       try {
         const { error: upErr } = await sb.storage.from("client-documents").upload(path, file, { upsert: true });
         if (!upErr) {
-          uploadedDocs[docType] = true;
           $(`slot_${docType}`).classList.add("uploaded");
           $(`st_${docType}`).textContent = tr("docUploaded");
           await sb.from("reservation_logs").insert([{
@@ -1326,7 +966,7 @@ header.top-hd {
             status: "uploaded",
             notes: `Document ${docType}: ${path}`
           }]);
-          showBox($("docAlert"), "ok", `${tr("docUploaded")} (${docType.toUpperCase()})`);
+          showBox($("docAlert"), "ok", tr("okSaved"));
         } else {
           showBox($("docAlert"), "err", upErr.message);
         }
@@ -1336,28 +976,31 @@ header.top-hd {
     });
   });
 
-  // Save Client Note
   $("btnSaveNote").addEventListener("click", async () => {
     if (!currentBooking || !sb) return;
     const note = $("clientNoteInput").value.trim();
-    if (!note) return;
+    const ticket = $("inTicketCode").value.trim();
+    if (!note && !ticket) return;
+
     $("btnSaveNote").disabled = true;
     try {
-      await sb.from("reservation_logs").insert([{
-        booking_code: currentBooking.code,
-        client_name: currentBooking.client_name,
-        vehicle_name: currentBooking.vehicle_name,
-        action_type: "CLIENT_NOTE",
-        status: "new",
-        notes: note
-      }]);
-      showBox($("noteAlert"), "ok", tr("okNoteSaved"));
+      if (note) {
+        await sb.from("reservation_logs").insert([{
+          booking_code: currentBooking.code,
+          client_name: currentBooking.client_name,
+          vehicle_name: currentBooking.vehicle_name,
+          action_type: "CLIENT_NOTE",
+          status: "new",
+          notes: ticket ? `[Billet: ${ticket}] ${note}` : note
+        }]);
+        $("clientNoteInput").value = "";
+      }
+      showBox($("noteAlert"), "ok", tr("okSaved"));
     } finally {
       $("btnSaveNote").disabled = false;
     }
   });
 
-  // Payment Radio Styling
   $("payChoices").addEventListener("change", (e) => {
     const val = e.target.value;
     document.querySelectorAll(".pay-opt").forEach((lbl) => {
@@ -1366,12 +1009,16 @@ header.top-hd {
     $("proofUploadArea").hidden = val !== "prepay_transfer";
   });
 
-  // Confirm Client Choices (Payment Mode / Optional Proof / Save)
   $("btnConfirmClientStep").addEventListener("click", async () => {
     if (!currentBooking || !sb) return;
     $("btnConfirmClientStep").disabled = true;
+
     const mode = document.querySelector('input[name="payMode"]:checked')?.value || "prepay_transfer";
     const proofFile = $("payProofInput").files && $("payProofInput").files[0];
+    const ticketCode = $("inTicketCode").value.trim();
+    const secondDriver = $("optSecondDriver").checked;
+    const babySeat = $("optBabySeat").checked;
+    const fullTank = $("optFullTank").checked;
 
     try {
       let proofNote = "";
@@ -1382,16 +1029,35 @@ header.top-hd {
         if (!upErr) proofNote = ` | Preuve: ${path}`;
       }
 
-      await sb.from("reservation_logs").insert([{
-        booking_code: currentBooking.code,
-        client_name: currentBooking.client_name,
-        vehicle_name: currentBooking.vehicle_name,
-        action_type: "CLIENT_PAYMENT_PREF",
-        status: mode,
-        notes: `Mode choisi: ${mode}${proofNote}`
-      }]);
+      const payloadObj = {
+        ticket_code: ticketCode,
+        second_driver: secondDriver,
+        second_driver_fee: secondDriver ? Number(S.secondDriverPrice || 30) : 0,
+        baby_seat: babySeat,
+        full_tank: fullTank,
+        payment_mode: mode
+      };
 
-      showBox($("payAlert"), "ok", tr("okChoicesSaved"));
+      await sb.from("reservation_logs").insert([
+        {
+          booking_code: currentBooking.code,
+          client_name: currentBooking.client_name,
+          vehicle_name: currentBooking.vehicle_name,
+          action_type: "CLIENT_DOSSIER_UPDATE",
+          status: mode,
+          notes: JSON.stringify(payloadObj) + proofNote
+        },
+        {
+          booking_code: currentBooking.code,
+          client_name: currentBooking.client_name,
+          vehicle_name: currentBooking.vehicle_name,
+          action_type: "CLIENT_PAYMENT_PREF",
+          status: mode,
+          notes: `Mode: ${mode} | Billet: ${ticketCode || "-"} | 2nd Driver: ${secondDriver ? "+30DT" : "no"} | Baby: ${babySeat ? "yes" : "no"} | FullTank: ${fullTank ? "yes" : "no"}${proofNote}`
+        }
+      ]);
+
+      showBox($("payAlert"), "ok", tr("okSaved"));
     } finally {
       $("btnConfirmClientStep").disabled = false;
     }
@@ -1399,6 +1065,13 @@ header.top-hd {
 
   $("btnLogout").addEventListener("click", () => {
     currentBooking = null;
+    currentVehicle = null;
+    baseInvoice = null;
+    botVerified = false;
+    $("botHoldBtn").classList.remove("verified");
+    $("botHoldFill").style.width = "0%";
+    $("botHoldTxt").textContent = tr("botHoldPrompt");
+    $("loginForm").reset();
     $("wsSection").hidden = true;
     $("gateSection").hidden = false;
   });
@@ -1410,9 +1083,8 @@ header.top-hd {
   });
 
   applyLang();
-  loadSettingsAndRibs();
+  loadSupabaseConfig();
 
-  // Pre-fill code if passed via URL (?code=ARC-XXXX)
   const urlCode = new URLSearchParams(location.search).get("code");
   if (urlCode) $("inCode").value = urlCode.trim().toUpperCase();
 })();
