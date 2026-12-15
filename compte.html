@@ -1486,11 +1486,7 @@ header.top-hd {
     $("btnOpenDossier").disabled = true;
 
     try {
-      const { data, error } = await sb
-        .from("reservations")
-        .select("*")
-        .ilike("code", code)
-        .limit(5);
+      const { data, error } = await sb.rpc("get_my_reservation", { p_code: code, p_phone: phone });
 
       if (error || !data || !data.length) {
         showBox($("gateAlert"), "err", tr("errNotFound"));
