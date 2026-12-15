@@ -5381,6 +5381,9 @@ footer a:hover {
     altLabel: ["Autres véhicules disponibles sur ces dates :", "سيارات أخرى متاحة خلال هذه التواريخ:", "Other available vehicles for these dates:"],
 
     errSave: ["Erreur lors de l'enregistrement. Veuillez réessayer.", "حدث خطأ أثناء التسجيل. يرجى المحاولة مرة أخرى.", "Error saving request. Please try again."],
+    errPriceChanged: ["Le tarif de ce véhicule a changé. Veuillez actualiser la page et recommencer.", "تغيّر سعر هذه السيارة. يرجى تحديث الصفحة والمحاولة مرة أخرى.", "The price for this vehicle has changed. Please refresh the page and try again."],
+    errVehicleUnavailable: ["Ce véhicule n'est plus disponible à la réservation. Veuillez en choisir un autre.", "هذه السيارة غير متاحة للحجز حالياً. يرجى اختيار سيارة أخرى.", "This vehicle is no longer available for booking. Please choose another one."],
+    errBadDates: ["Dates invalides. Vérifiez les dates de départ et de retour.", "تواريخ غير صالحة. تحقق من تاريخي الاستلام والإرجاع.", "Invalid dates. Please check your pickup and return dates."],
 
     okSaved: ["Demande enregistrée avec succès. Référence :", "تم تسجيل طلبك بنجاح. المرجع:", "Request saved successfully. Reference:"],
 
@@ -8288,7 +8291,14 @@ footer a:hover {
 
         captureError("reservations.insert", error);
 
-        showAlert("err", `${esc(tr("errSave"))} (${esc(error.message)})`);
+        {
+          const m = String(error.message || "");
+          const k = /price_too_low/.test(m) ? "errPriceChanged"
+                  : /unknown_vehicle/.test(m) ? "errVehicleUnavailable"
+                  : /invalid_dates/.test(m) ? "errBadDates"
+                  : "errSave";
+          showAlert("err", esc(tr(k)));
+        }
 
         return;
 
