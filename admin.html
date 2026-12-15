@@ -160,6 +160,82 @@
   }
 
   /* =========================================================================
+     DIAGNOSTIC PANEL
+     ========================================================================= */
+  .diag-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--info);
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .diag-box.has-err {
+    border-left-color: var(--bad);
+    background: #fffdfd;
+  }
+
+  .diag-box.has-warn {
+    border-left-color: var(--warn);
+  }
+
+  .diag-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .diag-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .diag-list {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+    display: grid;
+    gap: 6px;
+    font-size: 12.5px;
+  }
+
+  .diag-item {
+    padding: 7px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-alt);
+    border: 1px solid var(--line-soft);
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .diag-item.err {
+    background: var(--bad-bg);
+    border-color: var(--bad-line);
+    color: var(--bad);
+  }
+
+  .diag-item.warn {
+    background: var(--warn-bg);
+    border-color: var(--warn-line);
+    color: #78350f;
+  }
+
+  .diag-item.ok {
+    background: var(--ok-bg);
+    border-color: var(--ok-line);
+    color: var(--ok);
+  }
+
+  /* =========================================================================
      NAVIGATION TABS
      ========================================================================= */
   .tabs {
@@ -964,7 +1040,7 @@
       background: #ffffff !important;
       padding: 0 !important;
     }
-    .topbar, .tabs, .no-print, #toastBox {
+    .topbar, .tabs, .no-print, #toastBox, #diagBox {
       display: none !important;
     }
     .box {
@@ -1070,6 +1146,23 @@
     </div>
   </div>
 
+  <!-- BARRE DE DIAGNOSTIC SYSTEME & DONNEES -->
+  <div id="diagBox" class="diag-box">
+    <div class="diag-head">
+      <div class="diag-summary">
+        <span class="tag info" id="diagBadge">DIAGNOSTIC</span>
+        <span id="diagHeadline">Vérification système en attente...</span>
+        <span style="color:var(--muted);font-size:12px" id="diagMetrics"></span>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn light sm" id="runDiagBtn">Lancer Diagnostic</button>
+        <button type="button" class="btn light sm" id="toggleDiagListBtn">Détails (0)</button>
+        <button type="button" class="btn light sm" id="copyDiagBtn">Copier Rapport</button>
+      </div>
+    </div>
+    <div id="diagList" class="diag-list" hidden></div>
+  </div>
+
   <!-- NAVIGATION 7 MODULES -->
   <div class="tabs">
     <button type="button" class="tab-btn active" data-tab="contracts">1. Contrats Parc X2</button>
@@ -1094,7 +1187,7 @@
     <div class="fleet-7-grid" id="fleet7Cards"></div>
 
     <h2>Saisir / Modifier un Contrat (Parc X2)</h2>
-    <form id="contractForm" style="margin-bottom:18px">
+    <form id="contractForm" style="margin-bottom:18px" novalidate>
       <input type="hidden" id="editContractId">
       <div class="grid-form">
         <div class="field">
@@ -1131,6 +1224,14 @@
         <div class="field">
           <label for="cPrice">Prix / jour HT (DT)</label>
           <input id="cPrice" type="number" min="0" step="0.001">
+        </div>
+        <div class="field">
+          <label for="cStatus">Statut Contrat</label>
+          <select id="cStatus">
+            <option value="actif">Actif / En cours</option>
+            <option value="cloture">Clôturé / Retourné</option>
+            <option value="annule">Annulé</option>
+          </select>
         </div>
         <div class="field">
           <label for="cNotes">Remarques / Km</label>
@@ -1997,12 +2098,22 @@
     const n = Number(v);
     return Number.isFinite(n) ? n : 0;
   };
+  const sanitizeText = v => String(v ?? "").replace(/[\u0000-\u001F\u007F]/g, "").trim();
   const fmtIso = d => d ? String(d).slice(0, 10) : "";
   const fmtFr = d => {
     const s = fmtIso(d);
     const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
     return m ? `${m[3]}/${m[2]}/${m[1]}` : "—";
   };
+
+  function isValidIsoCalendarDate(iso) {
+    const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return false;
+    const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    if (mo < 1 || mo > 12 || d < 1 || d > 31) return false;
+    const dt = new Date(Date.UTC(y, mo - 1, d));
+    return dt.getUTCFullYear() === y && dt.getUTCMonth() === mo - 1 && dt.getUTCDate() === d;
+  }
 
   function todayIso() {
     const now = new Date();
@@ -2025,14 +2136,16 @@
   function parseFrDateToIso(raw) {
     const s = String(raw || "").trim();
     if (!s) return "";
-    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return isValidIsoCalendarDate(s) ? s : "";
     const m = s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/);
     if (!m) return "";
-    return `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+    const iso = `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+    return isValidIsoCalendarDate(iso) ? iso : "";
   }
 
   function isoToFrDate(iso) {
-    const m = String(iso || "").slice(0, 10).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!isValidIsoCalendarDate(String(iso || "").slice(0, 10))) return "";
+    const m = String(iso).slice(0, 10).match(/^(\d{4})-(\d{2})-(\d{2})$/);
     return m ? `${m[3]}/${m[2]}/${m[1]}` : "";
   }
 
@@ -2067,6 +2180,18 @@
     return Boolean(find7(rawCar));
   }
 
+  function parseJsonMeta(raw, tag) {
+    const rx = new RegExp(`\\[${tag}:([^\\]]+)\\]`);
+    const m = String(raw || "").match(rx);
+    if (!m) return { ok: false, data: {}, corrupt: false };
+    try {
+      const parsed = JSON.parse(decodeURIComponent(m[1]));
+      return { ok: true, data: parsed && typeof parsed === "object" ? parsed : {}, corrupt: false };
+    } catch (_) {
+      return { ok: false, data: {}, corrupt: true };
+    }
+  }
+
   function showToast(msg, type = "ok") {
     const el = $("toastBox");
     el.textContent = msg;
@@ -2075,6 +2200,174 @@
     clearTimeout(el._t);
     el._t = setTimeout(() => { el.hidden = true; }, 3400);
   }
+
+  // =========================================================================
+  // DIAGNOSTIC SYSTEME & COHERENCE DES DONNEES
+  // =========================================================================
+  let diagEntries = [];
+  let diagExpanded = false;
+  let lastDbLatencyMs = null;
+
+  function renderDiagnostic(entries) {
+    diagEntries = entries;
+    const errs = entries.filter(x => x.level === "err");
+    const warns = entries.filter(x => x.level === "warn");
+    const box = $("diagBox");
+    const badge = $("diagBadge");
+    const headline = $("diagHeadline");
+    const metrics = $("diagMetrics");
+    const toggleBtn = $("toggleDiagListBtn");
+    const listEl = $("diagList");
+
+    box.classList.remove("has-err", "has-warn");
+
+    if (errs.length > 0) {
+      box.classList.add("has-err");
+      badge.className = "tag bad";
+      badge.textContent = `ERREUR (${errs.length})`;
+      headline.textContent = `${errs.length} problème(s) critique(s) détecté(s)${warns.length ? ` · ${warns.length} avertissement(s)` : ""}`;
+    } else if (warns.length > 0) {
+      box.classList.add("has-warn");
+      badge.className = "tag warn";
+      badge.textContent = `ALERTE (${warns.length})`;
+      headline.textContent = `Système opérationnel avec ${warns.length} point(s) à vérifier`;
+    } else {
+      badge.className = "tag ok";
+      badge.textContent = "SAIN (0 ERREUR)";
+      headline.textContent = "Tous les contrôles système et données Parc X2 sont valides";
+    }
+
+    const latText = lastDbLatencyMs !== null ? `Latence DB: ${lastDbLatencyMs} ms` : "Latence DB: —";
+    metrics.textContent = `${latText} · Contrats: ${contracts.length} · Dépenses: ${maintList.length} · Leasing: ${leasesList.length} · Alertes: ${alertsList.length} · Coffre: ${vaultList.length}`;
+    toggleBtn.textContent = `${diagExpanded ? "Masquer" : "Détails"} (${entries.length})`;
+
+    listEl.hidden = !diagExpanded;
+    listEl.innerHTML = entries.length ? entries.map(item => `
+      <div class="diag-item ${item.level}">
+        <div><b>[${esc(item.code)}]</b> ${esc(item.msg)}</div>
+        <div style="white-space:nowrap;font-weight:800">${item.level.toUpperCase()}</div>
+      </div>
+    `).join("") : `<div class="diag-item ok"><div>Aucune anomalie détectée.</div><div>OK</div></div>`;
+  }
+
+  async function runSystemDiagnostic(notify = false) {
+    const checks = [];
+    const t0 = performance.now();
+
+    if (!window.supabase || typeof window.supabase.createClient !== "function") {
+      checks.push({ level: "err", code: "SDK_LOAD", msg: "Script Supabase CDN non chargé ou bloqué." });
+    } else {
+      checks.push({ level: "ok", code: "SDK_LOAD", msg: "SDK Supabase v2 chargé correctement." });
+    }
+
+    if (!sb) {
+      checks.push({ level: "err", code: "SB_CLIENT", msg: "Client Supabase non initialisé (vérifier SUPABASE_URL / KEY)." });
+      renderDiagnostic(checks);
+      return checks;
+    }
+
+    let session = null;
+    try {
+      const sRes = await sb.auth.getSession();
+      session = sRes.data?.session || null;
+      if (sRes.error) {
+        checks.push({ level: "err", code: "AUTH_SESSION", msg: "Erreur lecture session Auth : " + sRes.error.message });
+      } else if (!session) {
+        checks.push({ level: "warn", code: "AUTH_SESSION", msg: "Aucune session utilisateur active (connexion requise)." });
+      } else {
+        checks.push({ level: "ok", code: "AUTH_SESSION", msg: `Session active : ${session.user?.email || "utilisateur authentifié"}.` });
+      }
+    } catch (err) {
+      checks.push({ level: "err", code: "AUTH_SESSION", msg: "Exception Auth : " + (err?.message || err) });
+    }
+
+    if (session) {
+      try {
+        const [p1, p2] = await Promise.all([
+          sb.from("cargo_contracts").select("id", { count: "exact", head: true }),
+          sb.from("reservation_logs").select("id", { count: "exact", head: true })
+        ]);
+        lastDbLatencyMs = Math.round(performance.now() - t0);
+        if (p1.error) checks.push({ level: "err", code: "DB_CONTRACTS", msg: "Table cargo_contracts inaccessible : " + p1.error.message });
+        else checks.push({ level: "ok", code: "DB_CONTRACTS", msg: `Table cargo_contracts accessible (${p1.count ?? contracts.length} ligne(s)).` });
+
+        if (p2.error) checks.push({ level: "err", code: "DB_LOGS", msg: "Table reservation_logs inaccessible : " + p2.error.message });
+        else checks.push({ level: "ok", code: "DB_LOGS", msg: `Table reservation_logs accessible (${p2.count ?? "ok"}).` });
+      } catch (err) {
+        lastDbLatencyMs = Math.round(performance.now() - t0);
+        checks.push({ level: "err", code: "DB_PING", msg: "Échec ping Supabase : " + (err?.message || err) });
+      }
+    }
+
+    // Contrôles cohérence contrats
+    const seenNos = new Map();
+    let dupCount = 0, badDateRange = 0, offFleet = 0, calcMismatch = 0, corruptMeta = 0;
+
+    for (const r of contracts) {
+      const cNoKey = String(r.contract_no || "").trim().toLowerCase();
+      if (cNoKey) {
+        if (seenNos.has(cNoKey)) dupCount++;
+        else seenNos.set(cNoKey, r.id);
+      }
+
+      const s = fmtIso(r.start_date), e = fmtIso(r.end_date);
+      if (s && e && s > e) badDateRange++;
+
+      const carLabel = contractCarName(r);
+      if (!is7(carLabel)) offFleet++;
+
+      if (String(r.notes || "").includes("[X2_META:")) {
+        const pm = parseJsonMeta(r.notes, "X2_META");
+        if (pm.corrupt) corruptMeta++;
+      }
+
+      const u = unpackContract(r);
+      const expected = Math.round((u.ht + u.tax) * 1000) / 1000;
+      if (u.days > 0 && u.price > 0 && Math.abs(num(r.total_amount) - expected) > 0.02) {
+        calcMismatch++;
+      }
+    }
+
+    if (dupCount > 0) checks.push({ level: "warn", code: "DUP_CONTRACT", msg: `${dupCount} doublon(s) de N° contrat détecté(s) dans cargo_contracts.` });
+    if (badDateRange > 0) checks.push({ level: "warn", code: "DATE_ORDER", msg: `${badDateRange} contrat(s) avec date retour antérieure à la date départ.` });
+    if (offFleet > 0) checks.push({ level: "warn", code: "FLEET_7_MATCH", msg: `${offFleet} contrat(s) avec véhicule hors liste des 7 voitures Parc X2.` });
+    if (calcMismatch > 0) checks.push({ level: "warn", code: "CALC_DIFF", msg: `${calcMismatch} contrat(s) ont un total différent de (HT + Taxe N×2+1).` });
+    if (corruptMeta > 0) checks.push({ level: "err", code: "META_CORRUPT", msg: `${corruptMeta} métadonnée(s) JSON corrompue(s) dans notes.` });
+
+    const expiredAlerts = alertsList.filter(a => {
+      const d = diffDays(todayIso(), a.dueDate);
+      return d !== null && d < 0;
+    });
+    if (expiredAlerts.length > 0) {
+      checks.push({ level: "warn", code: "ALERTS_EXPIRED", msg: `${expiredAlerts.length} échéance(s) véhicule dépassée(s) (Assurance / Visite / Vignette / Vidange).` });
+    }
+
+    renderDiagnostic(checks);
+    if (notify) {
+      const errN = checks.filter(x => x.level === "err").length;
+      showToast(errN ? `Diagnostic : ${errN} erreur(s) trouvée(s).` : "Diagnostic terminé : système vérifié.", errN ? "err" : "ok");
+    }
+    return checks;
+  }
+
+  $("runDiagBtn").addEventListener("click", () => runSystemDiagnostic(true));
+  $("toggleDiagListBtn").addEventListener("click", () => {
+    diagExpanded = !diagExpanded;
+    renderDiagnostic(diagEntries);
+  });
+  $("copyDiagBtn").addEventListener("click", async () => {
+    const txt = [
+      `Diagnostic ERP Parc X2 — ${new Date().toISOString()}`,
+      `Latence DB: ${lastDbLatencyMs ?? "—"} ms`,
+      ...diagEntries.map(e => `[${e.level.toUpperCase()}][${e.code}] ${e.msg}`)
+    ].join("\n");
+    try {
+      await navigator.clipboard.writeText(txt);
+      showToast("Rapport diagnostic copié.");
+    } catch (_) {
+      showToast("Copie impossible dans ce navigateur.", "err");
+    }
+  });
 
   // =========================================================================
   // CONVERSION MONTANT EN LETTRES (DINARS TUNISIENS & MILLIMES)
@@ -2181,21 +2474,29 @@
   $("loginForm").addEventListener("submit", async e => {
     e.preventDefault();
     $("loginErr").textContent = "";
+    if (!sb) {
+      $("loginErr").textContent = "Connexion Supabase indisponible (SDK non chargé).";
+      return;
+    }
+    const email = sanitizeText($("loginEmail").value);
+    const password = $("loginPass").value;
+    if (!email || !password) {
+      $("loginErr").textContent = "E-mail et mot de passe requis.";
+      return;
+    }
     $("loginBtn").disabled = true;
-    const { error } = await sb.auth.signInWithPassword({
-      email: $("loginEmail").value.trim(),
-      password: $("loginPass").value
-    });
+    const { error } = await sb.auth.signInWithPassword({ email, password });
     $("loginBtn").disabled = false;
     if (error) {
       $("loginErr").textContent = error.message;
+      await runSystemDiagnostic(false);
       return;
     }
     startApp();
   });
 
   $("logoutBtn").addEventListener("click", async () => {
-    await sb.auth.signOut();
+    if (sb) await sb.auth.signOut();
     location.reload();
   });
 
@@ -2259,10 +2560,11 @@
   $("cDays").addEventListener("input", () => syncContractCalc("days"));
   $("cPrice").addEventListener("input", () => syncContractCalc("price"));
 
-  function packContract(notes, f, type) {
-    const clean = String(notes || "").replace(/\s*\[X2_META:[^\]]+\]/g, "").trim();
+  function packContract(notes, f, type, status = "actif") {
+    const clean = sanitizeText(String(notes || "").replace(/\s*\[X2_META:[^\]]+\]/g, ""));
     const meta = encodeURIComponent(JSON.stringify({
       type: type || "",
+      status: status || "actif",
       days: f.days,
       price: f.price,
       ht: f.ht,
@@ -2274,12 +2576,9 @@
 
   function unpackContract(r) {
     const raw = String(r.notes || "");
-    const m = raw.match(/\[X2_META:([^\]]+)\]/);
-    let d = {};
-    if (m) {
-      try { d = JSON.parse(decodeURIComponent(m[1])); } catch (_) {}
-    }
-    const cleanNotes = d.notes !== undefined ? d.notes : raw.replace(/\s*\[X2_META:[^\]]+\]/g, "").trim();
+    const pm = parseJsonMeta(raw, "X2_META");
+    const d = pm.data;
+    const cleanNotes = d.notes !== undefined ? String(d.notes) : raw.replace(/\s*\[X2_META:[^\]]+\]/g, "").trim();
     const sIso = fmtIso(r.start_date), eIso = fmtIso(r.end_date);
     const diff = (sIso && eIso) ? Math.max(1, diffDays(sIso, eIso) || 0) : 0;
     const days = Number(d.days ?? diff) || 0;
@@ -2287,7 +2586,7 @@
     const tax = Number(d.tax ?? (days > 0 ? (days * 2) + 1 : 0)) || 0;
     const ht = Number(d.ht ?? Math.max(0, Math.round((total - tax) * 1000) / 1000)) || 0;
     const price = Number(d.price ?? (days > 0 ? Math.round((ht / days) * 1000) / 1000 : 0)) || 0;
-    return { type: d.type || "", days, price, ht, tax, total, notes: cleanNotes };
+    return { type: d.type || "", status: d.status || "actif", days, price, ht, tax, total, notes: cleanNotes };
   }
 
   function contractCarName(r) {
@@ -2370,6 +2669,7 @@
     $("cEnd").value = isoToFrDate(r.end_date);
     $("cDays").value = u.days || "";
     $("cPrice").value = u.price || "";
+    $("cStatus").value = u.status || "actif";
     $("cNotes").value = u.notes || "";
     syncContractCalc();
     $("contractForm").scrollIntoView({ behavior: "smooth" });
@@ -2409,7 +2709,6 @@
       return String(b.contract_no || "").localeCompare(String(a.contract_no || ""), "fr", { numeric: true });
     });
 
-    // Mise a jour liste deroulante Facturation
     $("docFromContract").innerHTML = `<option value="">— Sélectionner un contrat existant —</option>` +
       sorted.slice(0, 80).map(r => `<option value="${esc(r.id)}">Contrat N° ${esc(r.contract_no || "—")} — ${esc(r.client_name || "—")} (${esc(contractCarName(r))})</option>`).join("");
 
@@ -2459,6 +2758,7 @@
           <div>
             <b>Contrat N° ${esc(latest.contract_no || "—")}</b>
             ${u.type ? `<span class="tag info" style="margin-left:6px">${esc(u.type)}</span>` : ""}
+            <span class="tag ${u.status === "annule" ? "bad" : (u.status === "cloture" ? "warn" : "ok")}" style="margin-left:4px">${esc(u.status || "actif")}</span>
             <span style="margin-left:8px;color:var(--muted);font-size:12.5px">${esc(contractCarName(latest) || "—")}</span>
           </div>
           <div class="actions">
@@ -2625,34 +2925,47 @@
     $("editContractId").value = "";
     $("tickPerso").checked = false;
     $("tickAn").checked = false;
+    $("cStatus").value = "actif";
     $("saveContractBtn").textContent = "Enregistrer Contrat";
     if (selectedCar !== "ALL") $("cCar").value = selectedCar;
     syncContractCalc();
   }
   $("clearContractBtn").addEventListener("click", clearContractForm);
 
-  $("contractForm").addEventListener("submit", async e => {
-    e.preventDefault();
-    const id = $("editContractId").value.trim();
-    const cNo = $("cNo").value.trim();
-    const car = $("cCar").value.trim();
-    if (!cNo || !car) return showToast("N° contrat et véhicule obligatoires.", "err");
+  function validateContractInput({ id, cNo, car, startRaw, endRaw, startIso, endIso, f }) {
+    if (!cNo) return "N° contrat obligatoire.";
+    if (!car || !is7(car)) return "Sélectionnez un véhicule valide parmi les 7 voitures Parc X2.";
 
     const dup = contracts.some(r => {
       if (id && String(r.id) === String(id)) return false;
       return String(r.contract_no || "").trim().toLowerCase() === cNo.toLowerCase();
     });
-    if (dup) return showToast("N° contrat déjà existant : " + cNo, "err");
+    if (dup) return "N° contrat déjà existant : " + cNo;
 
+    if (startRaw && !startIso) return "Date départ invalide (JJ/MM/AAAA).";
+    if (endRaw && !endIso) return "Date retour invalide (JJ/MM/AAAA).";
+    if (startIso && endIso && startIso > endIso) return "La date de retour doit être après ou égale à la date de départ.";
+    if (f.days < 0 || f.price < 0 || f.total < 0) return "Les jours, prix et montants doivent être positifs.";
+    if (f.days > 0 && f.price <= 0) return "Renseignez un prix/jour HT supérieur à 0.";
+    return "";
+  }
+
+  $("contractForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const id = $("editContractId").value.trim();
+    const cNo = sanitizeText($("cNo").value);
+    const car = sanitizeText($("cCar").value);
     const startRaw = $("cStart").value.trim();
     const endRaw = $("cEnd").value.trim();
     const startIso = startRaw ? parseFrDateToIso(startRaw) : null;
     const endIso = endRaw ? parseFrDateToIso(endRaw) : null;
-    if (startRaw && !startIso) return showToast("Date départ invalide (JJ/MM/AAAA).", "err");
-    if (endRaw && !endIso) return showToast("Date retour invalide (JJ/MM/AAAA).", "err");
-
     const f = syncContractCalc();
+
+    const errMsg = validateContractInput({ id, cNo, car, startRaw, endRaw, startIso, endIso, f });
+    if (errMsg) return showToast(errMsg, "err");
+
     const type = $("tickPerso").checked ? "Perso" : ($("tickAn").checked ? "AN" : "");
+    const status = $("cStatus").value || "actif";
     const [model, plate] = car.includes("—") ? car.split("—").map(s => s.trim()) : [car, ""];
 
     const payload = {
@@ -2661,18 +2974,21 @@
       end_date: endIso,
       vehicle_model: model || null,
       matricule: plate || null,
-      client_name: $("cClient").value.trim() || "—",
+      client_name: sanitizeText($("cClient").value) || "—",
       vehicle_name: car,
       total_amount: f.total,
-      advance_amount: f.total,
+      advance_amount: status === "annule" ? 0 : f.total,
       remaining_amount: 0,
-      notes: packContract($("cNotes").value, f, type),
+      notes: packContract($("cNotes").value, f, type, status),
       sort_order: contractOrderNum(cNo)
     };
 
+    $("saveContractBtn").disabled = true;
     const res = id
       ? await sb.from("cargo_contracts").update(payload).eq("id", id).select()
       : await sb.from("cargo_contracts").insert([payload]).select();
+    $("saveContractBtn").disabled = false;
+
     if (res.error) return showToast("Erreur : " + res.error.message, "err");
     showToast(id ? "Contrat mis à jour." : "Contrat enregistré.");
     clearContractForm();
@@ -2702,22 +3018,22 @@
 
   function syncDocPreview() {
     const docType = $("docType").value;
-    const docNo = $("docNumber").value.trim() || "—";
+    const docNo = sanitizeText($("docNumber").value) || "—";
     const docDate = $("docDate").value || todayIso();
-    const docValidity = $("docValidity").value.trim();
+    const docValidity = sanitizeText($("docValidity").value);
     const payMode = $("docPayMode").value;
 
-    const cName = $("docClientName").value.trim() || "Client Passager";
-    const cMf = $("docClientMf").value.trim() || "—";
-    const cAddr = $("docClientAddr").value.trim() || "—";
-    const cPhone = $("docClientPhone").value.trim() || "—";
+    const cName = sanitizeText($("docClientName").value) || "Client Passager";
+    const cMf = sanitizeText($("docClientMf").value) || "—";
+    const cAddr = sanitizeText($("docClientAddr").value) || "—";
+    const cPhone = sanitizeText($("docClientPhone").value) || "—";
 
     const tvaRate = Math.max(0, num($("docTvaRate").value));
     const timbre = Math.max(0, num($("docTimbre").value));
     const rsRate = Math.max(0, num($("docRsRate").value));
     const discPct = Math.max(0, Math.min(100, num($("docDiscountPct").value)));
     const advance = Math.max(0, num($("docAdvance").value));
-    const notes = $("docNotes").value.trim();
+    const notes = sanitizeText($("docNotes").value);
 
     let subHt = 0;
     $("prevLinesTbody").innerHTML = docLines.map(ln => {
@@ -2784,7 +3100,7 @@
     const idx = Number(inp.dataset.lidx);
     const field = inp.dataset.lfield;
     if (!docLines[idx]) return;
-    docLines[idx][field] = (field === "qty" || field === "price") ? num(inp.value) : inp.value;
+    docLines[idx][field] = (field === "qty" || field === "price") ? Math.max(0, num(inp.value)) : inp.value;
     const row = inp.closest("tr");
     if (row) {
       const totCell = row.querySelector("td.num");
@@ -2829,6 +3145,9 @@
 
   $("saveDocToVaultBtn").addEventListener("click", async () => {
     const info = syncDocPreview();
+    if (!info.docNo || info.docNo === "—") return showToast("N° document obligatoire.", "err");
+    if (info.totalTtc <= 0) return showToast("Le montant du document doit être supérieur à 0.", "err");
+
     const meta = encodeURIComponent(JSON.stringify({
       title: `${info.docType} ${info.docNo} — ${info.cName}`,
       cat: "Facture / Offre de Prix",
@@ -2872,6 +3191,8 @@
     const rows = FLEET_7.map(car => {
       const cells = days.map(dayIso => {
         const cHit = contracts.find(r => {
+          const u = unpackContract(r);
+          if (u.status === "annule") return false;
           if (!match7(car, contractCarName(r))) return false;
           const s = fmtIso(r.start_date), e = fmtIso(r.end_date);
           return s && e && s <= dayIso && dayIso <= e;
@@ -2898,12 +3219,7 @@
     const out = [];
     for (const r of (rows || [])) {
       if (r.action_type !== "FLEET_ALERT") continue;
-      const raw = String(r.notes || "");
-      const m = raw.match(/\[A7_META:([^\]]+)\]/);
-      let d = {};
-      if (m) {
-        try { d = JSON.parse(decodeURIComponent(m[1])); } catch (_) {}
-      }
+      const d = parseJsonMeta(r.notes, "A7_META").data;
       out.push({
         id: r.id,
         car: find7(d.car || r.vehicle_name) || r.vehicle_name || "—",
@@ -2940,8 +3256,10 @@
     const car = $("alCar").value.trim();
     const kind = $("alKind").value;
     const dueDate = $("alDueDate").value;
-    const note = $("alNote").value.trim();
-    if (!car || !dueDate) return showToast("Véhicule et date obligatoires.", "err");
+    const note = sanitizeText($("alNote").value);
+    if (!car || !is7(car) || !dueDate || !isValidIsoCalendarDate(dueDate)) {
+      return showToast("Véhicule valide et date d'échéance requises.", "err");
+    }
 
     const meta = encodeURIComponent(JSON.stringify({ car, kind, dueDate, note }));
     const payload = {
@@ -2979,12 +3297,7 @@
     const out = [];
     for (const r of (rows || [])) {
       if (r.action_type !== "MAINTENANCE_LOG") continue;
-      const raw = String(r.notes || "");
-      const m = raw.match(/\[M7_META:([^\]]+)\]/);
-      let d = {};
-      if (m) {
-        try { d = JSON.parse(decodeURIComponent(m[1])); } catch (_) {}
-      }
+      const d = parseJsonMeta(r.notes, "M7_META").data;
       const rawAmt = num(d.amount ?? r.total_tnd);
       const isAvoir = Boolean(d.isAvoir || d.kind === "Facture Avoir" || rawAmt < 0);
       const amt = isAvoir ? -Math.abs(rawAmt) : Math.abs(rawAmt);
@@ -3081,15 +3394,17 @@
     const car = $("mCar").value.trim();
     const date = $("mDate").value.trim();
     const rawAmt = num($("mAmount").value);
-    if (!car || !date || rawAmt === 0) return showToast("Véhicule, date et montant obligatoires.", "err");
+    if (!car || !is7(car)) return showToast("Véhicule valide obligatoire (7 voitures).", "err");
+    if (!date || !isValidIsoCalendarDate(date)) return showToast("Date valide obligatoire.", "err");
+    if (!Number.isFinite(rawAmt) || rawAmt === 0) return showToast("Montant différent de 0 obligatoire.", "err");
 
     const isAvoir = $("mIsAvoir").checked || $("mKind").value === "Facture Avoir" || rawAmt < 0;
     const amount = isAvoir ? -Math.abs(rawAmt) : Math.abs(rawAmt);
     const kind = $("mKind").value;
-    const supplier = $("mSupplier").value.trim();
-    const facture = $("mFacture").value.trim();
+    const supplier = sanitizeText($("mSupplier").value);
+    const facture = sanitizeText($("mFacture").value);
     const payMethod = $("mPayMethod").value;
-    const cheque = $("mCheque").value.trim();
+    const cheque = sanitizeText($("mCheque").value);
 
     const meta = encodeURIComponent(JSON.stringify({
       car, kind, date, supplier, facture, payMethod, cheque, isAvoir, amount
@@ -3267,15 +3582,16 @@
   });
 
   $("exportComptaCsvBtn").addEventListener("click", () => {
+    const csvCell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
     const lines = ["Numero_Contrat;Vehicule;Client;Date_Depart;Date_Retour;Jours;HT;Taxe;Total_TTC"];
     contracts.forEach(r => {
       const u = unpackContract(r);
       lines.push([
-        r.contract_no || "",
-        contractCarName(r),
-        r.client_name || "",
-        fmtFr(r.start_date),
-        fmtFr(r.end_date),
+        csvCell(r.contract_no || ""),
+        csvCell(contractCarName(r)),
+        csvCell(r.client_name || ""),
+        csvCell(fmtFr(r.start_date)),
+        csvCell(fmtFr(r.end_date)),
         u.days,
         u.ht.toFixed(3),
         u.tax.toFixed(3),
@@ -3297,12 +3613,7 @@
     const out = [];
     for (const r of (rows || [])) {
       if (r.action_type !== "LEASING_PLAN") continue;
-      const raw = String(r.notes || "");
-      const m = raw.match(/\[L7_META:([^\]]+)\]/);
-      let d = {};
-      if (m) {
-        try { d = JSON.parse(decodeURIComponent(m[1])); } catch (_) {}
-      }
+      const d = parseJsonMeta(r.notes, "L7_META").data;
       const mode = d.mode || "Leasing";
       const car = find7(d.car || r.vehicle_name) || r.vehicle_name || "—";
       const org = d.org || r.client_name || "—";
@@ -3400,8 +3711,8 @@
     const id = $("editLeaseId").value.trim();
     const mode = $("lMode").value;
     const car = $("lCar").value.trim();
-    const org = $("lOrg").value.trim() || (mode === "Autofinancement" ? "Fonds propres" : "Leasing");
-    const contractRef = $("lContractRef").value.trim();
+    const org = sanitizeText($("lOrg").value) || (mode === "Autofinancement" ? "Fonds propres" : "Leasing");
+    const contractRef = sanitizeText($("lContractRef").value);
     const totalCost = Math.max(0, num($("lTotalCost").value));
     const deposit = Math.max(0, num($("lDeposit").value));
     const monthly = Math.max(0, num($("lMonthly").value));
@@ -3409,7 +3720,9 @@
     const monthsPaid = Math.max(0, Math.min(monthsTotal, Math.floor(num($("lMonthsPaid").value || 0))));
     const startDate = $("lStartDate").value || "";
 
-    if (!car || totalCost <= 0) return showToast("Véhicule et coût total obligatoires.", "err");
+    if (!car || !is7(car)) return showToast("Véhicule valide obligatoire (7 voitures).", "err");
+    if (totalCost <= 0) return showToast("Coût total supérieur à 0 obligatoire.", "err");
+    if (deposit > totalCost) return showToast("L'apport ne peut pas dépasser le coût total.", "err");
 
     const paidAmount = Math.min(totalCost, Math.round((deposit + (monthly * monthsPaid)) * 1000) / 1000);
     const remainingAmount = Math.max(0, Math.round((totalCost - paidAmount) * 1000) / 1000);
@@ -3558,12 +3871,7 @@
     const out = [];
     for (const r of (rows || [])) {
       if (r.action_type !== "VAULT_DOC") continue;
-      const raw = String(r.notes || "");
-      const m = raw.match(/\[V7_META:([^\]]+)\]/);
-      let d = {};
-      if (m) {
-        try { d = JSON.parse(decodeURIComponent(m[1])); } catch (_) {}
-      }
+      const d = parseJsonMeta(r.notes, "V7_META").data;
       out.push({
         id: r.id,
         title: d.title || r.client_name || "Document",
@@ -3580,16 +3888,21 @@
     vaultList = out;
   }
 
+  function isSafeHref(url) {
+    const u = String(url || "").trim();
+    return /^https?:\/\//i.test(u) || /^data:(application\/pdf|image\/(png|jpeg|webp)|application\/vnd\.openxmlformats-officedocument\.|application\/msword)/i.test(u);
+  }
+
   function renderVault() {
     const filterCat = $("vFilterCat").value;
     const list = filterCat === "ALL" ? vaultList : vaultList.filter(v => v.cat === filterCat);
 
     $("vaultGrid").innerHTML = list.length ? list.map(v => {
       let openAction = "";
-      if (v.fileData) {
-        openAction = `<a href="${v.fileData}" download="${esc(v.fileName || "document")}" class="btn green sm">Télécharger Fichier</a>`;
-      } else if (v.link) {
-        openAction = `<a href="${esc(v.link)}" target="_blank" rel="noopener" class="btn sm">Ouvrir Lien</a>`;
+      if (v.fileData && isSafeHref(v.fileData)) {
+        openAction = `<a href="${esc(v.fileData)}" download="${esc(v.fileName || "document")}" class="btn green sm">Télécharger Fichier</a>`;
+      } else if (v.link && isSafeHref(v.link)) {
+        openAction = `<a href="${esc(v.link)}" target="_blank" rel="noopener noreferrer" class="btn sm">Ouvrir Lien</a>`;
       }
       return `<div class="vault-card">
         <div>
@@ -3623,16 +3936,19 @@
 
   $("vaultForm").addEventListener("submit", async e => {
     e.preventDefault();
-    const title = $("vTitle").value.trim();
+    const title = sanitizeText($("vTitle").value);
     const cat = $("vCat").value;
     const car = $("vCar").value;
-    const ref = $("vRef").value.trim();
+    const ref = sanitizeText($("vRef").value);
     const date = $("vDate").value || todayIso();
-    const link = $("vLink").value.trim();
-    const notes = $("vNotes").value.trim();
+    const link = sanitizeText($("vLink").value);
+    const notes = sanitizeText($("vNotes").value);
     const fileInput = $("vFile");
 
     if (!title) return showToast("Titre du document obligatoire.", "err");
+    if (link && !/^https?:\/\//i.test(link)) {
+      return showToast("Le lien doit commencer par http:// ou https://.", "err");
+    }
 
     let fileData = "";
     let fileName = "";
@@ -3708,11 +4024,19 @@
   // CHARGEMENT DONNEES SUPABASE
   // =========================================================================
   async function loadData() {
+    if (!sb) {
+      $("dbStatus").textContent = "Supabase indisponible";
+      await runSystemDiagnostic(false);
+      return;
+    }
+
     $("dbStatus").textContent = "Synchronisation Supabase...";
+    const t0 = performance.now();
     const [cRes, logsRes] = await Promise.all([
       sb.from("cargo_contracts").select("*").order("created_at", { ascending: false }).limit(1000),
       sb.from("reservation_logs").select("*").in("action_type", ["MAINTENANCE_LOG", "LEASING_PLAN", "FLEET_ALERT", "VAULT_DOC"]).order("created_at", { ascending: false }).limit(1500)
     ]);
+    lastDbLatencyMs = Math.round(performance.now() - t0);
 
     if (cRes.error) showToast("Erreur contrats : " + cRes.error.message, "err");
     if (logsRes.error) showToast("Erreur données : " + logsRes.error.message, "err");
@@ -3734,14 +4058,20 @@
     renderLeases();
     renderSimulator();
     renderVault();
+    await runSystemDiagnostic(false);
 
-    $("dbStatus").textContent = "Connecté à Supabase · " + new Date().toLocaleTimeString("fr-FR");
+    $("dbStatus").textContent = `Connecté à Supabase · ${lastDbLatencyMs} ms · ` + new Date().toLocaleTimeString("fr-FR");
   }
 
   $("refreshBtn").addEventListener("click", loadData);
 
   async function startApp() {
-    if (!sb) return;
+    if (!sb) {
+      $("loginScreen").hidden = false;
+      $("mainApp").hidden = true;
+      $("loginErr").textContent = "Erreur SDK Supabase : impossible d'initialiser la connexion.";
+      return;
+    }
     const { data: { session } } = await sb.auth.getSession();
     if (!session) {
       $("loginScreen").hidden = false;
