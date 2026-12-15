@@ -4078,6 +4078,17 @@
       $("mainApp").hidden = true;
       return;
     }
+    {
+      const { data: au, error: auErr } = await sb.from("admin_users")
+        .select("active").eq("user_id", session.user.id).maybeSingle();
+      if (auErr || !au || au.active !== true) {
+        await sb.auth.signOut();
+        $("loginScreen").hidden = false;
+        $("mainApp").hidden = true;
+        $("loginErr").textContent = "Ce compte n'a pas accès à l'administration.";
+        return;
+      }
+    }
     $("loginScreen").hidden = true;
     $("mainApp").hidden = false;
     $("userLabel").textContent = session.user.email || "";
