@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+<meta http-equiv="Permissions-Policy" content="camera=(self), microphone=(), geolocation=()" />
 <meta name="theme-color" content="#0b0f14" />
 <title>Amine Rent A Car | Location de voitures en Tunisie</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -213,7 +214,7 @@ header.site-hd {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  min-height: 70px;
+  min-height: 68px;
 }
 
 .brand {
@@ -237,7 +238,7 @@ header.site-hd {
 
 .nav-l {
   display: flex;
-  gap: 22px;
+  gap: 20px;
   font-weight: 700;
   font-size: 14.5px;
 }
@@ -306,7 +307,7 @@ header.site-hd {
   display: flex;
   gap: 16px;
   width: max-content;
-  padding: 10px 0;
+  padding: 9px 0;
   animation: mq 38s linear infinite;
   font-weight: 800;
   font-size: 13px;
@@ -365,20 +366,20 @@ header.site-hd {
     radial-gradient(circle at 80% 25%, rgba(211, 32, 42, 0.24), transparent 55%),
     linear-gradient(125deg, var(--ink) 50%, #17202b 100%);
   color: #ffffff;
-  padding: 44px 0 54px;
+  padding: 40px 0 48px;
   overflow: hidden;
 }
 
 .hg {
   display: grid;
   grid-template-columns: 1fr 1.08fr;
-  gap: 32px;
+  gap: 28px;
   align-items: center;
 }
 
 .hero h1 {
-  font-size: clamp(32px, 4.8vw, 54px);
-  max-width: 14ch;
+  font-size: clamp(30px, 4.6vw, 52px);
+  max-width: 15ch;
 }
 
 .hero .lead {
@@ -431,9 +432,9 @@ header.site-hd {
   background: var(--amb);
   color: var(--ink);
   border-radius: 11px;
-  padding: 8px 14px;
+  padding: 7px 13px;
   font-weight: 900;
-  font-size: 14px;
+  font-size: 13.5px;
   box-shadow: var(--shadow-sm);
 }
 
@@ -462,7 +463,7 @@ header.site-hd {
 
 /* Sections */
 section.page-sec {
-  padding: 44px 0;
+  padding: 42px 0;
 }
 
 section.alt {
@@ -475,7 +476,7 @@ section.alt {
 }
 
 .sh h2 {
-  font-size: clamp(24px, 3.3vw, 36px);
+  font-size: clamp(24px, 3.3vw, 35px);
 }
 
 .sh p {
@@ -484,7 +485,7 @@ section.alt {
   max-width: 64ch;
 }
 
-/* Fleet */
+/* Fleet Tools & Search */
 .tools {
   display: flex;
   justify-content: space-between;
@@ -499,7 +500,9 @@ section.alt {
   gap: 8px;
   overflow-x: auto;
   padding-bottom: 4px;
+  scrollbar-width: none;
 }
+.tabs::-webkit-scrollbar { display: none; }
 
 .tab {
   flex-shrink: 0;
@@ -518,6 +521,29 @@ section.alt {
   background: var(--ink);
   border-color: var(--ink);
   color: #ffffff;
+}
+
+.tools-right {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.search-inp {
+  padding: 9px 13px;
+  border: 1.5px solid var(--ln);
+  border-radius: 11px;
+  background: #ffffff;
+  font-weight: 700;
+  font-size: 14px;
+  min-height: 42px;
+  min-width: 200px;
+}
+
+.search-inp:focus {
+  outline: none;
+  border-color: var(--red);
 }
 
 .tools select {
@@ -555,7 +581,7 @@ section.alt {
 
 .car.selected-car {
   border-color: var(--red);
-  box-shadow: 0 0 0 2px rgba(211, 32, 42, 0.18);
+  box-shadow: 0 0 0 2px rgba(211, 32, 42, 0.22);
 }
 
 .ci {
@@ -626,30 +652,25 @@ section.alt {
 }
 
 .pr b {
-  font-size: 24px;
+  font-size: 25px;
   font-weight: 900;
+  color: var(--ink);
 }
 
 .pr small {
   color: var(--mu);
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.ttc-sub {
   font-size: 12.5px;
-  color: var(--mu);
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .car-actions {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 8px;
-  margin-top: 4px;
+  margin-top: 6px;
 }
 
-/* Request Space + QR + Reader */
+/* Request Space + Estimate Box + QR + Reader */
 .req-layout {
   display: grid;
   grid-template-columns: 1.12fr 0.88fr;
@@ -713,6 +734,32 @@ section.alt {
   background: #ffffff;
   border-color: var(--red);
   box-shadow: 0 0 0 3px rgba(211, 32, 42, 0.12);
+}
+
+.est-box {
+  background: var(--ink);
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.est-box small {
+  display: block;
+  color: #cbd2dc;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.est-total {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--amb);
 }
 
 .banner {
@@ -789,12 +836,17 @@ section.alt {
   box-shadow: var(--shadow-sm);
 }
 
-.qr-frame canvas,
-.qr-frame img {
+.qr-frame canvas {
   width: 180px;
   height: 180px;
-  object-fit: contain;
   display: block;
+}
+
+.qr-fallback-code {
+  font-family: "Archivo", monospace;
+  font-weight: 900;
+  font-size: 16px;
+  color: var(--ink);
 }
 
 .status-chip {
@@ -836,57 +888,37 @@ section.alt {
   margin-top: 10px;
 }
 
-/* Compact Payment Methods Grid (Small on Mobile, Never Tall) */
+/* Payment Methods: Logos / Images Only */
 .pay {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px;
 }
 
 .pt {
   background: #ffffff;
-  border: 1px solid var(--ln);
-  border-radius: 12px;
-  padding: 9px 8px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  min-height: 64px;
-  text-align: center;
+  border: 1.5px solid var(--ln);
+  border-radius: 14px;
+  padding: 12px;
+  display: grid;
+  place-items: center;
+  min-height: 68px;
   box-shadow: var(--shadow-sm);
 }
 
 .pt img {
-  max-height: 24px;
-  max-width: 78px;
+  max-height: 36px;
+  max-width: 96px;
+  width: auto;
+  height: auto;
   object-fit: contain;
 }
 
-.pt-title {
-  font-size: 11px;
-  font-weight: 800;
-  color: var(--ink);
-  line-height: 1.2;
-}
-
-.pt-sub {
-  font-size: 10px;
-  font-weight: 700;
-  color: var(--mu);
-  line-height: 1.2;
-  word-break: break-word;
-}
-
-.pay-chip {
-  font-size: 10.5px;
+.pt-logo-fb {
+  font-size: 12px;
   font-weight: 900;
-  padding: 2px 7px;
-  border-radius: 6px;
-  background: var(--cl);
   color: var(--ink);
-  border: 1px solid var(--ln);
+  letter-spacing: 0.03em;
 }
 
 .locs {
@@ -936,6 +968,11 @@ footer li {
 
 footer a:hover {
   color: var(--amb);
+}
+
+/* Mobile Sticky Action Bar */
+.mob-bar {
+  display: none;
 }
 
 /* Modal Gallery */
@@ -1043,11 +1080,21 @@ footer a:hover {
 }
 
 @media (max-width: 768px) {
+  body {
+    padding-bottom: calc(74px + env(safe-area-inset-bottom));
+  }
   .wrap {
     padding-inline: 14px;
   }
   .f2, .specs-grid, .car-actions {
     grid-template-columns: 1fr;
+  }
+  .tools-right {
+    width: 100%;
+  }
+  .search-inp, .tools select {
+    flex: 1;
+    min-width: 0;
   }
   .panel {
     padding: 18px 15px;
@@ -1057,18 +1104,38 @@ footer a:hover {
     gap: 8px;
   }
   .pt {
-    padding: 8px 6px;
+    padding: 10px 8px;
     min-height: 58px;
   }
   .pt img {
-    max-height: 20px;
-    max-width: 64px;
+    max-height: 28px;
+    max-width: 78px;
   }
   .btn {
     width: 100%;
   }
   .nav-c .btn, .b-sm, .curs button, .tab, .reader-controls .btn, .reader-controls label.btn {
     width: auto;
+  }
+  .mob-bar {
+    position: fixed;
+    bottom: 0;
+    inset-inline: 0;
+    z-index: 70;
+    background: rgba(11, 15, 20, 0.96);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: auto 1fr 1fr;
+    gap: 8px;
+    align-items: center;
+  }
+  .mob-bar .btn {
+    min-height: 42px;
+    padding: 8px 12px;
+    font-size: 13.5px;
+    width: 100%;
   }
 }
 </style>
@@ -1085,7 +1152,7 @@ footer a:hover {
         <button type="button" data-c="TND" class="on">TND</button>
         <button type="button" data-c="EUR">EUR</button>
       </div>
-      <a href="tel:+21621289073" dir="ltr">+216 21 289 073</a>
+      <a id="topPhoneLink" href="tel:+21621289073" dir="ltr">+216 21 289 073</a>
       <select id="langSel" aria-label="Language">
         <option value="fr">FR</option>
         <option value="ar">العربية</option>
@@ -1103,7 +1170,7 @@ footer a:hover {
           <path d="M35 38v44M60 38v44M85 38v44M35 60h50" />
         </svg>
       </span>
-      <span>Amine</span>
+      <span id="brandNameText">Amine</span>
     </a>
 
     <nav class="nav-l" aria-label="Primary">
@@ -1111,10 +1178,12 @@ footer a:hover {
       <a href="#demande-rapide" data-i="nBook"></a>
       <a href="#paiements" data-i="payT"></a>
       <a href="#agences" data-i="nBr"></a>
+      <a href="compte.html" data-i="nPortal"></a>
       <a href="regles-conditions.html" data-i="nRules"></a>
     </nav>
 
     <div class="nav-c">
+      <a class="btn b-ln b-sm" href="compte.html" data-i="nPortal"></a>
       <a class="btn b-red b-sm" href="#demande-rapide" data-i="bookNow"></a>
       <button type="button" class="burger" id="burgerBtn" aria-label="Menu" aria-expanded="false">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
@@ -1131,6 +1200,7 @@ footer a:hover {
     <a href="#demande-rapide" data-i="nBook"></a>
     <a href="#paiements" data-i="payT"></a>
     <a href="#agences" data-i="nBr"></a>
+    <a href="compte.html" data-i="nPortal"></a>
     <a href="regles-conditions.html" data-i="nRules"></a>
   </div>
 </header>
@@ -1143,8 +1213,8 @@ footer a:hover {
   <div class="hero">
     <div class="wrap hg">
       <div>
-        <h1 data-i="h1"></h1>
-        <p class="lead" data-i="lede"></p>
+        <h1 id="heroHeadline" data-i="h1"></h1>
+        <p class="lead" id="heroSubline" data-i="lede"></p>
         <div class="hero-actions">
           <a class="btn b-amb" href="#flotte" data-i="ctaFleet"></a>
           <a class="btn b-red" href="#demande-rapide" data-i="ctaRequest"></a>
@@ -1175,13 +1245,16 @@ footer a:hover {
       </div>
       <div class="tools">
         <div class="tabs" id="tabs"></div>
-        <select id="sortSel" aria-label="Tri"></select>
+        <div class="tools-right">
+          <input type="search" id="searchCarInp" class="search-inp" aria-label="Rechercher" />
+          <select id="sortSel" aria-label="Tri"></select>
+        </div>
       </div>
       <div class="cars" id="cars"></div>
     </div>
   </section>
 
-  <!-- 2. REQUEST SPACE + QR + QR READER -->
+  <!-- 2. REQUEST SPACE + ESTIMATE + QR + READER -->
   <section class="page-sec alt" id="demande-rapide">
     <div class="wrap req-layout">
       <div class="panel">
@@ -1205,9 +1278,15 @@ footer a:hover {
             </div>
           </div>
 
-          <div class="fl">
-            <label for="reqLoc" data-i="lblPickupLoc"></label>
-            <select id="reqLoc"></select>
+          <div class="f2">
+            <div class="fl">
+              <label for="reqLoc" data-i="lblPickupLoc"></label>
+              <select id="reqLoc"></select>
+            </div>
+            <div class="fl">
+              <label for="reqDropLoc" data-i="lblReturnLoc"></label>
+              <select id="reqDropLoc"></select>
+            </div>
           </div>
 
           <div class="f2">
@@ -1224,6 +1303,14 @@ footer a:hover {
           <div class="fl">
             <label for="reqEmail" data-i="lblEmailOpt"></label>
             <input type="email" id="reqEmail" autocomplete="email" dir="ltr" />
+          </div>
+
+          <div class="est-box" id="estSummaryBox">
+            <div>
+              <small id="estDaysLabel">—</small>
+              <strong id="estRateLine">—</strong>
+            </div>
+            <div class="est-total" id="estTotalVal">—</div>
           </div>
 
           <div class="banner tip" data-i="afterAcceptInfo"></div>
@@ -1244,7 +1331,7 @@ footer a:hover {
 
           <div class="qr-frame" id="qrFrame">
             <canvas id="mainQrCanvas" width="180" height="180"></canvas>
-            <img id="mainQrImg" alt="QR Code" hidden />
+            <div class="qr-fallback-code" id="mainQrFallback" hidden></div>
           </div>
 
           <p style="font-size:13px;font-weight:700;color:var(--mu)" data-i="qrNote"></p>
@@ -1252,6 +1339,7 @@ footer a:hover {
 
           <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px">
             <button class="btn b-ln b-sm" type="button" id="btnDownloadQr" data-i="btnDownloadQr"></button>
+            <a class="btn b-amb b-sm" id="btnGoPortal" href="compte.html" data-i="btnOpenPortal"></a>
           </div>
         </div>
 
@@ -1275,12 +1363,11 @@ footer a:hover {
     </div>
   </section>
 
-  <!-- 3. ADMIN-CONTROLLED PAYMENT METHODS (COMPACT ON MOBILE) -->
+  <!-- 3. ADMIN-CONTROLLED PAYMENT METHODS (LOGOS / IMAGES ONLY) -->
   <section class="page-sec" id="paiements">
     <div class="wrap">
       <div class="sh">
         <h2 data-i="payT"></h2>
-        <p data-i="payD"></p>
       </div>
       <div class="pay" id="pay"></div>
     </div>
@@ -1315,7 +1402,7 @@ footer a:hover {
     <div class="fg">
       <div>
         <h4>Amine Rent A Car</h4>
-        <p dir="ltr">+216 21 289 073 · +216 29 855 924</p>
+        <p id="footerPhones" dir="ltr">+216 21 289 073 · +216 29 855 924</p>
         <p style="margin-top:6px;color:#9aa4b2">RNE : 1170155X</p>
       </div>
       <div>
@@ -1324,6 +1411,7 @@ footer a:hover {
           <li><a href="#flotte" data-i="nFleet"></a></li>
           <li><a href="#demande-rapide" data-i="nBook"></a></li>
           <li><a href="#paiements" data-i="payT"></a></li>
+          <li><a href="compte.html" data-i="nPortal"></a></li>
           <li><a href="regles-conditions.html" data-i="nRules"></a></li>
         </ul>
       </div>
@@ -1338,6 +1426,13 @@ footer a:hover {
     </div>
   </div>
 </footer>
+
+<!-- Mobile Sticky Quick Bar -->
+<div class="mob-bar">
+  <a class="btn b-ln" id="mobCallBtn" href="tel:+21621289073" aria-label="Appeler">📞</a>
+  <a class="btn b-amb" href="#flotte" data-i="nFleet"></a>
+  <a class="btn b-red" href="#demande-rapide" data-i="bookNow"></a>
+</div>
 
 <div class="modal" id="mCar" role="dialog" aria-modal="true" aria-labelledby="gTitle">
   <div class="mc">
@@ -1357,7 +1452,7 @@ footer a:hover {
   const SBU = "https://tadaqaqvtjcnanspcboj.supabase.co";
   const SBK = "sb_publishable_fA2Est6rYrP6Sx1xfyhdOA_IA5TQ6MO";
   const sb = (window.supabase && typeof window.supabase.createClient === "function")
-    ? window.supabase.createClient(SBU, SBK, { auth: { persistSession: true, autoRefreshToken: true } })
+    ? window.supabase.createClient(SBU, SBK, { auth: { persistSession: false, autoRefreshToken: false } })
     : null;
 
   const IMGB = SBU + "/storage/v1/object/public/vehicle-images/";
@@ -1441,44 +1536,49 @@ footer a:hover {
     nFleet: ["Flotte", "الأسطول", "Fleet"],
     nBook: ["Demander", "طلب كراء", "Request"],
     nBr: ["Agences", "الفروع", "Branches"],
-    nRules: ["Règles & Conditions", "القواعد والشروط", "Rules & Conditions"],
+    nPortal: ["Espace Client", "فضاء الحريف", "Client Portal"],
+    nRules: ["Conditions", "الشروط", "Terms"],
     bookNow: ["Demander", "طلب", "Request"],
     ctaFleet: ["Voir la flotte", "تصفح الأسطول", "Browse fleet"],
     ctaRequest: ["Faire une demande", "تقديم طلب", "Make a request"],
     h1: ["Location automobile fiable en Tunisie.", "تأجير سيارات موثوق في تونس.", "Reliable car rental in Tunisia."],
-    lede: ["Consultez notre flotte, choisissez votre véhicule et envoyez votre demande en quelques secondes.", "تصفح أسطولنا، اختر سيارتك وأرسل طلبك في ثوانٍ معدودة."],
+    lede: ["Consultez notre flotte, choisissez votre véhicule et envoyez votre demande en quelques secondes.", "تصفح أسطولنا، اختر سيارتك وأرسل طلبك في ثوانٍ معدودة.", "Browse our fleet, choose your vehicle and submit your request in seconds."],
     p1: ["GPS inclus", "نظام GPS متاح", "GPS included"],
     p2: ["Demande directe sans compte", "طلب مباشر دون حساب", "Direct request without account"],
     p3: ["Assistance continue", "دعم ومساعدة متواصلة", "24/7 assistance"],
     fTitle: ["1. Notre flotte disponible", "1. أسطول المركبات المتاحة", "1. Available fleet"],
-    fDesc: ["Tarifs synchronisés avec notre flotte. Cliquez sur un véhicule pour le sélectionner dans votre demande.", "الأسعار متزامنة مع الأسطول. اضغط على مركبة لاختيارها في طلبك.", "Synced fleet rates. Click a vehicle to select it for your request."],
+    fDesc: ["Tarifs TTC synchronisés avec notre flotte.", "الأسعار شاملة الأداء ومتزامنة مع الأسطول.", "All-inclusive TTC rates synced with our fleet."],
+    searchPh: ["Rechercher (Clio, Automatique...)", "بحث (Clio، أوتوماتيك...)", "Search (Clio, Automatic...)"],
     all: ["Toutes les catégories", "جميع الفئات", "All categories"],
     sortA: ["Tarif : croissant", "السعر: من الأقل إلى الأعلى", "Price: low to high"],
     sortD: ["Tarif : décroissant", "السعر: من الأعلى إلى الأقل", "Price: high to low"],
-    fromL: ["À partir de", "ابتداءً من", "From"],
-    perDay: ["/ jour (HT)", "/ اليوم (قبل الضريبة)", "/ day (HT)"],
-    ttcDay: ["DT TTC / jour", "د.ت شامل الضرائب / اليوم", "DT TTC / day"],
+    fromL: ["Tarif", "السعر", "Rate"],
+    perDayTtc: ["/ jour (TTC)", "/ اليوم (TTC)", "/ day (TTC)"],
     availOk: ["Disponible", "متاحة", "Available"],
     chooseCarBtn: ["Choisir ce véhicule", "اختيار هذه السيارة", "Choose vehicle"],
     selectedBtn: ["Sélectionné ✓", "تم الاختيار ✓", "Selected ✓"],
     details: ["Détails", "التفاصيل", "Details"],
     reqTitle: ["2. Demande de location", "2. طلب الكراء", "2. Rental request"],
-    reqSub: ["Envoyez votre demande. Après acceptation par l'agence, vous recevrez le lien de votre espace pour déposer vos documents et procéder au paiement.", "أرسل طلبك. بعد قبول الطلب من طرف الوكالة، يصلك رابط فضائك الخاص لإيداع معطياتك وإتمام الدفع.", "Submit your request. Once accepted by the agency, you will receive your space link to submit your details and payment."],
+    reqSub: ["Envoyez votre demande. Après acceptation par l'agence, accédez à votre espace client pour vos documents et le paiement.", "أرسل طلبك. بعد قبول الطلب من طرف الوكالة، ادخل إلى فضائك الخاص لإيداع وثائقك وإتمام الدفع.", "Submit your request. Once accepted by the agency, access your client portal for documents and payment."],
     lblVehicle: ["Véhicule souhaité", "السيارة المطلوبة", "Desired vehicle"],
     lblPickupDate: ["Date de départ", "تاريخ الانطلاق", "Pick-up date"],
     lblReturnDate: ["Date de retour", "تاريخ العودة", "Return date"],
     lblPickupLoc: ["Lieu de prise en charge", "مكان الاستلام", "Pick-up location"],
+    lblReturnLoc: ["Lieu de restitution", "مكان الإرجاع", "Return location"],
     lblFullName: ["Nom complet", "الاسم الكامل", "Full name"],
     lblPhone: ["Téléphone", "رقم الهاتف", "Phone number"],
     lblEmailOpt: ["E-mail (optionnel)", "البريد الإلكتروني (اختياري)", "Email (optional)"],
-    afterAcceptInfo: ["Important : une fois votre demande acceptée par l'agence, vous recevrez un message contenant le lien vers votre espace où vous pourrez verser vos données et régler le paiement.", "ملاحظة مهمة: بمجرد قبول طلبك من طرف الوكالة، ستصلك رسالة تحتوي على رابط فضائك الخاص لتسجيل معطياتك وإجراء الدفع.", "Important: once your request is accepted by the agency, you will receive a message with your space link to submit your details and complete payment."],
-    afterAcceptShort: ["Après acceptation : lien d'espace pour données & paiement.", "بعد القبول: رابط الفضاء للمعطيات والدفع.", "After acceptance: space link for details & payment."],
+    estDaysTxt: ["Durée estimée : {d} jours", "المدة المقدرة: {d} أيام", "Estimated duration: {d} days"],
+    estTotalLbl: ["Total estimé (TTC)", "المجموع التقديري (TTC)", "Estimated total (TTC)"],
+    afterAcceptInfo: ["Une fois votre demande acceptée par l'agence, utilisez votre code de référence dans l'Espace Client pour compléter votre dossier.", "بمجرد قبول طلبك من طرف الوكالة، استعمل رمز الحجز في فضاء الحريف لإتمام ملفك.", "Once accepted by the agency, use your booking code in the Client Portal to complete your file."],
+    afterAcceptShort: ["Après acceptation : accès Espace Client.", "بعد القبول: الدخول لفضاء الحريف.", "After acceptance: Client Portal access."],
     btnSubmit: ["Envoyer la demande", "إرسال الطلب", "Submit request"],
     btnSubmitting: ["Envoi en cours...", "جاري الإرسال...", "Submitting..."],
     qrLabel: ["Code QR de la demande", "رمز QR للطلب", "Request QR Code"],
-    qrNote: ["Ce code QR identifie votre demande en attente de validation par l'administration.", "يعرّف رمز QR هذا طلبك الذي هو في انتظار موافقة الإدارة.", "This QR code identifies your request pending administrative approval."],
+    qrNote: ["Identifiant de votre demande en attente de validation.", "معرّف طلبك في انتظار موافقة الإدارة.", "Identifier for your request pending approval."],
     stPending: ["En attente de validation", "في انتظار الموافقة", "Pending approval"],
     btnDownloadQr: ["Télécharger QR", "تحميل QR", "Download QR"],
+    btnOpenPortal: ["Espace Client", "فضاء الحريف", "Client Portal"],
     readerTitle: ["Lecteur Code QR", "قارئ رمز QR", "QR Code Reader"],
     readerSub: ["Scannez avec la caméra ou chargez une image QR.", "امسح بالكاميرا أو حمّل صورة رمز QR.", "Scan with camera or upload a QR image."],
     btnStartCam: ["Caméra", "الكاميرا", "Camera"],
@@ -1487,18 +1587,16 @@ footer a:hover {
     camErr: ["Caméra indisponible ou permission refusée.", "الكاميرا غير متوفرة أو لم يُسمح بالوصول إليها.", "Camera unavailable or permission denied."],
     qrScanned: ["Code QR détecté :", "تم التعرف على رمز QR:", "QR code detected:"],
     qrNotFoundInImg: ["Aucun code QR détecté dans cette image.", "لم يتم العثور على رمز QR في هذه الصورة.", "No QR code detected in this image."],
-    holidayMsg: ["Période potentiellement chargée (jours fériés ou vacances scolaires). Envoyez votre demande pour vérification par l'équipe.", "قد تشهد هذه الفترة طلباً مرتفعاً (أعياد أو عطل مدرسية). أرسل طلبك للتحقق من طرف الفريق.", "Potentially busy period (public holidays or school breaks). Submit your request for team verification."],
-    errDates: ["Veuillez choisir une date de départ valide (aujourd'hui ou future) et une date de retour postérieure.", "يرجى اختيار تاريخ انطلاق صالح وتاريخ عودة لاحق له.", "Please choose a valid pick-up date (today or later) and a return date after pick-up."],
+    holidayMsg: ["Période potentiellement chargée (jours fériés ou vacances scolaires). Envoyez votre demande pour vérification.", "قد تشهد هذه الفترة طلباً مرتفعاً (أعياد أو عطل). أرسل طلبك للتحقق.", "Potentially busy period (holidays or school breaks). Submit your request for verification."],
+    errDates: ["Veuillez choisir des dates valides.", "يرجى اختيار تواريخ صالحة.", "Please choose valid dates."],
     errMinDays: ["La durée minimale de location est de {d} jours.", "الحد الأدنى للكراء هو {d} أيام.", "Minimum rental duration is {d} days."],
-    errIdentity: ["Veuillez saisir votre nom complet et un numéro de téléphone valide (8 chiffres).", "يرجى إدخال الاسم الكامل ورقم هاتف صحيح (8 أرقام).", "Please enter your full name and a valid phone number (8 digits)."],
+    errIdentity: ["Veuillez saisir votre nom complet et un numéro de téléphone valide (8 chiffres).", "يرجى إدخال الاسم الكامل ورقم هاتف صحيح (8 أرقام).", "Please enter your full name and a valid 8-digit phone number."],
     errUnavailable: ["Ce véhicule est déjà réservé sur ces dates.", "هذه السيارة محجوزة بالفعل خلال هذه التواريخ.", "This vehicle is already reserved for these dates."],
     altLabel: ["Autres véhicules disponibles sur ces dates :", "سيارات أخرى متاحة خلال هذه التواريخ:", "Other available vehicles for these dates:"],
-    errSave: ["Erreur lors de l'enregistrement de la demande. Veuillez réessayer.", "حدث خطأ أثناء تسجيل الطلب. يرجى المحاولة مرة أخرى.", "Error saving request. Please try again."],
+    errSave: ["Erreur lors de l'enregistrement. Veuillez réessayer.", "حدث خطأ أثناء التسجيل. يرجى المحاولة مرة أخرى.", "Error saving request. Please try again."],
     okSaved: ["Demande envoyée. Référence :", "تم إرسال الطلب. المرجع:", "Request sent. Reference:"],
-    okSavedNext: ["Dès acceptation par l'agence, vous recevrez le lien de votre espace pour vos données et le paiement.", "بعد القبول من الوكالة، يصلك رابط الفضاء الخاص بك للمعطيات والدفع.", "Once accepted by the agency, you will receive your space link for your details and payment."],
+    okSavedNext: ["Dès acceptation, ouvrez l'Espace Client avec cette référence.", "فور القبول، افتح فضاء الحريف بهذا المرجع.", "Once accepted, open the Client Portal with this reference."],
     payT: ["Moyens de paiement", "وسائل الدفع المعتمدة", "Payment methods"],
-    payD: ["Synchronisés depuis l'administration.", "متزامنة من لوحة الإدارة.", "Synced from administration."],
-    payEmpty: ["Aucun moyen de paiement actif.", "لا توجد وسائل دفع نشطة.", "No active payment methods."],
     lT: ["Nos agences", "فروعنا", "Our branches"],
     loc0d: ["Cité Ezzouhour 4, Tunis.", "الزهور 4، تونس.", "Cité Ezzouhour 4, Tunis."],
     loc1d: ["Le Bardo, Tunis.", "باردو، تونس.", "Le Bardo, Tunis."],
@@ -1527,7 +1625,7 @@ footer a:hover {
 
   function resolveVehicleImage(rawVal, fallbackFile) {
     const str = String(rawVal || "").trim();
-    if (!str) return ph(fallbackFile || "47672.png");
+    if (!str) return fallbackFile ? ph(fallbackFile) : "";
     if (/^https?:\/\//i.test(str)) return str;
     return ph(str.replace(/^\/+/, "").replace(/^vehicle-images\//i, ""));
   }
@@ -1540,15 +1638,16 @@ footer a:hover {
   const L = () => ["fr", "ar", "en"].indexOf(lang);
   const tr = (k) => (T[k] || [])[L()] || k;
 
-  const S = { vat: 19, levy: 2, stamp: 1, eur: 3.4, min: 3 };
-
-  function htvaFromTtc(ttc) {
-    return (Number(ttc) - S.levy) / (1 + S.vat / 100);
-  }
-
-  function ttcFromHtva(htva) {
-    return Number(htva) * (1 + S.vat / 100) + S.levy;
-  }
+  // Admin-controlled global settings (pure TTC mode)
+  const S = {
+    stamp: 1,
+    eur: 3.4,
+    min: 3,
+    phone1: "+216 21 289 073",
+    phone2: "+216 29 855 924",
+    heroTitle: "",
+    heroSub: ""
+  };
 
   function fmt3(n) {
     return (Math.round(Number(n) * 1000) / 1000).toLocaleString("fr-FR", {
@@ -1562,11 +1661,12 @@ footer a:hover {
     return (Number.isInteger(r) ? r.toLocaleString("fr-FR") : fmt3(r)) + " DT";
   }
 
-  let CARS = DEFAULT_CARS.map((c) => ({ ...c, price: htvaFromTtc(c.ttc) }));
+  let CARS = DEFAULT_CARS.map((c) => ({ ...c }));
   let ADMIN_PAYMENTS = [];
   let st = {
     tier: "all",
     sort: "a",
+    search: "",
     selectedIdx: 0,
     heroIdx: 0,
     submitting: false,
@@ -1626,6 +1726,7 @@ footer a:hover {
     return "47672.png";
   }
 
+  // Pure TTC price resolution from Supabase `vehicles`
   function normalizeVehicle(row) {
     const nameStr = String(row.name || "Véhicule").trim();
     const brandName = String(row.brand || nameStr.split(" ")[0] || "Vehicle");
@@ -1640,11 +1741,11 @@ footer a:hover {
       });
     }
 
-    const htva = Number(row.daily_price_htva || 0);
     let ttc = Number(row.daily_price_ttc || 0);
-    if (htva > 0) ttc = Math.round(ttcFromHtva(htva) * 1000) / 1000;
-    else if (!(ttc > 0)) ttc = 92;
-    const price = htva > 0 ? htva : htvaFromTtc(ttc);
+    if (!(ttc > 0) && Number(row.daily_price_htva) > 0) {
+      ttc = Number(row.daily_price_htva);
+    }
+    if (!(ttc > 0)) ttc = 92;
 
     const catRaw = String(row.category || "normal").trim().toLowerCase();
     const tier = (catRaw === "vip" || ["privilege", "privilège", "luxe", "luxury"].includes(catRaw)) ? "vip" : "normal";
@@ -1655,7 +1756,6 @@ footer a:hover {
       brand: brandName,
       tier,
       ttc,
-      price,
       img: mainImg,
       gallery,
       logo: safeUrl(row.brand_logo) || BRAND_LOGOS[brandName.toLowerCase()] || "",
@@ -1682,13 +1782,11 @@ footer a:hover {
       const status = String(d.status || x.status || "active").toLowerCase();
       if (status !== "active") continue;
       const title = String(d.title || x.vehicle_name || "").trim();
-      if (!title) continue;
-      const badge = String(d.badge || x.client_name || "").trim();
-      const account = String(d.account || x.booking_code || "").trim();
-      const rawImg = String(d.image || "").trim();
+      const rawImg = String(d.image || d.logo || "").trim();
       const imgUrl = rawImg ? safeUrl(resolveVehicleImage(rawImg, "")) : "";
-      const desc = String(d.desc || String(x.notes || "").replace(/\[PAY_META:[^\]]+\]\s*/g, "")).trim();
-      list.push({ title, badge, account, imgUrl, desc });
+      if (imgUrl || title) {
+        list.push({ title, imgUrl });
+      }
     }
     return list;
   }
@@ -1705,19 +1803,22 @@ footer a:hover {
 
       if (sRes.data && Array.isArray(sRes.data)) {
         sRes.data.forEach((r) => {
-          const n = Number(r.value);
-          if (r.key === "vat_rate" && n >= 0) S.vat = n;
-          if (r.key === "rental_levy" && n >= 0) S.levy = n;
+          const valStr = String(r.value ?? "").trim();
+          const n = Number(valStr);
           if (r.key === "stamp_fee" && n >= 0) S.stamp = n;
           if (r.key === "eur_rate" && n > 0) S.eur = n;
           if (r.key === "min_days" && n > 0) S.min = n;
+          if (r.key === "phone_primary" && valStr) S.phone1 = valStr;
+          if (r.key === "phone_secondary" && valStr) S.phone2 = valStr;
+          if (r.key === "hero_title" && valStr) S.heroTitle = valStr;
+          if (r.key === "hero_subtitle" && valStr) S.heroSub = valStr;
         });
       }
 
       if (!vRes.error && Array.isArray(vRes.data) && vRes.data.length) {
         CARS = vRes.data.map(normalizeVehicle);
       } else {
-        CARS = DEFAULT_CARS.map((c) => ({ ...c, price: htvaFromTtc(c.ttc) }));
+        CARS = DEFAULT_CARS.map((c) => ({ ...c }));
       }
 
       const fromLogs = !logRes.error ? parseAdminPaymentLogs(logRes.data) : [];
@@ -1725,13 +1826,10 @@ footer a:hover {
         ADMIN_PAYMENTS = fromLogs;
       } else if (!pRes.error && Array.isArray(pRes.data)) {
         ADMIN_PAYMENTS = pRes.data
-          .filter((r) => r.active !== false && String(r.name || "").trim())
+          .filter((r) => r.active !== false && (String(r.logo_url || "").trim() || String(r.name || "").trim()))
           .map((r) => ({
-            title: String(r.name).trim(),
-            badge: "",
-            account: "",
-            imgUrl: safeUrl(r.logo_url) ? safeUrl(resolveVehicleImage(r.logo_url, "")) : "",
-            desc: ""
+            title: String(r.name || "").trim(),
+            imgUrl: safeUrl(r.logo_url) ? safeUrl(resolveVehicleImage(r.logo_url, "")) : ""
           }));
       } else {
         ADMIN_PAYMENTS = [];
@@ -1746,7 +1844,7 @@ footer a:hover {
     const img = $("heroImg");
     img.src = car.img;
     img.alt = car.name;
-    $("heroTag").textContent = `${car.name} · ${TIER[car.tier][L()]}`;
+    $("heroTag").textContent = `${car.name} · ${money(car.ttc)} ${tr("perDayTtc")}`;
   }
 
   function startHeroRotation() {
@@ -1779,33 +1877,40 @@ footer a:hover {
     $("tick").innerHTML = html + html;
   }
 
+  // Logos / Images only for Payment Methods
   function renderPayments() {
+    const sec = $("paiements");
     if (!ADMIN_PAYMENTS.length) {
-      $("pay").innerHTML = `<div class="pt"><span class="pt-sub">${esc(tr("payEmpty"))}</span></div>`;
+      if (sec) sec.hidden = true;
       return;
     }
+    if (sec) sec.hidden = false;
 
-    $("pay").innerHTML = ADMIN_PAYMENTS.map((p) => `
-      <div class="pt">
-        ${p.imgUrl ? `<img src="${esc(p.imgUrl)}" alt="${esc(p.title)}" loading="lazy" decoding="async" onerror="this.remove()">` : ""}
-        <div class="pt-title">${esc(p.title)}</div>
-        ${p.badge ? `<span class="pay-chip">${esc(p.badge)}</span>` : ""}
-        ${p.account ? `<div class="pt-sub">${esc(p.account)}</div>` : ""}
-      </div>
-    `).join("");
+    $("pay").innerHTML = ADMIN_PAYMENTS.map((p) => {
+      if (p.imgUrl) {
+        return `<div class="pt"><img src="${esc(p.imgUrl)}" alt="${esc(p.title || "Payment")}" loading="lazy" decoding="async" onerror="this.parentElement.innerHTML='<span class=\\'pt-logo-fb\\'>${esc(p.title || "PAY")}</span>'"></div>`;
+      }
+      return `<div class="pt"><span class="pt-logo-fb">${esc(p.title)}</span></div>`;
+    }).join("");
   }
 
   function renderFleet() {
+    const q = st.search.trim().toLowerCase();
     const filtered = CARS
-      .filter((c) => st.tier === "all" || c.tier === st.tier)
+      .filter((c) => {
+        if (st.tier !== "all" && c.tier !== st.tier) return false;
+        if (!q) return true;
+        const hay = `${c.name} ${c.brand} ${c.specs?.gearbox || ""} ${c.specs?.fuel || ""}`.toLowerCase();
+        return hay.includes(q);
+      })
       .sort((a, b) => (st.sort === "a" ? a.ttc - b.ttc : b.ttc - a.ttc));
 
     $("cars").innerHTML = filtered.map((c) => {
       const idx = CARS.indexOf(c);
       const isSelected = idx === st.selectedIdx;
       const mainPrice = cur === "EUR"
-        ? Math.round(c.price / S.eur).toLocaleString("fr-FR")
-        : fmt3(c.price);
+        ? Math.round(c.ttc / S.eur).toLocaleString("fr-FR")
+        : fmt3(c.ttc);
       const unitSym = cur === "EUR" ? "€" : "DT";
       const metaBits = [c.specs?.gearbox, c.specs?.fuel, c.specs?.seats ? c.specs.seats + "p" : ""].filter(Boolean);
 
@@ -1821,9 +1926,8 @@ footer a:hover {
           <div class="pr">
             <small>${esc(tr("fromL"))}</small>
             <b>${esc(mainPrice)}</b>
-            <small>${esc(unitSym)} ${esc(tr("perDay"))}</small>
+            <small>${esc(unitSym)} ${esc(tr("perDayTtc"))}</small>
           </div>
-          <p class="ttc-sub">${esc(money(c.ttc))} ${esc(tr("ttcDay"))}</p>
           <div class="car-actions">
             <button type="button" class="btn ${isSelected ? "b-amb" : "b-red"} b-sm" data-pick-car="${idx}">
               ${esc(isSelected ? tr("selectedBtn") : tr("chooseCarBtn"))}
@@ -1838,12 +1942,34 @@ footer a:hover {
   function populateRequestSelects() {
     const safeIdx = Math.min(Math.max(st.selectedIdx, 0), Math.max(CARS.length - 1, 0));
     st.selectedIdx = safeIdx;
-    $("reqCar").innerHTML = CARS.map((c, i) => `<option value="${i}">${esc(c.name)}</option>`).join("");
+    $("reqCar").innerHTML = CARS.map((c, i) => `<option value="${i}">${esc(c.name)} — ${esc(money(c.ttc))}</option>`).join("");
     $("reqCar").value = String(safeIdx);
 
     const curLoc = $("reqLoc").value;
-    $("reqLoc").innerHTML = LOCS.map((l) => `<option value="${esc(l[0])}">${esc(l[L()] || l[0])}</option>`).join("");
+    const curDrop = $("reqDropLoc").value;
+    const optsHtml = LOCS.map((l) => `<option value="${esc(l[0])}">${esc(l[L()] || l[0])}</option>`).join("");
+    $("reqLoc").innerHTML = optsHtml;
+    $("reqDropLoc").innerHTML = optsHtml;
     if (curLoc) $("reqLoc").value = curLoc;
+    if (curDrop) $("reqDropLoc").value = curDrop;
+  }
+
+  function updateEstimateBox() {
+    const car = CARS[st.selectedIdx];
+    const sVal = $("reqStart").value;
+    const eVal = $("reqEnd").value;
+    const days = Math.max(1, diffDays(sVal, eVal));
+
+    $("estDaysLabel").textContent = tr("estDaysTxt").replace("{d}", String(days));
+    if (!car) {
+      $("estRateLine").textContent = "—";
+      $("estTotalVal").textContent = "—";
+      return;
+    }
+
+    const totalTnd = car.ttc * days + Number(S.stamp || 0);
+    $("estRateLine").textContent = `${car.name} · ${money(car.ttc)} ${tr("perDayTtc")}`;
+    $("estTotalVal").textContent = `${money(totalTnd)}`;
   }
 
   function updateHolidayNotice() {
@@ -1863,17 +1989,19 @@ footer a:hover {
       start: $("reqStart").value || "",
       end: $("reqEnd").value || "",
       pickup: $("reqLoc").value || "",
+      dropoff: $("reqDropLoc").value || "",
       status: "pending"
     });
   }
 
+  // Local-only QR rendering (zero external server leaks)
   function drawStrongQr(codeStr) {
     const canvas = $("mainQrCanvas");
-    const img = $("mainQrImg");
+    const fb = $("mainQrFallback");
     $("qrRefBadge").textContent = codeStr;
+    $("btnGoPortal").href = `compte.html?code=${encodeURIComponent(codeStr)}`;
     const payload = buildQrPayload(codeStr);
 
-    let drewCanvas = false;
     if (canvas && window.QRCode && typeof window.QRCode.toCanvas === "function") {
       try {
         window.QRCode.toCanvas(canvas, payload, {
@@ -1884,22 +2012,32 @@ footer a:hover {
         }, (err) => {
           if (!err && canvas.width > 0) {
             canvas.hidden = false;
-            if (img) img.hidden = true;
-          } else if (img) {
+            if (fb) fb.hidden = true;
+          } else {
             canvas.hidden = true;
-            img.hidden = false;
-            img.src = "https://quickchart.io/qr?size=180&text=" + encodeURIComponent(payload);
+            if (fb) {
+              fb.textContent = codeStr;
+              fb.hidden = false;
+            }
           }
         });
-        drewCanvas = true;
+        return;
       } catch (_) {}
     }
 
-    if (!drewCanvas && img) {
-      if (canvas) canvas.hidden = true;
-      img.hidden = false;
-      img.src = "https://quickchart.io/qr?size=180&text=" + encodeURIComponent(payload);
+    if (canvas) canvas.hidden = true;
+    if (fb) {
+      fb.textContent = codeStr;
+      fb.hidden = false;
     }
+  }
+
+  function applyAdminContacts() {
+    const cleanTel = S.phone1.replace(/\s+/g, "");
+    $("topPhoneLink").href = `tel:${cleanTel}`;
+    $("topPhoneLink").textContent = S.phone1;
+    $("mobCallBtn").href = `tel:${cleanTel}`;
+    $("footerPhones").textContent = S.phone2 ? `${S.phone1} · ${S.phone2}` : S.phone1;
   }
 
   function applyLang() {
@@ -1910,11 +2048,15 @@ footer a:hover {
     document.querySelectorAll("[data-i]").forEach((el) => {
       el.textContent = tr(el.dataset.i);
     });
+    if (S.heroTitle) $("heroHeadline").textContent = S.heroTitle;
+    if (S.heroSub) $("heroSubline").textContent = S.heroSub;
+
     document.querySelectorAll("[data-loc]").forEach((el) => {
       const idx = Number(el.dataset.loc);
       el.textContent = (LOCS[idx] && (LOCS[idx][L()] || LOCS[idx][0])) || "";
     });
 
+    $("searchCarInp").placeholder = tr("searchPh");
     $("sortSel").innerHTML = `<option value="a">${esc(tr("sortA"))}</option><option value="d">${esc(tr("sortD"))}</option>`;
     $("sortSel").value = st.sort;
 
@@ -1922,11 +2064,13 @@ footer a:hover {
       .map(([k, lbl]) => `<button type="button" class="tab${st.tier === k ? " on" : ""}" data-tier="${k}">${esc(lbl)}</button>`)
       .join("");
 
+    applyAdminContacts();
     updateHeroCar(st.heroIdx);
     renderTicker();
     renderPayments();
     populateRequestSelects();
     renderFleet();
+    updateEstimateBox();
     updateHolidayNotice();
     drawStrongQr(st.lastCode);
   }
@@ -1934,19 +2078,24 @@ footer a:hover {
   async function checkAvailability(car, sIso, eIso) {
     if (!sb || !car) return { available: true, alternatives: [] };
     try {
-      const { data, error } = await sb
-        .from("reservations")
-        .select("vehicle_name,start_date,end_date,status")
-        .gte("end_date", sIso);
-
-      if (error) {
-        return { available: true, alternatives: CARS.filter((x) => x.name !== car.name) };
+      // Try secure RPC first if available, else fallback query
+      let rows = [];
+      const rpcRes = await sb.rpc("get_busy_slots", { p_start: sIso });
+      if (!rpcRes.error && Array.isArray(rpcRes.data)) {
+        rows = rpcRes.data;
+      } else {
+        const { data, error } = await sb
+          .from("reservations")
+          .select("vehicle_name,start_date,end_date,status")
+          .gte("end_date", sIso);
+        if (error) return { available: true, alternatives: CARS.filter((x) => x.name !== car.name) };
+        rows = data || [];
       }
 
       const bookedNames = new Set(
-        (data || [])
+        rows
           .filter((r) => {
-            const stNorm = String(r.status || "").toLowerCase();
+            const stNorm = String(r.status || "confirmed").toLowerCase();
             const blocks = stNorm.includes("accept") || stNorm.includes("confirm") || stNorm === "active";
             return blocks && datesOverlap(sIso, eIso, r.start_date, r.end_date);
           })
@@ -2001,7 +2150,7 @@ footer a:hover {
     stopCamera();
     st.lastCode = code;
     drawStrongQr(code);
-    $("readerFeedback").innerHTML = `<div class="banner ok">${esc(tr("qrScanned"))} <strong>${esc(code)}</strong></div>`;
+    $("readerFeedback").innerHTML = `<div class="banner ok">${esc(tr("qrScanned"))} <strong>${esc(code)}</strong> · <a href="compte.html?code=${encodeURIComponent(code)}" style="text-decoration:underline">${esc(tr("btnOpenPortal"))}</a></div>`;
   }
 
   async function startCamera() {
@@ -2047,7 +2196,7 @@ footer a:hover {
     const c = CARS[idx];
     if (!c) return;
     st.selectedIdx = idx;
-    $("gTitle").textContent = c.name;
+    $("gTitle").textContent = `${c.name} · ${money(c.ttc)} ${tr("perDayTtc")}`;
     const imgs = c.gallery.length ? c.gallery : [c.img];
     $("gMain").src = imgs[0];
     $("gMain").alt = c.name;
@@ -2113,6 +2262,11 @@ footer a:hover {
     applyLang();
   });
 
+  $("searchCarInp").addEventListener("input", () => {
+    st.search = $("searchCarInp").value;
+    renderFleet();
+  });
+
   $("sortSel").addEventListener("change", () => {
     st.sort = $("sortSel").value === "d" ? "d" : "a";
     renderFleet();
@@ -2125,6 +2279,7 @@ footer a:hover {
       $("reqCar").value = String(st.selectedIdx);
       hideAlert();
       renderFleet();
+      updateEstimateBox();
       drawStrongQr(st.lastCode);
       $("demande-rapide").scrollIntoView({ behavior: "smooth" });
       return;
@@ -2144,6 +2299,7 @@ footer a:hover {
     $("mCar").classList.remove("open");
     $("reqCar").value = String(st.selectedIdx);
     renderFleet();
+    updateEstimateBox();
     drawStrongQr(st.lastCode);
     $("demande-rapide").scrollIntoView({ behavior: "smooth" });
   });
@@ -2156,6 +2312,7 @@ footer a:hover {
     st.selectedIdx = Number($("reqCar").value || 0);
     hideAlert();
     renderFleet();
+    updateEstimateBox();
     drawStrongQr(st.lastCode);
   });
 
@@ -2169,28 +2326,31 @@ footer a:hover {
       $("reqEnd").value = addDays($("reqStart").value, S.min);
     }
     hideAlert();
+    updateEstimateBox();
     updateHolidayNotice();
     drawStrongQr(st.lastCode);
   });
 
   $("reqEnd").addEventListener("change", () => {
     hideAlert();
+    updateEstimateBox();
     updateHolidayNotice();
     drawStrongQr(st.lastCode);
   });
 
-  $("reqLoc").addEventListener("change", () => drawStrongQr(st.lastCode));
+  $("reqLoc").addEventListener("change", () => {
+    $("reqDropLoc").value = $("reqLoc").value;
+    drawStrongQr(st.lastCode);
+  });
+
+  $("reqDropLoc").addEventListener("change", () => drawStrongQr(st.lastCode));
 
   $("btnDownloadQr").addEventListener("click", () => {
     const canvas = $("mainQrCanvas");
-    const img = $("mainQrImg");
-    const link = document.createElement("a");
-    link.download = `${st.lastCode || "request"}.png`;
     if (canvas && !canvas.hidden && canvas.width > 0) {
+      const link = document.createElement("a");
+      link.download = `${st.lastCode || "request"}.png`;
       link.href = canvas.toDataURL("image/png");
-      link.click();
-    } else if (img && !img.hidden && img.src) {
-      link.href = img.src;
       link.click();
     }
   });
@@ -2280,6 +2440,7 @@ footer a:hover {
             $("reqCar").value = String(st.selectedIdx);
             hideAlert();
             renderFleet();
+            updateEstimateBox();
             drawStrongQr(st.lastCode);
           });
         }
@@ -2292,18 +2453,21 @@ footer a:hover {
       }
 
       const code = `ARC-${Date.now().toString(36).slice(-4).toUpperCase()}${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
-      const backendTotalTnd = Math.round((car.ttc * days + S.stamp) * 1000) / 1000;
+      const totalTnd = Math.round((car.ttc * days + Number(S.stamp || 0)) * 1000) / 1000;
+      const pickLoc = $("reqLoc").value;
+      const dropLoc = $("reqDropLoc").value;
+      const locNote = dropLoc && dropLoc !== pickLoc ? `${pickLoc} -> ${dropLoc}` : pickLoc;
 
       const { error } = await sb.from("reservations").insert([{
         code,
         vehicle_name: car.name,
         start_date: sVal,
         end_date: eVal,
-        pickup_location: $("reqLoc").value,
+        pickup_location: locNote,
         client_name: fullName,
         client_phone: cleanPhone,
         client_email: $("reqEmail").value.trim() || null,
-        total_tnd: backendTotalTnd,
+        total_tnd: totalTnd,
         status: "pending"
       }]);
 
@@ -2314,7 +2478,7 @@ footer a:hover {
 
       st.lastCode = code;
       drawStrongQr(code);
-      showAlert("ok", `<div>${esc(tr("okSaved"))} <strong>${esc(code)}</strong></div><div style="margin-top:4px;font-weight:700">${esc(tr("okSavedNext"))}</div>`);
+      showAlert("ok", `<div>${esc(tr("okSaved"))} <strong>${esc(code)}</strong></div><div style="margin-top:4px;font-weight:700">${esc(tr("okSavedNext"))}</div><div style="margin-top:8px"><a class="btn b-sm" href="compte.html?code=${encodeURIComponent(code)}">${esc(tr("btnOpenPortal"))}</a></div>`);
     } finally {
       st.submitting = false;
       $("btnSubmit").disabled = false;
