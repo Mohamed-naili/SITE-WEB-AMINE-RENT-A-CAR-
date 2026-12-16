@@ -43,16 +43,7 @@
     <h1>Agent الذكي للعقود الورقية وملفات Excel — Cargo</h1>
     <p class="mu">يقرأ صور العقود بالذكاء الاصطناعي (Gemini Free Tier)، يحلّل ملفات CSV/Excel، يرتّب العقود، ويحفظ النتائج في Supabase لتظهر منظّمة لحساب الشريك في كندا.</p>
 
-    <div class="grid" style="margin-top:14px">
-      <div>
-        <label for="geminiKey">مفتاح Gemini API (يُحفظ محلياً على جهازك فقط)</label>
-        <input id="geminiKey" type="password" placeholder="AIza...">
-      </div>
-      <div style="display:flex;align-items:flex-end;gap:8px">
-        <button type="button" class="btn sec" id="saveKeyBtn">حفظ المفتاح</button>
-        <button type="button" class="btn g" id="clearKeyBtn">مسح المفتاح</button>
-      </div>
-    </div>
+    <p class="mu" style="margin-top:14px">تتم قراءة الصور عبر خادم Supabase الآمن (Edge Function). لا يوجد مفتاح محفوظ على هذا الجهاز.</p>
   </div>
 
   <div class="card">
@@ -139,7 +130,6 @@
   "use strict";
   const SBU = "https://tadaqaqvtjcnanspcboj.supabase.co";
   const SBK = "sb_publishable_fA2Est6rYrP6Sx1xfyhdOA_IA5TQ6MO";
-  const KEY_STORAGE = "amine_rac_gemini_api_key";
   const sb = supabase.createClient(SBU, SBK);
 
   /* Accès réservé à l'administration : session Supabase partagée avec admin.html */
@@ -163,24 +153,6 @@
   let selectedImageBase64 = "";
   let selectedImageMime = "image/jpeg";
 
-  function loadSavedKey() {
-    const k = localStorage.getItem(KEY_STORAGE) || "";
-    $("geminiKey").value = k;
-  }
-
-  $("saveKeyBtn").addEventListener("click", () => {
-    const val = $("geminiKey").value.trim();
-    if (!val) return alert("أدخل مفتاح Gemini API أولاً.");
-    localStorage.setItem(KEY_STORAGE, val);
-    alert("تم حفظ مفتاح Gemini API محلياً على هذا الجهاز.");
-  });
-
-  $("clearKeyBtn").addEventListener("click", () => {
-    localStorage.removeItem(KEY_STORAGE);
-    $("geminiKey").value = "";
-    alert("تم مسح المفتاح المحلي.");
-  });
-
   $("contractPhoto").addEventListener("change", (e) => {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
@@ -196,51 +168,31 @@
   });
 
   $("analyzePhotoBtn").addEventListener("click", async () => {
-    const apiKey = ($("geminiKey").value || localStorage.getItem(KEY_STORAGE) || "").trim();
-    if (!apiKey) return alert("الرجاء إدخال مفتاح Gemini API أولاً.");
     if (!selectedImageBase64) return alert("الرجاء اختيار صورة عقد أولاً.");
 
     $("analyzePhotoBtn").disabled = true;
     $("aiStatus").textContent = "جاري قراءة صورة العقد واستخراج البيانات...";
 
     try {
-      const prompt = `استخرج بيانات عقد كراء سيارة من الصورة وأعد JSON فقط دون أي نص إضافي بهذه الحقول:
-{
-  "contract_no": "رقم العقد أو null",
-  "contract_date": "YYYY-MM-DD أو null",
-  "client_name": "اسم الحريف أو null",
-  "vehicle_name": "السيارة أو رقم اللوحة أو null",
-  "total_amount": رقم المبلغ الجملي بالدينار أو 0,
-  "advance_amount": رقم التسبيق أو 0,
-  "notes": "ملاحظة مختصرة حول وضوح الصورة أو الشروط"
-}`;
-
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [{
-              parts: [
-                { text: prompt },
-                { inline_data: { mime_type: selectedImageMime, data: selectedImageBase64 } }
-              ]
-            }]
-          })
-        }
-      );
-
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data?.error?.message || "فشل طلب Gemini API");
+      const { data: fnData, error: fnErr } = await sb.functions.invoke("analyze-contract", {
+        body: { image_base64: selectedImageBase64, mime: selectedImageMime }
+      });
+      if (fnErr) {
+        let code = "";
+        try { code = (await fnErr.context.json()).error || ""; } catch (_) {}
+        const msgs = {
+          unauthenticated: "انتهت الجلسة، أعد تسجيل الدخول.",
+          forbidden: "ليست لديك صلاحية استعمال هذه الميزة.",
+          unsupported_mime: "نوع الصورة غير مدعوم (JPEG أو PNG أو WebP).",
+          invalid_image: "الصورة غير صالحة أو كبيرة جداً (الحد 5 ميغابايت).",
+          ai_upstream_error: "خدمة الذكاء الاصطناعي غير متاحة حالياً، حاول لاحقاً.",
+          no_json_extracted: "لم يتمكن النموذج من استخراج بيانات واضحة.",
+          invalid_json_from_ai: "لم يتمكن النموذج من استخراج بيانات واضحة.",
+          server_not_configured: "الخدمة غير مهيأة بعد على الخادم."
+        };
+        throw new Error(msgs[code] || "فشل تحليل الصورة.");
       }
-
-      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-      const jsonMatch = rawText.match(/\{[\s\S]*\}/);
-      if (!jsonMatch) throw new Error("لم يتمكن النموذج من استخراج JSON واضح.");
-
-      const parsed = JSON.parse(jsonMatch[0]);
+      const parsed = (fnData && fnData.data) || {};
       if (parsed.contract_no) $("cNo").value = parsed.contract_no;
       if (parsed.contract_date) $("cDate").value = String(parsed.contract_date).slice(0, 10);
       if (parsed.client_name) $("cClient").value = parsed.client_name;
@@ -367,7 +319,6 @@
   }
 
   $("refreshSummaryBtn").addEventListener("click", loadContractsSummary);
-  loadSavedKey();
   loadContractsSummary();
 })();
 </script>
