@@ -1,4 +1,3 @@
-
 <html lang="fr" dir="ltr">
 
 <head>
@@ -38,6 +37,177 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script data-arc-update>
+/* Amine Rent A Car - mise à jour page client (mobile-first).
+   À placer dans <head>, juste APRÈS le script supabase-js. */
+(function () {
+  "use strict";
+  var TXT = {
+    fr: { down: "Le serveur est actuellement indisponible, veuillez réessayer plus tard.", retry: "Réessayer", pic: "Photos", ask: "Demander", wa: "Envoyer via WhatsApp" },
+    ar: { down: "الخادم متوقف حالياً، يرجى المحاولة لاحقاً.", retry: "إعادة المحاولة", pic: "الصور", ask: "طلب", wa: "إرسال عبر واتساب" },
+    en: { down: "The server is currently unavailable, please try again later.", retry: "Retry", pic: "Photos", ask: "Request", wa: "Send via WhatsApp" }
+  };
+  var t = function () { return TXT[document.documentElement.lang] || TXT.fr; };
+  var $ = function (id) { return document.getElementById(id); };
+  var isDown = false, failAt = 0;
+
+  function paintBar() {
+    if (!isDown || !document.body) return;
+    var bar = $("arcDown");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "arcDown";
+      bar.setAttribute("role", "alert");
+      bar.innerHTML = "<span></span><button type='button'></button>";
+      bar.querySelector("button").onclick = function () { location.reload(); };
+      document.body.appendChild(bar);
+    }
+    bar.firstChild.textContent = t().down;
+    bar.lastChild.textContent = t().retry;
+  }
+  function down() { isDown = true; failAt = Date.now(); paintBar(); }
+
+  /* Timeout + erreurs Supabase (installé avant createClient) */
+  var realFetch = window.fetch.bind(window);
+  window.fetch = function (input, init) {
+    var url = String((input && input.url) || input);
+    if (!/supabase\.co\/(rest|auth)\//.test(url) || /reservation_logs/.test(url)) return realFetch(input, init);
+    var ctrl = new AbortController(), timedOut = false;
+    var timer = setTimeout(function () { timedOut = true; ctrl.abort(); }, 12000);
+    var outer = init && init.signal;
+    if (outer) outer.addEventListener("abort", function () { ctrl.abort(); });
+    return realFetch(input, Object.assign({}, init, { signal: ctrl.signal })).then(function (res) {
+      clearTimeout(timer);
+      var critical = /\/(vehicles|settings)\?/.test(url) && !res.ok;
+      if (critical || res.status >= 500 || res.status === 408 || res.status === 429) down();
+      return res;
+    }, function (err) {
+      clearTimeout(timer);
+      if (timedOut || !outer || !outer.aborted) down();
+      throw err;
+    });
+  };
+  window.addEventListener("offline", down);
+  document.addEventListener("error", function (e) {
+    var el = e.target;
+    if (el && el.tagName === "IMG" && /vehicle-images/.test(el.src) && !/logo\.png/.test(el.src)) down();
+  }, true);
+
+  var FORM = {
+    fr: { reqTitle: "Votre réservation", btnSubmit: "Envoyer la demande", optsTitle: "Options", privacyAgreeTxt: "J’accepte le devis et la " },
+    ar: { reqTitle: "احجز سيارتك", btnSubmit: "إرسال الطلب", optsTitle: "خيارات إضافية", privacyAgreeTxt: "أوافق على العرض وعلى " },
+    en: { reqTitle: "Your booking", btnSubmit: "Send request", optsTitle: "Options", privacyAgreeTxt: "I accept the quote and the " }
+  };
+  function formLabels() {
+    var f = FORM[document.documentElement.lang] || FORM.fr;
+    Object.keys(f).forEach(function (k) {
+      var el = document.querySelector("#demande-rapide [data-i=" + k + "]");
+      if (el && !el.disabled) setText(el, f[k]);
+    });
+  }
+  /* détails du client ajoutés au message WhatsApp */
+  function details() {
+    var lines = ["• " + $("reqName").value.trim() + " - " + $("reqPhone").value.trim()];
+    var opts = ["optChauffeur", "optBabySeat", "optSecondDriver"].filter(function (id) { return $(id).checked; });
+    if (opts.length) lines.push("• " + $("estOptsLine").textContent);
+    lines.push("• Total : " + $("estTotalVal").textContent + " TTC");
+    return encodeURIComponent("\n" + lines.join("\n"));
+  }
+
+  var CSS = [
+    /* zone demande */
+    "#colorPills,#estTimeLine,#estColorLine,#estOptsLine,.quote-accept-box,.rules-reminder .rule-pill[data-i=anyCurrencyPill],.qr-card-strong p{display:none!important}",
+    "#requestForm .fl{min-width:0}#requestForm .f2{gap:0 12px}",
+    "#requestForm .f2:has(input[type=date]){grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)!important}",
+    "#btnSubmit{min-height:54px;font-size:16px}.est-total{font-size:28px}",
+    "#formAlert{scroll-margin:100px}",
+    /* texte et boutons en double */
+    ".util-pill,[data-i=uTop],#topWaLink,.hero-kicker,.hero .lead,.pts,.hero-actions .b-amb,#heroWaBtn,#navWaBtn,.nav-c .b-red,#formWaBtn,#floatWaBtn,.mob-bar,.panel-sub,.driver-note-box,.sh p,.loc p,.loc-extra-hours,#gWaBtn{display:none!important}",
+    ".confirm-channels a[href^=mailto]{display:none}",
+    /* cartes : photo, nom, prix, 2 boutons */
+    ".car-mini-grid,.car-colors-bar,.st-chip,.photo-badge,.car-brand-lbl,.car-actions .b-wa{display:none!important}",
+    ".car{cursor:pointer}.car-actions{grid-template-columns:1fr 1fr!important}.car-actions [data-gal-car]{order:-1}",
+    ".car-actions .btn{width:100%!important;min-height:48px}",
+    /* mobile d'abord */
+    "body{padding-bottom:env(safe-area-inset-bottom)!important}",
+    ".wrap{padding-inline:max(14px,env(safe-area-inset-left))}.submit-row{grid-template-columns:1fr!important}",
+    ".cars{grid-template-columns:1fr;gap:16px}section.page-sec{padding:32px 0}",
+    "@media(min-width:700px){.cars{grid-template-columns:repeat(2,1fr)}}",
+    "@media(min-width:1100px){.cars{grid-template-columns:repeat(3,1fr)}}",
+    /* footer */
+    "footer.site-ft{padding:32px 0 calc(20px + env(safe-area-inset-bottom))}",
+    "footer .fg{grid-template-columns:1fr 1fr;gap:24px 16px}footer .fg>div:first-child{grid-column:1/-1;border-bottom:1px solid #ffffff1f;padding-bottom:20px}",
+    "footer li{margin:0;padding:6px 0}.social-link{min-height:44px}",
+    ".arc-copy{border-top:1px solid #ffffff1f;margin-top:24px;padding-top:16px;text-align:center;font-size:12.5px;color:#9aa4b2}",
+    "@media(min-width:768px){footer .fg{grid-template-columns:1.5fr 1fr 1fr}footer .fg>div:first-child{grid-column:auto;border:0;padding:0}}",
+    /* alerte serveur */
+    "#arcDown{position:fixed;z-index:100;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:560px;margin:auto;display:flex;gap:12px;align-items:center;justify-content:space-between;background:#a6161e;color:#fff;border-radius:14px;padding:12px 14px;font-weight:800}",
+    "#arcDown button{flex:none;border:0;border-radius:10px;min-height:44px;padding:0 14px;background:#fff;color:#a6161e;font-weight:800}"
+  ].join("");
+
+  function setText(el, v) { if (el && el.textContent !== v) el.textContent = v; }
+
+  function tidy() {
+    var x = t();
+    document.querySelectorAll("#cars [data-pick-car]").forEach(function (b) { setText(b, x.ask); });
+    document.querySelectorAll("#cars .car-actions button[data-gal-car]").forEach(function (b) { setText(b, x.pic); });
+    setText($("gSelectBtn"), x.ask);
+    /* masquer les avis d'exemple tant qu'il n'y a pas de vrais avis */
+    var grid = $("reviewsGrid"), fake = !!grid && /Mehdi Ben Ali/.test(grid.textContent);
+    if ($("avis")) $("avis").hidden = fake;
+    document.querySelectorAll("a[href='#avis']").forEach(function (a) { (a.closest("li") || a).hidden = fake; });
+    formLabels();
+    paintBar();
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var style = document.createElement("style");
+    style.textContent = CSS;
+    document.body.appendChild(style);
+
+    var foot = document.querySelector("footer .wrap");
+    if (foot) foot.insertAdjacentHTML("beforeend", "<div class='arc-copy' dir='ltr'>© " + new Date().getFullYear() + " Amine Rent A Car</div>");
+
+    new MutationObserver(tidy).observe($("cars"), { childList: true });
+    tidy();
+    if (!window.supabase || !navigator.onLine) down();
+
+    new MutationObserver(formLabels).observe($("btnSubmit"), { childList: true });
+    /* une seule case : elle vaut pour le devis et la confidentialité */
+    document.addEventListener("submit", function () { $("reqAcceptQuote").checked = $("reqPrivacy").checked; }, true);
+    /* date de retour jamais avant la date minimale */
+    $("reqEnd").addEventListener("change", function () {
+      if ($("reqEnd").min && $("reqEnd").value < $("reqEnd").min) {
+        $("reqEnd").value = $("reqEnd").min;
+        $("reqEnd").dispatchEvent(new Event("change"));
+      }
+    });
+
+    /* toute la carte ouvre la galerie */
+    $("cars").addEventListener("click", function (e) {
+      var card = e.target.closest(".car");
+      if (card && !e.target.closest("button,a,[data-gal-car]")) card.querySelector("button[data-gal-car]").click();
+    });
+
+    /* après l'envoi : WhatsApp ; si panne : message + WhatsApp en secours */
+    var alertBox = $("formAlert"), opened = "";
+    new MutationObserver(function () {
+      if (!alertBox.hidden && alertBox.textContent) alertBox.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      var wa = alertBox.querySelector(".confirm-channels a.b-wa");
+      if (alertBox.classList.contains("ok") && wa && opened !== wa.href) {
+        wa.href += details();
+        opened = wa.href;
+        setTimeout(function () { location.assign(wa.href); }, 700);
+      } else if (alertBox.classList.contains("err") && Date.now() - failAt < 20000 && !alertBox.querySelector(".arc-fallback")) {
+        alertBox.innerHTML = "<div></div><a class='btn b-wa b-sm arc-fallback' target='_blank' rel='noopener noreferrer'></a>";
+        alertBox.firstChild.textContent = t().down;
+        alertBox.lastChild.textContent = t().wa;
+        alertBox.lastChild.href = $("formWaBtn").href + details();
+      }
+    }).observe(alertBox, { childList: true, attributes: true, attributeFilter: ["class"] });
+  });
+})();
+</script>
 
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js" crossorigin="anonymous"></script>
 
@@ -6970,7 +7140,7 @@ footer a:hover {
 
     const dailyCombined = car.ttc + opts.dailyExtra;
 
-    const stampForCalc = cur === "EUR" ? (0.3 * S.eur) : stampTnd;
+    const stampForCalc = stampTnd;
 
     const totalTnd = (dailyCombined * days) + opts.flatExtra + stampForCalc;
 
@@ -8228,7 +8398,7 @@ footer a:hover {
 
       const code = `ARC-${Date.now().toString(36).slice(-4).toUpperCase()}${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
 
-      const stampValInsert = cur === "EUR" ? (Math.round(0.3 * S.eur * 1000) / 1000) : Number(S.stamp || 1);
+      const stampValInsert = Number(S.stamp || 1);
 
       const totalTnd = Math.round((((car.ttc + opts.dailyExtra) * days) + opts.flatExtra + stampValInsert) * 1000) / 1000;
 
