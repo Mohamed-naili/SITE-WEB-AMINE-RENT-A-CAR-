@@ -234,6 +234,39 @@
   th{background:var(--surface-muted)!important;color:var(--ink-2)!important}
   .doc-preview-shell{--surface:#fff;--surface-alt:#f8fafc;--surface-muted:#f1f5f9;--ink:#0f172a;--ink-2:#334155;--muted:#64748b;--line:#cbd5e1;--line-soft:#e2e8f0;background:#fff;color:#0f172a}
   .doc-preview-shell input,.doc-preview-shell select{background:#fff!important;color:#0f172a!important}
+
+  /* ===== Thème V2 ===== */
+  :root{color-scheme:light;--bg:#f3f5f9;--surface:#fff;--surface-alt:#f8fafc;--surface-muted:#eef2f7;--ink:#101828;--ink-2:#344054;--muted:#667085;--line:#d0d5dd;--line-soft:#e4e7ec;--navy:#14346b;--navy-2:#0d2650;--navy-soft:#eaf0fb;--cargo:#b54708;--cargo-soft:#fffaeb;--cargo-line:#f79009;--ok:#067647;--ok-bg:#ecfdf3;--ok-line:#abefc6;--bad:#b42318;--bad-bg:#fef3f2;--bad-line:#fecdca;--warn:#b54708;--warn-bg:#fffaeb;--warn-line:#fedf89;--info:#175cd3;--info-bg:#eff8ff;--info-line:#b2ddff;--radius-lg:14px;--radius-md:10px;--radius-sm:8px;--shadow-md:0 2px 8px rgba(16,24,40,.07)}
+  body{font-family:"Segoe UI",system-ui,sans-serif}
+  .box,.topbar{border-color:var(--line-soft)!important;box-shadow:var(--shadow-md)}
+  .topbar{border-left:0!important}
+  th{background:var(--surface-muted)!important;color:var(--ink-2)!important}
+  .tab-btn{color:#c7d3ea!important;text-align:left;border-radius:8px!important;border:0!important;padding:11px 14px!important;background:transparent!important}
+  .tab-btn:hover,.tab-btn.active{background:rgba(255,255,255,.13)!important;color:#fff!important}
+  #menuBtn{display:none}
+  @media screen and (min-width:900px){
+    #mainApp{max-width:none;padding-left:264px}
+    #mainApp .tabs{position:fixed;inset:0 auto 0 0;width:248px;margin:0;display:flex;flex-direction:column;flex-wrap:nowrap;gap:4px!important;background:var(--navy-2)!important;padding:72px 12px 12px!important;overflow-y:auto;border:0!important}
+    #menuBtn{display:block;position:fixed;top:14px;left:14px;z-index:20}
+    #mainApp.mini{padding-left:0;padding-top:52px}
+    #mainApp.mini .tabs{display:none}
+  }
+  @media screen and (max-width:899px){#mainApp .tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;background:var(--navy-2)!important;padding:6px!important;border-radius:12px!important}.tab-btn{white-space:nowrap}}
+  /* ===== Facture / offre de prix ===== */
+  .a4-sheet{padding:0!important;border:0!important;overflow:hidden;font-family:"Segoe UI",system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .a4-sheet>div{padding:0 14mm}.a4-sheet>div:last-child{padding-bottom:10mm}
+  .a4-header{background:#14346b;color:#fff;border:0;border-bottom:5px solid #f79009;margin:0 -14mm 22px;padding:12mm 14mm 9mm}
+  .a4-company h1{color:#fff;font-size:25px}.a4-company .slogan{color:#fedf89}
+  .a4-doc-type{background:none;padding:0;font-size:23px;color:#fff}
+  #prevDocValidity{color:#c7d3ea!important}
+  .a4-box{border:0;border-left:3px solid #14346b;border-radius:0;background:#f8fafc}
+  .a4-table th{background:#eaf0fb!important;color:#14346b!important;border:0;border-bottom:2px solid #14346b}
+  .a4-table td,.a4-totals td{border:0;border-bottom:1px solid #e4e7ec}
+  .a4-totals tr.netpay td{background:#14346b;color:#fff;font-size:16px}
+  .a4-totals tr.grand td{background:#eaf0fb;color:#14346b}
+  .a4-words{border:0;background:#fffaeb}
+  .a4-footer{border-top:1px solid #d0d5dd}
+  @media print{@page{size:A4;margin:0}#menuBtn{display:none!important}#mainApp{padding:0!important}.a4-sheet{padding:0!important}}
 </style>
 </head>
 <body>
@@ -253,6 +286,7 @@
 </div>
 
 <div id="mainApp" class="wrap" hidden>
+  <button type="button" class="btn sm no-print" id="menuBtn" aria-label="Afficher ou masquer le menu" onclick="document.getElementById('mainApp').classList.toggle('mini')">☰ Menu</button>
   <div class="topbar">
     <div>
       <div class="brand-lockup">
@@ -408,6 +442,7 @@
         <div class="field"><label for="docClientAddr">Adresse</label><input id="docClientAddr" type="text"></div>
         <div class="field"><label for="docClientPhone">Téléphone</label><input id="docClientPhone" type="text"></div>
         <div class="field"><label for="docTvaRate">TVA (%)</label><select id="docTvaRate"><option value="19" selected>19 %</option><option value="7">7 %</option><option value="0">0 %</option></select></div>
+        <div class="field"><label for="docLevy">Redevance location (DT)</label><input id="docLevy" type="number" step="0.001" min="0" value="0"></div>
         <div class="field"><label for="docTimbre">Timbre (DT)</label><input id="docTimbre" type="number" step="0.100" value="1.000"></div>
         <div class="field"><label for="docRsRate">RS (%)</label><select id="docRsRate"><option value="0">0 %</option><option value="1">1 %</option><option value="1.5">1.5 %</option><option value="3">3 %</option><option value="5">5 %</option><option value="10">10 %</option></select></div>
         <div class="field"><label for="docDiscountPct">Remise (%)</label><input id="docDiscountPct" type="number" step="0.5" min="0" max="100" value="0"></div>
@@ -454,6 +489,7 @@
               <tr id="prevDiscRow" hidden><td>Remise (<span id="prevDiscPct">0</span>%)</td><td class="num" id="prevDiscAmt">-0.000 DT</td></tr>
               <tr><td>Net HT</td><td class="num" id="prevNetHt">0.000 DT</td></tr>
               <tr><td>TVA (<span id="prevTvaPct">19</span>%)</td><td class="num" id="prevTvaAmt">0.000 DT</td></tr>
+              <tr id="prevLevyRow" hidden><td>Redevance location</td><td class="num" id="prevLevyAmt">0.000 DT</td></tr>
               <tr><td>Timbre Fiscal</td><td class="num" id="prevTimbreAmt">1.000 DT</td></tr>
               <tr class="grand"><td>TOTAL TTC</td><td class="num" id="prevTotalTtc">0.000 DT</td></tr>
               <tr id="prevRsRow" hidden><td>RS (<span id="prevRsPct">0</span>%)</td><td class="num" id="prevRsAmt">-0.000 DT</td></tr>
@@ -667,7 +703,7 @@
   let contracts = [], maintList = [], leasesList = [], alertsList = [], vaultList = [];
   let selectedCar = "ALL", selectedBatch = null, showAllContracts = false, contractsPage = 1;
   let diagEntries = [], diagExpanded = false, lastDbLatencyMs = null;
-  let docLines = [{ desc: "Location Seat Ibiza — 262 TUN 8440", period: "Du 21/11/2026 au 28/11/2026", qty: 7, price: 100 }];
+  let docLines = [{ desc: "Location", period: "", qty: 1, price: 0 }];
 
   function numberToFrenchWords(n) {
     const u = ["","un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix","onze","douze","treize","quatorze","quinze","seize","dix-sept","dix-huit","dix-neuf"];
@@ -932,7 +968,7 @@
 
   // Billing
   function renderDocBuilder() {
-    $("docLinesTbody").innerHTML = docLines.map((l,i)=>`<tr>
+    if (!(document.activeElement && document.activeElement.dataset.dl !== undefined)) $("docLinesTbody").innerHTML = docLines.map((l,i)=>`<tr>
       <td><input data-dl="${i}" data-k="desc" value="${esc(l.desc)}"></td>
       <td><input data-dl="${i}" data-k="period" value="${esc(l.period)}"></td>
       <td><input type="number" data-dl="${i}" data-k="qty" value="${l.qty}" style="width:75px"></td>
@@ -953,7 +989,9 @@
     const subHt = docLines.reduce((s,l)=>s+num(l.qty)*num(l.price),0);
     const discPct = num($("docDiscountPct").value), discAmt = subHt*(discPct/100), netHt = subHt-discAmt;
     const tvaPct = num($("docTvaRate").value), tvaAmt = netHt*(tvaPct/100), timbre = num($("docTimbre").value);
-    const totalTtc = netHt+tvaAmt+timbre, rsPct = num($("docRsRate").value), rsAmt = totalTtc*(rsPct/100), adv = num($("docAdvance").value);
+    const levy = Math.max(0, num($("docLevy").value));
+    $("prevLevyRow").hidden = levy<=0; $("prevLevyAmt").textContent = levy.toFixed(3)+" DT";
+    const totalTtc = netHt+tvaAmt+levy+timbre, rsPct = num($("docRsRate").value), rsAmt = totalTtc*(rsPct/100), adv = num($("docAdvance").value);
     const netToPay = Math.max(0, totalTtc-rsAmt-adv);
     $("prevSubHt").textContent = subHt.toFixed(3)+" DT";
     $("prevDiscRow").hidden = discPct<=0; $("prevDiscPct").textContent = discPct; $("prevDiscAmt").textContent = "-"+discAmt.toFixed(3)+" DT";
@@ -964,11 +1002,19 @@
     $("prevNetToPay").textContent = netToPay.toFixed(3)+" DT";
     $("prevAmountWords").textContent = amountToTndWords(netToPay);
   }
+  $("docFromContract").addEventListener("change",e=>{
+    const r = contracts.find(x=>String(x.id)===e.target.value); if (!r) return;
+    const u = unpackContract(r);
+    docLines = [{ desc:"Location "+contractCarName(r), period:`Du ${fmtFr(r.start_date)} au ${fmtFr(r.end_date)}`, qty:u.days, price:u.price }];
+    $("docClientName").value = r.client_name && r.client_name!=="—" ? r.client_name : "";
+    $("docLevy").value = (u.days*2).toFixed(3); $("docAdvance").value = num(r.advance_amount).toFixed(3);
+    renderDocBuilder();
+  });
   $("addDocLineBtn").addEventListener("click",()=>{ docLines.push({desc:"",period:"",qty:1,price:0}); renderDocBuilder(); });
   $("resetDocLinesBtn").addEventListener("click",()=>{ docLines=[{desc:"Location",period:"",qty:1,price:0}]; renderDocBuilder(); });
   $("docLinesTbody").addEventListener("input",e=>{ const i=+e.target.dataset.dl, k=e.target.dataset.k; if(docLines[i]) { docLines[i][k]=e.target.value; renderDocBuilder(); } });
   $("docLinesTbody").addEventListener("click",e=>{ const i=e.target.closest("[data-dldel]")?.dataset.dldel; if(i!==undefined){ docLines.splice(+i,1); renderDocBuilder(); } });
-  ["docType","docNumber","docDate","docValidity","docPayMode","docClientName","docClientMf","docClientAddr","docClientPhone","docTvaRate","docTimbre","docRsRate","docDiscountPct","docAdvance","docNotes"].forEach(id=>$(id).addEventListener("input",renderDocBuilder));
+  ["docType","docNumber","docDate","docValidity","docPayMode","docClientName","docClientMf","docClientAddr","docClientPhone","docTvaRate","docLevy","docTimbre","docRsRate","docDiscountPct","docAdvance","docNotes"].forEach(id=>$(id).addEventListener("input",renderDocBuilder));
 
   // Calendar & Alerts
   function renderCalendar() {
