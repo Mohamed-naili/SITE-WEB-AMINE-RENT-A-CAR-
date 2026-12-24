@@ -1,4 +1,3 @@
-<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
@@ -267,6 +266,56 @@
   .a4-words{border:0;background:#fffaeb}
   .a4-footer{border-top:1px solid #d0d5dd}
   @media print{@page{size:A4;margin:0}#menuBtn{display:none!important}#mainApp{padding:0!important}.a4-sheet{padding:0!important}}
+
+/* ===== PRINT FIX V3: dedicated A4 invoice printing, no clipping ===== */
+@page { size: A4 portrait; margin: 10mm; }
+@media print {
+  html, body { width: auto !important; min-width: 0 !important; margin: 0 !important; padding: 0 !important; background: #fff !important; color: #111827 !important; }
+  body * { visibility: hidden !important; }
+  #mainApp, #tab-billing, #tab-billing .doc-preview-shell, #a4Sheet,
+  #a4Sheet * { visibility: visible !important; }
+  #loginScreen, .topbar, .tabs, .no-print, #toastBox, #diagBox,
+  #tab-billing > h2, #tab-billing > .sub-panel { display: none !important; }
+  #mainApp { display: block !important; position: static !important; padding: 0 !important; margin: 0 !important; }
+  #tab-billing { display: block !important; position: static !important; border: 0 !important; padding: 0 !important; margin: 0 !important; background: #fff !important; }
+  #tab-billing .doc-preview-shell { display: block !important; position: static !important; width: auto !important; max-width: none !important; overflow: visible !important; padding: 0 !important; margin: 0 !important; border: 0 !important; background: #fff !important; }
+  #a4Sheet {
+    display: block !important; position: static !important; width: 100% !important;
+    min-height: 0 !important; height: auto !important; max-height: none !important;
+    margin: 0 !important; padding: 0 !important; border: 0 !important;
+    overflow: visible !important; box-shadow: none !important; border-radius: 0 !important;
+    background: #fff !important; color: #111827 !important; font-size: 10pt !important;
+    page-break-inside: auto !important; break-inside: auto !important;
+    -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
+  }
+  #a4Sheet > div { padding: 0 !important; }
+  #a4Sheet > div:last-child { padding: 0 !important; }
+  #a4Sheet .a4-header { margin: 0 0 7mm !important; padding: 7mm 8mm 6mm !important; break-inside: avoid !important; page-break-inside: avoid !important; }
+  #a4Sheet .a4-company h1 { font-size: 19pt !important; }
+  #a4Sheet .a4-header p, #a4Sheet .a4-box { font-size: 9pt !important; line-height: 1.35 !important; }
+  #a4Sheet .a4-parties { margin-bottom: 6mm !important; gap: 5mm !important; break-inside: avoid !important; }
+  #a4Sheet table { width: 100% !important; border-collapse: collapse !important; table-layout: auto !important; }
+  #a4Sheet .a4-table { font-size: 9pt !important; }
+  #a4Sheet .a4-table thead { display: table-header-group !important; }
+  #a4Sheet .a4-table tfoot { display: table-footer-group !important; }
+  #a4Sheet .a4-table tr, #a4Sheet .a4-totals tr { break-inside: avoid !important; page-break-inside: avoid !important; }
+  #a4Sheet th, #a4Sheet td { padding: 5px 6px !important; }
+  #a4Sheet .a4-bottom-grid { display: grid !important; grid-template-columns: minmax(0,1fr) minmax(65mm,.9fr) !important; gap: 6mm !important; margin-top: 6mm !important; align-items: start !important; }
+  #a4Sheet .a4-words { font-size: 8.5pt !important; }
+  #a4Sheet .a4-totals { font-size: 9pt !important; }
+  #a4Sheet .a4-signatures { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 12mm !important; margin-top: 9mm !important; padding-top: 4mm !important; min-height: 28mm !important; break-inside: avoid !important; page-break-inside: avoid !important; }
+  #a4Sheet .a4-signatures > div { min-height: 22mm !important; border: 1px dashed #9ca3af !important; padding: 5px 7px !important; background: #fff !important; }
+  #a4Sheet .a4-footer { margin-top: 5mm !important; padding-top: 3mm !important; font-size: 8pt !important; line-height: 1.3 !important; break-inside: avoid !important; page-break-inside: avoid !important; }
+  button, input, select, textarea { display: none !important; }
+}
+
+
+/* Screen invoice preview: show complete document and visible stamp/signature zones */
+#a4Sheet { box-sizing: border-box; width: 210mm; min-height: 297mm; height: auto; overflow: visible !important; }
+#a4Sheet .a4-signatures > div { min-height: 24mm; min-width: 0; border: 1px dashed #9ca3af; border-radius: 5px; padding: 7px; }
+#a4Sheet .a4-footer { position: static !important; }
+.doc-preview-shell { overflow-x: auto; overflow-y: visible; }
+
 </style>
 </head>
 <body>
@@ -690,10 +739,31 @@
   const find7 = raw => FLEET_7.find(f => match7(f, raw)) || "";
   const is7 = raw => Boolean(find7(raw));
   const parseJsonMeta = (raw, tag) => {
-    const m = String(raw||"").match(new RegExp(`\\[${tag}:([^\\]]+)\\]`));
-    if (!m) return { ok:false, data:{}, corrupt:false };
-    try { return { ok:true, data:JSON.parse(decodeURIComponent(m[1])) || {}, corrupt:false }; }
-    catch(_) { return { ok:false, data:{}, corrupt:true }; }
+    const value = String(raw || "");
+    const escapedTag = tag.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&");
+    const patterns = [
+      new RegExp(`\\\\[${escapedTag}:([^\\\\]]+)\\\\]`),
+      new RegExp(`${escapedTag}\\\\s*[:|]\\\\s*(\\\\{.*\\\\})`, "i")
+    ];
+    for (const re of patterns) {
+      const m = value.match(re);
+      if (!m) continue;
+      const candidates = [m[1]];
+      try { candidates.push(decodeURIComponent(m[1])); } catch (_) {}
+      for (const candidate of candidates) {
+        try {
+          const parsed = JSON.parse(candidate);
+          if (parsed && typeof parsed === "object") return { ok:true, data:parsed, corrupt:false };
+        } catch (_) {}
+      }
+      return { ok:false, data:{}, corrupt:true };
+    }
+    // Some older rows stored the payload as plain JSON rather than a tagged value.
+    try {
+      const parsed = JSON.parse(value);
+      if (parsed && typeof parsed === "object") return { ok:true, data:parsed, corrupt:false };
+    } catch (_) {}
+    return { ok:false, data:{}, corrupt:false };
   };
   const showToast = (msg, type="ok") => {
     const el = $("toastBox"); el.textContent = msg; el.className = "toast " + type; el.hidden = false;
@@ -1059,10 +1129,10 @@
     $("maintKpis").innerHTML = `<div class="stat bad no-click"><div class="lbl">Total Masrouf</div><div class="val">${total.toFixed(3)} DT</div></div>`;
     $("maintPerCarGrid").innerHTML = FLEET_7.map(c=>`<div class="car-card"><span class="c-name">${esc(c)}</span><span class="c-exp">${getExpensesByCar(c).toFixed(3)} DT</span></div>`).join("");
     const fc=$("mFilterCar").value, fk=$("mFilterKind").value;
-    let list = maintList;
+    let list = [...maintList].sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
     if(fc!=="ALL") list = list.filter(x=>match7(fc,x.car));
     if(fk!=="ALL") list = list.filter(x=>x.kind===fk);
-    $("maintTbody").innerHTML = list.map(m=>`<tr><td>${fmtFr(m.date)}</td><td>${esc(m.car)}</td><td>${esc(m.kind)}</td><td>${esc(m.supplier)}</td><td>${esc(m.facture)}</td><td class="num">${num(m.amount).toFixed(3)}</td><td><button type="button" class="btn red sm" data-mdel="${esc(m.id)}">X</button></td></tr>`).join("") || `<tr><td colspan="7">Aucune dépense.</td></tr>`;
+    $("maintTbody").innerHTML = list.map(m=>`<tr><td>${fmtFr(m.date)}</td><td>${esc(m.car)}</td><td>${esc(m.kind)}</td><td>${esc(m.supplier||"—")}</td><td>${esc(m.facture||"—")}</td><td class="num">${num(m.amount ?? m.amount_ttc ?? m.total ?? m.montant).toFixed(3)}</td><td><button type="button" class="btn red sm" data-mdel="${esc(m.id)}">X</button></td></tr>`).join("") || `<tr><td colspan="7">Aucune dépense trouvée dans reservation_logs. Vérifiez la table et le format des anciennes écritures Supabase.</td></tr>`;
   }
   $("maintTbody").addEventListener("click",async e=>{ const id=e.target.closest("[data-mdel]")?.dataset.mdel; if(id){ await sb.from("reservation_logs").delete().eq("id",id); await loadData(); } });
   ["mFilterCar","mFilterKind"].forEach(id=>$(id).addEventListener("change",renderMaintenance));
@@ -1181,11 +1251,28 @@
     contracts = cRes.data || [];
     maintList = []; leasesList = []; alertsList = []; vaultList = [];
     (lRes.data||[]).forEach(row=>{
-      const d = String(row.details||"");
-      if (d.includes("[X2_MAINT:")) maintList.push({ id:row.id, ...parseJsonMeta(d,"X2_MAINT").data });
-      if (d.includes("[X2_LEASE:")) leasesList.push({ id:row.id, ...parseJsonMeta(d,"X2_LEASE").data });
-      if (d.includes("[X2_ALERT:")) alertsList.push({ id:row.id, ...parseJsonMeta(d,"X2_ALERT").data });
-      if (d.includes("[X2_VAULT:")) vaultList.push({ id:row.id, ...parseJsonMeta(d,"X2_VAULT").data });
+      const d = String(row.details ?? "");
+      const action = String(row.action_type ?? row.action ?? "").toUpperCase();
+      const isMaint = d.includes("[X2_MAINT:") || action.includes("X2_MAINT") || action.includes("MAINTENANCE") || action.includes("DEPENSE");
+      const isLease = d.includes("[X2_LEASE:") || action.includes("X2_LEASE");
+      const isAlert = d.includes("[X2_ALERT:") || action.includes("X2_ALERT");
+      const isVault = d.includes("[X2_VAULT:") || action.includes("X2_VAULT");
+      if (isMaint) {
+        const parsed = parseJsonMeta(d,"X2_MAINT");
+        const legacy = parsed.data && Object.keys(parsed.data).length ? parsed.data : row;
+        const expense = { id:row.id, ...legacy };
+        // Normalize common historical column names while preserving original values.
+        expense.car = expense.car ?? expense.vehicle ?? expense.vehicle_name ?? expense.matricule ?? "";
+        expense.kind = expense.kind ?? expense.category ?? expense.type ?? "Autre";
+        expense.date = expense.date ?? expense.expense_date ?? expense.created_at ?? row.created_at ?? null;
+        expense.supplier = expense.supplier ?? expense.vendor ?? expense.fournisseur ?? "";
+        expense.facture = expense.facture ?? expense.invoice_no ?? expense.invoice_number ?? "";
+        expense.amount = expense.amount ?? expense.amount_ttc ?? expense.total ?? expense.montant ?? 0;
+        maintList.push(expense);
+      }
+      if (isLease) leasesList.push({ id:row.id, ...parseJsonMeta(d,"X2_LEASE").data });
+      if (isAlert) alertsList.push({ id:row.id, ...parseJsonMeta(d,"X2_ALERT").data });
+      if (isVault) vaultList.push({ id:row.id, ...parseJsonMeta(d,"X2_VAULT").data });
     });
     $("dbStatus").textContent = `Connecté · ${contracts.length} contrats · ${lastDbLatencyMs} ms`;
     renderFleet7Cards(); renderContracts(); renderCalendar(); renderAlerts(); renderMaintenance(); renderCompta(); renderLeases(); renderSimulator(); renderVault();
