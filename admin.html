@@ -985,7 +985,7 @@
   $("alertForm").addEventListener("submit",async e=>{
     e.preventDefault();
     const payload = { car:$("alCar").value, kind:$("alKind").value, dueDate:$("alDueDate").value, note:sanitizeText($("alNote").value) };
-    await sb.from("reservation_logs").insert({ action:"X2_ALERT", details:"[X2_ALERT:"+encodeURIComponent(JSON.stringify(payload))+"]" });
+    { const { error } = await sb.from("reservation_logs").insert({ action_type:"X2_ALERT", details:"[X2_ALERT:"+encodeURIComponent(JSON.stringify(payload))+"]" }); if (error) return showToast("Non enregistré : "+error.message,"err"); }
     showToast("Échéance ajoutée."); await loadData();
   });
   function renderAlerts() {
@@ -1004,7 +1004,7 @@
     const payload = { car:$("mCar").value, kind:$("mKind").value, date:$("mDate").value, supplier:sanitizeText($("mSupplier").value), facture:sanitizeText($("mFacture").value), payMethod:$("mPayMethod").value, cheque:sanitizeText($("mCheque").value), amount:amt };
     const id = $("editMaintId").value;
     const res = id ? await sb.from("reservation_logs").update({ details:"[X2_MAINT:"+encodeURIComponent(JSON.stringify(payload))+"]" }).eq("id",id)
-                   : await sb.from("reservation_logs").insert({ action:"X2_MAINT", details:"[X2_MAINT:"+encodeURIComponent(JSON.stringify(payload))+"]" });
+                   : await sb.from("reservation_logs").insert({ action_type:"X2_MAINT", details:"[X2_MAINT:"+encodeURIComponent(JSON.stringify(payload))+"]" });
     if(res.error) return showToast(res.error.message,"err");
     showToast("Dépense enregistrée."); $("maintForm").reset(); $("editMaintId").value=""; await loadData();
   });
@@ -1058,7 +1058,7 @@
   $("leasingForm").addEventListener("submit",async e=>{
     e.preventDefault();
     const payload = { mode:$("lMode").value, car:$("lCar").value, org:sanitizeText($("lOrg").value), ref:sanitizeText($("lContractRef").value), totalCost:num($("lTotalCost").value), deposit:num($("lDeposit").value), monthly:num($("lMonthly").value), monthsTotal:Math.max(1,num($("lMonthsTotal").value)), monthsPaid:num($("lMonthsPaid").value), startDate:$("lStartDate").value };
-    await sb.from("reservation_logs").insert({ action:"X2_LEASE", details:"[X2_LEASE:"+encodeURIComponent(JSON.stringify(payload))+"]" });
+    { const { error } = await sb.from("reservation_logs").insert({ action_type:"X2_LEASE", details:"[X2_LEASE:"+encodeURIComponent(JSON.stringify(payload))+"]" }); if (error) return showToast("Non enregistré : "+error.message,"err"); }
     showToast("Dossier enregistré."); $("leasingForm").reset(); await loadData();
   });
   function renderLeases() {
@@ -1089,12 +1089,12 @@
     let dataUrl = "";
     if (f) dataUrl = await new Promise(res=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.readAsDataURL(f); });
     const payload = { title:sanitizeText($("vTitle").value), cat:$("vCat").value, car:$("vCar").value, ref:sanitizeText($("vRef").value), date:$("vDate").value, link:sanitizeText($("vLink").value), notes:sanitizeText($("vNotes").value), fileName:f?.name||"", dataUrl };
-    await sb.from("reservation_logs").insert({ action:"X2_VAULT", details:"[X2_VAULT:"+encodeURIComponent(JSON.stringify(payload))+"]" });
+    { const { error } = await sb.from("reservation_logs").insert({ action_type:"X2_VAULT", details:"[X2_VAULT:"+encodeURIComponent(JSON.stringify(payload))+"]" }); if (error) return showToast("Non enregistré : "+error.message,"err"); }
     showToast("Archivé."); $("vaultForm").reset(); await loadData();
   });
   $("saveDocToVaultBtn").addEventListener("click",async()=>{
     const payload = { title:`${$("docType").value} ${$("docNumber").value}`, cat:"Facture / Offre de Prix", car:"Général / Société", ref:$("docNumber").value, date:$("docDate").value, notes:$("docClientName").value };
-    await sb.from("reservation_logs").insert({ action:"X2_VAULT", details:"[X2_VAULT:"+encodeURIComponent(JSON.stringify(payload))+"]" });
+    { const { error } = await sb.from("reservation_logs").insert({ action_type:"X2_VAULT", details:"[X2_VAULT:"+encodeURIComponent(JSON.stringify(payload))+"]" }); if (error) return showToast("Non enregistré : "+error.message,"err"); }
     showToast("Facture archivée dans Coffre-Fort.");
   });
   function renderVault() {
