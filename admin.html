@@ -701,9 +701,26 @@
   }
 
   async function runSystemDiagnostic(notify=false) {
-    const checks = [];
-    if (!sb) checks.push({ level:"err", code:"SB", msg:"Client Supabase non initialisé." });
-    else checks.push({ level:"ok", code:"SB", msg:"Client Supabase prêt." });
+    const checks = [], add = (level, code, msg) => checks.push({ level, code, msg });
+    if (!sb) add("err","SB","Client Supabase non initialisé. Vérifiez la connexion internet.");
+    else for (const t of ["admin_users","cargo_contracts","reservation_logs","vehicles","reservations","settings"]) {
+      const t0 = performance.now();
+      const { error, count } = await sb.from(t).select("*", { count:"exact", head:true });
+      lastDbLatencyMs = Math.round(performance.now()-t0);
+      if (error) add("err", t, `Lecture impossible (${error.message || error.code || "erreur"}). Vérifiez la table et ses règles RLS.`);
+      else add("ok", t, `${count} ligne(s) visibles.`);
+    }
+    const seen = new Set();
+    contracts.forEach(r => {
+      const id = r.contract_no || r.id;
+      if (seen.has(r.contract_no)) add("warn","DOUBLON",`N° de contrat répété : ${id}. Corrigez l'un des deux.`);
+      seen.add(r.contract_no);
+      const a = fmtIso(r.start_date), z = fmtIso(r.end_date);
+      if (!a || !z) add("warn","DATE",`Contrat ${id} : date manquante.`);
+      else if (z < a) add("warn","DATE",`Contrat ${id} : retour avant le départ.`);
+      if (num(r.total_amount) <= 0) add("warn","MONTANT",`Contrat ${id} : total nul ou négatif.`);
+      if (parseJsonMeta(r.notes,"X2_META").corrupt) add("err","DONNÉE",`Contrat ${id} : détails illisibles. Ne pas réenregistrer sans vérification.`);
+    });
     renderDiagnostic(checks);
     if (notify) showToast("Diagnostic terminé.");
   }
@@ -875,7 +892,7 @@
       syncContractCalc();
     }
     const delId = e.target.closest("[data-cdel]")?.dataset.cdel;
-    if (delId && confirm("Supprimer ce contrat ?")) sb.from("cargo_contracts").delete().eq("id",delId).then(()=>loadData());
+    if (delId && confirm("Supprimer ce contrat ?")) sb.from("cargo_contracts").delete().eq("id",delId).then(({error})=>{ if (error) showToast("Erreur : "+error.message,"err"); else loadData(); });
     const billId = e.target.closest("[data-cbill]")?.dataset.cbill;
     if (billId) {
       const r = contracts.find(x=>String(x.id)===String(billId)); if(!r) return;
@@ -900,7 +917,11 @@
       total_amount: f.total, notes: packContract($("cNotes").value, f, type, $("cStatus").value)
     };
     const editId = $("editContractId").value;
+    if (contracts.some(r => String(r.contract_no) === String(payload.contract_no) && String(r.id) !== editId)) return showToast("Ce numéro de contrat existe déjà.", "err");
+    if ($("saveContractBtn").disabled) return;
+    $("saveContractBtn").disabled = true;
     const res = editId ? await sb.from("cargo_contracts").update(payload).eq("id",editId) : await sb.from("cargo_contracts").insert(payload);
+    $("saveContractBtn").disabled = false;
     if (res.error) return showToast("Erreur : "+res.error.message, "err");
     showToast("Contrat enregistré."); $("contractForm").reset(); $("editContractId").value=""; $("saveContractBtn").textContent="Enregistrer Contrat";
     await loadData();
@@ -1094,10 +1115,22 @@
 
   async function loadData() {
     const t0 = performance.now();
-    const [cRes, lRes] = await Promise.all([
-      sb.from("cargo_contracts").select("*").limit(500),
-      sb.from("reservation_logs").select("*").limit(500)
-    ]);
+    const fetchAll = async table => {
+      let rows = [];
+      for (;;) {
+        const { data, error } = await sb.from(table).select("*").order("id").range(rows.length, rows.length + 499);
+        if (error) return { error };
+        if (!data.length) return { data: rows };
+        rows = rows.concat(data);
+      }
+    };
+    const [cRes, lRes] = await Promise.all([fetchAll("cargo_contracts"), fetchAll("reservation_logs")]);
+    const loadErr = cRes.error || lRes.error;
+    if (loadErr) {
+      $("dbStatus").textContent = "Erreur de chargement : les chiffres affichés peuvent être incomplets";
+      showToast("Erreur : " + loadErr.message, "err");
+      await runSystemDiagnostic(false); return;
+    }
     lastDbLatencyMs = Math.round(performance.now()-t0);
     contracts = cRes.data || [];
     maintList = []; leasesList = []; alertsList = []; vaultList = [];
@@ -1116,6 +1149,13 @@
   async function startApp() {
     const { data:{ session } } = await sb.auth.getSession();
     if (!session) { $("loginScreen").hidden = false; $("mainApp").hidden = true; return; }
+    const { data: staff, error: staffErr } = await sb.from("admin_users").select("active").eq("user_id", session.user.id).maybeSingle();
+    if (staffErr || !staff || staff.active !== true) {
+      if (!staffErr) await sb.auth.signOut();
+      $("loginScreen").hidden = false; $("mainApp").hidden = true;
+      $("loginErr").textContent = staffErr ? "Vérification des droits impossible : " + staffErr.message : "Ce compte n'a pas accès à l'administration.";
+      return;
+    }
     $("loginScreen").hidden = true; $("mainApp").hidden = false;
     $("userLabel").textContent = session.user?.email || "";
     $("docDate").value = todayIso(); $("calStart").value = todayIso();
